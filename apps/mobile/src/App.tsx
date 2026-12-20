@@ -13,8 +13,6 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { getThemeTokens } from '@ayahatlas/design-system';
 import {
-  buildClozePrompt,
-  buildProgressiveHint,
   createInitialFsrsCard,
   enqueueOutboxEvent,
   resolveAudioForEdition,
@@ -34,14 +32,15 @@ import {
   type MobileSurahCatalogItem,
   type MobileSurahSection,
 } from './data/catalog';
+import { SURAH_TREES } from './data/surahTrees';
+import { SurahMindMapTree, type TreeHideMode } from './components/SurahMindMapTree';
 
 I18nManager.allowRTL(true);
 
 const LOCAL_DATA_API = 'http://localhost:3001';
 
 type TabKey = 'home' | 'surahs' | 'memorization' | 'revision' | 'settings';
-type MapViewMode = 'overview' | 'study' | 'linear';
-type HideMode = 'full' | 'first_words' | 'theme' | 'hidden';
+type MapViewMode = 'tree' | 'overview' | 'linear';
 
 function formatRangeAr(start: number, end: number): string {
   return `\u2066${toArabicIndicDigits(start)}–${toArabicIndicDigits(end)}\u2069`;
@@ -54,12 +53,12 @@ function pad3(n: number): string {
 export function App() {
   const [snap, setSnap] = useState<LearningStateSnapshot>(() => createDefaultSnapshot());
   const [tab, setTab] = useState<TabKey>('home');
-  const [activeSurah, setActiveSurah] = useState<MobileSurahCatalogItem>(PILOT_SURAH_CATALOG[0]!);
-  const [mapMode, setMapMode] = useState<MapViewMode>('overview');
-  const [activeSection, setActiveSection] = useState<MobileSurahSection>(PILOT_SURAH_CATALOG[0]!.sections[0]!);
-  const [hideMode, setHideMode] = useState<HideMode>('full');
+  const [activeSurah, setActiveSurah] = useState<MobileSurahCatalogItem>(PILOT_SURAH_CATALOG[1]!);
+  const [mapMode, setMapMode] = useState<MapViewMode>('tree');
+  const [activeSection, setActiveSection] = useState<MobileSurahSection>(PILOT_SURAH_CATALOG[1]!.sections[0]!);
+  const [hideMode, setHideMode] = useState<TreeHideMode>('full');
+  const [treeZoom, setTreeZoom] = useState<number>(0.92);
   const [revealedVerses, setRevealedVerses] = useState<Record<number, boolean>>({});
-  const [clozeMode, setClozeMode] = useState(false);
   const [peekCount, setPeekCount] = useState(0);
   const [verses, setVerses] = useState<CanonicalVerse[]>([]);
   const [loadingVerses, setLoadingVerses] = useState(false);
@@ -139,11 +138,7 @@ export function App() {
 
   const activeRange = (sec: MobileSurahSection) => (isWarsh ? sec.warshRange : sec.hafsRange);
   const surahVerseCount = (su: MobileSurahCatalogItem) => (isWarsh ? su.warshCount : su.hafsCount);
-
-  const sectionVerses = useMemo(() => {
-    const r = activeRange(activeSection);
-    return verses.filter((v) => v.verse_number >= r.start && v.verse_number <= r.end);
-  }, [verses, activeSection, isWarsh]);
+  const activeTreeSpec = SURAH_TREES[activeSurah.surahNumber];
 
   function flash(msg: string) {
     setToast(msg);
@@ -332,7 +327,7 @@ export function App() {
                     onPress={() => {
                       setActiveSection(next);
                       setRevealedVerses({});
-                      setMapMode('study');
+                      setMapMode('tree');
                     }}
                     style={[styles.card, styles.contrastCard, { backgroundColor: swB.fill, borderColor: swB.stroke }]}
                   >
@@ -350,7 +345,7 @@ export function App() {
                     onPress={() => {
                       setActiveSection(sec);
                       setRevealedVerses({});
-                      setMapMode('study');
+                      setMapMode('tree');
                     }}
                     style={[styles.card, styles.contrastCard, { backgroundColor: swA.fill, borderColor: swA.stroke }]}
                   >
@@ -378,7 +373,7 @@ export function App() {
                 onPress={() => {
                   setActiveSection(sec);
                   setRevealedVerses({});
-                  setMapMode('study');
+                  setMapMode('tree');
                 }}
                 style={[
                   styles.card,
@@ -409,220 +404,94 @@ export function App() {
         return <View style={{ gap: 6 }}>{elements}</View>;
       };
 
-      const renderStudy = () => {
-        const swatch = tokens.thematic[activeSection.colorToken];
-        const r = activeRange(activeSection);
-        const idxInSurah = activeSurah.sections.findIndex((x) => x.nodeId === activeSection.nodeId);
-        const nextSec = activeSurah.sections[idxInSurah + 1];
-
+      const renderTreeMode = () => {
         return (
-          <View style={{ gap: 12 }}>
-            <View style={[styles.card, { backgroundColor: swatch.fill, borderColor: swatch.stroke, borderRightWidth: 5 }]}>
-              <Text style={[styles.cardTitle, { color: swatch.text, textAlign: 'right', fontSize: 17 }]}>
-                {activeSection.titleAr}
-              </Text>
-              <Text style={{ color: s.textSecondary, textAlign: 'right', marginTop: 4, fontSize: 12 }}>
-                الآيات {formatRangeAr(r.start, r.end)} • {isWarsh ? 'ورش (المدني الأخير)' : 'حفص (الكوفي)'}
-              </Text>
-              <Text style={{ color: swatch.text, textAlign: 'right', marginTop: 8, fontSize: 13, lineHeight: 21 }}>
-                {activeSection.hintAr}
-              </Text>
-            </View>
-
-            {/* Shared-stem rhetorical hub visualization for Surah An-Naba 78:6-16 (PD-14!) */}
-            {activeSurah.surahNumber === 78 && activeSection.nodeId === 'arc-78-02' && (
-              <View style={[styles.card, { backgroundColor: s.bgElevated, borderColor: s.brandAccent }]}>
-                <Text style={{ color: s.textMuted, fontSize: 11, textAlign: 'center', marginBottom: 8 }}>
-                  إسقاط بصري غير مدمّر (PD-14) مستوحى من الخريطة المرجعية
-                </Text>
-                <View style={{ alignItems: 'center', gap: 6 }}>
-                  <View style={[styles.stemPill, { backgroundColor: s.bgSurface, borderColor: s.brandAccent }]}>
-                    <Text style={{ fontFamily: quranFontFamily, fontSize: 20, color: s.textPrimary }}>أَلَمْ</Text>
-                  </View>
-                  <Text style={{ fontSize: 11, color: s.textMuted }}>↙   ↓   ↘</Text>
-                  <View style={styles.rowWrap}>
-                    {['الْأَرْضَ مِهَادًا (٦)', 'وَالْجِبَالَ أَوْتَادًا (٧)', 'أَزْوَاجًا (٨)'].map((lbl) => (
-                      <View key={lbl} style={[styles.branchChip, { backgroundColor: swatch.fill, borderColor: swatch.stroke }]}>
-                        <Text style={{ fontSize: 12, color: swatch.text, fontWeight: '600' }}>{lbl}</Text>
-                      </View>
-                    ))}
-                  </View>
-                </View>
-              </View>
-            )}
-
-            {/* Progressive Hide + Cloze Controls */}
+          <View style={{ gap: 10 }}>
+            {/* Tree Hide/Recall + Zoom Controls */}
             <View style={[styles.segmented, { backgroundColor: s.bgElevated }]}>
-              {(['full', 'first_words', 'theme', 'hidden'] as HideMode[]).map((hm) => (
+              {(
+                [
+                  ['full', 'ظاهر'],
+                  ['first_words', 'أول كلمة'],
+                  ['cloze', 'فراغات'],
+                  ['hidden', 'مخفي'],
+                ] as Array<[TreeHideMode, string]>
+              ).map(([hm, label]) => (
                 <Pressable
                   key={hm}
                   onPress={() => {
-                    setClozeMode(false);
                     setRevealedVerses({});
                     setHideMode(hm);
                     if (hm === 'hidden') setPeekCount((c) => c + 1);
                   }}
-                  style={[styles.segBtn, !clozeMode && hideMode === hm && { backgroundColor: s.bgSurface }]}
+                  style={[styles.segBtn, hideMode === hm && { backgroundColor: s.bgSurface }]}
                 >
-                  <Text style={{ fontSize: 11, color: !clozeMode && hideMode === hm ? s.brandPrimary : s.textSecondary, fontWeight: '600' }}>
-                    {t('ar', `hide.${hm}`)}
+                  <Text style={{ fontSize: 11, color: hideMode === hm ? s.brandPrimary : s.textSecondary, fontWeight: '700' }}>
+                    {label}
                   </Text>
                 </Pressable>
               ))}
+            </View>
+
+            {/* Compact Zoom & Repeat Row */}
+            <View style={styles.headerRow}>
+              <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+                <Pressable
+                  onPress={() => setTreeZoom((z) => Math.max(0.72, Number((z - 0.1).toFixed(2))))}
+                  style={[styles.zoomBtn, { backgroundColor: s.bgSurface, borderColor: s.borderSubtle }]}
+                >
+                  <Text style={{ color: s.textPrimary, fontWeight: '700', fontSize: 14 }}>−</Text>
+                </Pressable>
+                <Text style={{ color: s.textMuted, fontSize: 11, minWidth: 36, textAlign: 'center' }}>
+                  {Math.round(treeZoom * 100)}%
+                </Text>
+                <Pressable
+                  onPress={() => setTreeZoom((z) => Math.min(1.28, Number((z + 0.1).toFixed(2))))}
+                  style={[styles.zoomBtn, { backgroundColor: s.bgSurface, borderColor: s.borderSubtle }]}
+                >
+                  <Text style={{ color: s.textPrimary, fontWeight: '700', fontSize: 14 }}>+</Text>
+                </Pressable>
+              </View>
               <Pressable
-                onPress={() => {
-                  setRevealedVerses({});
-                  setClozeMode((c) => !c);
-                }}
-                style={[styles.segBtn, clozeMode && { backgroundColor: s.bgSurface }]}
+                onPress={() => setRepeatCount((c) => (c === 5 ? 1 : c + 2))}
+                style={[styles.zoomBtn, { backgroundColor: s.bgSurface, borderColor: s.borderSubtle, paddingHorizontal: 10 }]}
               >
-                <Text style={{ fontSize: 11, color: clozeMode ? s.brandPrimary : s.textSecondary, fontWeight: '600' }}>
-                  فراغات
+                <Text style={{ color: s.brandPrimary, fontSize: 11, fontWeight: '700' }}>
+                  تكرار ×{toArabicIndicDigits(repeatCount)}
                 </Text>
               </Pressable>
             </View>
 
-            {/* REAL Verified KFGQPC Verses */}
+            {/* Full Interactive Surah Mind-Map Tree! */}
             {loadingVerses ? (
-              <ActivityIndicator color={s.brandPrimary} style={{ marginVertical: 20 }} />
+              <ActivityIndicator color={s.brandPrimary} style={{ marginVertical: 28 }} />
             ) : verseError ? (
               <View style={[styles.notice, { backgroundColor: tokens.thematic.theme_terracotta.fill, borderColor: tokens.thematic.theme_terracotta.stroke }]}>
                 <Text style={{ color: tokens.thematic.theme_terracotta.text, fontSize: 12, textAlign: 'right' }}>
                   {verseError}
                 </Text>
               </View>
-            ) : (
-              <View style={{ gap: 10 }}>
-                {sectionVerses.map((v) => {
-                  const isRevealed = revealedVerses[v.verse_number];
-                  const isPlaying = playingVerse === v.verse_number;
-                  const showFull = hideMode === 'full' || isRevealed;
-                  return (
-                    <Pressable
-                      key={v.verse_uid}
-                      onPress={() => {
-                        if (!showFull || clozeMode) {
-                          setRevealedVerses((p) => ({ ...p, [v.verse_number]: !p[v.verse_number] }));
-                          setPeekCount((c) => c + 1);
-                        }
-                      }}
-                      style={[
-                        styles.verseCard,
-                        {
-                          backgroundColor: isPlaying ? tokens.thematic.theme_emerald_earth.fill : s.bgSurface,
-                          borderColor: isPlaying ? s.brandPrimary : s.borderSubtle,
-                        },
-                      ]}
-                    >
-                      <View style={styles.headerRow}>
-                        <Pressable
-                          onPress={() => (isPlaying ? stopAudio() : playVerseAudio(v.verse_number))}
-                          style={[styles.miniPlayBtn, { backgroundColor: s.bgElevated }]}
-                        >
-                          <Text style={{ fontSize: 11, color: s.brandPrimary, fontWeight: '700' }}>
-                            {isPlaying ? '⏸' : '▶'}
-                          </Text>
-                        </Pressable>
-                        <View style={[styles.ayahRosette, { borderColor: s.brandAccent }]}>
-                          <Text style={{ fontSize: 12, fontWeight: '700', color: s.brandAccent }}>
-                            {toArabicIndicDigits(v.verse_number)}
-                          </Text>
-                        </View>
-                      </View>
-
-                      {clozeMode && !isRevealed ? (
-                        <Text
-                          style={{
-                            fontFamily: quranFontFamily,
-                            fontSize: 22,
-                            lineHeight: 46,
-                            color: s.textPrimary,
-                            textAlign: 'right',
-                            marginTop: 8,
-                          }}
-                        >
-                          {buildClozePrompt(v.text_uthmani, 2)
-                            .tokens.map((tk) => tk.text)
-                            .join(' ')}
-                        </Text>
-                      ) : showFull ? (
-                        <Text
-                          style={{
-                            fontFamily: quranFontFamily,
-                            fontSize: 23,
-                            lineHeight: 48,
-                            color: s.textPrimary,
-                            textAlign: 'right',
-                            marginTop: 8,
-                          }}
-                        >
-                          {v.text_uthmani}
-                        </Text>
-                      ) : (
-                        <View style={{ paddingVertical: 14, alignItems: 'center' }}>
-                          <Text style={{ color: s.textSecondary, fontSize: 15 }}>
-                            {hideMode === 'first_words'
-                              ? buildProgressiveHint(v.text_uthmani, 'first_words')
-                              : '░░░░  اضغط لكشف الآية  ░░░░'}
-                          </Text>
-                        </View>
-                      )}
-                    </Pressable>
-                  );
-                })}
-              </View>
-            )}
-
-            {/* Audio Range Play + Repeat */}
-            <View style={styles.headerRow}>
-              <Pressable
-                onPress={() => setRepeatCount((c) => (c === 5 ? 1 : c + 2))}
-                style={[styles.secondaryBtn, { borderColor: s.borderSubtle }]}
-              >
-                <Text style={{ color: s.textPrimary, fontSize: 12, fontWeight: '600' }}>
-                  ×{toArabicIndicDigits(repeatCount)}
-                </Text>
-              </Pressable>
-              <Pressable
-                onPress={() => playVerseAudio(r.start, r.end)}
-                style={[
-                  styles.primaryBtn,
-                  {
-                    flex: 1,
-                    marginTop: 0,
-                    backgroundColor: audioCheck.status === 'available' ? s.brandPrimary : s.bgElevated,
-                  },
-                ]}
-              >
-                <Text style={{ color: audioCheck.status === 'available' ? s.brandPrimaryText : s.textMuted, fontWeight: '700', fontSize: 14 }}>
-                  {audioCheck.status === 'available'
-                    ? `▶ استمع للمقطع (${formatRangeAr(r.start, r.end)})`
-                    : 'صوت ورش قيد التدقيق'}
-                </Text>
-              </Pressable>
-            </View>
-
-            {/* Rabt Transition Card */}
-            {nextSec && (
-              <Pressable
-                onPress={() => {
-                  setActiveSection(nextSec);
-                  setRevealedVerses({});
-                  setHideMode('full');
+            ) : activeTreeSpec ? (
+              <SurahMindMapTree
+                spec={activeTreeSpec}
+                verses={verses}
+                isWarsh={isWarsh}
+                tokens={tokens}
+                quranFontFamily={quranFontFamily}
+                hideMode={hideMode}
+                zoom={treeZoom}
+                playingVerse={playingVerse}
+                revealedVerses={revealedVerses}
+                onPlayVerse={(vn) => (playingVerse === vn ? stopAudio() : playVerseAudio(vn))}
+                onPeekVerse={(vn) => {
+                  setRevealedVerses((p) => ({ ...p, [vn]: true }));
+                  setPeekCount((c) => c + 1);
                 }}
-                style={[styles.card, { backgroundColor: s.bgElevated, borderColor: s.borderSubtle }]}
-              >
-                <Text style={{ color: s.brandAccent, fontSize: 11, fontWeight: '700', textAlign: 'right' }}>
-                  جسر الربط ← المقطع التالي
-                </Text>
-                <Text style={{ color: s.textPrimary, fontWeight: '700', textAlign: 'right', marginTop: 4 }}>
-                  {nextSec.titleAr} ({formatRangeAr(activeRange(nextSec).start, activeRange(nextSec).end)})
-                </Text>
-              </Pressable>
-            )}
+              />
+            ) : null}
 
-            {/* FSRS Self-Rating */}
-            <Text style={[styles.sectionLabel, { color: s.textMuted }]}>قيّم استرجاعك لتحديث جدول FSRS</Text>
+            {/* Calm FSRS Self-Rating after reading/recalling the tree */}
+            <Text style={[styles.sectionLabel, { color: s.textMuted }]}>قيّم حفظك للسورة لتحديث جدول المراجعة (FSRS)</Text>
             <View style={styles.headerRow}>
               {(['again', 'hard', 'good', 'easy'] as RecallRating[]).map((rt) => (
                 <Pressable
@@ -653,9 +522,9 @@ export function App() {
           <View style={[styles.segmented, { backgroundColor: s.bgElevated }]}>
             {(
               [
-                ['overview', t('ar', 'map.overview')],
-                ['study', t('ar', 'map.study')],
-                ['linear', t('ar', 'map.linear')],
+                ['tree', 'شجرة السورة'],
+                ['overview', 'المخطط العام'],
+                ['linear', 'عرض متسلسل'],
               ] as Array<[MapViewMode, string]>
             ).map(([m, label]) => (
               <Pressable
@@ -663,7 +532,7 @@ export function App() {
                 onPress={() => setMapMode(m)}
                 style={[styles.segBtn, mapMode === m && { backgroundColor: s.bgSurface }]}
               >
-                <Text style={{ color: mapMode === m ? s.brandPrimary : s.textSecondary, fontWeight: '600', fontSize: 13 }}>
+                <Text style={{ color: mapMode === m ? s.brandPrimary : s.textSecondary, fontWeight: '700', fontSize: 12 }}>
                   {label}
                 </Text>
               </Pressable>
@@ -678,8 +547,8 @@ export function App() {
             </View>
           )}
 
+          {mapMode === 'tree' && renderTreeMode()}
           {mapMode === 'overview' && renderOverview()}
-          {mapMode === 'study' && renderStudy()}
           {mapMode === 'linear' && (
             <View style={{ gap: 10 }}>
               {activeSurah.sections.map((sec) => {
@@ -727,12 +596,12 @@ export function App() {
               </Text>
               <Pressable
                 onPress={() => {
-                  setMapMode('overview');
+                  setMapMode('tree');
                   setInMap(true);
                 }}
                 style={[styles.primaryBtn, { backgroundColor: s.brandPrimary }]}
               >
-                <Text style={[styles.primaryBtnText, { color: s.brandPrimaryText }]}>افتح الخريطة الذهنية</Text>
+                <Text style={[styles.primaryBtnText, { color: s.brandPrimaryText }]}>افتح شجرة السورة الكاملة</Text>
               </Pressable>
             </View>
 
@@ -753,7 +622,7 @@ export function App() {
                   onPress={() => {
                     setActiveSurah(su);
                     setActiveSection(su.sections[0]!);
-                    setMapMode('overview');
+                    setMapMode('tree');
                     setInMap(true);
                   }}
                   style={[styles.card, { flex: 1, backgroundColor: s.bgSurface, borderColor: s.borderSubtle }]}
@@ -777,7 +646,7 @@ export function App() {
                 onPress={() => {
                   setActiveSurah(su);
                   setActiveSection(su.sections[0]!);
-                  setMapMode('overview');
+                  setMapMode('tree');
                   setInMap(true);
                 }}
                 style={[styles.card, { backgroundColor: s.bgSurface, borderColor: s.borderSubtle }]}
@@ -1007,6 +876,7 @@ const styles = StyleSheet.create({
   segBtn: { flex: 1, paddingVertical: 8, borderRadius: 9, alignItems: 'center' },
   notice: { padding: 10, borderRadius: 12, borderWidth: 1 },
   toast: { marginHorizontal: 16, marginBottom: 8, padding: 10, borderRadius: 12 },
+  zoomBtn: { minWidth: 32, height: 30, borderRadius: 999, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   miniAudio: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10 },
   tabBar: { flexDirection: 'row', borderTopWidth: 1, paddingVertical: 10 },
   tabItem: { flex: 1, alignItems: 'center', paddingVertical: 4 },
