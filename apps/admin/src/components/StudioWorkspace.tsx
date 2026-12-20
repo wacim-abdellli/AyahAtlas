@@ -47,7 +47,6 @@ export function StudioWorkspace({ maps, reports }: Props) {
 
   const nodeById = new Map(doc.nodes.map((n) => [n.node_id, n]));
 
-  const canvasScale = breakpoint === 'compact_phone' ? 1 : breakpoint === 'large_phone' ? 0.94 : 0.9;
   const frameWidth = breakpoint === 'compact_phone' ? 360 : breakpoint === 'large_phone' ? 420 : '100%';
 
   return (
@@ -231,9 +230,9 @@ export function StudioWorkspace({ maps, reports }: Props) {
                         : 'مقطع موضوعي'}
                     </span>
                     {range && (
-                      <span>
+                      <bdi dir="ltr">
                         {toArabicIndicDigits(range.start_verse)}–{toArabicIndicDigits(range.end_verse)}
-                      </span>
+                      </bdi>
                     )}
                   </div>
                 </button>
@@ -280,79 +279,59 @@ export function StudioWorkspace({ maps, reports }: Props) {
               boxShadow: themeMode === 'light' ? '0 10px 30px rgba(26,36,33,0.06)' : '0 10px 30px rgba(0,0,0,0.45)',
             }}
           >
-            <div style={{ textAlign: 'center', marginBottom: 12 }}>
-              <div style={{ fontSize: 18, fontWeight: 700, color: s.brandPrimary }}>{doc.surah_name_ar}</div>
+            <div style={{ textAlign: 'center', marginBottom: 14 }}>
+              <div style={{ fontSize: 19, fontWeight: 700, color: s.brandPrimary }}>{doc.surah_name_ar}</div>
               <div style={{ fontSize: 12, color: s.textMuted }}>
                 {editionId === HAFS_ID ? 'حفص عن عاصم • الكوفي' : 'ورش عن نافع • المدني الأخير'} —{' '}
-                {toArabicIndicDigits(editionBinding?.expected_verse_count ?? 0)} آية
+                <bdi>{toArabicIndicDigits(editionBinding?.expected_verse_count ?? 0)}</bdi> آية
               </div>
             </div>
 
-            <div style={{ overflowX: 'auto' }}>
-              <svg
-                width={Math.max(320, Math.round(layout.width * canvasScale))}
-                height={Math.round(layout.height * canvasScale)}
-                viewBox={`0 0 ${layout.width} ${layout.height}`}
-                style={{ display: 'block', margin: '0 auto', maxWidth: '100%' }}
+            <div style={{ overflowX: 'auto', paddingBottom: 8 }}>
+              <div
+                style={{
+                  position: 'relative',
+                  width: layout.width,
+                  height: Math.max(layout.height + 24, 520),
+                  margin: '0 auto',
+                  direction: 'ltr',
+                }}
               >
-                <defs>
-                  <marker
-                    id="arrow"
-                    markerWidth="8"
-                    markerHeight="8"
-                    refX="6"
-                    refY="4"
-                    orient="auto"
-                  >
-                    <path d="M0,0 L8,4 L0,8 Z" fill={s.textMuted} />
-                  </marker>
-                </defs>
-
-                {/* Semantic Edges */}
-                {layout.edges.map((pe) => {
-                  const edgeMeta = doc.edges.find((e) => e.edge_id === pe.edge_id);
-                  if (!edgeMeta || pe.points.length < 2) return null;
-                  const relStyle = tokens.relationships[edgeMeta.relationship_type];
-                  const color = themeMode === 'light' ? relStyle.lightColor : relStyle.darkColor;
-                  const d = pe.points
-                    .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x} ${p.y}`)
-                    .join(' ');
-                  const mid = pe.points[Math.floor(pe.points.length / 2)]!;
-                  return (
-                    <g key={pe.edge_id}>
+                {/* Layer 1: SVG Semantic Edges Underneath */}
+                <svg
+                  width={layout.width}
+                  height={layout.height + 24}
+                  viewBox={`0 0 ${layout.width} ${layout.height + 24}`}
+                  style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }}
+                >
+                  <defs>
+                    <marker id="aa-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,0 L8,4 L0,8 Z" fill={s.textMuted} />
+                    </marker>
+                  </defs>
+                  {layout.edges.map((pe) => {
+                    const edgeMeta = doc.edges.find((e) => e.edge_id === pe.edge_id);
+                    if (!edgeMeta || pe.points.length < 2) return null;
+                    const relStyle = tokens.relationships[edgeMeta.relationship_type];
+                    const color = themeMode === 'light' ? relStyle.lightColor : relStyle.darkColor;
+                    const d = pe.points
+                      .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x} ${p.y}`)
+                      .join(' ');
+                    return (
                       <path
+                        key={pe.edge_id}
                         d={d}
                         fill="none"
                         stroke={color}
                         strokeWidth={relStyle.strokeWidth}
                         strokeDasharray={relStyle.dashArray}
-                        markerEnd="url(#arrow)"
+                        markerEnd="url(#aa-arrow)"
                       />
-                      <rect
-                        x={mid.x - 42}
-                        y={mid.y - 10}
-                        width={84}
-                        height={20}
-                        rx={10}
-                        fill={s.bgSurface}
-                        stroke={color}
-                        strokeWidth={1}
-                      />
-                      <text
-                        x={mid.x}
-                        y={mid.y + 4}
-                        textAnchor="middle"
-                        fontSize={10}
-                        fill={s.textPrimary}
-                        fontWeight={600}
-                      >
-                        {edgeMeta.label_i18n.ar}
-                      </text>
-                    </g>
-                  );
-                })}
+                    );
+                  })}
+                </svg>
 
-                {/* Positioned Mind Map Nodes */}
+                {/* Layer 2: HTML RTL Node Cards (Crisp Arabic Shaping & Wrapping!) */}
                 {layout.nodes.map((pn) => {
                   const node = nodeById.get(pn.node_id);
                   if (!node) return null;
@@ -360,55 +339,87 @@ export function StudioWorkspace({ maps, reports }: Props) {
                   const active = node.node_id === selectedNode.node_id;
                   const range = node.edition_ranges[editionId];
                   return (
-                    <g
+                    <button
                       key={pn.node_id}
-                      transform={`translate(${pn.x}, ${pn.y})`}
-                      style={{ cursor: 'pointer' }}
+                      type="button"
                       onClick={() => setSelectedNodeId(node.node_id)}
+                      style={{
+                        position: 'absolute',
+                        left: pn.x,
+                        top: pn.y,
+                        width: pn.width,
+                        minHeight: pn.height,
+                        direction: 'rtl',
+                        textAlign: 'right',
+                        background: swatch.fill,
+                        border: `${active ? 2.5 : 1.5}px solid ${swatch.stroke}`,
+                        borderRightWidth: 5,
+                        borderRadius: 14,
+                        padding: '10px 14px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'center',
+                        gap: 4,
+                        boxShadow: active
+                          ? `0 0 0 3px ${swatch.stroke}28`
+                          : themeMode === 'light'
+                          ? '0 2px 6px rgba(26,36,33,0.05)'
+                          : 'none',
+                        zIndex: active ? 3 : 2,
+                      }}
                     >
-                      <rect
-                        width={pn.width}
-                        height={pn.height}
-                        rx={14}
-                        fill={swatch.fill}
-                        stroke={swatch.stroke}
-                        strokeWidth={active ? 3 : 1.5}
-                      />
-                      <rect
-                        x={pn.width - 7}
-                        y={12}
-                        width={4}
-                        height={pn.height - 24}
-                        rx={2}
-                        fill={swatch.stroke}
-                      />
-                      <text
-                        x={pn.width - 18}
-                        y={32}
-                        textAnchor="end"
-                        fontSize={13}
-                        fontWeight={700}
-                        fill={swatch.text}
-                      >
-                        {node.title_i18n.ar.length > 26
-                          ? node.title_i18n.ar.slice(0, 26) + '…'
-                          : node.title_i18n.ar}
-                      </text>
+                      <span style={{ fontSize: 13, fontWeight: 700, color: swatch.text, lineHeight: 1.4 }}>
+                        {node.title_i18n.ar}
+                      </span>
                       {range && (
-                        <text
-                          x={pn.width - 18}
-                          y={55}
-                          textAnchor="end"
-                          fontSize={11}
-                          fill={s.textSecondary}
-                        >
-                          الآيات {toArabicIndicDigits(range.start_verse)}–{toArabicIndicDigits(range.end_verse)}
-                        </text>
+                        <span style={{ fontSize: 11, color: s.textSecondary }}>
+                          الآيات{' '}
+                          <bdi dir="ltr">
+                            {toArabicIndicDigits(range.start_verse)}–{toArabicIndicDigits(range.end_verse)}
+                          </bdi>
+                        </span>
                       )}
-                    </g>
+                    </button>
                   );
                 })}
-              </svg>
+
+                {/* Layer 3: Semantic Edge Label Pills (Always Above Lines & Never Clipped!) */}
+                {layout.edges.map((pe) => {
+                  const edgeMeta = doc.edges.find((e) => e.edge_id === pe.edge_id);
+                  if (!edgeMeta || pe.points.length < 2) return null;
+                  const relStyle = tokens.relationships[edgeMeta.relationship_type];
+                  const color = themeMode === 'light' ? relStyle.lightColor : relStyle.darkColor;
+                  const p0 = pe.points[0]!;
+                  const pLast = pe.points[pe.points.length - 1]!;
+                  const midX = (p0.x + pLast.x) / 2;
+                  const midY = (p0.y + pLast.y) / 2;
+                  return (
+                    <div
+                      key={`lbl-${pe.edge_id}`}
+                      style={{
+                        position: 'absolute',
+                        left: midX,
+                        top: midY,
+                        transform: 'translate(-50%, -50%)',
+                        direction: 'rtl',
+                        background: s.bgSurface,
+                        border: `1px solid ${color}`,
+                        color: s.textPrimary,
+                        borderRadius: 999,
+                        padding: '2px 9px',
+                        fontSize: 10,
+                        fontWeight: 600,
+                        whiteSpace: 'nowrap',
+                        zIndex: 4,
+                        pointerEvents: 'none',
+                        boxShadow: '0 1px 4px rgba(0,0,0,0.08)',
+                      }}
+                    >
+                      {edgeMeta.label_i18n.ar}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </main>
