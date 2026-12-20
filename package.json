@@ -16,7 +16,9 @@
     "validate:pilots": "node scripts/validate-pilot-maps.mjs",
     "admin:dev": "pnpm --filter @ayahatlas/admin dev",
     "admin:build": "pnpm --filter @ayahatlas/admin build",
-    "mobile:typecheck": "pnpm --filter @ayahatlas/mobile typecheck"
+    "flutter:sync-assets": "node scripts/sync-flutter-assets.mjs",
+    "flutter:analyze": "cd apps/mobile_flutter && flutter analyze",
+    "flutter:test": "cd apps/mobile_flutter && flutter test"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

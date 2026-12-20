@@ -10,14 +10,22 @@
 ## Implemented Monorepo & Verification Commands
 
 ```bash
-pnpm install             # Install all 8 workspace projects
-pnpm build               # Build 5 shared packages (shared-types, design-system, domain, validation, content-engine)
-pnpm test                # Run domain + 14-validator unit test suites
-pnpm import:quran        # Download & verify KFGQPC Hafs (6,236) & Warsh (6,214) into gitignored data/
-pnpm build:pilots        # Generate ELK layouts & validate Surah 79 & 78 (14/14 deterministic checks)
-pnpm admin:dev           # Run Next.js Content & Review Studio on http://localhost:3001
-pnpm admin:build         # Production build for Content Studio
-pnpm mobile:typecheck    # Strict TypeScript check for Expo mobile app
+node scripts/import-quran.mjs      # Download & verify KFGQPC Hafs (6,236) & Warsh (6,214) into gitignored /data/
+node scripts/sync-flutter-assets.mjs # Copy verified offline JSON & unaltered KFGQPC fonts into gitignored Flutter assets/
+node scripts/build-pilot-maps.mjs  # Generate ELK layouts & validate Surah 79 & 78 (14/14 deterministic checks)
+cd apps/mobile_flutter
+flutter pub get
+flutter analyze                    # Static analysis (0 issues)
+flutter test                       # Run SHA-256, font, 40/40, 46/46, 45/45, FSRS & audio-guard tests
+flutter run -d <device_id>         # Live hot-reload debug on real Android/iOS phone!
+```
+
+### Shared Backend, Validators & Internal Studio (Phase 2)
+```bash
+pnpm install             # Install shared TS packages + Next.js Studio
+pnpm build               # Build 5 shared packages
+pnpm test                # Run domain + 14-validator unit tests
+pnpm admin:dev           # Run Next.js Content Studio on http://localhost:3001
 ```
 
 ### Live Audit Findings (`docs/quality/spike-0-source-and-audio-audit.md`)
