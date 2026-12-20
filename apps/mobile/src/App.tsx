@@ -11,6 +11,8 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
+import { useFonts } from 'expo-font';
 import { getThemeTokens } from '@ayahatlas/design-system';
 import {
   createInitialFsrsCard,
@@ -70,6 +72,15 @@ export function App() {
   const [toast, setToast] = useState<string | null>(null);
   const audioElRef = useRef<{ pause: () => void } | null>(null);
 
+  const [fontsLoaded] = useFonts(
+    Platform.OS === 'web'
+      ? {}
+      : {
+          KFGQPCHafs: { uri: `${LOCAL_DATA_API}/api/fonts/hafs` },
+          KFGQPCWarsh: { uri: `${LOCAL_DATA_API}/api/fonts/warsh` },
+        }
+  );
+
   const tokens = useMemo(() => getThemeTokens(snap.settings.themeMode), [snap.settings.themeMode]);
   const s = tokens.surfaces;
   const isWarsh = snap.settings.activeEditionId === WARSH_EDITION_ID;
@@ -78,6 +89,10 @@ export function App() {
       ? isWarsh
         ? "'KFGQPCWarsh', 'Amiri', 'Traditional Arabic', serif"
         : "'KFGQPCHafs', 'Amiri', 'Traditional Arabic', serif"
+      : fontsLoaded
+      ? isWarsh
+        ? 'KFGQPCWarsh'
+        : 'KFGQPCHafs'
       : undefined;
 
   const audioCheck = useMemo(
@@ -145,10 +160,21 @@ export function App() {
     setTimeout(() => setToast(null), 2600);
   }
 
+  const nativePlayerRef = useRef<ReturnType<typeof createAudioPlayer> | null>(null);
+
   function stopAudio() {
     if (audioElRef.current) {
       audioElRef.current.pause();
       audioElRef.current = null;
+    }
+    if (nativePlayerRef.current) {
+      try {
+        nativePlayerRef.current.pause();
+        nativePlayerRef.current.remove();
+      } catch {
+        // Ignore already-released native player
+      }
+      nativePlayerRef.current = null;
     }
     setPlayingVerse(null);
   }
@@ -185,7 +211,30 @@ export function App() {
         flash('اضغط تشغيل مرة أخرى للسماح بالصوت.');
       });
     } else {
-      flash('التشغيل الأصلي متاح عبر expo-audio على الجهاز.');
+      try {
+        setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true }).catch(() => {});
+        const player = createAudioPlayer({ uri: url });
+        nativePlayerRef.current = player;
+        setPlayingVerse(verseNum);
+        let playsLeft = repeatCount;
+        player.addListener('playbackStatusUpdate', (status) => {
+          if (status.didJustFinish) {
+            if (playsLeft > 1) {
+              playsLeft -= 1;
+              player.seekTo(0).catch(() => {});
+              player.play();
+            } else if (autoAdvanceToEnd && verseNum < autoAdvanceToEnd) {
+              playVerseAudio(verseNum + 1, autoAdvanceToEnd);
+            } else {
+              stopAudio();
+            }
+          }
+        });
+        player.play();
+      } catch {
+        setPlayingVerse(null);
+        flash('تعذّر تشغيل مقطع الصوت عبر expo-audio.');
+      }
     }
   }
 
