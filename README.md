@@ -1,11 +1,34 @@
 # AyahAtlas — أطلس الآيات
 
-> **Status:** `Specification Complete (Phases 0–6 Done) — Awaiting Task 6 Final Pre-Development Sign-Off`  
+> **Status:** `Core Monorepo Implemented & Verified (M0–M7 Code Foundation Complete)`  
 > **Primary Language:** Arabic (`ar`, full RTL) — architecture ready for English (`en`) and French (`fr`)  
 > **Launch Strategy:** Mobile-first native iOS & Android application, followed by an internal web content & review studio, then a public web learning experience  
 > **Pilot #1:** Surah An-Nazi'at (79) — Hafs Kufi (`46` verses) & Warsh Madani II (`45` verses)  
 > **Visual Grammar Benchmark #2:** Surah An-Naba (78) — Hafs & Warsh (`40` verses)  
 > **Last Updated:** `2026-12-20`
+
+## Implemented Monorepo & Verification Commands
+
+```bash
+pnpm install             # Install all 8 workspace projects
+pnpm build               # Build 5 shared packages (shared-types, design-system, domain, validation, content-engine)
+pnpm test                # Run domain + 14-validator unit test suites
+pnpm import:quran        # Download & verify KFGQPC Hafs (6,236) & Warsh (6,214) into gitignored data/
+pnpm build:pilots        # Generate ELK layouts & validate Surah 79 & 78 (14/14 deterministic checks)
+pnpm admin:dev           # Run Next.js Content & Review Studio on http://localhost:3001
+pnpm admin:build         # Production build for Content Studio
+pnpm mobile:typecheck    # Strict TypeScript check for Expo mobile app
+```
+
+### Live Audit Findings (`docs/quality/spike-0-source-and-audio-audit.md`)
+- Confirmed **Surah 79 divergence** empirically against KFGQPC bytes: **`Hafs 37–38` ↔ `Warsh 37` (`N:1`)**.
+- Caught **EveryAyah Warsh audio boundary mismatch**: `warsh_yassin_al_jazaery_64kbps` & `warsh_ibrahim_aldosary_128kbps` contain **46 Kufi files**, whereas `warsh_Abdul_Basit_128kbps` contains **45 Madani II files** (`boundary_audit_ok` stays `false` until ear-verified).
+
+### Remaining External / Hardware Steps
+- Connect a live **Supabase** project & apply `infrastructure/supabase/migrations/0001..0005.sql`.
+- Run **Expo Dev Build** on real iOS (15.1+) and Android (API 28+) hardware for KFGQPC font diacritic screenshots & `expo-audio` looping benchmarks.
+- Provision distinct LLM API keys for Step 2 / 4 / 5 server-side AI pipeline jobs.
+- Complete qualified scholarly review prior to promoting `beta_published` → `published`.
 
 ---
 
@@ -24,7 +47,7 @@ Rather than presenting a Surah as an isolated, flat list of verses, AyahAtlas re
 - **AI-assisted, never AI-published:** 14 deterministic code validators + cross-model adversarial review + founder review (Beta) + mandatory qualified scholarly gate (Public).
 - **Arabic-first RTL, multilingual-ready:** Zero hardcoded strings, logical layout properties, EN/FR-ready i18n.
 - **Calm, child-safe & offline-first:** Zero ads, zero tracking SDKs, Guest-first local storage, Parental Gate.
-- **Planning-only boundary:** Zero application code or empty speculative folders exist yet (`CD-13`).
+- **Compliance hygiene:** Raw licensed Quran datasets, fonts, and audio remain strictly gitignored (`data/`).
 
 ---
 
