@@ -122,7 +122,7 @@ class OnboardingScreen extends StatelessWidget {
 
   Widget _editionTile(String id, String title, String sub, String badge) {
     final active = vm.activeEditionId == id;
-    final sw = p.swatch(ThematicColorKey.emeraldEarth);
+    final sw = p.swatch(ThematicColorKey.slateTeal);
     return AtlasSurfaceCard(
       palette: p,
       borderRadius: AtlasRadii.md,

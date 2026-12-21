@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 74,
+    "nameAr": "سورة المدثر",
+    "subtitleAr": "مكية • ٥٦/٥٥",
+    "centralThemeAr": "نداء الإنذار واليقين وصفات أهل الجنة والمجرمين",
+    "hafsCount": 56,
+    "warshCount": 55,
+    "branches": [
+      {
+        "branchId": "muddathir-1",
+        "titleAr": "أمر الإنذار والتكبير والتطهير",
+        "hintAr": "قم فأنذر وربك فكبر ولربك فاصبر",
+        "colorKey": "deepGold",
+        "headerCue": "echoVoice",
+        "hafsRange": [
+          1,
+          10
+        ],
+        "warshRange": [
+          1,
+          10
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "قم فأنذر"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3,
+                "cueKind": "crownHonor",
+                "cueLabelAr": "ربك فكبر"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 10
+            }
+          }
+        ]
+      },
+      {
+        "branchId": "muddathir-2",
+        "titleAr": "الوعيد لمن أعرض عن الحق",
+        "hintAr": "سقر لا تبقي ولا تذر وعليها تسعة عشر",
+        "colorKey": "terracotta",
+        "headerCue": "warningFlame",
+        "hafsRange": [
+          11,
+          31
+        ],
+        "warshRange": [
+          11,
+          31
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              },
+              {
+                "verse": 13
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 14
+              },
+              {
+                "verse": 15
+              },
+              {
+                "verse": 16
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 17
+              },
+              {
+                "verse": 18
+              },
+              {
+                "verse": 19
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 20
+              },
+              {
+                "verse": 21
+              },
+              {
+                "verse": 22
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 23
+              },
+              {
+                "verse": 24
+              },
+              {
+                "verse": 25
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 26,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "سقر"
+              },
+              {
+                "verse": 27
+              },
+              {
+                "verse": 28
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 29
+              },
+              {
+                "verse": 30
+              },
+              {
+                "verse": 31
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "وعيد الاستكبار"
+      },
+      {
+        "branchId": "muddathir-3",
+        "titleAr": "حوار الجنة والمجرمين والختام",
+        "hintAr": "ما سلككم في سقر؟ وختام التذكرة والخشية",
+        "colorKey": "slateTeal",
+        "headerCue": "gateParadise",
+        "hafsRange": [
+          32,
+          56
+        ],
+        "warshRange": [
+          32,
+          55
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 32,
+                "cueKind": "crescentMonth",
+                "cueLabelAr": "والقمر"
+              },
+              {
+                "verse": 33
+              },
+              {
+                "verse": 34
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 35
+              },
+              {
+                "verse": 36
+              },
+              {
+                "verse": 37
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 38
+              },
+              {
+                "verse": 39
+              },
+              {
+                "verse": 40
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 41,
+                "warshVerse": 40,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 42,
+                "warshVerse": 41,
+                "cueKind": "question",
+                "cueLabelAr": "ما سلككم"
+              },
+              {
+                "verse": 43,
+                "warshVerse": 42
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 44,
+                "warshVerse": 43
+              },
+              {
+                "verse": 45,
+                "warshVerse": 44
+              },
+              {
+                "verse": 46,
+                "warshVerse": 45
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 47,
+                "warshVerse": 46
+              },
+              {
+                "verse": 48,
+                "warshVerse": 47
+              },
+              {
+                "verse": 49,
+                "warshVerse": 48
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 50,
+                "warshVerse": 49
+              },
+              {
+                "verse": 51,
+                "warshVerse": 50
+              },
+              {
+                "verse": 52,
+                "warshVerse": 51
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 53,
+                "warshVerse": 52
+              },
+              {
+                "verse": 54,
+                "warshVerse": 53,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "تذكرة"
+              },
+              {
+                "verse": 55,
+                "warshVerse": 54
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 56,
+              "warshVerse": 55
+            }
+          }
+        ],
+        "transitionFromPrevAr": "العبرة والإنذار"
+      }
+    ]
+  }
+}

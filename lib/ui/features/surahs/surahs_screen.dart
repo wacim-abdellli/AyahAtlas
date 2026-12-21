@@ -291,7 +291,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: isTree ? p.swatch(ThematicColorKey.emeraldEarth).fill : p.swatch(ThematicColorKey.deepGold).fill,
+                          color: isTree ? p.swatch(ThematicColorKey.slateTeal).fill : p.swatch(ThematicColorKey.deepGold).fill,
                           borderRadius: AtlasRadii.smBorder,
                           border: Border.all(color: isTree ? p.brandPrimary : p.brandAccent.withValues(alpha: 0.7)),
                         ),
@@ -319,7 +319,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
                                 AtlasPillBadge(
                                   label: isTree ? 'شجرة تفاعلية' : 'مصحف وتلاوة',
                                   backgroundColor: isTree
-                                      ? p.swatch(ThematicColorKey.emeraldEarth).fill
+                                      ? p.swatch(ThematicColorKey.slateTeal).fill
                                       : p.bgElevated,
                                   textColor: isTree ? p.brandPrimary : p.textMuted,
                                   fontSize: 9.5,

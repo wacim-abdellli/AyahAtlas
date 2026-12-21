@@ -480,7 +480,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final text = _textFor(vNum, skipLeading: slot.skipLeadingWords);
     final isPlaying = widget.playingVerse == vNum;
     final isHidden = widget.hideMode != TreeHideMode.full && !widget.revealedVerses.contains(vNum);
-    final activeFill = isPlaying ? p.swatch(ThematicColorKey.emeraldEarth).fill : swatch.fill;
+    final activeFill = isPlaying ? p.swatch(ThematicColorKey.slateTeal).fill : swatch.fill;
     final activeBorder = isPlaying ? p.playingGlow : swatch.stroke;
     final rosetteSize = compact ? 24.0 : 28.0;
 

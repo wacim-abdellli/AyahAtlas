@@ -1,0 +1,774 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 18,
+    "nameAr": "سورة الكهف",
+    "subtitleAr": "مكية • ١١٠/١٠٥",
+    "centralThemeAr": "أربع فتن كبرى (الدين والمال والعلم والسلطة) وعلاجها",
+    "hafsCount": 110,
+    "warshCount": 105,
+    "branches": [
+      {
+        "branchId": "kahf-1",
+        "titleAr": "افتتاح الحمد والقرآن",
+        "hintAr": "بشارة المؤمنين وإنذار القائلين اتخذ الله ولدًا",
+        "colorKey": "deepGold",
+        "headerCue": "bookKitab",
+        "hafsRange": [
+          1,
+          8
+        ],
+        "warshRange": [
+          1,
+          8
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "kahf-2",
+        "titleAr": "قصة أصحاب الكهف",
+        "hintAr": "فتنة الدين: الاعتصام بالله والثبات في الكهف",
+        "colorKey": "indigo",
+        "headerCue": "mountainCave",
+        "hafsRange": [
+          9,
+          26
+        ],
+        "warshRange": [
+          9,
+          26
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 9
+              },
+              {
+                "verse": 10,
+                "cueKind": "mountainCave",
+                "cueLabelAr": "الكهف"
+              },
+              {
+                "verse": 11
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 12
+              },
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 15
+              },
+              {
+                "verse": 16
+              },
+              {
+                "verse": 17
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 18
+              },
+              {
+                "verse": 19
+              },
+              {
+                "verse": 20
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 21
+              },
+              {
+                "verse": 22
+              },
+              {
+                "verse": 22,
+                "warshVerse": 23,
+                "editionOnly": "warsh"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 23,
+                "warshVerse": 24
+              },
+              {
+                "verse": 24,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 25
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 26
+            }
+          }
+        ],
+        "transitionFromPrevAr": "الفتنة الأولى: الدين"
+      },
+      {
+        "branchId": "kahf-3",
+        "titleAr": "حفظ التوحيد وصاحب الجنتين",
+        "hintAr": "فتنة المال: المثل المضروب للغنى والافتقار لله",
+        "colorKey": "sageGarden",
+        "headerCue": "gardenTree",
+        "hafsRange": [
+          27,
+          46
+        ],
+        "warshRange": [
+          27,
+          45
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 27
+              },
+              {
+                "verse": 28
+              },
+              {
+                "verse": 29
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 30
+              },
+              {
+                "verse": 31
+              },
+              {
+                "verse": 32,
+                "cueKind": "gardenTree",
+                "cueLabelAr": "جنتين"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 33
+              },
+              {
+                "verse": 34
+              },
+              {
+                "verse": 35
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 36,
+                "warshVerse": 35,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 37,
+                "warshVerse": 36
+              },
+              {
+                "verse": 38,
+                "warshVerse": 37
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 39,
+                "warshVerse": 38
+              },
+              {
+                "verse": 40,
+                "warshVerse": 39
+              },
+              {
+                "verse": 41,
+                "warshVerse": 40
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 42,
+                "warshVerse": 41
+              },
+              {
+                "verse": 43,
+                "warshVerse": 42
+              },
+              {
+                "verse": 44,
+                "warshVerse": 43
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 45,
+                "warshVerse": 44
+              },
+              {
+                "verse": 46,
+                "warshVerse": 45,
+                "cueKind": "crownHonor",
+                "cueLabelAr": "الباقيات"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "الفتنة الثانية: المال"
+      },
+      {
+        "branchId": "kahf-4",
+        "titleAr": "القيامة وإبليس والإنذار",
+        "hintAr": "تطاير الصحف وبيان عداوة الشيطان",
+        "colorKey": "terracotta",
+        "headerCue": "scalesJustice",
+        "hafsRange": [
+          47,
+          59
+        ],
+        "warshRange": [
+          46,
+          58
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 47,
+                "warshVerse": 46
+              },
+              {
+                "verse": 48,
+                "warshVerse": 47
+              },
+              {
+                "verse": 49,
+                "warshVerse": 48
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 50,
+                "warshVerse": 49
+              },
+              {
+                "verse": 51,
+                "warshVerse": 50
+              },
+              {
+                "verse": 52,
+                "warshVerse": 51
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 53,
+                "warshVerse": 52
+              },
+              {
+                "verse": 54,
+                "warshVerse": 53
+              },
+              {
+                "verse": 55,
+                "warshVerse": 54
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 56,
+                "warshVerse": 55
+              },
+              {
+                "verse": 57,
+                "warshVerse": 56
+              },
+              {
+                "verse": 58,
+                "warshVerse": 57
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 59,
+              "warshVerse": 58
+            }
+          }
+        ],
+        "transitionFromPrevAr": "عاقبة الاستكبار"
+      },
+      {
+        "branchId": "kahf-5",
+        "titleAr": "قصة موسى والخضر",
+        "hintAr": "فتنة العلم: التواضع لحكمة الله الخفية",
+        "colorKey": "slateTeal",
+        "headerCue": "shipArk",
+        "hafsRange": [
+          60,
+          82
+        ],
+        "warshRange": [
+          59,
+          81
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 60,
+                "warshVerse": 59,
+                "cueKind": "seaWaves",
+                "cueLabelAr": "مجمع البحرين"
+              },
+              {
+                "verse": 61,
+                "warshVerse": 60
+              },
+              {
+                "verse": 62,
+                "warshVerse": 61
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 63,
+                "warshVerse": 62
+              },
+              {
+                "verse": 64,
+                "warshVerse": 63
+              },
+              {
+                "verse": 65,
+                "warshVerse": 64
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 66,
+                "warshVerse": 65
+              },
+              {
+                "verse": 67,
+                "warshVerse": 66
+              },
+              {
+                "verse": 68,
+                "warshVerse": 67
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 69,
+                "warshVerse": 68
+              },
+              {
+                "verse": 70,
+                "warshVerse": 69
+              },
+              {
+                "verse": 71,
+                "warshVerse": 70,
+                "cueKind": "shipArk",
+                "cueLabelAr": "السفينة"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 72,
+                "warshVerse": 71
+              },
+              {
+                "verse": 73,
+                "warshVerse": 72
+              },
+              {
+                "verse": 74,
+                "warshVerse": 73
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 75,
+                "warshVerse": 74
+              },
+              {
+                "verse": 76,
+                "warshVerse": 75
+              },
+              {
+                "verse": 77,
+                "warshVerse": 76
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 78,
+                "warshVerse": 77
+              },
+              {
+                "verse": 79,
+                "warshVerse": 78
+              },
+              {
+                "verse": 80,
+                "warshVerse": 79
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 81,
+                "warshVerse": 80
+              },
+              {
+                "verse": 82,
+                "warshVerse": 81
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "الفتنة الثالثة: العلم"
+      },
+      {
+        "branchId": "kahf-6",
+        "titleAr": "ذو القرنين ويأجوج ومأجوج",
+        "hintAr": "فتنة السلطة: العدل وبناء الردم بالرحمة",
+        "colorKey": "amberOchre",
+        "headerCue": "crownKingdom",
+        "hafsRange": [
+          83,
+          101
+        ],
+        "warshRange": [
+          82,
+          97
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 83,
+                "warshVerse": 82,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "ذي القرنين"
+              },
+              {
+                "verse": 84,
+                "warshVerse": 83
+              },
+              {
+                "verse": 85,
+                "warshVerse": 84
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 86,
+                "warshVerse": 84,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 87,
+                "warshVerse": 85
+              },
+              {
+                "verse": 88,
+                "warshVerse": 86
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 89,
+                "warshVerse": 87
+              },
+              {
+                "verse": 90,
+                "warshVerse": 87,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 91,
+                "warshVerse": 88
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 92,
+                "warshVerse": 89
+              },
+              {
+                "verse": 93,
+                "warshVerse": 89,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 94,
+                "warshVerse": 90
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 95,
+                "warshVerse": 91
+              },
+              {
+                "verse": 96,
+                "warshVerse": 92,
+                "cueKind": "mountains",
+                "cueLabelAr": "زبر الحديد"
+              },
+              {
+                "verse": 97,
+                "warshVerse": 93
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 98,
+                "warshVerse": 94
+              },
+              {
+                "verse": 99,
+                "warshVerse": 95
+              },
+              {
+                "verse": 100,
+                "warshVerse": 96
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 101,
+              "warshVerse": 97
+            }
+          }
+        ],
+        "transitionFromPrevAr": "الفتنة الرابعة: السلطة"
+      },
+      {
+        "branchId": "kahf-7",
+        "titleAr": "الأخسرون أعمالًا وختام التوحيد",
+        "hintAr": "كلمات الله لا تنفد وخاتمة الإخلاص",
+        "colorKey": "emeraldEarth",
+        "headerCue": "seaWaves",
+        "hafsRange": [
+          102,
+          110
+        ],
+        "warshRange": [
+          98,
+          105
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 102,
+                "warshVerse": 98
+              },
+              {
+                "verse": 103,
+                "warshVerse": 99
+              },
+              {
+                "verse": 104,
+                "warshVerse": 99,
+                "editionOnly": "hafs"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 105,
+                "warshVerse": 100
+              },
+              {
+                "verse": 106,
+                "warshVerse": 101
+              },
+              {
+                "verse": 107,
+                "warshVerse": 102
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 108,
+                "warshVerse": 103
+              },
+              {
+                "verse": 109,
+                "warshVerse": 104,
+                "cueKind": "seaWaves",
+                "cueLabelAr": "البحر مدادًا"
+              },
+              {
+                "verse": 110,
+                "warshVerse": 105,
+                "cueKind": "compassQibla",
+                "cueLabelAr": "عملًا صالحًا"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "خاتمة السورة"
+      }
+    ]
+  }
+}

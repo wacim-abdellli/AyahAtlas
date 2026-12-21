@@ -57,7 +57,7 @@ abstract final class AtlasShadows {
 
   static List<BoxShadow> elevated(bool isDark, {Color? tint}) {
     if (isDark) return const [];
-    final base = tint ?? const Color(0xFF155745);
+    final base = tint ?? const Color(0xFF1D3B63);
     return [
       BoxShadow(
         color: base.withValues(alpha: 0.12),

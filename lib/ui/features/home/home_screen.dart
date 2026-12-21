@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final due = vm.dueBranches;
     final upcoming = vm.upcomingBranches;
-    final emSwatch = p.swatch(ThematicColorKey.emeraldEarth);
+    final emSwatch = p.swatch(ThematicColorKey.slateTeal);
     final lastSu = vm.lastSurah;
     final lastBr = vm.lastBranch ?? lastSu.branches.first;
     final lastFrac = vm.surahProgressFraction(lastSu);

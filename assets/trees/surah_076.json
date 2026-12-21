@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 76,
+    "nameAr": "سورة الإنسان",
+    "subtitleAr": "مدنية • ٣١ آية",
+    "centralThemeAr": "طريق الشكر وجزاء الأبرار وإطعام الطعام",
+    "hafsCount": 31,
+    "warshCount": 31,
+    "branches": [
+      {
+        "branchId": "insan-1",
+        "titleAr": "خلق الإنسان وهدي السبيلين",
+        "hintAr": "إما شاكرًا وإما كفورًا",
+        "colorKey": "slateTeal",
+        "headerCue": "pathStraight",
+        "hafsRange": [
+          1,
+          12
+        ],
+        "warshRange": [
+          1,
+          12
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "هديناه السبيل"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "يطعمون الطعام"
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10
+              },
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "insan-2",
+        "titleAr": "نعيم الأبرار والكافور والسلسبيل",
+        "hintAr": "ويطعمون الطعام على حبه مسكينًا ويتيمًا وأسيرًا",
+        "colorKey": "sageGarden",
+        "headerCue": "cupPure",
+        "hafsRange": [
+          13,
+          22
+        ],
+        "warshRange": [
+          13,
+          22
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14,
+                "cueKind": "gardenTree",
+                "cueLabelAr": "ظلالها"
+              },
+              {
+                "verse": 15
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16
+              },
+              {
+                "verse": 17
+              },
+              {
+                "verse": 18,
+                "cueKind": "waterSpring",
+                "cueLabelAr": "سلسبيلًا"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19
+              },
+              {
+                "verse": 20
+              },
+              {
+                "verse": 21
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 22
+            }
+          }
+        ],
+        "transitionFromPrevAr": "عطاء الأبرار"
+      },
+      {
+        "branchId": "insan-3",
+        "titleAr": "تثبيت النبي بالصبر والذكر",
+        "hintAr": "فاصبر لحكم ربك واذكر اسم ربك بكرة وأصيلًا",
+        "colorKey": "emeraldEarth",
+        "headerCue": "prayerMat",
+        "hafsRange": [
+          23,
+          31
+        ],
+        "warshRange": [
+          23,
+          31
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 23,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "نزلنا القرآن"
+              },
+              {
+                "verse": 24
+              },
+              {
+                "verse": 25,
+                "cueKind": "dawnLight",
+                "cueLabelAr": "بكرة وأصيلًا"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 26
+              },
+              {
+                "verse": 27
+              },
+              {
+                "verse": 28
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 29
+              },
+              {
+                "verse": 30
+              },
+              {
+                "verse": 31
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "الزاد الروحي"
+      }
+    ]
+  }
+}

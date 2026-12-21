@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 67,
+    "nameAr": "سورة الملك",
+    "subtitleAr": "مكية • المنجية",
+    "centralThemeAr": "عظمة ملك الله وإتقان الخلق وعاقبة الكفر والنجاة",
+    "hafsCount": 30,
+    "warshCount": 31,
+    "branches": [
+      {
+        "branchId": "mulk-1",
+        "titleAr": "تبارك الملك وإتقان السماوات",
+        "hintAr": "خلق الموت والحياة وسبع سماوات طباقًا",
+        "colorKey": "deepGold",
+        "headerCue": "crownKingdom",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "بيده الملك"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3,
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "سبع سماوات"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5,
+                "cueKind": "starNight",
+                "cueLabelAr": "مصابيح"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "mulk-2",
+        "titleAr": "عذاب السعير واعتراف أهلها",
+        "hintAr": "تكاد تميّز من الغيظ لو كنا نسمع أو نعقل",
+        "colorKey": "terracotta",
+        "headerCue": "warningFlame",
+        "hafsRange": [
+          6,
+          11
+        ],
+        "warshRange": [
+          6,
+          12
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6
+              },
+              {
+                "verse": 7,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "السعير"
+              },
+              {
+                "verse": 8
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 9
+              },
+              {
+                "verse": 9,
+                "warshVerse": 10,
+                "editionOnly": "warsh"
+              },
+              {
+                "verse": 10,
+                "warshVerse": 11
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 11,
+              "warshVerse": 12
+            }
+          }
+        ],
+        "transitionFromPrevAr": "مصير المكذبين"
+      },
+      {
+        "branchId": "mulk-3",
+        "titleAr": "دلائل اللطف والرزق والطير",
+        "hintAr": "الأرض ذلولًا والطير صافّات والماء المعين",
+        "colorKey": "slateTeal",
+        "headerCue": "birdFlock",
+        "hafsRange": [
+          12,
+          30
+        ],
+        "warshRange": [
+          13,
+          31
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 12,
+                "warshVerse": 13
+              },
+              {
+                "verse": 13,
+                "warshVerse": 14
+              },
+              {
+                "verse": 14,
+                "warshVerse": 15
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 15,
+                "warshVerse": 16,
+                "cueKind": "earthPath",
+                "cueLabelAr": "ذلولًا"
+              },
+              {
+                "verse": 16,
+                "warshVerse": 17
+              },
+              {
+                "verse": 17,
+                "warshVerse": 18
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 18,
+                "warshVerse": 19
+              },
+              {
+                "verse": 19,
+                "warshVerse": 20,
+                "cueKind": "birdFlock",
+                "cueLabelAr": "الطير صافات"
+              },
+              {
+                "verse": 20,
+                "warshVerse": 21
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 21,
+                "warshVerse": 22
+              },
+              {
+                "verse": 22,
+                "warshVerse": 23,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "صراط مستقيم"
+              },
+              {
+                "verse": 23,
+                "warshVerse": 24
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 24,
+                "warshVerse": 25
+              },
+              {
+                "verse": 25,
+                "warshVerse": 26
+              },
+              {
+                "verse": 26,
+                "warshVerse": 27
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 27,
+                "warshVerse": 28
+              },
+              {
+                "verse": 28,
+                "warshVerse": 29
+              },
+              {
+                "verse": 29,
+                "warshVerse": 30
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 30,
+              "warshVerse": 31,
+              "cueKind": "waterSpring",
+              "cueLabelAr": "ماء معين"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "دعوة للهداية واليقين"
+      }
+    ]
+  }
+}

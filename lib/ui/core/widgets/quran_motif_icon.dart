@@ -261,7 +261,7 @@ class QuranMotifIcon extends StatelessWidget {
           )
         : MotifPalette.forCategory(category, isDark: dark);
 
-    final bg = backgroundColor ?? (dark ? const Color(0xFF141F26) : Colors.white);
+    final bg = backgroundColor ?? (dark ? const Color(0xFF131A26) : Colors.white);
 
     final badge = Container(
       width: size,

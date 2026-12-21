@@ -193,7 +193,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                       decoration: BoxDecoration(
-                        color: p.swatch(ThematicColorKey.emeraldEarth).fill,
+                        color: p.swatch(ThematicColorKey.slateTeal).fill,
                         borderRadius: AtlasRadii.pillBorder,
                       ),
                       child: Row(

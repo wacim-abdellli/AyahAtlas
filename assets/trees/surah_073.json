@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 73,
+    "nameAr": "سورة المزمل",
+    "subtitleAr": "مكية • قيام الليل",
+    "centralThemeAr": "الاستعداد للرسالة بقيام الليل والترتيل والتخفيف",
+    "hafsCount": 20,
+    "warshCount": 18,
+    "branches": [
+      {
+        "branchId": "muzzammil-1",
+        "titleAr": "قيام الليل وترتيل القرآن",
+        "hintAr": "إنا سنلقي عليك قولًا ثقيلًا وتبتل إليه تبتيلًا",
+        "colorKey": "indigo",
+        "headerCue": "nightMoon",
+        "hafsRange": [
+          1,
+          14
+        ],
+        "warshRange": [
+          1,
+          13
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "nightMoon",
+                "cueLabelAr": "قم الليل"
+              },
+              {
+                "verse": 2,
+                "warshVerse": 1,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 3,
+                "warshVerse": 2
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "warshVerse": 3,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "رتل القرآن"
+              },
+              {
+                "verse": 5,
+                "warshVerse": 4
+              },
+              {
+                "verse": 6,
+                "warshVerse": 5
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7,
+                "warshVerse": 6
+              },
+              {
+                "verse": 8,
+                "warshVerse": 7,
+                "cueKind": "compassQibla",
+                "cueLabelAr": "تبتل إليه"
+              },
+              {
+                "verse": 9,
+                "warshVerse": 8
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10,
+                "warshVerse": 9
+              },
+              {
+                "verse": 11,
+                "warshVerse": 10
+              },
+              {
+                "verse": 12,
+                "warshVerse": 11
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13,
+                "warshVerse": 12
+              },
+              {
+                "verse": 14,
+                "warshVerse": 13
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "muzzammil-2",
+        "titleAr": "عبرة فرعون والتخفيف في القيام",
+        "hintAr": "فاقرؤوا ما تيسر من القرآن وأقيموا الصلاة",
+        "colorKey": "emeraldEarth",
+        "headerCue": "prayerMat",
+        "hafsRange": [
+          15,
+          20
+        ],
+        "warshRange": [
+          14,
+          18
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 15,
+                "warshVerse": 14,
+                "cueKind": "staffSign",
+                "cueLabelAr": "فرعون"
+              },
+              {
+                "verse": 16,
+                "warshVerse": 15
+              },
+              {
+                "verse": 17,
+                "warshVerse": 16
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 18,
+                "warshVerse": 16,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 19,
+                "warshVerse": 17
+              },
+              {
+                "verse": 20,
+                "warshVerse": 18,
+                "cueKind": "prayerMat",
+                "cueLabelAr": "ما تيسر"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "رحمة التيسير"
+      }
+    ]
+  }
+}

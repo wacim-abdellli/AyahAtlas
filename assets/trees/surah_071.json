@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 71,
+    "nameAr": "سورة نوح",
+    "subtitleAr": "مكية • ٢٨/٣٠",
+    "centralThemeAr": "دعوة نوح الصابرة والاستغفار ومفاتيح الرزق",
+    "hafsCount": 28,
+    "warshCount": 30,
+    "branches": [
+      {
+        "branchId": "nuh-1",
+        "titleAr": "دعوة الليل والنهار وثمار الاستغفار",
+        "hintAr": "يرسل السماء مدرارًا ويمددكم بأموال وبنين",
+        "colorKey": "slateTeal",
+        "headerCue": "rainCloud",
+        "hafsRange": [
+          1,
+          20
+        ],
+        "warshRange": [
+          1,
+          20
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "إنا أرسلنا نوحًا"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "استغفروا"
+              },
+              {
+                "verse": 11,
+                "cueKind": "rainCloud",
+                "cueLabelAr": "مدرارًا"
+              },
+              {
+                "verse": 12,
+                "cueKind": "gardenTree",
+                "cueLabelAr": "جنات وأنهارًا"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14
+              },
+              {
+                "verse": 15
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16,
+                "cueKind": "crescentMonth",
+                "cueLabelAr": "القمر نورًا"
+              },
+              {
+                "verse": 17
+              },
+              {
+                "verse": 18
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19
+              },
+              {
+                "verse": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "nuh-2",
+        "titleAr": "مكر القوم وخاتمة الدعاء",
+        "hintAr": "دعاء نوح بالمغفرة لنفسه ولوالديه وللمؤمنين",
+        "colorKey": "amberOchre",
+        "headerCue": "handsCharity",
+        "hafsRange": [
+          21,
+          28
+        ],
+        "warshRange": [
+          21,
+          30
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 21
+              },
+              {
+                "verse": 22
+              },
+              {
+                "verse": 23
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 23,
+                "warshVerse": 24,
+                "editionOnly": "warsh"
+              },
+              {
+                "verse": 24,
+                "warshVerse": 25
+              },
+              {
+                "verse": 25,
+                "warshVerse": 26,
+                "cueKind": "seaWaves",
+                "cueLabelAr": "أُغرقوا"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 25,
+                "warshVerse": 27,
+                "editionOnly": "warsh"
+              },
+              {
+                "verse": 26,
+                "warshVerse": 28
+              },
+              {
+                "verse": 27,
+                "warshVerse": 29
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 28,
+              "warshVerse": 30,
+              "cueKind": "handsCharity",
+              "cueLabelAr": "اغفر لي"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "عاقبة العناد والنجاة"
+      }
+    ]
+  }
+}

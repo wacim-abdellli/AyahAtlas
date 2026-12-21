@@ -168,7 +168,7 @@ class _RootShell extends StatelessWidget {
       ),
       bottomNavigationBar: NavigationBar(
         backgroundColor: palette.bgSurface,
-        indicatorColor: palette.swatch(ThematicColorKey.emeraldEarth).fill,
+        indicatorColor: palette.swatch(ThematicColorKey.slateTeal).fill,
         selectedIndex: vm.inMap ? 1 : vm.tabIndex,
         onDestinationSelected: vm.setTab,
         destinations: const [
