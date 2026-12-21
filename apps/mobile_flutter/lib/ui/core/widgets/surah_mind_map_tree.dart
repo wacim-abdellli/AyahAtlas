@@ -6,15 +6,18 @@ import '../theme.dart';
 import 'ayah_visual_cue.dart';
 
 /// Paints smooth, organic cubic-Bezier tree fork curves connecting a parent stem/hub
-/// to 2 or 3 child ayah bubbles below — creating a true visual Mind-Map Tree!
+/// straight into the top border of 2 or 3 child ayah bubbles below.
+/// When [inverted] is true, merges child branches cleanly back into a single trunk stem below!
 class _TreeForkPainter extends CustomPainter {
   _TreeForkPainter({
     required this.childCount,
     required this.color,
+    this.inverted = false,
   });
 
   final int childCount;
   final Color color;
+  final bool inverted;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -24,42 +27,45 @@ class _TreeForkPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    final startX = size.width / 2;
-    const startY = 0.0;
-    final endY = size.height;
+    final midX = size.width / 2;
+    final startY = inverted ? size.height : 0.0;
+    final endY = inverted ? 0.0 : size.height;
 
     if (childCount <= 1) {
-      canvas.drawLine(Offset(startX, startY), Offset(startX, endY), paint);
+      canvas.drawLine(Offset(midX, 0), Offset(midX, size.height), paint);
       return;
     }
 
     for (var i = 0; i < childCount; i++) {
       final frac = (i + 0.5) / childCount;
-      final endX = size.width * frac;
+      final branchX = size.width * frac;
       final path = Path()
-        ..moveTo(startX, startY)
+        ..moveTo(midX, startY)
         ..cubicTo(
-          startX,
-          endY * 0.55,
-          endX,
-          endY * 0.35,
-          endX,
+          midX,
+          inverted ? size.height * 0.45 : size.height * 0.55,
+          branchX,
+          inverted ? size.height * 0.65 : size.height * 0.35,
+          branchX,
           endY,
         );
       canvas.drawPath(path, paint);
 
-      // Tiny connector dot where branch enters the child card
-      canvas.drawCircle(
-        Offset(endX, endY - 1),
-        2.5,
-        Paint()..color = color.withValues(alpha: 0.9),
-      );
+      if (!inverted) {
+        canvas.drawCircle(
+          Offset(branchX, endY - 1.5),
+          2.6,
+          Paint()..color = color.withValues(alpha: 0.92),
+        );
+      }
     }
   }
 
   @override
   bool shouldRepaint(covariant _TreeForkPainter oldDelegate) =>
-      oldDelegate.childCount != childCount || oldDelegate.color != color;
+      oldDelegate.childCount != childCount ||
+      oldDelegate.color != color ||
+      oldDelegate.inverted != inverted;
 }
 
 class SurahMindMapTree extends StatefulWidget {
@@ -121,12 +127,12 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     );
   }
 
-  Widget _forkCurves(int count, Color color, {double height = 24}) {
+  Widget _forkCurves(int count, Color color, {double height = 24, bool inverted = false}) {
     return SizedBox(
       width: double.infinity,
       height: height,
       child: CustomPaint(
-        painter: _TreeForkPainter(childCount: count, color: color),
+        painter: _TreeForkPainter(childCount: count, color: color, inverted: inverted),
       ),
     );
   }
@@ -299,10 +305,21 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     return switch (block) {
       SingleBlock(:final slot) => Column(
           children: [
-            if (index > 0) _verticalStem(swatch.stroke, height: 14),
+            if (index > 0) _verticalStem(swatch.stroke, height: 10),
             FractionallySizedBox(
               widthFactor: 0.92,
-              child: _buildAyahBubble(slot, swatch),
+              child: Stack(
+                alignment: Alignment.topCenter,
+                children: [
+                  if (index > 0)
+                    Container(
+                      width: 2.2,
+                      height: 15,
+                      color: swatch.stroke.withValues(alpha: 0.72),
+                    ),
+                  _buildAyahBubble(slot, swatch),
+                ],
+              ),
             ),
           ],
         ),
@@ -342,18 +359,33 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 ),
               ),
             ],
-            _forkCurves(slots.length, swatch.stroke, height: 26),
-            // RTL row: first verse naturally sits on the RIGHT!
+            _forkCurves(slots.length, swatch.stroke, height: 24),
+            // Connect curve tips straight through the 13px rosette overhang into each card's top border!
             Row(
               textDirection: TextDirection.rtl,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (var i = 0; i < slots.length; i++) ...[
                   if (i > 0) const SizedBox(width: 7),
-                  Expanded(child: _buildAyahBubble(slots[i], swatch, compact: true)),
+                  Expanded(
+                    child: Stack(
+                      alignment: Alignment.topCenter,
+                      children: [
+                        Container(
+                          width: 2.2,
+                          height: 15,
+                          color: swatch.stroke.withValues(alpha: 0.72),
+                        ),
+                        _buildAyahBubble(slots[i], swatch, compact: true),
+                      ],
+                    ),
+                  ),
                 ],
               ],
             ),
+            // Converging merge Bezier curve unifying the fork back into the central trunk!
+            if (index < branch.blocks.length - 1 || branch.branchId != widget.spec.branches.last.branchId)
+              _forkCurves(slots.length, swatch.stroke, height: 18, inverted: true),
           ],
         ),
       ContrastColumnsBlock(
@@ -479,52 +511,73 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final p = widget.palette;
     return Column(
       children: [
-        // Ornate Surah Root Banner
-        Container(
-          width: double.infinity,
-          margin: const EdgeInsets.symmetric(horizontal: 6),
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-          decoration: BoxDecoration(
-            color: p.bgSurface,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: p.brandAccent, width: 2),
-            boxShadow: p.isDark
-                ? null
-                : [
-                    BoxShadow(
-                      color: p.brandAccent.withValues(alpha: 0.14),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
+          // Ornate Surah Root Banner (clean geometric diamond dividers — zero weird font bracket glyphs!)
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+            decoration: BoxDecoration(
+              color: p.bgSurface,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: p.brandAccent, width: 2),
+              boxShadow: p.isDark
+                  ? null
+                  : [
+                      BoxShadow(
+                        color: p.brandAccent.withValues(alpha: 0.14),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(width: 28, height: 1.4, color: p.brandAccent.withValues(alpha: 0.65)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Transform.rotate(
+                        angle: 0.785398,
+                        child: Container(width: 7, height: 7, color: p.brandAccent),
+                      ),
                     ),
+                    Text(
+                      widget.spec.nameAr,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: _fontFamily,
+                        fontSize: 28,
+                        color: p.brandPrimary,
+                        height: 1.5,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Transform.rotate(
+                        angle: 0.785398,
+                        child: Container(width: 7, height: 7, color: p.brandAccent),
+                      ),
+                    ),
+                    Container(width: 28, height: 1.4, color: p.brandAccent.withValues(alpha: 0.65)),
                   ],
-          ),
-          child: Column(
-            children: [
-              Text(
-                '﴾ ${widget.spec.nameAr} ﴿',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: _fontFamily,
-                  fontSize: 28,
-                  color: p.brandPrimary,
-                  height: 1.5,
                 ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                widget.spec.centralThemeAr,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12.5, color: p.textSecondary, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                'اضغط أي فقاعة للاستماع أو كشف الآية • اضغط عنوان الفرع للطي',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 10.5, color: p.textMuted),
-              ),
-            ],
+                const SizedBox(height: 2),
+                Text(
+                  widget.spec.centralThemeAr,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 12.5, color: p.textSecondary, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'اضغط أي فقاعة للاستماع أو كشف الآية • اضغط عنوان الفرع للطي',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 10.5, color: p.textMuted),
+                ),
+              ],
+            ),
           ),
-        ),
 
         // Flowing Branching Tree Sections
         for (var i = 0; i < widget.spec.branches.length; i++) ...[
@@ -581,14 +634,40 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                               ),
                               const SizedBox(width: 8),
                               Expanded(
-                                child: Text(
-                                  '${toArabicDigits(i + 1)}. ${branch.titleAr}  (${formatRangeAr(range.$1, range.$2)})',
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        '${toArabicDigits(i + 1)}. ${branch.titleAr}',
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.2),
+                                        borderRadius: BorderRadius.circular(999),
+                                      ),
+                                      child: Directionality(
+                                        textDirection: TextDirection.ltr,
+                                        child: Text(
+                                          '${toArabicDigits(range.$1)}–${toArabicDigits(range.$2)}',
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                               Icon(
