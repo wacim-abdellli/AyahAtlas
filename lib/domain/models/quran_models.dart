@@ -207,6 +207,8 @@ class SurahTreeSpec {
 class FsrsCardState {
   const FsrsCardState({
     required this.targetId,
+    required this.surahNumber,
+    required this.branchId,
     required this.titleAr,
     required this.stability,
     required this.difficulty,
@@ -218,6 +220,8 @@ class FsrsCardState {
   });
 
   final String targetId;
+  final int surahNumber;
+  final String branchId;
   final String titleAr;
   final double stability;
   final double difficulty;
@@ -230,6 +234,7 @@ class FsrsCardState {
 
 class SectionProgress {
   const SectionProgress({
+    required this.surahNumber,
     required this.branchId,
     required this.titleAr,
     required this.editionId,
@@ -239,6 +244,7 @@ class SectionProgress {
     required this.lastPracticedAt,
   });
 
+  final int surahNumber;
   final String branchId;
   final String titleAr;
   final String editionId;

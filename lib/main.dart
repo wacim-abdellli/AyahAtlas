@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'data/services/audio_playback_service.dart';
 import 'data/services/canonical_asset_service.dart';
+import 'data/services/local_storage_service.dart';
 import 'data/surah_trees.dart';
 import 'domain/models/quran_models.dart';
 import 'domain/use_cases/fsrs_and_recall.dart';
@@ -16,6 +17,7 @@ void main() {
   final vm = AppViewModel(
     canonicalService: CanonicalAssetService(),
     audioService: AudioPlaybackService(),
+    storageService: SqliteLocalStorageService(),
   )..init();
   runApp(AyahAtlasApp(vm: vm));
 }
@@ -363,27 +365,80 @@ class _HomeScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: p.swatch(ThematicColorKey.emeraldEarth).fill,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: p.swatch(ThematicColorKey.emeraldEarth).stroke),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'مراجعة اليوم الهادئة',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: p.swatch(ThematicColorKey.emeraldEarth).text),
+        Builder(
+          builder: (context) {
+            final due = vm.dueBranches;
+            final upcoming = vm.upcomingBranches;
+            final emSwatch = p.swatch(ThematicColorKey.emeraldEarth);
+            return Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: emSwatch.fill,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: emSwatch.stroke),
               ),
-              const SizedBox(height: 4),
-              Text(
-                '${toArabicDigits(vm.schedules.length)} عنصر مجدول بـ FSRS • بلا ضغط أو استعجال',
-                style: TextStyle(fontSize: 12.5, color: p.textSecondary),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'مراجعة اليوم الهادئة',
+                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: emSwatch.text),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: emSwatch.stroke.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          due.isNotEmpty
+                              ? '${toArabicDigits(due.length)} مستحق'
+                              : 'مُنجز اليوم',
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: emSwatch.text),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  if (due.isNotEmpty) ...[
+                    Text(
+                      'الفرع التالي: ${due.first.titleAr}',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: p.textPrimary),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      'يُفتح في وضع الإخفاء لتثبيت الحفظ بالاسترجاع النشط • بلا ضغط أو استعجال',
+                      style: TextStyle(fontSize: 12, color: p.textSecondary),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: emSwatch.stroke,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 11),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        onPressed: () => vm.startDueBranchReview(due.first),
+                        icon: const Icon(Icons.visibility_off_outlined, size: 18),
+                        label: const Text('ابدأ المراجعة', style: TextStyle(fontWeight: FontWeight.w700)),
+                      ),
+                    ),
+                  ] else
+                    Text(
+                      upcoming.isNotEmpty
+                          ? 'أحسنت! لا فروع مستحقة الآن • المراجعة القادمة بعد ${toArabicDigits(vm.daysUntilDue(upcoming.first))} يوم.'
+                          : 'افتح أي فرع من شجرة السورة وقيّم حفظك لبدء جدول المراجعة (FSRS).',
+                      style: TextStyle(fontSize: 12.5, color: p.textSecondary),
+                    ),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         ),
         const SizedBox(height: 18),
         Text('السور المتاحة حاليًا', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: p.textMuted)),
@@ -393,31 +448,49 @@ class _HomeScreen extends StatelessWidget {
             for (var i = 0; i < kAllSurahTrees.length; i++) ...[
               if (i > 0) const SizedBox(width: 10),
               Expanded(
-                child: Material(
-                  color: p.bgSurface,
-                  borderRadius: BorderRadius.circular(18),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(18),
-                    onTap: () => vm.openSurah(kAllSurahTrees[i]),
-                    child: Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
+                child: Builder(
+                  builder: (context) {
+                    final su = kAllSurahTrees[i];
+                    final done = vm.completedBranchCount(su);
+                    final total = su.branches.length;
+                    final frac = total == 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
+                    return Material(
+                      color: p.bgSurface,
+                      borderRadius: BorderRadius.circular(18),
+                      child: InkWell(
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: p.borderSubtle),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(kAllSurahTrees[i].nameAr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: p.textPrimary)),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${toArabicDigits(vm.isWarsh ? kAllSurahTrees[i].warshCount : kAllSurahTrees[i].hafsCount)} آية',
-                            style: TextStyle(fontSize: 12, color: p.textMuted),
+                        onTap: () => vm.openSurah(su),
+                        child: Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: p.borderSubtle),
                           ),
-                        ],
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(su.nameAr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: p.textPrimary)),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${toArabicDigits(vm.isWarsh ? su.warshCount : su.hafsCount)} آية • ${toArabicDigits(done)}/${toArabicDigits(total)} فروع',
+                                style: TextStyle(fontSize: 11.5, color: p.textMuted),
+                              ),
+                              const SizedBox(height: 8),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(999),
+                                child: LinearProgressIndicator(
+                                  value: frac,
+                                  minHeight: 5,
+                                  backgroundColor: p.bgElevated,
+                                  valueColor: AlwaysStoppedAnimation<Color>(p.brandPrimary),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 ),
               ),
             ],
@@ -441,49 +514,70 @@ class _SurahsScreen extends StatelessWidget {
         Text('السور المتاحة', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: p.textPrimary)),
         const SizedBox(height: 12),
         for (final su in kAllSurahTrees) ...[
-          Material(
-            color: p.bgSurface,
-            borderRadius: BorderRadius.circular(18),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(18),
-              onTap: () => vm.openSurah(su),
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
+          Builder(
+            builder: (context) {
+              final done = vm.completedBranchCount(su);
+              final total = su.branches.length;
+              final frac = total == 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
+              return Material(
+                color: p.bgSurface,
+                borderRadius: BorderRadius.circular(18),
+                child: InkWell(
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: p.borderSubtle),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: p.swatch(ThematicColorKey.deepGold).fill,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: p.brandAccent),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        toArabicDigits(su.surahNumber),
-                        style: TextStyle(fontWeight: FontWeight.w800, color: p.brandAccent),
-                      ),
+                  onTap: () => vm.openSurah(su),
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: p.borderSubtle),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(su.nameAr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: p.textPrimary)),
-                          Text(su.subtitleAr, style: TextStyle(fontSize: 12, color: p.textSecondary)),
-                        ],
-                      ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            color: p.swatch(ThematicColorKey.deepGold).fill,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: p.brandAccent),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            toArabicDigits(su.surahNumber),
+                            style: TextStyle(fontWeight: FontWeight.w800, color: p.brandAccent),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(su.nameAr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                              Text(
+                                '${su.subtitleAr} • ${toArabicDigits(done)}/${toArabicDigits(total)} فروع',
+                                style: TextStyle(fontSize: 12, color: p.textSecondary),
+                              ),
+                              const SizedBox(height: 6),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(999),
+                                child: LinearProgressIndicator(
+                                  value: frac,
+                                  minHeight: 5,
+                                  backgroundColor: p.bgElevated,
+                                  valueColor: AlwaysStoppedAnimation<Color>(p.brandPrimary),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Icon(Icons.account_tree_outlined, color: p.brandPrimary),
+                      ],
                     ),
-                    Icon(Icons.account_tree_outlined, color: p.brandPrimary),
-                  ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
           const SizedBox(height: 10),
         ],
@@ -754,30 +848,12 @@ class _TreeStudyScreenState extends State<_TreeStudyScreen> {
                                       fontScale: vm.fontScale,
                                       playingVerse: vm.playingVerse,
                                       revealedVerses: vm.revealedVerses,
+                                      branchProgress: vm.activeSurahBranchProgress,
+                                      focusBranchId: vm.focusBranchId,
                                       onPlayVerse: vm.playVerse,
                                       onPlayBranch: vm.playBranch,
                                       onPeekVerse: vm.peekVerse,
-                                    ),
-                                    Text('قيّم حفظك لتحديث جدول المراجعة (FSRS)', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.textMuted)),
-                                    const SizedBox(height: 8),
-                                    Row(
-                                      children: [
-                                        for (final rt in RecallRating.values)
-                                          Expanded(
-                                            child: Padding(
-                                              padding: const EdgeInsets.symmetric(horizontal: 3),
-                                              child: OutlinedButton(
-                                                style: OutlinedButton.styleFrom(
-                                                  padding: const EdgeInsets.symmetric(vertical: 10),
-                                                  side: BorderSide(color: p.borderSubtle),
-                                                  backgroundColor: p.bgSurface,
-                                                ),
-                                                onPressed: () => vm.rateSurahRecall(rt),
-                                                child: Text(ratingLabelAr(rt), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.textPrimary)),
-                                              ),
-                                            ),
-                                          ),
-                                      ],
+                                      onRateBranch: vm.rateBranchRecall,
                                     ),
                                   ],
                                 ),
@@ -953,39 +1029,128 @@ class _MemorizationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = vm.progress.values.toList();
+    final items = vm.activeEditionProgressList;
+    final retained = items.where((i) => i.status == MasteryStatus.stronglyRetained).length;
+    final learning = items.where((i) => i.status == MasteryStatus.currentlyLearning || i.status == MasteryStatus.needsRevision).length;
+    final avgAcc = items.isEmpty
+        ? 0
+        : ((items.fold<double>(0, (s, e) => s + e.objectiveAccuracyAvg) / items.length) * 100).round();
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         Text('حفظي', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: p.textPrimary)),
         const SizedBox(height: 6),
-        Text('يفرّق النظام بين التقييم الذاتي والرسوخ بالأداء المتكرر.', style: TextStyle(fontSize: 13, color: p.textSecondary)),
+        Text(
+          'محفوظ محليًا في SQLite • يفرّق النظام بين التقييم الذاتي والرسوخ بالأداء المتكرر.',
+          style: TextStyle(fontSize: 12.5, color: p.textSecondary),
+        ),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            _statPill('راسخ', toArabicDigits(retained), ThematicColorKey.sageGarden),
+            const SizedBox(width: 8),
+            _statPill('قيد الحفظ', toArabicDigits(learning), ThematicColorKey.amberOchre),
+            const SizedBox(width: 8),
+            _statPill('الدقة', '${toArabicDigits(avgAcc)}%', ThematicColorKey.emeraldEarth),
+          ],
+        ),
         const SizedBox(height: 14),
         if (items.isEmpty)
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(color: p.bgSurface, borderRadius: BorderRadius.circular(18), border: Border.all(color: p.borderSubtle)),
-            child: Text('لم تسجل جلسات بعد. افتح شجرة سورة النبأ أو النازعات وقيّم حفظك بعد التجربة.', style: TextStyle(color: p.textMuted)),
+            child: Text(
+              'لم تسجل فروعًا بعد لهذه الرواية. افتح شجرة سورة النبأ أو النازعات وقيّم كل فرع أسفل فقاعاته.',
+              style: TextStyle(color: p.textMuted),
+            ),
           )
         else
           for (final item in items)
-            Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: p.bgSurface, borderRadius: BorderRadius.circular(16), border: Border.all(color: p.borderSubtle)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(item.titleAr, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: p.textPrimary)),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${masteryLabelAr(item.status)} • الدقة الموضوعية: ${toArabicDigits((item.objectiveAccuracyAvg * 100).round())}%',
-                    style: TextStyle(fontSize: 12.5, color: p.textSecondary),
+            Builder(
+              builder: (context) {
+                final colorKey = switch (item.status) {
+                  MasteryStatus.stronglyRetained => ThematicColorKey.sageGarden,
+                  MasteryStatus.recentlyRevised => ThematicColorKey.emeraldEarth,
+                  MasteryStatus.memorizedSelfAssessed => ThematicColorKey.slateTeal,
+                  MasteryStatus.needsRevision => ThematicColorKey.terracotta,
+                  _ => ThematicColorKey.amberOchre,
+                };
+                final sw = p.swatch(colorKey);
+                final surah = kAllSurahTrees.firstWhere(
+                  (s) => s.surahNumber == item.surahNumber,
+                  orElse: () => kSurah78Tree,
+                );
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  child: Material(
+                    color: p.bgSurface,
+                    borderRadius: BorderRadius.circular(16),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => vm.openSurah(surah, focusBranch: item.branchId),
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: sw.stroke.withValues(alpha: 0.45)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(item.titleAr, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: sw.fill,
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Text(
+                                    masteryLabelAr(item.status),
+                                    style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: sw.text),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'المحاولات: ${toArabicDigits(item.attempts)} • الدقة الموضوعية: ${toArabicDigits((item.objectiveAccuracyAvg * 100).round())}%',
+                              style: TextStyle(fontSize: 12, color: p.textSecondary),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                ],
-              ),
+                );
+              },
             ),
       ],
+    );
+  }
+
+  Widget _statPill(String label, String value, ThematicColorKey key) {
+    final sw = p.swatch(key);
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+        decoration: BoxDecoration(
+          color: sw.fill,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: sw.stroke.withValues(alpha: 0.45)),
+        ),
+        child: Column(
+          children: [
+            Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: sw.text)),
+            const SizedBox(height: 2),
+            Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: p.textSecondary)),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -997,29 +1162,91 @@ class _RevisionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final due = vm.dueBranches;
+    final upcoming = vm.upcomingBranches;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         Text('المراجعة (FSRS)', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: p.textPrimary)),
-        const SizedBox(height: 14),
-        for (final sc in vm.schedules.values)
+        const SizedBox(height: 6),
+        Text(
+          'اضغط أي فرع مستحق لفتحه مباشرةً في وضع الإخفاء والاسترجاع النشط.',
+          style: TextStyle(fontSize: 12.5, color: p.textSecondary),
+        ),
+        const SizedBox(height: 16),
+        Text('مستحق الآن (${toArabicDigits(due.length)})', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: p.brandPrimary)),
+        const SizedBox(height: 8),
+        if (due.isEmpty)
           Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(color: p.bgSurface, borderRadius: BorderRadius.circular(16), border: Border.all(color: p.borderSubtle)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Text('لا توجد فروع مستحقة للمراجعة الآن. عمل متزن وهادئ!', style: TextStyle(fontSize: 13, color: p.textMuted)),
+          )
+        else
+          for (final sc in due)
+            _scheduleCard(sc, isDue: true),
+        const SizedBox(height: 18),
+        Text('مراجعات قادمة (${toArabicDigits(upcoming.length)})', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: p.textMuted)),
+        const SizedBox(height: 8),
+        if (upcoming.isEmpty)
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: p.bgSurface, borderRadius: BorderRadius.circular(16), border: Border.all(color: p.borderSubtle)),
+            child: Text('بعد تقييم الفروع، ستظهر مواعيد مراجعتها القادمة هنا.', style: TextStyle(fontSize: 13, color: p.textMuted)),
+          )
+        else
+          for (final sc in upcoming)
+            _scheduleCard(sc, isDue: false),
+      ],
+    );
+  }
+
+  Widget _scheduleCard(FsrsCardState sc, {required bool isDue}) {
+    final sw = p.swatch(isDue ? ThematicColorKey.emeraldEarth : ThematicColorKey.slateTeal);
+    final days = vm.daysUntilDue(sc);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: isDue ? sw.fill : p.bgSurface,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => vm.startDueBranchReview(sc),
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: isDue ? sw.stroke : p.borderSubtle),
+            ),
+            child: Row(
               children: [
-                Text(sc.titleAr, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: p.textPrimary)),
-                const SizedBox(height: 4),
-                Text(
-                  'الحالة: ${sc.state} • التكرارات: ${toArabicDigits(sc.reps)} • الثبات: ${sc.stability} يوم',
-                  style: TextStyle(fontSize: 12.5, color: p.textSecondary),
+                Icon(
+                  isDue ? Icons.visibility_off_outlined : Icons.schedule_rounded,
+                  color: isDue ? sw.stroke : p.textMuted,
                 ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(sc.titleAr, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                      const SizedBox(height: 4),
+                      Text(
+                        isDue
+                            ? 'مستحق الآن • التكرارات: ${toArabicDigits(sc.reps)} • الثبات: ${sc.stability} يوم'
+                            : 'بعد ${toArabicDigits(days)} يوم • التكرارات: ${toArabicDigits(sc.reps)} • الثبات: ${sc.stability} يوم',
+                        style: TextStyle(fontSize: 12, color: p.textSecondary),
+                      ),
+                    ],
+                  ),
+                ),
+                if (isDue)
+                  Text('ابدأ', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: sw.text)),
               ],
             ),
           ),
-      ],
+        ),
+      ),
     );
   }
 }
@@ -1053,6 +1280,44 @@ class _SettingsScreen extends StatelessWidget {
           sub: vm.parentalUnlocked ? 'مفتوحة الآن' : 'مغلقة لحماية الإعدادات والروابط الخارجية (COPPA / GDPR-K)',
           icon: vm.parentalUnlocked ? Icons.lock_open : Icons.lock_outline,
           onTap: vm.toggleParentalLock,
+        ),
+        _cardTap(
+          title: 'إعادة ضبط التقدم المحلي',
+          sub: 'يمسح سجل الحفظ وجدول المراجعة المحلي مع الإبقاء على الرواية والمظهر.',
+          icon: Icons.restart_alt_rounded,
+          onTap: () async {
+            final confirmed = await showDialog<bool>(
+              context: context,
+              builder: (ctx) => Directionality(
+                textDirection: TextDirection.rtl,
+                child: AlertDialog(
+                  backgroundColor: p.bgSurface,
+                  title: Text('إعادة ضبط التقدم؟', style: TextStyle(color: p.textPrimary, fontWeight: FontWeight.w800)),
+                  content: Text(
+                    'سيتم حذف بيانات التقدم المحلي ومواعيد مراجعة الفروع نهائيًا من هذا الجهاز.',
+                    style: TextStyle(color: p.textSecondary, height: 1.5),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(ctx, false),
+                      child: Text('إلغاء', style: TextStyle(color: p.textMuted)),
+                    ),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: p.swatch(ThematicColorKey.terracotta).stroke,
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () => Navigator.pop(ctx, true),
+                      child: const Text('مسح التقدم'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+            if (confirmed == true) {
+              await vm.resetAllProgress();
+            }
+          },
         ),
         Container(
           padding: const EdgeInsets.all(16),

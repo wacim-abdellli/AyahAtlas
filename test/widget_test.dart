@@ -1,6 +1,40 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ayah_atlas/data/services/audio_playback_service.dart';
+import 'package:ayah_atlas/data/services/canonical_asset_service.dart';
+import 'package:ayah_atlas/data/services/local_storage_service.dart';
+import 'package:ayah_atlas/data/surah_trees.dart';
 import 'package:ayah_atlas/domain/models/quran_models.dart';
 import 'package:ayah_atlas/domain/use_cases/fsrs_and_recall.dart';
+import 'package:ayah_atlas/ui/features/app_shell/view_models/app_view_model.dart';
+
+class _FakeCanonicalAssetService implements CanonicalAssetService {
+  @override
+  Future<List<CanonicalVerse>> loadSurahVerses(String editionId, int surahNumber) async => const [];
+}
+
+class _FakeAudioPlaybackService implements AudioPlaybackService {
+  @override
+  int? get playingVerse => null;
+
+  @override
+  Future<void> playVerse({
+    required AudioEdition audioEdition,
+    required int surahNumber,
+    required int verseNumber,
+    required int repeatCount,
+    double playbackRate = 1.0,
+    int? autoAdvanceEndVerse,
+    required void Function(int? verse) onStateChange,
+  }) async {}
+
+  @override
+  Future<void> stop({void Function(int? verse)? onStateChange}) async {
+    onStateChange?.call(null);
+  }
+
+  @override
+  void dispose() {}
+}
 
 void main() {
   test('resolveAudioForEdition never silently falls back on Warsh', () {
@@ -16,8 +50,10 @@ void main() {
   test('FSRS schedules longer intervals for good ratings and recovers gently on again', () {
     final start = DateTime.utc(2026, 12, 20);
     final c0 = FsrsCardState(
-      targetId: 'naba-1',
-      titleAr: 'سورة النبأ',
+      targetId: '78:naba-1',
+      surahNumber: 78,
+      branchId: 'naba-1',
+      titleAr: 'سورة النبأ • التساؤل والإنذار',
       stability: 0,
       difficulty: 5.0,
       reps: 0,
@@ -46,5 +82,72 @@ void main() {
       classifyMastery(rating: RecallRating.easy, objectiveAccuracyAvg: 0.5, attempts: 0),
       MasteryStatus.memorizedSelfAssessed,
     );
+  });
+
+  test('AppViewModel persists settings, per-branch progress, FSRS schedules, and history', () async {
+    var now = DateTime.utc(2026, 12, 21, 10, 0);
+    final store = InMemoryLocalStorageService();
+
+    final vm1 = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: store,
+      clock: () => now,
+    );
+    await vm1.init();
+
+    // Starter due card exists immediately for Home "Today's Review"
+    expect(vm1.dueBranches.length, 1);
+    expect(vm1.dueBranches.first.targetId, '78:naba-1');
+
+    vm1.finishOnboarding();
+    vm1.toggleTheme();
+    vm1.setComplexity(ComplexityLevel.simple);
+    vm1.setEdition(kWarshEditionId);
+    vm1.setFontScale(1.16);
+
+    final branch = kSurah78Tree.branches.first;
+    vm1.peekVerse(1);
+    await vm1.rateBranchRecall(branch, RecallRating.good);
+
+    expect(store.progress.containsKey('$kWarshEditionId:78:naba-1'), isTrue);
+    expect(store.schedules.containsKey('78:naba-1'), isTrue);
+    expect(store.history.length, 1);
+    expect(store.history.first['peek_count'], 1);
+    expect(vm1.dueBranches, isEmpty);
+    expect(vm1.upcomingBranches.length, 1);
+    expect(vm1.completedBranchCount(kSurah78Tree), 1);
+
+    // Reload a fresh AppViewModel against the same storage adapter (simulates app restart)
+    final vm2 = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: store,
+      clock: () => now,
+    );
+    await vm2.init();
+
+    expect(vm2.onboardingDone, isTrue);
+    expect(vm2.isDark, isTrue);
+    expect(vm2.complexity, ComplexityLevel.simple);
+    expect(vm2.activeEditionId, kWarshEditionId);
+    expect(vm2.fontScale, closeTo(1.16, 0.01));
+    expect(vm2.completedBranchCount(kSurah78Tree), 1);
+
+    // Fast-forward 3 days: branch becomes due again and launches straight into hidden mode
+    now = now.add(const Duration(days: 3));
+    expect(vm2.dueBranches.length, 1);
+    vm2.startDueBranchReview(vm2.dueBranches.first);
+    expect(vm2.inMap, isTrue);
+    expect(vm2.activeSurah.surahNumber, 78);
+    expect(vm2.hideMode, TreeHideMode.hidden);
+    expect(vm2.focusBranchId, 'naba-1');
+
+    // Reset clears learner progress while preserving edition and theme
+    await vm2.resetAllProgress();
+    expect(vm2.progress, isEmpty);
+    expect(vm2.activeEditionId, kWarshEditionId);
+    expect(vm2.isDark, isTrue);
+    expect(vm2.dueBranches.length, 1);
   });
 }

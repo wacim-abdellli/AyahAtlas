@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../../../data/services/audio_playback_service.dart';
 import '../../../../data/services/canonical_asset_service.dart';
+import '../../../../data/services/local_storage_service.dart';
 import '../../../../data/surah_trees.dart';
 import '../../../../domain/models/quran_models.dart';
 import '../../../../domain/use_cases/fsrs_and_recall.dart';
@@ -10,12 +13,19 @@ class AppViewModel extends ChangeNotifier {
   AppViewModel({
     required CanonicalAssetService canonicalService,
     required AudioPlaybackService audioService,
+    required LocalStorageService storageService,
+    DateTime Function()? clock,
   })  : _canonicalService = canonicalService,
-        _audioService = audioService;
+        _audioService = audioService,
+        _storageService = storageService,
+        _clock = clock ?? DateTime.now;
 
   final CanonicalAssetService _canonicalService;
   final AudioPlaybackService _audioService;
+  final LocalStorageService _storageService;
+  final DateTime Function() _clock;
 
+  bool initialized = false;
   bool onboardingDone = false;
   bool isDark = false;
   bool inMap = false;
@@ -25,6 +35,7 @@ class AppViewModel extends ChangeNotifier {
   String activeEditionId = kHafsEditionId;
   ComplexityLevel complexity = ComplexityLevel.standard;
   SurahTreeSpec activeSurah = kSurah78Tree;
+  String? focusBranchId;
   MapViewMode viewMode = MapViewMode.tree;
   TreeHideMode hideMode = TreeHideMode.full;
   double fontScale = 1.0;
@@ -41,23 +52,137 @@ class AppViewModel extends ChangeNotifier {
   String? snackMessage;
 
   final Map<String, SectionProgress> progress = {};
-  final Map<String, FsrsCardState> schedules = {
-    'naba-1': FsrsCardState(
-      targetId: 'naba-1',
-      titleAr: 'سورة النبأ • التساؤل والإنذار',
-      stability: 0,
-      difficulty: 5.0,
-      reps: 0,
-      lapses: 0,
-      state: 'new',
-      dueAt: DateTime.now(),
-    ),
-  };
+  final Map<String, FsrsCardState> schedules = {};
 
   bool get isWarsh => activeEditionId == kWarshEditionId;
   AudioResolution get audioResolution => resolveAudioForEdition(activeEditionId);
 
+  static String progressKey(String editionId, int surahNumber, String branchId) =>
+      '$editionId:$surahNumber:$branchId';
+
+  static String scheduleKey(int surahNumber, String branchId) => '$surahNumber:$branchId';
+
+  FsrsCardState _starterCard(DateTime now) => FsrsCardState(
+        targetId: scheduleKey(78, 'naba-1'),
+        surahNumber: 78,
+        branchId: 'naba-1',
+        titleAr: 'سورة النبأ • التساؤل والإنذار',
+        stability: 0,
+        difficulty: 5.0,
+        reps: 0,
+        lapses: 0,
+        state: 'new',
+        dueAt: now,
+      );
+
+  List<FsrsCardState> get dueBranches {
+    final now = _clock();
+    final items = schedules.values.where((c) => !c.dueAt.isAfter(now)).toList()
+      ..sort((a, b) => a.dueAt.compareTo(b.dueAt));
+    return items;
+  }
+
+  List<FsrsCardState> get upcomingBranches {
+    final now = _clock();
+    final items = schedules.values.where((c) => c.dueAt.isAfter(now)).toList()
+      ..sort((a, b) => a.dueAt.compareTo(b.dueAt));
+    return items;
+  }
+
+  List<SectionProgress> get activeEditionProgressList {
+    final items = progress.values.where((p) => p.editionId == activeEditionId).toList()
+      ..sort((a, b) => b.lastPracticedAt.compareTo(a.lastPracticedAt));
+    return items;
+  }
+
+  SectionProgress? branchProgressFor(int surahNumber, String branchId) =>
+      progress[progressKey(activeEditionId, surahNumber, branchId)];
+
+  Map<String, SectionProgress> get activeSurahBranchProgress {
+    final map = <String, SectionProgress>{};
+    for (final b in activeSurah.branches) {
+      final item = branchProgressFor(activeSurah.surahNumber, b.branchId);
+      if (item != null) map[b.branchId] = item;
+    }
+    return map;
+  }
+
+  int completedBranchCount(SurahTreeSpec spec) {
+    var count = 0;
+    for (final b in spec.branches) {
+      final st = branchProgressFor(spec.surahNumber, b.branchId)?.status;
+      if (st == MasteryStatus.memorizedSelfAssessed ||
+          st == MasteryStatus.recentlyRevised ||
+          st == MasteryStatus.stronglyRetained) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  int daysUntilDue(FsrsCardState card) {
+    final diff = card.dueAt.difference(_clock());
+    if (diff.isNegative) return 0;
+    return (diff.inHours / 24.0).ceil();
+  }
+
+  void _persistSetting(String key, String value) {
+    unawaited(_storageService.saveSetting(key, value).catchError((_) {}));
+  }
+
+  void _persistCurrentSettings() {
+    _persistSetting('onboardingDone', onboardingDone.toString());
+    _persistSetting('activeEditionId', activeEditionId);
+    _persistSetting('complexity', complexity.name);
+    _persistSetting('isDark', isDark.toString());
+    _persistSetting('fontScale', fontScale.toStringAsFixed(2));
+    _persistSetting('playbackRate', playbackRate.toStringAsFixed(2));
+    _persistSetting('repeatCount', repeatCount.toString());
+  }
+
   Future<void> init() async {
+    try {
+      final savedSettings = await _storageService.loadAllSettings();
+      onboardingDone = savedSettings['onboardingDone'] == 'true';
+      final savedEdition = savedSettings['activeEditionId'];
+      if (savedEdition == kHafsEditionId || savedEdition == kWarshEditionId) {
+        activeEditionId = savedEdition!;
+      }
+      final savedComplexity = savedSettings['complexity'];
+      if (savedComplexity != null) {
+        complexity = ComplexityLevel.values.firstWhere(
+          (c) => c.name == savedComplexity,
+          orElse: () => ComplexityLevel.standard,
+        );
+      }
+      isDark = savedSettings['isDark'] == 'true';
+      final parsedScale = double.tryParse(savedSettings['fontScale'] ?? '');
+      if (parsedScale != null) fontScale = parsedScale.clamp(0.84, 1.24);
+      final parsedRate = double.tryParse(savedSettings['playbackRate'] ?? '');
+      if (parsedRate != null && (parsedRate == 0.75 || parsedRate == 1.0 || parsedRate == 1.25)) {
+        playbackRate = parsedRate;
+      }
+      final parsedRepeat = int.tryParse(savedSettings['repeatCount'] ?? '');
+      if (parsedRepeat != null && parsedRepeat >= 1 && parsedRepeat <= 5) {
+        repeatCount = parsedRepeat;
+      }
+
+      progress
+        ..clear()
+        ..addAll(await _storageService.loadAllProgress());
+      schedules
+        ..clear()
+        ..addAll(await _storageService.loadAllSchedules());
+    } catch (_) {
+      // Keep safe in-memory defaults if local storage is temporarily unavailable.
+    }
+
+    if (schedules.isEmpty) {
+      final starter = _starterCard(_clock());
+      schedules[starter.targetId] = starter;
+    }
+
+    initialized = true;
     await loadActiveSurah();
   }
 
@@ -81,21 +206,25 @@ class AppViewModel extends ChangeNotifier {
     if (activeEditionId == editionId) return;
     stopAudio();
     activeEditionId = editionId;
+    _persistSetting('activeEditionId', activeEditionId);
     loadActiveSurah();
   }
 
   void setComplexity(ComplexityLevel level) {
     complexity = level;
+    _persistSetting('complexity', complexity.name);
     notifyListeners();
   }
 
   void finishOnboarding() {
     onboardingDone = true;
+    _persistSetting('onboardingDone', 'true');
     notifyListeners();
   }
 
   void toggleTheme() {
     isDark = !isDark;
+    _persistSetting('isDark', isDark.toString());
     notifyListeners();
   }
 
@@ -107,23 +236,45 @@ class AppViewModel extends ChangeNotifier {
   void setTab(int idx) {
     stopAudio();
     inMap = false;
+    focusBranchId = null;
     tabIndex = idx;
     notifyListeners();
   }
 
-  void openSurah(SurahTreeSpec spec, {MapViewMode mode = MapViewMode.tree}) {
+  void openSurah(
+    SurahTreeSpec spec, {
+    MapViewMode mode = MapViewMode.tree,
+    TreeHideMode initialHideMode = TreeHideMode.full,
+    String? focusBranch,
+  }) {
     stopAudio();
     activeSurah = spec;
     viewMode = mode;
-    hideMode = TreeHideMode.full;
+    hideMode = initialHideMode;
+    focusBranchId = focusBranch;
     revealedVerses.clear();
+    peekCount = 0;
     inMap = true;
     loadActiveSurah();
+  }
+
+  void startDueBranchReview(FsrsCardState card) {
+    final spec = kAllSurahTrees.firstWhere(
+      (s) => s.surahNumber == card.surahNumber,
+      orElse: () => kSurah78Tree,
+    );
+    openSurah(
+      spec,
+      mode: MapViewMode.tree,
+      initialHideMode: TreeHideMode.hidden,
+      focusBranch: card.branchId,
+    );
   }
 
   void closeMap() {
     stopAudio();
     inMap = false;
+    focusBranchId = null;
     notifyListeners();
   }
 
@@ -147,16 +298,19 @@ class AppViewModel extends ChangeNotifier {
 
   void setFontScale(double scale) {
     fontScale = scale.clamp(0.84, 1.24);
+    _persistSetting('fontScale', fontScale.toStringAsFixed(2));
     notifyListeners();
   }
 
   void cyclePlaybackRate() {
     playbackRate = playbackRate == 1.0 ? 1.25 : (playbackRate == 1.25 ? 0.75 : 1.0);
+    _persistSetting('playbackRate', playbackRate.toStringAsFixed(2));
     notifyListeners();
   }
 
   void cycleRepeat() {
     repeatCount = repeatCount >= 5 ? 1 : repeatCount + 2;
+    _persistSetting('repeatCount', repeatCount.toString());
     notifyListeners();
   }
 
@@ -225,31 +379,37 @@ class AppViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void rateSurahRecall(RecallRating rating) {
-    final now = DateTime.now();
-    final key = '${activeSurah.surahNumber}:$activeEditionId';
+  Future<void> rateBranchRecall(TreeBranch branch, RecallRating rating) async {
+    final now = _clock();
+    final surahNum = activeSurah.surahNumber;
+    final fullTitle = '${activeSurah.nameAr} • ${branch.titleAr}';
+    final pKey = progressKey(activeEditionId, surahNum, branch.branchId);
     final accuracy = (1.0 - peekCount * 0.1).clamp(0.25, 1.0);
-    final prevProg = progress[key];
+    final prevProg = progress[pKey];
     final attempts = (prevProg?.attempts ?? 0) + 1;
     final avg = prevProg == null
         ? accuracy
         : ((prevProg.objectiveAccuracyAvg * (attempts - 1)) + accuracy) / attempts;
 
-    progress[key] = SectionProgress(
-      branchId: activeSurah.nameAr,
-      titleAr: activeSurah.nameAr,
+    final nextProg = SectionProgress(
+      surahNumber: surahNum,
+      branchId: branch.branchId,
+      titleAr: fullTitle,
       editionId: activeEditionId,
       status: classifyMastery(rating: rating, objectiveAccuracyAvg: avg, attempts: attempts),
       objectiveAccuracyAvg: avg,
       attempts: attempts,
       lastPracticedAt: now,
     );
+    progress[pKey] = nextProg;
 
-    final schedId = 'surah-${activeSurah.surahNumber}';
+    final schedId = scheduleKey(surahNum, branch.branchId);
     final prevCard = schedules[schedId] ??
         FsrsCardState(
           targetId: schedId,
-          titleAr: activeSurah.nameAr,
+          surahNumber: surahNum,
+          branchId: branch.branchId,
+          titleAr: fullTitle,
           stability: 0,
           difficulty: 5.0,
           reps: 0,
@@ -259,8 +419,38 @@ class AppViewModel extends ChangeNotifier {
         );
     final (nextCard, intervalDays) = scheduleNextFsrs(prevCard, rating, now);
     schedules[schedId] = nextCard;
+    final recordedPeeks = peekCount;
     peekCount = 0;
-    snackMessage = 'تم حفظ تقييمك • المراجعة القادمة بعد ${toArabicDigits(intervalDays)} يوم';
+
+    try {
+      await _storageService.saveProgress(nextProg);
+      await _storageService.saveSchedule(nextCard);
+      await _storageService.appendRecallHistory(
+        surahNumber: surahNum,
+        branchId: branch.branchId,
+        editionId: activeEditionId,
+        rating: rating,
+        accuracy: accuracy,
+        peekCount: recordedPeeks,
+        createdAt: now,
+      );
+    } catch (_) {
+      // Keep UI responsive even if storage write hits a transient I/O issue.
+    }
+
+    snackMessage = 'تم حفظ فرع «${branch.titleAr}» • المراجعة القادمة بعد ${toArabicDigits(intervalDays)} يوم';
+    notifyListeners();
+  }
+
+  Future<void> resetAllProgress() async {
+    await _storageService.clearAllLearnerData();
+    progress.clear();
+    schedules.clear();
+    peekCount = 0;
+    final starter = _starterCard(_clock());
+    schedules[starter.targetId] = starter;
+    _persistCurrentSettings();
+    snackMessage = 'تم مسح التقدم المحلي بنجاح.';
     notifyListeners();
   }
 

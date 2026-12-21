@@ -185,6 +185,8 @@ String ratingLabelAr(RecallRating rating) => switch (rating) {
   final intervalDays = rating == RecallRating.again ? 1 : math.max(1, stability.round());
   final next = FsrsCardState(
     targetId: card.targetId,
+    surahNumber: card.surahNumber,
+    branchId: card.branchId,
     titleAr: card.titleAr,
     stability: double.parse(stability.toStringAsFixed(2)),
     difficulty: double.parse(difficulty.toStringAsFixed(2)),

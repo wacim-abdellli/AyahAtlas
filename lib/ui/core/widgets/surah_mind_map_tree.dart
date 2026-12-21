@@ -84,6 +84,9 @@ class SurahMindMapTree extends StatefulWidget {
     required this.onPlayVerse,
     required this.onPlayBranch,
     required this.onPeekVerse,
+    this.branchProgress = const {},
+    this.onRateBranch,
+    this.focusBranchId,
   });
 
   final SurahTreeSpec spec;
@@ -95,9 +98,12 @@ class SurahMindMapTree extends StatefulWidget {
   final double fontScale;
   final int? playingVerse;
   final Set<int> revealedVerses;
+  final Map<String, SectionProgress> branchProgress;
   final void Function(int verseNum) onPlayVerse;
   final void Function(TreeBranch branch) onPlayBranch;
   final void Function(int verseNum) onPeekVerse;
+  final void Function(TreeBranch branch, RecallRating rating)? onRateBranch;
+  final String? focusBranchId;
 
   @override
   State<SurahMindMapTree> createState() => _SurahMindMapTreeState();
@@ -105,6 +111,22 @@ class SurahMindMapTree extends StatefulWidget {
 
 class _SurahMindMapTreeState extends State<SurahMindMapTree> {
   final Set<String> _collapsed = {};
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.focusBranchId != null) {
+      _collapsed.remove(widget.focusBranchId);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant SurahMindMapTree oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.focusBranchId != null && widget.focusBranchId != oldWidget.focusBranchId) {
+      _collapsed.remove(widget.focusBranchId);
+    }
+  }
 
   String get _fontFamily => widget.isWarsh ? 'KFGQPCWarsh' : 'KFGQPCHafs';
 
@@ -118,6 +140,15 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final cleanDisplay = stripTrailingMarkerForDisplay(v.textUthmani);
     return skipLeading > 0 ? dropLeadingWords(cleanDisplay, skipLeading) : cleanDisplay;
   }
+
+  IconData _masteryIcon(MasteryStatus? status) => switch (status) {
+        MasteryStatus.stronglyRetained => Icons.stars_rounded,
+        MasteryStatus.recentlyRevised => Icons.check_circle_rounded,
+        MasteryStatus.memorizedSelfAssessed => Icons.check_circle_outline_rounded,
+        MasteryStatus.needsRevision => Icons.refresh_rounded,
+        MasteryStatus.currentlyLearning => Icons.timelapse_rounded,
+        _ => Icons.radio_button_unchecked_rounded,
+      };
 
   Widget _verticalStem(Color color, {double height = 12}) {
     return Container(
@@ -303,7 +334,6 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       return _buildAyahBubble(slot, swatch, showCueInsideCorner: false);
     }
 
-    // Content-hugging pill flanked cleanly by a rich two-tone vector illustration!
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -326,6 +356,87 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildBranchRatingFooter(TreeBranch branch, ThematicSwatch swatch) {
+    final p = widget.palette;
+    final prog = widget.branchProgress[branch.branchId];
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 9),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: p.bgSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: swatch.stroke.withValues(alpha: 0.35), width: 1.1),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(_masteryIcon(prog?.status), size: 14, color: swatch.stroke),
+              const SizedBox(width: 5),
+              Text(
+                prog == null
+                    ? 'قيّم هذا الفرع لجدولته بـ FSRS'
+                    : '${masteryLabelAr(prog.status)} • الدقة ${toArabicDigits((prog.objectiveAccuracyAvg * 100).round())}%',
+                style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: p.textSecondary),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              for (final rt in RecallRating.values)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2.5),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(10),
+                      onTap: () => widget.onRateBranch!(branch, rt),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        decoration: BoxDecoration(
+                          color: switch (rt) {
+                            RecallRating.again => p.swatch(ThematicColorKey.terracotta).fill,
+                            RecallRating.hard => p.swatch(ThematicColorKey.amberOchre).fill,
+                            RecallRating.good => p.swatch(ThematicColorKey.emeraldEarth).fill,
+                            RecallRating.easy => p.swatch(ThematicColorKey.sageGarden).fill,
+                          },
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: switch (rt) {
+                              RecallRating.again => p.swatch(ThematicColorKey.terracotta).stroke,
+                              RecallRating.hard => p.swatch(ThematicColorKey.amberOchre).stroke,
+                              RecallRating.good => p.swatch(ThematicColorKey.emeraldEarth).stroke,
+                              RecallRating.easy => p.swatch(ThematicColorKey.sageGarden).stroke,
+                            }.withValues(alpha: 0.45),
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          ratingLabelAr(rt),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: switch (rt) {
+                              RecallRating.again => p.swatch(ThematicColorKey.terracotta).text,
+                              RecallRating.hard => p.swatch(ThematicColorKey.amberOchre).text,
+                              RecallRating.good => p.swatch(ThematicColorKey.emeraldEarth).text,
+                              RecallRating.easy => p.swatch(ThematicColorKey.sageGarden).text,
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -577,7 +688,9 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
               final branch = widget.spec.branches[i];
               final swatch = p.swatch(branch.colorKey);
               final isClosed = _collapsed.contains(branch.branchId);
+              final isFocused = widget.focusBranchId == branch.branchId;
               final range = widget.isWarsh ? branch.warshRange : branch.hafsRange;
+              final prog = widget.branchProgress[branch.branchId];
 
               return Column(
                 children: [
@@ -597,93 +710,121 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                     ),
                     _verticalStem(swatch.stroke, height: 8),
                   ],
-                  // Collapsible Branch Header Pill WITH Built-In Play Branch Button!
+                  // Collapsible Branch Header Pill WITH Mastery Ring + Play Branch Button!
                   FractionallySizedBox(
                     widthFactor: 0.94,
-                    child: Material(
-                      color: swatch.stroke,
-                      borderRadius: BorderRadius.circular(999),
-                      elevation: p.isDark ? 0 : 1.5,
-                      shadowColor: swatch.stroke.withValues(alpha: 0.25),
-                      child: InkWell(
+                    child: Container(
+                      decoration: isFocused
+                          ? BoxDecoration(
+                              borderRadius: BorderRadius.circular(999),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: p.brandAccent.withValues(alpha: 0.5),
+                                  blurRadius: 10,
+                                  spreadRadius: 1,
+                                ),
+                              ],
+                            )
+                          : null,
+                      child: Material(
+                        color: swatch.stroke,
                         borderRadius: BorderRadius.circular(999),
-                        onTap: () => setState(() {
-                          if (isClosed) {
-                            _collapsed.remove(branch.branchId);
-                          } else {
-                            _collapsed.add(branch.branchId);
-                          }
-                        }),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                          child: Row(
-                            textDirection: TextDirection.rtl,
-                            children: [
-                              AyahVisualCue(
-                                kind: branch.headerCue,
-                                color: Colors.white,
-                                backgroundColor: Colors.white.withValues(alpha: 0.16),
-                                size: 26,
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Flexible(
-                                      child: Text(
-                                        '${toArabicDigits(i + 1)}. ${branch.titleAr}',
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white.withValues(alpha: 0.2),
-                                        borderRadius: BorderRadius.circular(999),
-                                      ),
-                                      child: Directionality(
-                                        textDirection: TextDirection.ltr,
+                        elevation: p.isDark ? 0 : 1.5,
+                        shadowColor: swatch.stroke.withValues(alpha: 0.25),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(999),
+                          onTap: () => setState(() {
+                            if (isClosed) {
+                              _collapsed.remove(branch.branchId);
+                            } else {
+                              _collapsed.add(branch.branchId);
+                            }
+                          }),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                            child: Row(
+                              textDirection: TextDirection.rtl,
+                              children: [
+                                AyahVisualCue(
+                                  kind: branch.headerCue,
+                                  color: Colors.white,
+                                  backgroundColor: Colors.white.withValues(alpha: 0.16),
+                                  size: 26,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Flexible(
                                         child: Text(
-                                          '${toArabicDigits(range.$1)}–${toArabicDigits(range.$2)}',
+                                          '${toArabicDigits(i + 1)}. ${branch.titleAr}',
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
                                             color: Colors.white,
-                                            fontSize: 10.5,
+                                            fontSize: 12.5,
                                             fontWeight: FontWeight.w700,
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              // Direct Play Branch audio button right inside the header!
-                              InkWell(
-                                borderRadius: BorderRadius.circular(999),
-                                onTap: () => widget.onPlayBranch(branch),
-                                child: Container(
-                                  width: 28,
-                                  height: 28,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.22),
-                                    shape: BoxShape.circle,
+                                      const SizedBox(width: 6),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withValues(alpha: 0.2),
+                                          borderRadius: BorderRadius.circular(999),
+                                        ),
+                                        child: Directionality(
+                                          textDirection: TextDirection.ltr,
+                                          child: Text(
+                                            '${toArabicDigits(range.$1)}–${toArabicDigits(range.$2)}',
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 10.5,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 18),
                                 ),
-                              ),
-                              const SizedBox(width: 4),
-                              Icon(
-                                isClosed ? Icons.chevron_left : Icons.keyboard_arrow_down,
-                                color: Colors.white,
-                                size: 18,
-                              ),
-                            ],
+                                // Mastery ring indicator
+                                Tooltip(
+                                  message: masteryLabelAr(prog?.status ?? MasteryStatus.notStarted),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                                    child: Icon(
+                                      _masteryIcon(prog?.status),
+                                      color: prog == null
+                                          ? Colors.white.withValues(alpha: 0.55)
+                                          : Colors.white,
+                                      size: 18,
+                                    ),
+                                  ),
+                                ),
+                                // Direct Play Branch audio button right inside the header!
+                                InkWell(
+                                  borderRadius: BorderRadius.circular(999),
+                                  onTap: () => widget.onPlayBranch(branch),
+                                  child: Container(
+                                    width: 28,
+                                    height: 28,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withValues(alpha: 0.22),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 18),
+                                  ),
+                                ),
+                                const SizedBox(width: 3),
+                                Icon(
+                                  isClosed ? Icons.chevron_left : Icons.keyboard_arrow_down,
+                                  color: Colors.white,
+                                  size: 18,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -693,6 +834,11 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                     const SizedBox(height: 8),
                     for (var bi = 0; bi < branch.blocks.length; bi++)
                       _buildBlock(branch.blocks[bi], branch, bi),
+                    if (widget.onRateBranch != null)
+                      FractionallySizedBox(
+                        widthFactor: 0.94,
+                        child: _buildBranchRatingFooter(branch, swatch),
+                      ),
                   ],
                 ],
               );
