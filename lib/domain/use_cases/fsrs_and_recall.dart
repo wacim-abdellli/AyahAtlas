@@ -103,6 +103,53 @@ String buildFirstWordsHint(String text) {
   return '${parts.take(2).join(' ')} ...';
 }
 
+class ClozeToken {
+  const ClozeToken({
+    required this.word,
+    required this.isBlank,
+    required this.blankIndex,
+  });
+
+  final String word;
+  final bool isBlank;
+  final int blankIndex;
+}
+
+List<ClozeToken> buildClozeTokens(String text, {int step = 2}) {
+  final parts = text.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+  if (parts.length <= 2) {
+    return [for (final w in parts) ClozeToken(word: w, isBlank: false, blankIndex: -1)];
+  }
+  final out = <ClozeToken>[];
+  var blankIdx = 0;
+  for (var i = 0; i < parts.length; i++) {
+    final hide = i > 0 && i % step == 0;
+    out.add(ClozeToken(
+      word: parts[i],
+      isBlank: hide,
+      blankIndex: hide ? blankIdx++ : -1,
+    ));
+  }
+  return out;
+}
+
+/// Builds deterministic distractor + correct branch options for a calm "Rabt" (next-branch link) check.
+List<TreeBranch> buildRabtOptions({
+  required SurahTreeSpec spec,
+  required int currentBranchIndex,
+}) {
+  final nextIdx = currentBranchIndex + 1;
+  if (nextIdx >= spec.branches.length) return const [];
+  final correct = spec.branches[nextIdx];
+  final others = spec.branches
+      .where((b) => b.branchId != correct.branchId && b.branchId != spec.branches[currentBranchIndex].branchId)
+      .take(2)
+      .toList();
+  final options = [correct, ...others]
+    ..sort((a, b) => a.branchId.compareTo(b.branchId));
+  return options;
+}
+
 String buildClozeText(String text, {int step = 2}) {
   final parts = text.trim().split(RegExp(r'\s+'));
   if (parts.length <= 2) return text;

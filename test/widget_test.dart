@@ -3,6 +3,7 @@ import 'package:ayah_atlas/data/services/audio_playback_service.dart';
 import 'package:ayah_atlas/data/services/canonical_asset_service.dart';
 import 'package:ayah_atlas/data/services/local_storage_service.dart';
 import 'package:ayah_atlas/data/surah_trees.dart';
+import 'package:ayah_atlas/data/verse_explanations.dart';
 import 'package:ayah_atlas/domain/models/quran_models.dart';
 import 'package:ayah_atlas/domain/use_cases/fsrs_and_recall.dart';
 import 'package:ayah_atlas/ui/features/app_shell/view_models/app_view_model.dart';
@@ -149,5 +150,38 @@ void main() {
     expect(vm2.activeEditionId, kWarshEditionId);
     expect(vm2.isDark, isTrue);
     expect(vm2.dueBranches.length, 1);
+  });
+
+  test('Step 4 interactive cloze tokens, Rabt quiz options, and edition-aware verse notes', () async {
+    final tokens = buildClozeTokens('أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا');
+    expect(tokens.length, 4);
+    expect(tokens.where((t) => t.isBlank).length, 1);
+    expect(tokens.firstWhere((t) => t.isBlank).word, 'الْأَرْضَ');
+
+    final rabt = buildRabtOptions(spec: kSurah78Tree, currentBranchIndex: 0);
+    expect(rabt.length, 3);
+    expect(rabt.any((b) => b.branchId == kSurah78Tree.branches[1].branchId), isTrue);
+    expect(buildRabtOptions(spec: kSurah78Tree, currentBranchIndex: kSurah78Tree.branches.length - 1), isEmpty);
+
+    // Edition-aware Surah 79 verse explanation check (Hafs 37-38 vs Warsh 37)
+    final hafs37 = lookupVerseStudyNote(surahNumber: 79, isWarsh: false, verseNumber: 37);
+    final warsh37 = lookupVerseStudyNote(surahNumber: 79, isWarsh: true, verseNumber: 37);
+    final warsh41 = lookupVerseStudyNote(surahNumber: 79, isWarsh: true, verseNumber: 41);
+    expect(hafs37?.shortMeaningAr, isNotEmpty);
+    expect(warsh37?.gharib.length, 2); // Merged Hafs 37+38 glosses!
+    expect(warsh41?.gharib.first.word, 'مُرْسَاهَا'); // Maps to Hafs 42!
+
+    final store = InMemoryLocalStorageService();
+    final vm = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: store,
+    );
+    await vm.init();
+    vm.revealClozeWord(6, 0);
+    expect(vm.revealedClozeWords[6], {0});
+    expect(vm.peekCount, 1);
+    vm.revealClozeWord(6, 0); // Idempotent: second tap doesn't double-count peek
+    expect(vm.peekCount, 1);
   });
 }

@@ -84,6 +84,10 @@ class SurahMindMapTree extends StatefulWidget {
     required this.onPlayVerse,
     required this.onPlayBranch,
     required this.onPeekVerse,
+    this.revealedClozeWords = const {},
+    this.onRevealClozeWord,
+    this.onInspectVerse,
+    this.onStartGuidedBranch,
     this.branchProgress = const {},
     this.onRateBranch,
     this.focusBranchId,
@@ -98,10 +102,14 @@ class SurahMindMapTree extends StatefulWidget {
   final double fontScale;
   final int? playingVerse;
   final Set<int> revealedVerses;
+  final Map<int, Set<int>> revealedClozeWords;
   final Map<String, SectionProgress> branchProgress;
   final void Function(int verseNum) onPlayVerse;
   final void Function(TreeBranch branch) onPlayBranch;
   final void Function(int verseNum) onPeekVerse;
+  final void Function(int verseNum, int blankIndex)? onRevealClozeWord;
+  final void Function(CanonicalVerse verse, ThematicSwatch swatch)? onInspectVerse;
+  final void Function(int branchIndex)? onStartGuidedBranch;
   final void Function(TreeBranch branch, RecallRating rating)? onRateBranch;
   final String? focusBranchId;
 
@@ -205,16 +213,49 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     }
 
     if (widget.hideMode == TreeHideMode.cloze) {
-      return Text(
-        buildClozeText(text),
-        textAlign: TextAlign.center,
+      final tokens = buildClozeTokens(text);
+      final revealedBlanks = widget.revealedClozeWords[verseNum] ?? const <int>{};
+      return Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 5,
+        runSpacing: 5,
         textDirection: TextDirection.rtl,
-        style: TextStyle(
-          fontFamily: _fontFamily,
-          fontSize: (baseSize - 1.0).clamp(13.0, 24.0),
-          height: 1.85,
-          color: textColor,
-        ),
+        children: [
+          for (final tok in tokens)
+            if (!tok.isBlank || revealedBlanks.contains(tok.blankIndex))
+              Text(
+                tok.word,
+                textDirection: TextDirection.rtl,
+                style: TextStyle(
+                  fontFamily: _fontFamily,
+                  fontSize: (baseSize - 1.0).clamp(13.0, 24.0),
+                  height: 1.65,
+                  color: tok.isBlank ? p.brandPrimary : textColor,
+                ),
+              )
+            else
+              InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: () => widget.onRevealClozeWord?.call(verseNum, tok.blankIndex),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: p.bgSurface,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: p.brandAccent.withValues(alpha: 0.7), width: 1.2),
+                  ),
+                  child: Text(
+                    '؟',
+                    style: TextStyle(
+                      fontSize: compact ? 11 : 12.5,
+                      fontWeight: FontWeight.w800,
+                      color: p.brandAccent,
+                    ),
+                  ),
+                ),
+              ),
+        ],
       );
     }
 
@@ -256,6 +297,12 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             child: InkWell(
               borderRadius: BorderRadius.circular(compact ? 18 : 24),
               onTap: () => isHidden ? widget.onPeekVerse(vNum) : widget.onPlayVerse(vNum),
+              onLongPress: () {
+                final v = _verseMap[vNum];
+                if (v != null && widget.onInspectVerse != null) {
+                  widget.onInspectVerse!(v, swatch);
+                }
+              },
               child: Container(
                 width: compact ? double.infinity : null,
                 constraints: compact
@@ -275,16 +322,27 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
               ),
             ),
           ),
-          // Ornate 8-point Islamic geometric star rosette badge!
+          // Ornate 8-point Islamic geometric star rosette badge (tap to inspect meaning & Gharib!)
           Positioned(
             top: -12,
             left: compact ? 6 : 12,
-            child: AyahRosette(
-              label: toArabicDigits(vNum),
-              strokeColor: p.brandAccent,
-              fillColor: p.bgSurface,
-              textColor: p.brandAccent,
-              size: rosetteSize,
+            child: Tooltip(
+              message: 'اضغط لعرض المعنى والغريب',
+              child: GestureDetector(
+                onTap: () {
+                  final v = _verseMap[vNum];
+                  if (v != null && widget.onInspectVerse != null) {
+                    widget.onInspectVerse!(v, swatch);
+                  }
+                },
+                child: AyahRosette(
+                  label: toArabicDigits(vNum),
+                  strokeColor: p.brandAccent,
+                  fillColor: p.bgSurface,
+                  textColor: p.brandAccent,
+                  size: rosetteSize,
+                ),
+              ),
             ),
           ),
           // Compact vector icon badge perched on corner inside 2/3-col forks
@@ -831,6 +889,33 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                     ),
                   ),
                   if (!isClosed) ...[
+                    if (widget.onStartGuidedBranch != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(999),
+                          onTap: () => widget.onStartGuidedBranch!(i),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: p.bgSurface,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(color: swatch.stroke.withValues(alpha: 0.65), width: 1.2),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.menu_book_rounded, size: 15, color: swatch.stroke),
+                                const SizedBox(width: 6),
+                                Text(
+                                  'جلسة حفظ موجّهة (٤ خطوات)',
+                                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: swatch.text),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 8),
                     for (var bi = 0; bi < branch.blocks.length; bi++)
                       _buildBlock(branch.blocks[bi], branch, bi),

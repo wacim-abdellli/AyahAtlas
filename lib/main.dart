@@ -10,7 +10,9 @@ import 'domain/use_cases/fsrs_and_recall.dart';
 import 'ui/core/theme.dart';
 import 'ui/core/widgets/ayah_visual_cue.dart';
 import 'ui/core/widgets/surah_mind_map_tree.dart';
+import 'ui/core/widgets/verse_study_sheet.dart';
 import 'ui/features/app_shell/view_models/app_view_model.dart';
+import 'ui/features/memorization/guided_branch_sheet.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -848,11 +850,37 @@ class _TreeStudyScreenState extends State<_TreeStudyScreen> {
                                       fontScale: vm.fontScale,
                                       playingVerse: vm.playingVerse,
                                       revealedVerses: vm.revealedVerses,
+                                      revealedClozeWords: vm.revealedClozeWords,
                                       branchProgress: vm.activeSurahBranchProgress,
                                       focusBranchId: vm.focusBranchId,
                                       onPlayVerse: vm.playVerse,
                                       onPlayBranch: vm.playBranch,
                                       onPeekVerse: vm.peekVerse,
+                                      onRevealClozeWord: vm.revealClozeWord,
+                                      onInspectVerse: (verse, sw) => showVerseStudySheet(
+                                        context: context,
+                                        spec: vm.activeSurah,
+                                        verse: verse,
+                                        isWarsh: vm.isWarsh,
+                                        palette: p,
+                                        swatch: sw,
+                                        isPlaying: vm.playingVerse == verse.verseNumber,
+                                        isHiddenInTree: vm.hideMode != TreeHideMode.full &&
+                                            !vm.revealedVerses.contains(verse.verseNumber),
+                                        onPlayToggle: () => vm.playVerse(verse.verseNumber),
+                                        onRevealOrFocus: () => vm.peekVerse(verse.verseNumber),
+                                      ),
+                                      onStartGuidedBranch: (branchIdx) {
+                                        Navigator.of(context).push(
+                                          MaterialPageRoute<void>(
+                                            builder: (_) => GuidedBranchSessionScreen(
+                                              vm: vm,
+                                              palette: p,
+                                              branchIndex: branchIdx,
+                                            ),
+                                          ),
+                                        );
+                                      },
                                       onRateBranch: vm.rateBranchRecall,
                                     ),
                                   ],

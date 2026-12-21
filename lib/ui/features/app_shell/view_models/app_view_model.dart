@@ -48,6 +48,7 @@ class AppViewModel extends ChangeNotifier {
 
   int? playingVerse;
   final Set<int> revealedVerses = {};
+  final Map<int, Set<int>> revealedClozeWords = {};
   int peekCount = 0;
   String? snackMessage;
 
@@ -190,6 +191,7 @@ class AppViewModel extends ChangeNotifier {
     loadingVerses = true;
     loadError = null;
     revealedVerses.clear();
+    revealedClozeWords.clear();
     notifyListeners();
     try {
       verses = await _canonicalService.loadSurahVerses(activeEditionId, activeSurah.surahNumber);
@@ -253,6 +255,7 @@ class AppViewModel extends ChangeNotifier {
     hideMode = initialHideMode;
     focusBranchId = focusBranch;
     revealedVerses.clear();
+    revealedClozeWords.clear();
     peekCount = 0;
     inMap = true;
     loadActiveSurah();
@@ -286,8 +289,17 @@ class AppViewModel extends ChangeNotifier {
   void setHideMode(TreeHideMode mode) {
     hideMode = mode;
     revealedVerses.clear();
+    revealedClozeWords.clear();
     if (mode == TreeHideMode.hidden) peekCount += 1;
     notifyListeners();
+  }
+
+  void revealClozeWord(int verseNum, int blankIndex) {
+    final set = revealedClozeWords.putIfAbsent(verseNum, () => <int>{});
+    if (set.add(blankIndex)) {
+      peekCount += 1;
+      notifyListeners();
+    }
   }
 
   void peekVerse(int verseNum) {
@@ -421,6 +433,7 @@ class AppViewModel extends ChangeNotifier {
     schedules[schedId] = nextCard;
     final recordedPeeks = peekCount;
     peekCount = 0;
+    revealedClozeWords.clear();
 
     try {
       await _storageService.saveProgress(nextProg);
