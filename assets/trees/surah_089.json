@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 89,
+    "nameAr": "سورة الفجر",
+    "subtitleAr": "مكية • حفص ٣٠ / ورش ٣٢",
+    "centralThemeAr": "عبرة الأمم الطاغية وحقيقة الابتلاء والنفس المطمئنة",
+    "hafsCount": 30,
+    "warshCount": 32,
+    "branches": [
+      {
+        "branchId": "fajr-1",
+        "titleAr": "القسم وعبرة الأمم السابقة",
+        "hintAr": "عاد وثمود وفرعون: إن ربك لبالمرصاد",
+        "colorKey": "amberOchre",
+        "headerCue": "dawnLight",
+        "hafsRange": [
+          1,
+          14
+        ],
+        "warshRange": [
+          1,
+          14
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "dawnLight",
+                "cueLabelAr": "والفجر"
+              },
+              {
+                "verse": 2,
+                "cueKind": "crescentMonth",
+                "cueLabelAr": "ليال عشر"
+              },
+              {
+                "verse": 3,
+                "cueKind": "pairs",
+                "cueLabelAr": "الشفع والوتر"
+              },
+              {
+                "verse": 4,
+                "cueKind": "nightMoon",
+                "cueLabelAr": "والليل"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "cueKind": "question",
+              "cueLabelAr": "لذي حجر"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6,
+                "cueKind": "rockSplit",
+                "cueLabelAr": "بعاد"
+              },
+              {
+                "verse": 7,
+                "cueKind": "ranksMajesty",
+                "cueLabelAr": "ذات العماد"
+              },
+              {
+                "verse": 8
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 9,
+                "cueKind": "mountainCave",
+                "cueLabelAr": "ثمود"
+              },
+              {
+                "verse": 10,
+                "cueKind": "mountains",
+                "cueLabelAr": "الأوتاد"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              },
+              {
+                "verse": 13,
+                "cueKind": "stormWind",
+                "cueLabelAr": "سوط عذاب"
+              },
+              {
+                "verse": 14,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "بالمرصاد"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "fajr-2",
+        "titleAr": "فتنة المال وحقوق الضعفاء",
+        "hintAr": "فرق العد: حفص ١٥–١٦ يقابله ورش ١٥–١٨",
+        "colorKey": "slateTeal",
+        "headerCue": "handsCharity",
+        "hafsRange": [
+          15,
+          20
+        ],
+        "warshRange": [
+          15,
+          22
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 15,
+              "cueKind": "crownKingdom",
+              "cueLabelAr": "فأكرمه ونعمه"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 16,
+              "cueKind": "echoVoice",
+              "cueLabelAr": "ربي أكرمن",
+              "editionOnly": "warsh"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 16,
+              "warshVerse": 17,
+              "cueKind": "hourglassTime",
+              "cueLabelAr": "فقدر رزقه"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 18,
+              "cueKind": "echoVoice",
+              "cueLabelAr": "ربي أهانن",
+              "editionOnly": "warsh"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 17,
+                "warshVerse": 19,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "اليتيم"
+              },
+              {
+                "verse": 18,
+                "warshVerse": 20,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "المسكين"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19,
+                "warshVerse": 21,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "التراث"
+              },
+              {
+                "verse": 20,
+                "warshVerse": 22,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "حبًا جمًا"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "حقيقة الابتلاء"
+      },
+      {
+        "branchId": "fajr-3",
+        "titleAr": "دكّ الأرض والنفس المطمئنة",
+        "hintAr": "فرق العد: حفص ٢٣ = ورش ٢٥–٢٦، وحفص ٢٩–٣٠ = ورش ٣٢",
+        "colorKey": "sageGarden",
+        "headerCue": "gateParadise",
+        "hafsRange": [
+          21,
+          30
+        ],
+        "warshRange": [
+          23,
+          32
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 21,
+                "warshVerse": 23,
+                "cueKind": "rockSplit",
+                "cueLabelAr": "دُكّت الأرض"
+              },
+              {
+                "verse": 22,
+                "warshVerse": 24,
+                "cueKind": "ranksMajesty",
+                "cueLabelAr": "صفًا صفًا"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 23,
+              "warshVerse": 25,
+              "cueKind": "warningFlame",
+              "cueLabelAr": "بجهنم"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 26,
+              "cueKind": "hourglassTime",
+              "cueLabelAr": "يتذكر الإنسان",
+              "editionOnly": "warsh"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 24,
+                "warshVerse": 27,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "يا ليتني"
+              },
+              {
+                "verse": 25,
+                "warshVerse": 28,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "عذابه"
+              },
+              {
+                "verse": 26,
+                "warshVerse": 29,
+                "cueKind": "ropeHold",
+                "cueLabelAr": "وثاقه"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 27,
+                "warshVerse": 30,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "المطمئنة"
+              },
+              {
+                "verse": 28,
+                "warshVerse": 31,
+                "cueKind": "compassQibla",
+                "cueLabelAr": "راضية مرضية"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 29,
+              "warshVerse": 32,
+              "cueKind": "mosqueDome",
+              "cueLabelAr": "في عبادي"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 30,
+              "cueKind": "gateParadise",
+              "cueLabelAr": "جنتي",
+              "editionOnly": "hafs"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "خاتمة السكينة"
+      }
+    ]
+  }
+}

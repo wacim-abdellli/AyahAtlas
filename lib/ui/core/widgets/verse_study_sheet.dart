@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../../data/services/explanation_pack_service.dart';
 import '../../../data/verse_explanations.dart';
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../theme.dart';
 import 'ayah_rosette.dart';
+
+final ExplanationPackService _sharedExplanationService = ExplanationPackService();
 
 /// Displays verified canonical verse text (from CanonicalVerse, NEVER hardcoded)
 /// together with concise plain-language meaning, Gharib word glosses, edition-matched
@@ -21,13 +24,13 @@ Future<void> showVerseStudySheet({
   required VoidCallback onPlayToggle,
   required VoidCallback onRevealOrFocus,
 }) {
-  final note = lookupVerseStudyNote(
+  final fontFamily = isWarsh ? 'KFGQPCWarsh' : 'KFGQPCHafs';
+  final displayText = stripTrailingMarkerForDisplay(verse.textUthmani);
+  final noteFuture = _sharedExplanationService.loadNote(
     surahNumber: spec.surahNumber,
     isWarsh: isWarsh,
     verseNumber: verse.verseNumber,
   );
-  final fontFamily = isWarsh ? 'KFGQPCWarsh' : 'KFGQPCHafs';
-  final displayText = stripTrailingMarkerForDisplay(verse.textUthmani);
 
   return showModalBottomSheet<void>(
     context: context,
@@ -149,87 +152,104 @@ Future<void> showVerseStudySheet({
                   ],
                 ),
                 const SizedBox(height: 16),
-                if (note != null) ...[
-                  Text(
-                    'المعنى الميسّر',
-                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: palette.textMuted),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    note.shortMeaningAr,
-                    style: TextStyle(fontSize: 14, height: 1.6, color: palette.textPrimary, fontWeight: FontWeight.w500),
-                  ),
-                  if (note.gharib.isNotEmpty) ...[
-                    const SizedBox(height: 14),
-                    Text(
-                      'معاني المفردات (غريب القرآن)',
-                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: palette.textMuted),
-                    ),
-                    const SizedBox(height: 8),
-                    for (final g in note.gharib)
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 7),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                FutureBuilder<VerseStudyNote?>(
+                  future: noteFuture,
+                  builder: (context, snap) {
+                    if (snap.connectionState == ConnectionState.waiting) {
+                      return const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                      );
+                    }
+                    final note = snap.data;
+                    if (note == null) {
+                      return Container(
+                        padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: palette.bgElevated,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(14),
                           border: Border.all(color: palette.borderSubtle),
                         ),
-                        child: RichText(
-                          text: TextSpan(
-                            style: TextStyle(
-                              fontFamily: 'IBMPlexSansArabic',
-                              fontSize: 13,
-                              height: 1.5,
-                              color: palette.textPrimary,
-                            ),
-                            children: [
-                              TextSpan(
-                                text: '${g.word}: ',
-                                style: TextStyle(fontWeight: FontWeight.w800, color: palette.brandPrimary),
+                        child: Text(
+                          'لم تُضف بطاقة مفردات لهذه الآية بعد في هذه النسخة التجريبية. يُضاف الشرح فقط بعد توثيقه من مصدر معتمد ومراجعته.',
+                          style: TextStyle(fontSize: 12.5, color: palette.textSecondary, height: 1.55),
+                        ),
+                      );
+                    }
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          'المعنى الميسّر',
+                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: palette.textMuted),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          note.shortMeaningAr,
+                          style: TextStyle(fontSize: 14, height: 1.6, color: palette.textPrimary, fontWeight: FontWeight.w500),
+                        ),
+                        if (note.gharib.isNotEmpty) ...[
+                          const SizedBox(height: 14),
+                          Text(
+                            'معاني المفردات (غريب القرآن)',
+                            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: palette.textMuted),
+                          ),
+                          const SizedBox(height: 8),
+                          for (final g in note.gharib)
+                            Container(
+                              margin: const EdgeInsets.only(bottom: 7),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                              decoration: BoxDecoration(
+                                color: palette.bgElevated,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: palette.borderSubtle),
                               ),
-                              TextSpan(text: g.meaning),
+                              child: RichText(
+                                text: TextSpan(
+                                  style: TextStyle(
+                                    fontFamily: 'IBMPlexSansArabic',
+                                    fontSize: 13,
+                                    height: 1.5,
+                                    color: palette.textPrimary,
+                                  ),
+                                  children: [
+                                    TextSpan(
+                                      text: '${g.word}: ',
+                                      style: TextStyle(fontWeight: FontWeight.w800, color: palette.brandPrimary),
+                                    ),
+                                    TextSpan(text: g.meaning),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                          decoration: BoxDecoration(
+                            color: palette.swatch(ThematicColorKey.amberOchre).fill,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: palette.swatch(ThematicColorKey.amberOchre).stroke.withValues(alpha: 0.45)),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                note.sourceLabelAr,
+                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: palette.swatch(ThematicColorKey.amberOchre).text),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                note.reviewNoticeAr,
+                                style: TextStyle(fontSize: 10.5, color: palette.textSecondary),
+                              ),
                             ],
                           ),
                         ),
-                      ),
-                  ],
-                  const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                    decoration: BoxDecoration(
-                      color: palette.swatch(ThematicColorKey.amberOchre).fill,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: palette.swatch(ThematicColorKey.amberOchre).stroke.withValues(alpha: 0.45)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          note.sourceLabelAr,
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: palette.swatch(ThematicColorKey.amberOchre).text),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          note.reviewNoticeAr,
-                          style: TextStyle(fontSize: 10.5, color: palette.textSecondary),
-                        ),
                       ],
-                    ),
-                  ),
-                ] else
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: palette.bgElevated,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: palette.borderSubtle),
-                    ),
-                    child: Text(
-                      'لم تُضف بطاقة مفردات لهذه الآية بعد في هذه النسخة التجريبية. يُضاف الشرح فقط بعد توثيقه من مصدر معتمد ومراجعته.',
-                      style: TextStyle(fontSize: 12.5, color: palette.textSecondary, height: 1.55),
-                    ),
-                  ),
+                    );
+                  },
+                ),
               ],
             ),
           ),

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 82,
+    "nameAr": "سورة الانفطار",
+    "subtitleAr": "مكية • ١٩ آية",
+    "centralThemeAr": "انفطار السماء وكرامة الحفظة وجزاء الأبرار والفجار",
+    "hafsCount": 19,
+    "warshCount": 19,
+    "branches": [
+      {
+        "branchId": "infitar-1",
+        "titleAr": "انفطار الكون وعتاب الغرور",
+        "hintAr": "عتاب الإنسان المغتر بربّه الكريم",
+        "colorKey": "slateTeal",
+        "headerCue": "skyGates",
+        "hafsRange": [
+          1,
+          8
+        ],
+        "warshRange": [
+          1,
+          8
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "skyGates",
+                "cueLabelAr": "انفطرت"
+              },
+              {
+                "verse": 2,
+                "cueKind": "starNight",
+                "cueLabelAr": "انتثرت"
+              },
+              {
+                "verse": 3,
+                "cueKind": "seaWaves",
+                "cueLabelAr": "فُجّرت"
+              },
+              {
+                "verse": 4,
+                "cueKind": "rockSplit",
+                "cueLabelAr": "بُعثرت"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "cueKind": "scalesJustice",
+              "cueLabelAr": "ما قدّمت وأخّرت"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6,
+                "cueKind": "question",
+                "cueLabelAr": "ما غرّك"
+              },
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "infitar-2",
+        "titleAr": "الكرام الكاتبون والمصيران",
+        "hintAr": "رقابة الملائكة وتقابل الأبرار والفجار",
+        "colorKey": "emeraldEarth",
+        "headerCue": "penScroll",
+        "hafsRange": [
+          9,
+          19
+        ],
+        "warshRange": [
+          9,
+          19
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 9
+              },
+              {
+                "verse": 10,
+                "cueKind": "angelStream",
+                "cueLabelAr": "حافظين"
+              },
+              {
+                "verse": 11,
+                "cueKind": "penScroll",
+                "cueLabelAr": "كرامًا كاتبين"
+              },
+              {
+                "verse": 12
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الأبرار"
+              },
+              {
+                "verse": 14,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "الفجار"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 15
+              },
+              {
+                "verse": 16
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 17,
+                "cueKind": "question",
+                "cueLabelAr": "يوم الدين"
+              },
+              {
+                "verse": 18
+              },
+              {
+                "verse": 19,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "الأمر لله"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "الرقابة ثم الجزاء"
+      }
+    ]
+  }
+}

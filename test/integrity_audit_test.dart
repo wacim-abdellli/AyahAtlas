@@ -111,12 +111,12 @@ void main() {
     verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 79), kWarshEditionId, true, 45);
   });
 
-  test('Milestone 6 Wave 1 modular index.json parses all 25 Surah tree packs cleanly', () {
+  test('Wave 2 modular index.json parses all 38 Surah tree packs (Al-Fatiha + full Juz Amma)', () {
     final idxFile = File(TreePackService.indexAssetPath);
     expect(idxFile.existsSync(), isTrue);
     final idx = jsonDecode(idxFile.readAsStringSync()) as Map<String, dynamic>;
     final packs = (idx['packs'] as List<dynamic>).cast<String>();
-    expect(packs.length, 25);
+    expect(packs.length, 38);
     final parsedNums = <int>[];
     for (final p in packs) {
       final f = File(p);
@@ -125,9 +125,17 @@ void main() {
       parsedNums.add(spec.surahNumber);
     }
     expect(parsedNums.contains(1), isTrue);
-    expect(parsedNums.contains(78), isTrue);
-    expect(parsedNums.contains(79), isTrue);
-    expect(parsedNums.contains(93), isTrue);
-    expect(parsedNums.contains(114), isTrue);
+    for (var s = 78; s <= 114; s++) {
+      expect(parsedNums.contains(s), isTrue, reason: 'Missing Surah $s in Juz Amma pack');
+    }
+
+    final expIdxFile = File('assets/explanations/index.json');
+    expect(expIdxFile.existsSync(), isTrue);
+    final expIdx = jsonDecode(expIdxFile.readAsStringSync()) as Map<String, dynamic>;
+    final expPacks = (expIdx['packs'] as List<dynamic>).cast<String>();
+    expect(expPacks.length, 36);
+    for (final p in expPacks) {
+      expect(File(p).existsSync(), isTrue, reason: 'Missing explanation pack $p');
+    }
   });
 }

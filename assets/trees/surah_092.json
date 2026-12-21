@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 92,
+    "nameAr": "سورة الليل",
+    "subtitleAr": "مكية • ٢١ آية",
+    "centralThemeAr": "تباين السعي بين طريق اليسرى وطريق العسرى",
+    "hafsCount": 21,
+    "warshCount": 21,
+    "branches": [
+      {
+        "branchId": "layl-1",
+        "titleAr": "تقابل الساعيين: العطاء والبخل",
+        "hintAr": "الليل والنهار وتيسير اليسرى مقابل العسرى",
+        "colorKey": "indigo",
+        "headerCue": "nightMoon",
+        "hafsRange": [
+          1,
+          11
+        ],
+        "warshRange": [
+          1,
+          11
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "nightMoon",
+                "cueLabelAr": "والليل"
+              },
+              {
+                "verse": 2,
+                "cueKind": "dayDawn",
+                "cueLabelAr": "والنهار"
+              },
+              {
+                "verse": 3,
+                "cueKind": "pairs",
+                "cueLabelAr": "الذكر والأنثى"
+              },
+              {
+                "verse": 4,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "لسعيكم لشتى"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 5,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "أعطى واتقى"
+              },
+              {
+                "verse": 6
+              },
+              {
+                "verse": 7,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "لليسرى"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 8,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "بخل واستغنى"
+              },
+              {
+                "verse": 9
+              },
+              {
+                "verse": 10,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "للعسرى"
+              },
+              {
+                "verse": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "layl-2",
+        "titleAr": "النار المتلظى وفلاح الأتقى",
+        "hintAr": "إخلاص العطاء ابتغاء وجه ربه الأعلى",
+        "colorKey": "sageGarden",
+        "headerCue": "handsCharity",
+        "hafsRange": [
+          12,
+          21
+        ],
+        "warshRange": [
+          12,
+          21
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 12,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "للهدى"
+              },
+              {
+                "verse": 13,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "الآخرة والأولى"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 14,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "نارًا تلظى"
+              },
+              {
+                "verse": 15
+              },
+              {
+                "verse": 16
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 17,
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الأتقى"
+              },
+              {
+                "verse": 18,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "يتزكى"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19
+              },
+              {
+                "verse": 20,
+                "cueKind": "crownHonor",
+                "cueLabelAr": "وجه ربه الأعلى"
+              },
+              {
+                "verse": 21,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "يرضى"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "مصير الأتقى"
+      }
+    ]
+  }
+}

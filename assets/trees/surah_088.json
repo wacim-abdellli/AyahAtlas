@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 88,
+    "nameAr": "سورة الغاشية",
+    "subtitleAr": "مكية • ٢٦ آية",
+    "centralThemeAr": "مصير الوجوه ودلائل الكون ومآل الإياب",
+    "hafsCount": 26,
+    "warshCount": 26,
+    "branches": [
+      {
+        "branchId": "ghashiyah-1",
+        "titleAr": "وجوه خاشعة ووجوه ناعمة",
+        "hintAr": "تقابل أهل النار وأهل الجنة",
+        "colorKey": "terracotta",
+        "headerCue": "gateParadise",
+        "hafsRange": [
+          1,
+          16
+        ],
+        "warshRange": [
+          1,
+          16
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "question",
+              "cueLabelAr": "الغاشية"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 2,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "خاشعة"
+              },
+              {
+                "verse": 3
+              },
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5,
+                "cueKind": "waterSpring",
+                "cueLabelAr": "عين آنية"
+              },
+              {
+                "verse": 6
+              },
+              {
+                "verse": 7
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 8,
+                "cueKind": "dawnLight",
+                "cueLabelAr": "ناعمة"
+              },
+              {
+                "verse": 9
+              },
+              {
+                "verse": 10,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "جنة عالية"
+              },
+              {
+                "verse": 11
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 12,
+                "cueKind": "waterSpring",
+                "cueLabelAr": "عين جارية"
+              },
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14,
+                "cueKind": "cupPure",
+                "cueLabelAr": "أكواب"
+              },
+              {
+                "verse": 15
+              },
+              {
+                "verse": 16
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "ghashiyah-2",
+        "titleAr": "النظر في آيات الكون والتذكير",
+        "hintAr": "الإبل والسماء والجبال والأرض ثم الإياب والحساب",
+        "colorKey": "amberOchre",
+        "headerCue": "camelDesert",
+        "hafsRange": [
+          17,
+          26
+        ],
+        "warshRange": [
+          17,
+          26
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 17,
+                "cueKind": "camelDesert",
+                "cueLabelAr": "الإبل"
+              },
+              {
+                "verse": 18,
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماء"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19,
+                "cueKind": "mountains",
+                "cueLabelAr": "الجبال"
+              },
+              {
+                "verse": 20,
+                "cueKind": "earthPath",
+                "cueLabelAr": "الأرض"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 21,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "مذكّر"
+              },
+              {
+                "verse": 22
+              },
+              {
+                "verse": 23
+              },
+              {
+                "verse": 24
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 25,
+                "cueKind": "compassQibla",
+                "cueLabelAr": "إيابهم"
+              },
+              {
+                "verse": 26,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "حسابهم"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "دعوة للتأمل"
+      }
+    ]
+  }
+}

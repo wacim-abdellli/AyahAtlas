@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 84,
+    "nameAr": "سورة الانشقاق",
+    "subtitleAr": "مكية • ٢٥ آية",
+    "centralThemeAr": "الانقياد للرب والكدح إلى لقائه وكتاب اليمين والشمال",
+    "hafsCount": 25,
+    "warshCount": 25,
+    "branches": [
+      {
+        "branchId": "inshiqaq-1",
+        "titleAr": "انشقاق السماء والكدح",
+        "hintAr": "طاعة السماء والأرض ثم سعي الإنسان لربه",
+        "colorKey": "slateTeal",
+        "headerCue": "skyGates",
+        "hafsRange": [
+          1,
+          6
+        ],
+        "warshRange": [
+          1,
+          6
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "skyGates",
+                "cueLabelAr": "انشقت"
+              },
+              {
+                "verse": 2
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 3,
+                "cueKind": "earthPath",
+                "cueLabelAr": "مُدّت"
+              },
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 6,
+              "cueKind": "pathStraight",
+              "cueLabelAr": "كادح إلى ربك"
+            }
+          }
+        ]
+      },
+      {
+        "branchId": "inshiqaq-2",
+        "titleAr": "أخذ الكتاب وحسن العاقبة",
+        "hintAr": "مقابلة الحساب اليسير بالثبور",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "hafsRange": [
+          7,
+          15
+        ],
+        "warshRange": [
+          7,
+          15
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "بيمينه"
+              },
+              {
+                "verse": 8,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "حسابًا يسيرًا"
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "وراء ظهره"
+              },
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              },
+              {
+                "verse": 13
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 14
+              },
+              {
+                "verse": 15,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "بصيرًا"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "نتيجة الكدح"
+      },
+      {
+        "branchId": "inshiqaq-3",
+        "titleAr": "قسم الشفق والسجود",
+        "hintAr": "تحوّل الأحوال من طبق إلى طبق",
+        "colorKey": "indigo",
+        "headerCue": "crescentMonth",
+        "hafsRange": [
+          16,
+          25
+        ],
+        "warshRange": [
+          16,
+          25
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16,
+                "cueKind": "dawnLight",
+                "cueLabelAr": "بالشفق"
+              },
+              {
+                "verse": 17,
+                "cueKind": "nightMoon",
+                "cueLabelAr": "والليل"
+              },
+              {
+                "verse": 18,
+                "cueKind": "crescentMonth",
+                "cueLabelAr": "والقمر"
+              },
+              {
+                "verse": 19
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 20,
+                "cueKind": "question",
+                "cueLabelAr": "لا يؤمنون"
+              },
+              {
+                "verse": 21,
+                "cueKind": "prayerMat",
+                "cueLabelAr": "لا يسجدون"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 22
+              },
+              {
+                "verse": 23
+              },
+              {
+                "verse": 24
+              },
+              {
+                "verse": 25,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "أجر غير ممنون"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "تأكيد البعث"
+      }
+    ]
+  }
+}

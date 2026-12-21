@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 90,
+    "nameAr": "سورة البلد",
+    "subtitleAr": "مكية • ٢٠ آية",
+    "centralThemeAr": "اقتحام العقبة بالعتق والإطعام والتواصي بالصبر والمرحمة",
+    "hafsCount": 20,
+    "warshCount": 20,
+    "branches": [
+      {
+        "branchId": "balad-1",
+        "titleAr": "البلد الأمين وكبد الإنسان",
+        "hintAr": "نعم البصر واللسان والنجدين",
+        "colorKey": "amberOchre",
+        "headerCue": "kaabaHouse",
+        "hafsRange": [
+          1,
+          10
+        ],
+        "warshRange": [
+          1,
+          10
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "kaabaHouse",
+                "cueLabelAr": "هذا البلد"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3,
+                "cueKind": "pairs",
+                "cueLabelAr": "والد وما ولد"
+              },
+              {
+                "verse": 4,
+                "cueKind": "mountains",
+                "cueLabelAr": "في كبد"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 5,
+                "cueKind": "question"
+              },
+              {
+                "verse": 6
+              },
+              {
+                "verse": 7
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 8,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "عينين"
+              },
+              {
+                "verse": 9,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "لسانًا"
+              },
+              {
+                "verse": 10,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "النجدين"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "balad-2",
+        "titleAr": "اقتحام العقبة والميمنة",
+        "hintAr": "تحرير الرقبة وإطعام المسكين والمرحمة",
+        "colorKey": "emeraldEarth",
+        "headerCue": "handsCharity",
+        "hafsRange": [
+          11,
+          20
+        ],
+        "warshRange": [
+          11,
+          20
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 11,
+                "cueKind": "mountains",
+                "cueLabelAr": "العقبة"
+              },
+              {
+                "verse": 12,
+                "cueKind": "question"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13,
+                "cueKind": "keyOpening",
+                "cueLabelAr": "فك رقبة"
+              },
+              {
+                "verse": 14,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "إطعام"
+              },
+              {
+                "verse": 15
+              },
+              {
+                "verse": 16
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 17,
+                "cueKind": "ropeHold",
+                "cueLabelAr": "بالصبر والمرحمة"
+              },
+              {
+                "verse": 18,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "أصحاب الميمنة"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "أصحاب المشأمة"
+              },
+              {
+                "verse": 20,
+                "cueKind": "skyGates",
+                "cueLabelAr": "نار مؤصدة"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "طريق الميمنة"
+      }
+    ]
+  }
+}

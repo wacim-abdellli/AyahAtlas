@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 91,
+    "nameAr": "سورة الشمس",
+    "subtitleAr": "مكية • ١٥ آية",
+    "centralThemeAr": "فلاح من زكّى نفسه وعبرة ناقة ثمود",
+    "hafsCount": 15,
+    "warshCount": 15,
+    "branches": [
+      {
+        "branchId": "shams-1",
+        "titleAr": "أقسم الله بالكون وتزكية النفس",
+        "hintAr": "أحد عشر قَسَمًا متتاليًا على فلاح التزكية",
+        "colorKey": "amberOchre",
+        "headerCue": "sunLamp",
+        "hafsRange": [
+          1,
+          10
+        ],
+        "warshRange": [
+          1,
+          10
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "sunLamp",
+                "cueLabelAr": "والشمس"
+              },
+              {
+                "verse": 2,
+                "cueKind": "crescentMonth",
+                "cueLabelAr": "والقمر"
+              },
+              {
+                "verse": 3,
+                "cueKind": "dayDawn",
+                "cueLabelAr": "والنهار"
+              },
+              {
+                "verse": 4,
+                "cueKind": "nightMoon",
+                "cueLabelAr": "والليل"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 5,
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "والسماء"
+              },
+              {
+                "verse": 6,
+                "cueKind": "earthPath",
+                "cueLabelAr": "والأرض"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "ونفس"
+              },
+              {
+                "verse": 8,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "فجورها وتقواها"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 9,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "من زكاها"
+              },
+              {
+                "verse": 10,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "من دساها"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "shams-2",
+        "titleAr": "عبرة ثمود والناقة",
+        "hintAr": "تحذير من عاقبة التكذيب والطغيان",
+        "colorKey": "terracotta",
+        "headerCue": "camelDesert",
+        "hafsRange": [
+          11,
+          15
+        ],
+        "warshRange": [
+          11,
+          15
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 11,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "ثمود"
+              },
+              {
+                "verse": 12
+              },
+              {
+                "verse": 13,
+                "cueKind": "camelDesert",
+                "cueLabelAr": "ناقة الله"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 14,
+                "cueKind": "rockSplit",
+                "cueLabelAr": "فدمدم"
+              },
+              {
+                "verse": 15,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "عقباها"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "عبرة من دسّاها"
+      }
+    ]
+  }
+}

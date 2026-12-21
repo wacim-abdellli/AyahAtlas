@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 86,
+    "nameAr": "سورة الطارق",
+    "subtitleAr": "مكية • ١٧ آية",
+    "centralThemeAr": "حفظ كل نفس وحقيقة القول الفصل",
+    "hafsCount": 17,
+    "warshCount": 17,
+    "branches": [
+      {
+        "branchId": "tariq-1",
+        "titleAr": "النجم الثاقب وأصل الإنسان",
+        "hintAr": "القسم بالطارق على الحفظ والبعث",
+        "colorKey": "indigo",
+        "headerCue": "starNight",
+        "hafsRange": [
+          1,
+          10
+        ],
+        "warshRange": [
+          1,
+          10
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "starNight",
+                "cueLabelAr": "والطارق"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "النجم الثاقب"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 4,
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "حافظ"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 5,
+                "cueKind": "question",
+                "cueLabelAr": "مم خُلق"
+              },
+              {
+                "verse": 6,
+                "cueKind": "waterSpring",
+                "cueLabelAr": "ماء دافق"
+              },
+              {
+                "verse": 7
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 8,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "لرجعه لقادر"
+              },
+              {
+                "verse": 9,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "السرائر"
+              },
+              {
+                "verse": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "tariq-2",
+        "titleAr": "القرآن قول فصل",
+        "hintAr": "إمهال المكذبين قليلاً أمام كيد الله",
+        "colorKey": "amberOchre",
+        "headerCue": "bookKitab",
+        "hafsRange": [
+          11,
+          17
+        ],
+        "warshRange": [
+          11,
+          17
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 11,
+                "cueKind": "rainCloud",
+                "cueLabelAr": "ذات الرجع"
+              },
+              {
+                "verse": 12,
+                "cueKind": "rockSplit",
+                "cueLabelAr": "ذات الصدع"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "قول فصل"
+              },
+              {
+                "verse": 14
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 15
+              },
+              {
+                "verse": 16
+              },
+              {
+                "verse": 17,
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "رويدًا"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "صدق القرآن"
+      }
+    ]
+  }
+}
