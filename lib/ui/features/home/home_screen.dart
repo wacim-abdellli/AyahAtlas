@@ -294,9 +294,9 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('تصفح السور والبحث', style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w700)),
+                    Text('تصفح المصحف الكامل (١١٤ سورة)', style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w700)),
                     Text(
-                      'ابحث بلا تشكيل عن أي سورة أو موضوع أو لفظ قرآني',
+                      'بحث فوري بلا تشكيل في جميع الآيات (حفص وورش)',
                       style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500),
                     ),
                   ],

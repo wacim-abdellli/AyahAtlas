@@ -18,8 +18,15 @@ const List<AudioEdition> kAudioRegistry = [
     reciterNameAr: 'عبد الباسط عبد الصمد (ورش)',
     editionId: kWarshEditionId,
     baseUrl: 'https://everyayah.com/data/warsh/warsh_Abdul_Basit_128kbps/',
-    boundaryAuditOk: false, // Surah 79 pending human ear audit at 79:33 & 79:37!
-    auditedSurahs: {78}, // Verified 40/40 HTTP 200 (4.75 MB, 078041=404)
+    boundaryAuditOk: false, // 50 divergent-count Surahs (incl. 79) locked pending human ear audit!
+    // Exact 64 non-divergent Surahs verified live via tool/audit_audio_boundaries.py
+    // (hafs_count == warsh_count AND HTTP 200 on 1 & N AND HTTP 404 on N+1, 0 errors):
+    auditedSurahs: {
+      1, 3, 7, 10, 12, 15, 16, 25, 28, 29, 32, 33, 34, 37, 43, 48, 49, 50, 51, 54,
+      59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 72, 76, 77, 78, 80, 81, 82, 83,
+      84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 97, 98, 100, 102, 103, 104, 105,
+      108, 109, 110, 111, 112, 113, 114,
+    },
   ),
 ];
 

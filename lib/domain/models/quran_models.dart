@@ -27,6 +27,31 @@ enum ThematicColorKey {
   deepGold,
 }
 
+class SurahCatalogEntry {
+  const SurahCatalogEntry({
+    required this.surahNumber,
+    required this.nameAr,
+    required this.nameEn,
+    required this.revelationPlace,
+    required this.hafsCount,
+    required this.warshCount,
+    required this.juzStart,
+    required this.pageStart,
+  });
+
+  final int surahNumber;
+  final String nameAr;
+  final String nameEn;
+  final String revelationPlace; // 'makki' or 'madani'
+  final int hafsCount;
+  final int warshCount;
+  final int juzStart;
+  final int pageStart;
+
+  int verseCount(bool isWarsh) => isWarsh ? warshCount : hafsCount;
+  bool get isMadani => revelationPlace == 'madani';
+}
+
 class CanonicalVerse {
   const CanonicalVerse({
     required this.verseUid,

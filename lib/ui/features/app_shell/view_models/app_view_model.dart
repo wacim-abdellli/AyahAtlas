@@ -65,6 +65,10 @@ class AppViewModel extends ChangeNotifier {
   String activeEditionId = kHafsEditionId;
   ComplexityLevel complexity = ComplexityLevel.standard;
   List<SurahTreeSpec> surahTrees = kAllSurahTrees;
+  List<SurahCatalogEntry> surahCatalog = [];
+  int? selectedJuzFilter;
+  bool treeOnlyFilter = false;
+  List<CanonicalVerse> remoteSearchVerses = [];
   SurahTreeSpec activeSurah = kSurah78Tree;
   String? focusBranchId;
   int lastSurahNumber = 78;
@@ -82,6 +86,8 @@ class AppViewModel extends ChangeNotifier {
   String? loadError;
 
   int? playingVerse;
+  int? playingSurahNumber;
+  String? playingSurahNameAr;
   int? previousPlayingVerse;
   int? audioEndVerse;
   Duration audioPosition = Duration.zero;
@@ -288,13 +294,87 @@ class AppViewModel extends ChangeNotifier {
 
     initialized = true;
     await loadActiveSurah();
+    unawaited(_loadCatalog());
     unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
   }
 
+  Future<void> _loadCatalog() async {
+    try {
+      surahCatalog = await _canonicalService.loadSurahCatalog();
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  SurahTreeSpec? treeForSurah(int surahNumber) {
+    for (final s in surahTrees) {
+      if (s.surahNumber == surahNumber) return s;
+    }
+    return null;
+  }
+
+  bool hasTreeMap(int surahNumber) => treeForSurah(surahNumber) != null;
+
+  void setJuzFilter(int? juz) {
+    selectedJuzFilter = juz;
+    notifyListeners();
+  }
+
+  void setTreeOnlyFilter(bool enabled) {
+    treeOnlyFilter = enabled;
+    notifyListeners();
+  }
+
+  Future<List<CanonicalVerse>> loadCanonicalSurahReadOnly(int surahNumber) =>
+      _canonicalService.loadSurahVerses(activeEditionId, surahNumber);
+
+  List<SurahCatalogEntry> get filteredCatalogSurahs {
+    final q = normalizeArabicForSearch(searchQuery);
+    final base = surahCatalog.isNotEmpty
+        ? surahCatalog
+        : [
+            for (final s in surahTrees)
+              SurahCatalogEntry(
+                surahNumber: s.surahNumber,
+                nameAr: s.nameAr,
+                nameEn: '',
+                revelationPlace: 'makki',
+                hafsCount: s.hafsCount,
+                warshCount: s.warshCount,
+                juzStart: 30,
+                pageStart: 582,
+              ),
+          ];
+    return base.where((e) {
+      if (treeOnlyFilter && !hasTreeMap(e.surahNumber)) return false;
+      if (selectedJuzFilter != null && e.juzStart != selectedJuzFilter) return false;
+      if (q.isEmpty) return true;
+      return normalizeArabicForSearch(e.nameAr).contains(q) ||
+          e.nameEn.toLowerCase().contains(q.toLowerCase()) ||
+          e.surahNumber.toString() == q;
+    }).toList();
+  }
+
   Future<void> _refreshSearchIndex() async {
     try {
-      editionSearchIndex = await _canonicalService.loadAllEditionVerses(activeEditionId);
+      if (surahCatalog.isEmpty) {
+        editionSearchIndex = await _canonicalService.loadAllEditionVerses(activeEditionId);
+      } else if (searchQuery.trim().length >= 2) {
+        await runFullQuranSearch(searchQuery);
+      }
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> runFullQuranSearch(String query) async {
+    final q = normalizeArabicForSearch(query);
+    if (q.length < 2) {
+      remoteSearchVerses = [];
+      notifyListeners();
+      return;
+    }
+    try {
+      remoteSearchVerses = await _canonicalService.searchVerses(activeEditionId, q, limit: 35);
       notifyListeners();
     } catch (_) {}
   }
@@ -303,6 +383,9 @@ class AppViewModel extends ChangeNotifier {
     if (searchQuery == query) return;
     searchQuery = query;
     notifyListeners();
+    if (surahCatalog.isNotEmpty) {
+      unawaited(runFullQuranSearch(query));
+    }
   }
 
   List<SurahTreeSpec> get matchingSurahs {
@@ -662,6 +745,70 @@ class AppViewModel extends ChangeNotifier {
     await _audioService.seek(position);
   }
 
+  Future<void> playCatalogSurah(SurahCatalogEntry entry) async {
+    final res = audioResolutionFor(entry.surahNumber);
+    if (!res.available || res.edition == null) {
+      snackMessage = res.reasonAr;
+      notifyListeners();
+      return;
+    }
+    final total = entry.verseCount(isWarsh);
+    playingSurahNumber = entry.surahNumber;
+    playingSurahNameAr = entry.nameAr;
+    try {
+      await _audioService.playVerse(
+        audioEdition: res.edition!,
+        surahNumber: entry.surahNumber,
+        verseNumber: 1,
+        autoAdvanceEndVerse: total,
+        repeatCount: repeatCount,
+        playbackRate: playbackRate,
+        onStateChange: (v) {
+          playingVerse = v;
+          notifyListeners();
+        },
+        onSnapshot: _handleAudioSnapshot,
+      );
+    } catch (_) {
+      playingVerse = null;
+      snackMessage = 'تعذّر تشغيل مقطع الصوت (تأكد من الاتصال بالإنترنت).';
+      notifyListeners();
+    }
+  }
+
+  Future<void> playCatalogVerse(SurahCatalogEntry entry, int verseNum) async {
+    if (playingSurahNumber == entry.surahNumber && playingVerse == verseNum) {
+      await stopAudio();
+      return;
+    }
+    final res = audioResolutionFor(entry.surahNumber);
+    if (!res.available || res.edition == null) {
+      snackMessage = res.reasonAr;
+      notifyListeners();
+      return;
+    }
+    playingSurahNumber = entry.surahNumber;
+    playingSurahNameAr = entry.nameAr;
+    try {
+      await _audioService.playVerse(
+        audioEdition: res.edition!,
+        surahNumber: entry.surahNumber,
+        verseNumber: verseNum,
+        repeatCount: repeatCount,
+        playbackRate: playbackRate,
+        onStateChange: (v) {
+          playingVerse = v;
+          notifyListeners();
+        },
+        onSnapshot: _handleAudioSnapshot,
+      );
+    } catch (_) {
+      playingVerse = null;
+      snackMessage = 'تعذّر تشغيل مقطع الصوت (تأكد من الاتصال بالإنترنت).';
+      notifyListeners();
+    }
+  }
+
   Future<void> _playRange(int startVerse, {int? endVerse}) async {
     final res = audioResolution;
     if (!res.available || res.edition == null) {
@@ -669,6 +816,8 @@ class AppViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
+    playingSurahNumber = activeSurah.surahNumber;
+    playingSurahNameAr = activeSurah.nameAr;
     try {
       await _audioService.playVerse(
         audioEdition: res.edition!,
@@ -708,6 +857,8 @@ class AppViewModel extends ChangeNotifier {
       playingVerse = v;
     });
     previousPlayingVerse = null;
+    playingSurahNumber = null;
+    playingSurahNameAr = null;
     audioEndVerse = null;
     audioPosition = Duration.zero;
     audioDuration = Duration.zero;

@@ -103,7 +103,7 @@ class _RootShell extends StatelessWidget {
                       _ => SettingsScreen(vm: vm, p: palette),
                     },
             ),
-            if (vm.playingVerse != null && vm.audioResolution.available)
+            if (vm.playingVerse != null)
               Container(
                 color: palette.brandPrimary,
                 child: Column(
@@ -143,7 +143,7 @@ class _RootShell extends StatelessWidget {
                           ),
                           Expanded(
                             child: Text(
-                              '${vm.activeSurah.nameAr} • آية ${toArabicDigits(vm.playingVerse!)}${vm.audioEndVerse != null ? '/${toArabicDigits(vm.audioEndVerse!)}' : ''}',
+                              '${vm.playingSurahNameAr ?? vm.activeSurah.nameAr} • آية ${toArabicDigits(vm.playingVerse!)}${vm.audioEndVerse != null ? '/${toArabicDigits(vm.audioEndVerse!)}' : ''}',
                               style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
                               overflow: TextOverflow.ellipsis,
                             ),

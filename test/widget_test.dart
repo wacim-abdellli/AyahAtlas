@@ -13,7 +13,18 @@ import 'package:ayah_atlas/ui/features/app_shell/view_models/app_view_model.dart
 
 class _FakeCanonicalAssetService implements CanonicalAssetService {
   @override
+  Future<List<SurahCatalogEntry>> loadSurahCatalog() async => const [];
+
+  @override
   Future<List<CanonicalVerse>> loadSurahVerses(String editionId, int surahNumber) async => const [];
+
+  @override
+  Future<List<CanonicalVerse>> searchVerses(
+    String editionId,
+    String normalizedQuery, {
+    int limit = 30,
+  }) async =>
+      const [];
 
   @override
   Future<List<CanonicalVerse>> loadAllEditionVerses(String editionId) async => const [
