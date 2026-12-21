@@ -119,6 +119,36 @@ class SurahMindMapTree extends StatefulWidget {
 
 class _SurahMindMapTreeState extends State<SurahMindMapTree> {
   final Set<String> _collapsed = {};
+  final Map<int, GlobalKey> _verseKeys = {};
+
+  GlobalKey _keyForVerse(int verseNum) =>
+      _verseKeys.putIfAbsent(verseNum, () => GlobalKey());
+
+  String? _branchIdContainingVerse(int verseNum) {
+    for (final b in widget.spec.branches) {
+      final range = widget.isWarsh ? b.warshRange : b.hafsRange;
+      if (verseNum >= range.$1 && verseNum <= range.$2) return b.branchId;
+    }
+    return null;
+  }
+
+  void _scrollToPlayingVerse(int verseNum) {
+    final bId = _branchIdContainingVerse(verseNum);
+    if (bId != null && _collapsed.contains(bId)) {
+      setState(() => _collapsed.remove(bId));
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _verseKeys[verseNum]?.currentContext;
+      if (ctx != null && ctx.mounted) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.35,
+          duration: const Duration(milliseconds: 360),
+          curve: Curves.easeOutCubic,
+        );
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -133,6 +163,12 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     super.didUpdateWidget(oldWidget);
     if (widget.focusBranchId != null && widget.focusBranchId != oldWidget.focusBranchId) {
       _collapsed.remove(widget.focusBranchId);
+    }
+    if (widget.playingVerse != null && widget.playingVerse != oldWidget.playingVerse) {
+      _scrollToPlayingVerse(widget.playingVerse!);
+    }
+    if (widget.spec.surahNumber != oldWidget.spec.surahNumber) {
+      _verseKeys.clear();
     }
   }
 
@@ -285,6 +321,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final rosetteSize = compact ? 24.0 : 28.0;
 
     return Padding(
+      key: _keyForVerse(vNum),
       padding: const EdgeInsets.only(top: 12),
       child: Stack(
         clipBehavior: Clip.none,

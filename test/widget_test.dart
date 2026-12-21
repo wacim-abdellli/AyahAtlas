@@ -39,9 +39,20 @@ class _FakeAudioPlaybackService implements AudioPlaybackService {
 
 void main() {
   test('resolveAudioForEdition never silently falls back on Warsh', () {
+    // Strict global default remains false while Surah 79 Warsh awaits ear audit
     final warsh = resolveAudioForEdition(kWarshEditionId);
     expect(warsh.available, isFalse);
     expect(warsh.edition, isNull);
+
+    // Surah 79 Warsh stays locked pending human ear audit at 79:33 & 79:37
+    final warsh79 = resolveAudioForEdition(kWarshEditionId, surahNumber: 79);
+    expect(warsh79.available, isFalse);
+    expect(warsh79.edition, isNull);
+
+    // Surah 78 Warsh verified 40/40 HTTP 200 (078041 = 404)
+    final warsh78 = resolveAudioForEdition(kWarshEditionId, surahNumber: 78);
+    expect(warsh78.available, isTrue);
+    expect(warsh78.edition?.audioEditionId, 'everyayah-warsh-abdulbasit-128');
 
     final hafs = resolveAudioForEdition(kHafsEditionId);
     expect(hafs.available, isTrue);

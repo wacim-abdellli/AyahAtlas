@@ -18,12 +18,14 @@ const List<AudioEdition> kAudioRegistry = [
     reciterNameAr: 'عبد الباسط عبد الصمد (ورش)',
     editionId: kWarshEditionId,
     baseUrl: 'https://everyayah.com/data/warsh/warsh_Abdul_Basit_128kbps/',
-    boundaryAuditOk: false, // Pending human ear audit at 79:33 & 79:37!
+    boundaryAuditOk: false, // Surah 79 pending human ear audit at 79:33 & 79:37!
+    auditedSurahs: {78}, // Verified 40/40 HTTP 200 (4.75 MB, 078041=404)
   ),
 ];
 
 /// Zero silent fallback: returns unavailable whenever a matching audited audio pack is absent.
-AudioResolution resolveAudioForEdition(String editionId) {
+/// Supports per-Surah verification (e.g. Surah 78 Warsh 40/40 vs Surah 79 Warsh pending ear audit).
+AudioResolution resolveAudioForEdition(String editionId, {int? surahNumber}) {
   final matches = kAudioRegistry.where((a) => a.editionId == editionId).toList();
   if (matches.isEmpty) {
     return const AudioResolution(
@@ -32,12 +34,14 @@ AudioResolution resolveAudioForEdition(String editionId) {
       reasonAr: 'لا تتوفر تلاوة مطابقة لهذه الرواية حاليًا. لن يستبدل التطبيق رواية أخرى أبدًا.',
     );
   }
-  final audited = matches.where((a) => a.boundaryAuditOk).toList();
+  final audited = matches
+      .where((a) => surahNumber != null ? a.isVerifiedForSurah(surahNumber) : a.boundaryAuditOk)
+      .toList();
   if (audited.isEmpty) {
     return const AudioResolution(
       available: false,
       edition: null,
-      reasonAr: 'صوت ورش قيد التدقيق السمعي لمطابقة فواصل الآيات (٤٥ آية). لا استبدال تلقائي بحفص.',
+      reasonAr: 'صوت ورش لهذه السورة قيد التدقيق السمعي لمطابقة فواصل الآيات (٤٥ آية). لا استبدال تلقائي بحفص.',
     );
   }
   return AudioResolution(

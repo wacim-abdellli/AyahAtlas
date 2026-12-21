@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'data/services/audio_cache_service.dart';
 import 'data/services/audio_playback_service.dart';
 import 'data/services/canonical_asset_service.dart';
 import 'data/services/local_storage_service.dart';
@@ -16,10 +17,12 @@ import 'ui/features/memorization/guided_branch_sheet.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  final audioCache = AudioCacheService();
   final vm = AppViewModel(
     canonicalService: CanonicalAssetService(),
-    audioService: AudioPlaybackService(),
+    audioService: AudioPlaybackService(cacheService: audioCache),
     storageService: SqliteLocalStorageService(),
+    cacheService: audioCache,
   )..init();
   runApp(AyahAtlasApp(vm: vm));
 }
@@ -1347,6 +1350,108 @@ class _SettingsScreen extends StatelessWidget {
             }
           },
         ),
+        const SizedBox(height: 16),
+        Text(
+          'التحميلات الصوتية (بدون إنترنت)',
+          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: p.textMuted),
+        ),
+        const SizedBox(height: 8),
+        for (final su in kAllSurahTrees)
+          Builder(
+            builder: (context) {
+              final res = vm.audioResolutionFor(su.surahNumber);
+              final total = vm.isWarsh ? su.warshCount : su.hafsCount;
+              final key = res.edition != null ? AppViewModel.packKey(res.edition!.audioEditionId, su.surahNumber) : '';
+              final pack = res.edition != null ? vm.audioPacks[key] : null;
+              final isDownloading = res.edition != null && vm.downloadingPackKey == key;
+              final mb = pack != null ? (pack.bytes / (1024 * 1024)).toStringAsFixed(1) : '0.0';
+
+              return Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: p.bgSurface,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: p.borderSubtle),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          !res.available
+                              ? Icons.lock_clock_outlined
+                              : (pack?.isComplete == true ? Icons.offline_pin_rounded : Icons.cloud_download_outlined),
+                          color: !res.available
+                              ? p.swatch(ThematicColorKey.amberOchre).stroke
+                              : p.brandPrimary,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${su.nameAr} (${vm.isWarsh ? 'ورش' : 'حفص'})',
+                                style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: p.textPrimary),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                !res.available
+                                    ? res.reasonAr
+                                    : isDownloading
+                                        ? 'جارٍ التحميل ${toArabicDigits(vm.downloadDone)}/${toArabicDigits(vm.downloadTotal)}...'
+                                        : (pack?.isComplete == true
+                                            ? 'محمّل بالكامل (${toArabicDigits(pack!.cachedCount)}/${toArabicDigits(total)} آية • $mb م.ب)'
+                                            : '${res.edition!.reciterNameAr} • ${toArabicDigits(pack?.cachedCount ?? 0)}/${toArabicDigits(total)} محفوظ'),
+                                style: TextStyle(fontSize: 11.5, color: p.textSecondary),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (res.available && !isDownloading)
+                          pack?.isComplete == true
+                              ? IconButton(
+                                  tooltip: 'حذف الملفات الصوتية',
+                                  onPressed: () => vm.deleteSurahAudio(su),
+                                  icon: Icon(Icons.delete_outline, color: p.swatch(ThematicColorKey.terracotta).stroke),
+                                )
+                              : FilledButton(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: p.brandPrimary,
+                                    foregroundColor: p.brandPrimaryText,
+                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  ),
+                                  onPressed: vm.downloadingPackKey == null ? () => vm.downloadSurahAudio(su) : null,
+                                  child: const Text('تحميل', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                                ),
+                        if (isDownloading)
+                          TextButton(
+                            onPressed: vm.cancelAudioDownload,
+                            child: Text('إيقاف', style: TextStyle(fontSize: 12, color: p.swatch(ThematicColorKey.terracotta).stroke, fontWeight: FontWeight.w700)),
+                          ),
+                      ],
+                    ),
+                    if (isDownloading && vm.downloadTotal > 0) ...[
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(999),
+                        child: LinearProgressIndicator(
+                          value: vm.downloadDone / vm.downloadTotal,
+                          minHeight: 5,
+                          backgroundColor: p.bgElevated,
+                          valueColor: AlwaysStoppedAnimation<Color>(p.brandPrimary),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              );
+            },
+          ),
+        const SizedBox(height: 6),
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(color: p.bgElevated, borderRadius: BorderRadius.circular(18), border: Border.all(color: p.borderSubtle)),

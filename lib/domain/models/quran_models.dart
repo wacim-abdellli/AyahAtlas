@@ -64,6 +64,7 @@ class AudioEdition {
     required this.editionId,
     required this.baseUrl,
     required this.boundaryAuditOk,
+    this.auditedSurahs = const {},
   });
 
   final String audioEditionId;
@@ -71,6 +72,10 @@ class AudioEdition {
   final String editionId;
   final String baseUrl;
   final bool boundaryAuditOk;
+  final Set<int> auditedSurahs;
+
+  bool isVerifiedForSurah(int surahNumber) =>
+      boundaryAuditOk || auditedSurahs.contains(surahNumber);
 }
 
 class AudioResolution {

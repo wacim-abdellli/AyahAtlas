@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../../data/services/audio_cache_service.dart';
 import '../../../../data/services/audio_playback_service.dart';
 import '../../../../data/services/canonical_asset_service.dart';
 import '../../../../data/services/local_storage_service.dart';
@@ -14,15 +15,18 @@ class AppViewModel extends ChangeNotifier {
     required CanonicalAssetService canonicalService,
     required AudioPlaybackService audioService,
     required LocalStorageService storageService,
+    AudioCacheService? cacheService,
     DateTime Function()? clock,
   })  : _canonicalService = canonicalService,
         _audioService = audioService,
         _storageService = storageService,
+        _cacheService = cacheService,
         _clock = clock ?? DateTime.now;
 
   final CanonicalAssetService _canonicalService;
   final AudioPlaybackService _audioService;
   final LocalStorageService _storageService;
+  final AudioCacheService? _cacheService;
   final DateTime Function() _clock;
 
   bool initialized = false;
@@ -54,9 +58,18 @@ class AppViewModel extends ChangeNotifier {
 
   final Map<String, SectionProgress> progress = {};
   final Map<String, FsrsCardState> schedules = {};
+  final Map<String, AudioPackStatus> audioPacks = {};
+  String? downloadingPackKey;
+  int downloadDone = 0;
+  int downloadTotal = 0;
+  bool _cancelDownload = false;
 
   bool get isWarsh => activeEditionId == kWarshEditionId;
-  AudioResolution get audioResolution => resolveAudioForEdition(activeEditionId);
+  AudioResolution get audioResolution => audioResolutionFor(activeSurah.surahNumber);
+  AudioResolution audioResolutionFor(int surahNumber) =>
+      resolveAudioForEdition(activeEditionId, surahNumber: surahNumber);
+
+  static String packKey(String audioEditionId, int surahNumber) => '$audioEditionId:$surahNumber';
 
   static String progressKey(String editionId, int surahNumber, String branchId) =>
       '$editionId:$surahNumber:$branchId';
@@ -185,6 +198,86 @@ class AppViewModel extends ChangeNotifier {
 
     initialized = true;
     await loadActiveSurah();
+    unawaited(refreshAudioPackStatuses());
+  }
+
+  Future<void> refreshAudioPackStatuses() async {
+    final cache = _cacheService;
+    if (cache == null) return;
+    try {
+      for (final su in kAllSurahTrees) {
+        final res = audioResolutionFor(su.surahNumber);
+        if (!res.available || res.edition == null) continue;
+        final total = isWarsh ? su.warshCount : su.hafsCount;
+        final st = await cache.inspectSurahPack(
+          audioEditionId: res.edition!.audioEditionId,
+          surahNumber: su.surahNumber,
+          totalVerses: total,
+        );
+        audioPacks[packKey(res.edition!.audioEditionId, su.surahNumber)] = st;
+      }
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> downloadSurahAudio(SurahTreeSpec spec) async {
+    final cache = _cacheService;
+    final res = audioResolutionFor(spec.surahNumber);
+    if (cache == null || !res.available || res.edition == null) {
+      snackMessage = res.reasonAr;
+      notifyListeners();
+      return;
+    }
+    if (downloadingPackKey != null) return;
+
+    final edition = res.edition!;
+    final total = isWarsh ? spec.warshCount : spec.hafsCount;
+    final key = packKey(edition.audioEditionId, spec.surahNumber);
+    downloadingPackKey = key;
+    downloadDone = 0;
+    downloadTotal = total;
+    _cancelDownload = false;
+    notifyListeners();
+
+    try {
+      await cache.downloadSurahPack(
+        edition: edition,
+        surahNumber: spec.surahNumber,
+        totalVerses: total,
+        isCancelled: () => _cancelDownload,
+        onProgress: (done, tot) {
+          downloadDone = done;
+          downloadTotal = tot;
+          notifyListeners();
+        },
+      );
+      if (_cancelDownload) {
+        snackMessage = 'تم إيقاف تحميل ${spec.nameAr}.';
+      } else {
+        snackMessage = 'اكتمل تحميل تلاوة ${spec.nameAr} للاستماع بدون إنترنت!';
+      }
+    } catch (_) {
+      snackMessage = 'تعذّر إكمال التحميل الصوتي (تحقق من الاتصال بالإنترنت).';
+    } finally {
+      downloadingPackKey = null;
+      await refreshAudioPackStatuses();
+      notifyListeners();
+    }
+  }
+
+  void cancelAudioDownload() {
+    _cancelDownload = true;
+    notifyListeners();
+  }
+
+  Future<void> deleteSurahAudio(SurahTreeSpec spec) async {
+    final cache = _cacheService;
+    final res = audioResolutionFor(spec.surahNumber);
+    if (cache == null || !res.available || res.edition == null) return;
+    await cache.deleteSurahPack(res.edition!.audioEditionId, spec.surahNumber);
+    audioPacks.remove(packKey(res.edition!.audioEditionId, spec.surahNumber));
+    snackMessage = 'تم حذف الملفات الصوتية المحلية لـ ${spec.nameAr}.';
+    notifyListeners();
   }
 
   Future<void> loadActiveSurah() async {
@@ -210,6 +303,7 @@ class AppViewModel extends ChangeNotifier {
     activeEditionId = editionId;
     _persistSetting('activeEditionId', activeEditionId);
     loadActiveSurah();
+    unawaited(refreshAudioPackStatuses());
   }
 
   void setComplexity(ComplexityLevel level) {

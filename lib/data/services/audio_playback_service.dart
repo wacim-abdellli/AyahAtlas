@@ -3,8 +3,12 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 
 import '../../domain/models/quran_models.dart';
+import 'audio_cache_service.dart';
 
 class AudioPlaybackService {
+  AudioPlaybackService({AudioCacheService? cacheService}) : _cacheService = cacheService;
+
+  final AudioCacheService? _cacheService;
   final AudioPlayer _player = AudioPlayer();
   StreamSubscription<void>? _completeSub;
 
@@ -51,7 +55,18 @@ class AudioPlaybackService {
     });
 
     await _player.setPlaybackRate(playbackRate);
-    await _player.play(UrlSource(url));
+
+    // Prefer verified offline local MP3 cache when available; stream otherwise.
+    final cached = await _cacheService?.getCachedFile(
+      audioEdition.audioEditionId,
+      surahNumber,
+      verseNumber,
+    );
+    if (cached != null) {
+      await _player.play(DeviceFileSource(cached.path));
+    } else {
+      await _player.play(UrlSource(url));
+    }
   }
 
   Future<void> stop({void Function(int? verse)? onStateChange}) async {
