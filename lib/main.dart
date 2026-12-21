@@ -106,24 +106,60 @@ class _RootShell extends StatelessWidget {
             if (vm.playingVerse != null && vm.audioResolution.available)
               Container(
                 color: palette.brandPrimary,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                child: Row(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      onPressed: vm.stopAudio,
-                      icon: const Icon(Icons.stop_circle_outlined, color: Colors.white),
-                      visualDensity: VisualDensity.compact,
+                    LinearProgressIndicator(
+                      value: vm.audioProgressFraction,
+                      minHeight: 3,
+                      backgroundColor: Colors.white.withValues(alpha: 0.2),
+                      valueColor: AlwaysStoppedAnimation<Color>(palette.brandAccent),
                     ),
-                    Expanded(
-                      child: Text(
-                        '${vm.activeSurah.nameAr} • آية ${toArabicDigits(vm.playingVerse!)} • ${vm.audioResolution.edition!.reciterNameAr}',
-                        style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
-                        overflow: TextOverflow.ellipsis,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                      child: Row(
+                        children: [
+                          IconButton(
+                            onPressed: vm.skipPrevVerse,
+                            icon: const Icon(Icons.skip_next_rounded, color: Colors.white, size: 22),
+                            visualDensity: VisualDensity.compact,
+                            tooltip: 'الآية السابقة',
+                          ),
+                          IconButton(
+                            onPressed: vm.togglePlayPause,
+                            icon: Icon(
+                              vm.isAudioPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                              color: Colors.white,
+                              size: 26,
+                            ),
+                            visualDensity: VisualDensity.compact,
+                            tooltip: vm.isAudioPaused ? 'استئناف' : 'إيقاف مؤقت',
+                          ),
+                          IconButton(
+                            onPressed: vm.skipNextVerse,
+                            icon: const Icon(Icons.skip_previous_rounded, color: Colors.white, size: 22),
+                            visualDensity: VisualDensity.compact,
+                            tooltip: 'الآية التالية',
+                          ),
+                          Expanded(
+                            child: Text(
+                              '${vm.activeSurah.nameAr} • آية ${toArabicDigits(vm.playingVerse!)}${vm.audioEndVerse != null ? '/${toArabicDigits(vm.audioEndVerse!)}' : ''}',
+                              style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          _miniChip('${vm.playbackRate}×', vm.cyclePlaybackRate),
+                          const SizedBox(width: 4),
+                          _miniChip('×${toArabicDigits(vm.repeatCount)}', vm.cycleRepeat),
+                          IconButton(
+                            onPressed: vm.stopAudio,
+                            icon: const Icon(Icons.close_rounded, color: Colors.white, size: 19),
+                            visualDensity: VisualDensity.compact,
+                            tooltip: 'إغلاق المشغل',
+                          ),
+                        ],
                       ),
                     ),
-                    _miniChip('${vm.playbackRate}×', vm.cyclePlaybackRate),
-                    const SizedBox(width: 6),
-                    _miniChip('×${toArabicDigits(vm.repeatCount)}', vm.cycleRepeat),
                   ],
                 ),
               ),

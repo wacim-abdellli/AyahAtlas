@@ -82,6 +82,11 @@ class AppViewModel extends ChangeNotifier {
   String? loadError;
 
   int? playingVerse;
+  int? previousPlayingVerse;
+  int? audioEndVerse;
+  Duration audioPosition = Duration.zero;
+  Duration audioDuration = Duration.zero;
+  bool isAudioPaused = false;
   final Set<int> revealedVerses = {};
   final Map<int, Set<int>> revealedClozeWords = {};
   int peekCount = 0;
@@ -572,26 +577,47 @@ class AppViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> playBranch(TreeBranch branch) async {
+  double get audioProgressFraction {
+    if (audioDuration.inMilliseconds <= 0) return 0;
+    return (audioPosition.inMilliseconds / audioDuration.inMilliseconds).clamp(0.0, 1.0);
+  }
+
+  void _handleAudioSnapshot(AudioPlaybackSnapshot snap) {
+    final changed = playingVerse != snap.playingVerse ||
+        isAudioPaused != snap.isPaused ||
+        (snap.position.inMilliseconds - audioPosition.inMilliseconds).abs() >= 180 ||
+        audioDuration != snap.duration;
+    playingVerse = snap.playingVerse;
+    previousPlayingVerse = snap.previousVerse;
+    audioEndVerse = snap.endVerse;
+    audioPosition = snap.position;
+    audioDuration = snap.duration;
+    isAudioPaused = snap.isPaused;
+    if (changed) notifyListeners();
+  }
+
+  Future<void> playSurah({int fromVerse = 1}) async {
     final res = audioResolution;
     if (!res.available || res.edition == null) {
       snackMessage = res.reasonAr;
       notifyListeners();
       return;
     }
-    final range = isWarsh ? branch.warshRange : branch.hafsRange;
+    final total = isWarsh ? activeSurah.warshCount : activeSurah.hafsCount;
+    final start = fromVerse.clamp(1, total);
     try {
       await _audioService.playVerse(
         audioEdition: res.edition!,
         surahNumber: activeSurah.surahNumber,
-        verseNumber: range.$1,
-        autoAdvanceEndVerse: range.$2,
+        verseNumber: start,
+        autoAdvanceEndVerse: total,
         repeatCount: repeatCount,
         playbackRate: playbackRate,
         onStateChange: (v) {
           playingVerse = v;
           notifyListeners();
         },
+        onSnapshot: _handleAudioSnapshot,
       );
     } catch (_) {
       playingVerse = null;
@@ -600,40 +626,92 @@ class AppViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> playVerse(int verseNum) async {
+  Future<void> togglePlayPause() async {
+    if (playingVerse == null) {
+      await playSurah();
+      return;
+    }
+    if (isAudioPaused) {
+      await _audioService.resume();
+    } else {
+      await _audioService.pause();
+    }
+  }
+
+  Future<void> skipNextVerse() async {
+    final current = playingVerse;
+    if (current == null) return;
+    final total = isWarsh ? activeSurah.warshCount : activeSurah.hafsCount;
+    final end = audioEndVerse ?? total;
+    if (current < end) {
+      await _playRange(current + 1, endVerse: audioEndVerse);
+    } else {
+      await stopAudio();
+    }
+  }
+
+  Future<void> skipPrevVerse() async {
+    final current = playingVerse;
+    if (current == null) return;
+    if (current > 1) {
+      await _playRange(current - 1, endVerse: audioEndVerse);
+    }
+  }
+
+  Future<void> seekAudio(Duration position) async {
+    await _audioService.seek(position);
+  }
+
+  Future<void> _playRange(int startVerse, {int? endVerse}) async {
     final res = audioResolution;
     if (!res.available || res.edition == null) {
       snackMessage = res.reasonAr;
       notifyListeners();
       return;
     }
-    if (playingVerse == verseNum) {
-      await stopAudio();
-      return;
-    }
     try {
       await _audioService.playVerse(
         audioEdition: res.edition!,
         surahNumber: activeSurah.surahNumber,
-        verseNumber: verseNum,
+        verseNumber: startVerse,
+        autoAdvanceEndVerse: endVerse,
         repeatCount: repeatCount,
         playbackRate: playbackRate,
         onStateChange: (v) {
           playingVerse = v;
           notifyListeners();
         },
+        onSnapshot: _handleAudioSnapshot,
       );
     } catch (_) {
       playingVerse = null;
       snackMessage = 'تعذّر تشغيل مقطع الصوت (تأكد من الاتصال بالإنترنت).';
       notifyListeners();
     }
+  }
+
+  Future<void> playBranch(TreeBranch branch) async {
+    final range = isWarsh ? branch.warshRange : branch.hafsRange;
+    await _playRange(range.$1, endVerse: range.$2);
+  }
+
+  Future<void> playVerse(int verseNum) async {
+    if (playingVerse == verseNum) {
+      await stopAudio();
+      return;
+    }
+    await _playRange(verseNum);
   }
 
   Future<void> stopAudio() async {
     await _audioService.stop(onStateChange: (v) {
       playingVerse = v;
     });
+    previousPlayingVerse = null;
+    audioEndVerse = null;
+    audioPosition = Duration.zero;
+    audioDuration = Duration.zero;
+    isAudioPaused = false;
     notifyListeners();
   }
 

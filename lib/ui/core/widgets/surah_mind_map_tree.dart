@@ -1,24 +1,105 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
+import '../design_system/atlas_tokens.dart';
 import '../theme.dart';
 import 'ayah_rosette.dart';
 import 'ayah_visual_cue.dart';
 
+/// Compact 3-bar animated audio equalizer indicating the active playing ayah bubble.
+class _AudioWaveBars extends StatefulWidget {
+  const _AudioWaveBars({required this.color, required this.paused});
+  final Color color;
+  final bool paused;
+
+  @override
+  State<_AudioWaveBars> createState() => _AudioWaveBarsState();
+}
+
+class _AudioWaveBarsState extends State<_AudioWaveBars> with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 850),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.paused) _ctrl.repeat();
+  }
+
+  @override
+  void didUpdateWidget(covariant _AudioWaveBars oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.paused && _ctrl.isAnimating) {
+      _ctrl.stop();
+    } else if (!widget.paused && !_ctrl.isAnimating) {
+      _ctrl.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 14,
+      height: 11,
+      child: AnimatedBuilder(
+        animation: _ctrl,
+        builder: (_, _) {
+          final t = _ctrl.value * 2 * math.pi;
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (var i = 0; i < 3; i++)
+                Container(
+                  width: 3,
+                  height: widget.paused
+                      ? 4.0
+                      : 3.5 + (math.sin(t + i * 1.4).abs() * 7.5),
+                  decoration: BoxDecoration(
+                    color: widget.color,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
 /// Paints smooth, organic cubic-Bezier tree fork curves connecting a parent stem/hub
 /// straight into the top border of 2 or 3 child ayah bubbles below.
 /// When [inverted] is true, merges child branches cleanly back into a single trunk stem below.
+/// Supports an optional animated light pulse traveling along the active branch curve.
 class _TreeForkPainter extends CustomPainter {
   _TreeForkPainter({
     required this.childCount,
     required this.color,
     this.inverted = false,
+    this.activeChildIndex,
+    this.pulseProgress = 0.0,
+    this.pulseColor,
   });
 
   final int childCount;
   final Color color;
   final bool inverted;
+  final int? activeChildIndex;
+  final double pulseProgress;
+  final Color? pulseColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -59,6 +140,24 @@ class _TreeForkPainter extends CustomPainter {
           Paint()..color = color.withValues(alpha: 0.92),
         );
       }
+
+      if (pulseColor != null && activeChildIndex == i && pulseProgress > 0.0) {
+        final glowPaint = Paint()
+          ..color = pulseColor!.withValues(alpha: 0.85)
+          ..strokeWidth = 3.0
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round;
+        final metrics = path.computeMetrics().toList();
+        if (metrics.isNotEmpty) {
+          final m = metrics.first;
+          final end = m.length * pulseProgress.clamp(0.0, 1.0);
+          canvas.drawPath(m.extractPath(0, end), glowPaint);
+          final tip = m.getTangentForOffset(end);
+          if (tip != null) {
+            canvas.drawCircle(tip.position, 4.0, Paint()..color = pulseColor!);
+          }
+        }
+      }
     }
   }
 
@@ -66,7 +165,10 @@ class _TreeForkPainter extends CustomPainter {
   bool shouldRepaint(covariant _TreeForkPainter oldDelegate) =>
       oldDelegate.childCount != childCount ||
       oldDelegate.color != color ||
-      oldDelegate.inverted != inverted;
+      oldDelegate.inverted != inverted ||
+      oldDelegate.activeChildIndex != activeChildIndex ||
+      oldDelegate.pulseProgress != pulseProgress ||
+      oldDelegate.pulseColor != pulseColor;
 }
 
 class SurahMindMapTree extends StatefulWidget {
@@ -84,6 +186,7 @@ class SurahMindMapTree extends StatefulWidget {
     required this.onPlayVerse,
     required this.onPlayBranch,
     required this.onPeekVerse,
+    this.isAudioPaused = false,
     this.revealedClozeWords = const {},
     this.onRevealClozeWord,
     this.onInspectVerse,
@@ -91,6 +194,8 @@ class SurahMindMapTree extends StatefulWidget {
     this.branchProgress = const {},
     this.onRateBranch,
     this.focusBranchId,
+    this.jumpBranchId,
+    this.jumpNonce = 0,
   });
 
   final SurahTreeSpec spec;
@@ -101,6 +206,7 @@ class SurahMindMapTree extends StatefulWidget {
   final TreeHideMode hideMode;
   final double fontScale;
   final int? playingVerse;
+  final bool isAudioPaused;
   final Set<int> revealedVerses;
   final Map<int, Set<int>> revealedClozeWords;
   final Map<String, SectionProgress> branchProgress;
@@ -112,6 +218,8 @@ class SurahMindMapTree extends StatefulWidget {
   final void Function(int branchIndex)? onStartGuidedBranch;
   final void Function(TreeBranch branch, RecallRating rating)? onRateBranch;
   final String? focusBranchId;
+  final String? jumpBranchId;
+  final int jumpNonce;
 
   @override
   State<SurahMindMapTree> createState() => _SurahMindMapTreeState();
@@ -120,9 +228,13 @@ class SurahMindMapTree extends StatefulWidget {
 class _SurahMindMapTreeState extends State<SurahMindMapTree> {
   final Set<String> _collapsed = {};
   final Map<int, GlobalKey> _verseKeys = {};
+  final Map<String, GlobalKey> _branchKeys = {};
 
   GlobalKey _keyForVerse(int verseNum) =>
       _verseKeys.putIfAbsent(verseNum, () => GlobalKey());
+
+  GlobalKey _keyForBranch(String branchId) =>
+      _branchKeys.putIfAbsent(branchId, () => GlobalKey());
 
   String? _branchIdContainingVerse(int verseNum) {
     for (final b in widget.spec.branches) {
@@ -130,6 +242,23 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       if (verseNum >= range.$1 && verseNum <= range.$2) return b.branchId;
     }
     return null;
+  }
+
+  void _scrollToBranch(String branchId) {
+    if (_collapsed.contains(branchId)) {
+      setState(() => _collapsed.remove(branchId));
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _branchKeys[branchId]?.currentContext;
+      if (ctx != null && ctx.mounted) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.08,
+          duration: AtlasMotion.normal,
+          curve: AtlasMotion.easeOut,
+        );
+      }
+    });
   }
 
   void _scrollToPlayingVerse(int verseNum) {
@@ -164,11 +293,15 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     if (widget.focusBranchId != null && widget.focusBranchId != oldWidget.focusBranchId) {
       _collapsed.remove(widget.focusBranchId);
     }
+    if (widget.jumpBranchId != null && widget.jumpNonce != oldWidget.jumpNonce) {
+      _scrollToBranch(widget.jumpBranchId!);
+    }
     if (widget.playingVerse != null && widget.playingVerse != oldWidget.playingVerse) {
       _scrollToPlayingVerse(widget.playingVerse!);
     }
     if (widget.spec.surahNumber != oldWidget.spec.surahNumber) {
       _verseKeys.clear();
+      _branchKeys.clear();
     }
   }
 
@@ -205,12 +338,40 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     );
   }
 
-  Widget _forkCurves(int count, Color color, {double height = 22, bool inverted = false}) {
+  Widget _forkCurves(
+    int count,
+    Color color, {
+    double height = 22,
+    bool inverted = false,
+    int? activeChildIndex,
+  }) {
+    if (activeChildIndex == null || inverted) {
+      return SizedBox(
+        width: double.infinity,
+        height: height,
+        child: CustomPaint(
+          painter: _TreeForkPainter(childCount: count, color: color, inverted: inverted),
+        ),
+      );
+    }
+    final glow = widget.palette.playingGlow;
     return SizedBox(
       width: double.infinity,
       height: height,
-      child: CustomPaint(
-        painter: _TreeForkPainter(childCount: count, color: color, inverted: inverted),
+      child: TweenAnimationBuilder<double>(
+        key: ValueKey('fork-${widget.playingVerse}-$activeChildIndex'),
+        tween: Tween<double>(begin: 0.0, end: 1.0),
+        duration: const Duration(milliseconds: 380),
+        curve: AtlasMotion.easeOut,
+        builder: (_, progress, _) => CustomPaint(
+          painter: _TreeForkPainter(
+            childCount: count,
+            color: color,
+            activeChildIndex: activeChildIndex,
+            pulseProgress: progress,
+            pulseColor: glow,
+          ),
+        ),
       ),
     );
   }
@@ -273,7 +434,10 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             else
               InkWell(
                 borderRadius: BorderRadius.circular(8),
-                onTap: () => widget.onRevealClozeWord?.call(verseNum, tok.blankIndex),
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  widget.onRevealClozeWord?.call(verseNum, tok.blankIndex);
+                },
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                   decoration: BoxDecoration(
@@ -317,105 +481,133 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final isPlaying = widget.playingVerse == vNum;
     final isHidden = widget.hideMode != TreeHideMode.full && !widget.revealedVerses.contains(vNum);
     final activeFill = isPlaying ? p.swatch(ThematicColorKey.emeraldEarth).fill : swatch.fill;
-    final activeBorder = isPlaying ? p.brandPrimary : swatch.stroke;
+    final activeBorder = isPlaying ? p.playingGlow : swatch.stroke;
     final rosetteSize = compact ? 24.0 : 28.0;
 
     return Padding(
       key: _keyForVerse(vNum),
       padding: const EdgeInsets.only(top: 12),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Material(
-            color: activeFill,
-            borderRadius: BorderRadius.circular(compact ? 18 : 24),
-            elevation: p.isDark ? 0 : 1.2,
-            shadowColor: swatch.stroke.withValues(alpha: 0.16),
-            child: InkWell(
+      child: AnimatedScale(
+        scale: isPlaying ? 1.022 : 1.0,
+        duration: AtlasMotion.fast,
+        curve: AtlasMotion.easeOut,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Material(
+              color: Colors.transparent,
               borderRadius: BorderRadius.circular(compact ? 18 : 24),
-              onTap: () => isHidden ? widget.onPeekVerse(vNum) : widget.onPlayVerse(vNum),
-              onLongPress: () {
-                final v = _verseMap[vNum];
-                if (v != null && widget.onInspectVerse != null) {
-                  widget.onInspectVerse!(v, swatch);
-                }
-              },
-              child: Container(
-                width: compact ? double.infinity : null,
-                constraints: compact
-                    ? null
-                    : const BoxConstraints(minWidth: 146, maxWidth: 300),
-                padding: EdgeInsets.fromLTRB(
-                  compact ? 8 : 20,
-                  compact ? 16 : 12,
-                  compact ? 8 : 20,
-                  compact ? 10 : 11,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(compact ? 18 : 24),
-                  border: Border.all(color: activeBorder, width: isPlaying ? 2.4 : 1.45),
-                ),
-                child: _buildBubbleText(vNum, text, swatch.text, compact: compact),
-              ),
-            ),
-          ),
-          // Ornate 8-point Islamic geometric star rosette badge (tap to inspect meaning & Gharib!)
-          Positioned(
-            top: -12,
-            left: compact ? 6 : 12,
-            child: Tooltip(
-              message: 'اضغط لعرض المعنى والغريب',
-              child: GestureDetector(
-                onTap: () {
+              child: InkWell(
+                borderRadius: BorderRadius.circular(compact ? 18 : 24),
+                onTap: () => isHidden ? widget.onPeekVerse(vNum) : widget.onPlayVerse(vNum),
+                onLongPress: () {
                   final v = _verseMap[vNum];
                   if (v != null && widget.onInspectVerse != null) {
                     widget.onInspectVerse!(v, swatch);
                   }
                 },
-                child: AyahRosette(
-                  label: toArabicDigits(vNum),
-                  strokeColor: p.brandAccent,
-                  fillColor: p.bgSurface,
-                  textColor: p.brandAccent,
-                  size: rosetteSize,
+                child: AnimatedContainer(
+                  duration: AtlasMotion.normal,
+                  curve: AtlasMotion.easeOut,
+                  width: compact ? double.infinity : null,
+                  constraints: compact
+                      ? null
+                      : const BoxConstraints(minWidth: 146, maxWidth: 300),
+                  padding: EdgeInsets.fromLTRB(
+                    compact ? 8 : 20,
+                    compact ? 16 : 12,
+                    compact ? 8 : 20,
+                    compact ? 10 : 11,
+                  ),
+                  decoration: BoxDecoration(
+                    color: activeFill,
+                    borderRadius: BorderRadius.circular(compact ? 18 : 24),
+                    border: Border.all(color: activeBorder, width: isPlaying ? 2.4 : 1.4),
+                    boxShadow: isPlaying
+                        ? [
+                            BoxShadow(
+                              color: p.playingGlow.withValues(alpha: 0.32),
+                              blurRadius: 14,
+                              spreadRadius: 1,
+                            ),
+                          ]
+                        : AtlasShadows.soft(p.isDark, tint: swatch.stroke),
+                  ),
+                  child: _buildBubbleText(vNum, text, swatch.text, compact: compact),
                 ),
               ),
             ),
-          ),
-          // Compact vector icon badge perched on corner inside 2/3-col forks
-          if (showCueInsideCorner && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
+            // Ornate 8-point Islamic geometric star rosette badge (tap to inspect meaning & Gharib!)
             Positioned(
               top: -12,
-              right: compact ? 6 : 12,
+              left: compact ? 6 : 12,
               child: Tooltip(
-                message: slot.cueLabelAr ?? '',
-                child: AyahVisualCue(
-                  kind: slot.cueKind!,
-                  color: swatch.stroke,
-                  backgroundColor: p.bgSurface,
-                  size: compact
-                      ? (widget.complexity == ComplexityLevel.simple ? 26 : 24)
-                      : 28,
+                message: 'اضغط لعرض المعنى والغريب',
+                child: GestureDetector(
+                  onTap: () {
+                    final v = _verseMap[vNum];
+                    if (v != null && widget.onInspectVerse != null) {
+                      widget.onInspectVerse!(v, swatch);
+                    }
+                  },
+                  child: AyahRosette(
+                    label: toArabicDigits(vNum),
+                    strokeColor: p.brandAccent,
+                    fillColor: p.bgSurface,
+                    textColor: p.brandAccent,
+                    size: rosetteSize,
+                  ),
                 ),
               ),
             ),
-          if (isPlaying)
-            Positioned(
-              bottom: -7,
-              right: 14,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                decoration: BoxDecoration(
-                  color: p.brandPrimary,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: const Text(
-                  '♪ يتلو',
-                  style: TextStyle(fontSize: 9, color: Colors.white, fontWeight: FontWeight.w700),
+            // Compact vector icon badge perched on corner inside 2/3-col forks
+            if (showCueInsideCorner && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
+              Positioned(
+                top: -12,
+                right: compact ? 6 : 12,
+                child: Tooltip(
+                  message: slot.cueLabelAr ?? '',
+                  child: AyahVisualCue(
+                    kind: slot.cueKind!,
+                    color: swatch.stroke,
+                    backgroundColor: p.bgSurface,
+                    size: compact
+                        ? (widget.complexity == ComplexityLevel.simple ? 26 : 24)
+                        : 28,
+                  ),
                 ),
               ),
-            ),
-        ],
+            if (isPlaying)
+              Positioned(
+                bottom: -9,
+                right: 14,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: p.brandPrimary,
+                    borderRadius: BorderRadius.circular(999),
+                    boxShadow: [
+                      BoxShadow(
+                        color: p.playingGlow.withValues(alpha: 0.35),
+                        blurRadius: 8,
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _AudioWaveBars(color: Colors.white, paused: widget.isAudioPaused),
+                      const SizedBox(width: 5),
+                      Text(
+                        widget.isAudioPaused ? 'متوقف' : 'يتلو',
+                        style: const TextStyle(fontSize: 9, color: Colors.white, fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -490,7 +682,10 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                     padding: const EdgeInsets.symmetric(horizontal: 2.5),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(10),
-                      onTap: () => widget.onRateBranch!(branch, rt),
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        widget.onRateBranch!(branch, rt);
+                      },
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 6),
                         decoration: BoxDecoration(
@@ -595,7 +790,22 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   ),
                 ),
               ),
-            _forkCurves(slots.length, swatch.stroke, height: 22),
+            _forkCurves(
+              slots.length,
+              swatch.stroke,
+              height: 22,
+              activeChildIndex: () {
+                final pv = widget.playingVerse;
+                if (pv == null) return null;
+                for (var si = 0; si < slots.length; si++) {
+                  if (slots[si].resolvedNumber(widget.isWarsh) == pv) {
+                    // RTL layout: index 0 is rightmost visually!
+                    return slots.length - 1 - si;
+                  }
+                }
+                return null;
+              }(),
+            ),
             Row(
               textDirection: TextDirection.rtl,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -788,6 +998,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
               final prog = widget.branchProgress[branch.branchId];
 
               return Column(
+                key: _keyForBranch(branch.branchId),
                 children: [
                   _verticalStem(swatch.stroke, height: 14),
                   if (branch.transitionFromPrevAr != null) ...[
@@ -925,43 +1136,56 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                       ),
                     ),
                   ),
-                  if (!isClosed) ...[
-                    if (widget.onStartGuidedBranch != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(999),
-                          onTap: () => widget.onStartGuidedBranch!(i),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: p.bgSurface,
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: swatch.stroke.withValues(alpha: 0.65), width: 1.2),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 260),
+                    curve: AtlasMotion.easeOut,
+                    alignment: Alignment.topCenter,
+                    child: AnimatedOpacity(
+                      duration: const Duration(milliseconds: 220),
+                      opacity: isClosed ? 0.0 : 1.0,
+                      child: isClosed
+                          ? const SizedBox.shrink()
+                          : Column(
                               children: [
-                                Icon(Icons.menu_book_rounded, size: 15, color: swatch.stroke),
-                                const SizedBox(width: 6),
-                                Text(
-                                  'جلسة حفظ موجّهة (٤ خطوات)',
-                                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: swatch.text),
-                                ),
+                                if (widget.onStartGuidedBranch != null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8),
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.circular(999),
+                                      onTap: () => widget.onStartGuidedBranch!(i),
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          color: p.bgSurface,
+                                          borderRadius: BorderRadius.circular(999),
+                                          border: Border.all(color: swatch.stroke.withValues(alpha: 0.65), width: 1.2),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(Icons.menu_book_rounded, size: 15, color: swatch.stroke),
+                                            const SizedBox(width: 6),
+                                            Text(
+                                              'جلسة حفظ موجّهة (٤ خطوات)',
+                                              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: swatch.text),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                const SizedBox(height: 8),
+                                for (var bi = 0; bi < branch.blocks.length; bi++)
+                                  _buildBlock(branch.blocks[bi], branch, bi),
+                                if (widget.onRateBranch != null)
+                                  FractionallySizedBox(
+                                    widthFactor: 0.94,
+                                    child: _buildBranchRatingFooter(branch, swatch),
+                                  ),
                               ],
                             ),
-                          ),
-                        ),
-                      ),
-                    const SizedBox(height: 8),
-                    for (var bi = 0; bi < branch.blocks.length; bi++)
-                      _buildBlock(branch.blocks[bi], branch, bi),
-                    if (widget.onRateBranch != null)
-                      FractionallySizedBox(
-                        widthFactor: 0.94,
-                        child: _buildBranchRatingFooter(branch, swatch),
-                      ),
-                  ],
+                    ),
+                  ),
                 ],
               );
             },

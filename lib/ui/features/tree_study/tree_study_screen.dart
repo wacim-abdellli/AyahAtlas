@@ -23,6 +23,8 @@ class TreeStudyScreen extends StatefulWidget {
 class _TreeStudyScreenState extends State<TreeStudyScreen> {
   final TransformationController _txController = TransformationController();
   bool _isZoomed = false;
+  String? _jumpBranchId;
+  int _jumpNonce = 0;
 
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.p;
@@ -162,6 +164,24 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                       ],
                     ),
                   ),
+                  IconButton(
+                    onPressed: () {
+                      if (vm.playingVerse != null) {
+                        vm.togglePlayPause();
+                      } else {
+                        vm.playSurah();
+                      }
+                    },
+                    tooltip: vm.playingVerse != null && !vm.isAudioPaused ? 'إيقاف مؤقت' : 'تشغيل السورة',
+                    icon: Icon(
+                      vm.playingVerse != null && !vm.isAudioPaused
+                          ? Icons.pause_circle_filled_rounded
+                          : Icons.play_circle_filled_rounded,
+                      color: p.brandPrimary,
+                      size: 26,
+                    ),
+                    visualDensity: VisualDensity.compact,
+                  ),
                   PopupMenuButton<MapViewMode>(
                     initialValue: vm.viewMode,
                     onSelected: vm.setViewMode,
@@ -202,7 +222,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
               ),
             ),
 
-            if (vm.viewMode == MapViewMode.tree)
+            if (vm.viewMode == MapViewMode.tree) ...[
               Container(
                 margin: const EdgeInsets.fromLTRB(12, 6, 12, 4),
                 padding: const EdgeInsets.all(3),
@@ -216,6 +236,49 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                   ],
                 ),
               ),
+              // Floating Branch Quick-Jump Rail (١ • ٢ • ٣ • ...)
+              SizedBox(
+                height: 30,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  itemCount: vm.activeSurah.branches.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 6),
+                  itemBuilder: (_, idx) {
+                    final b = vm.activeSurah.branches[idx];
+                    final sw = p.swatch(b.colorKey);
+                    final isActivePlaying = vm.playingVerse != null &&
+                        vm.playingVerse! >= (vm.isWarsh ? b.warshRange.$1 : b.hafsRange.$1) &&
+                        vm.playingVerse! <= (vm.isWarsh ? b.warshRange.$2 : b.hafsRange.$2);
+                    return InkWell(
+                      borderRadius: AtlasRadii.pillBorder,
+                      onTap: () => setState(() {
+                        _jumpBranchId = b.branchId;
+                        _jumpNonce++;
+                      }),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: isActivePlaying ? sw.stroke : sw.fill,
+                          borderRadius: AtlasRadii.pillBorder,
+                          border: Border.all(color: sw.stroke.withValues(alpha: 0.65)),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          '${toArabicDigits(idx + 1)}. ${b.titleAr.split(' ').first}',
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            color: isActivePlaying ? Colors.white : sw.text,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 2),
+            ],
 
             if (!audioRes.available)
               Container(
@@ -260,10 +323,13 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                   hideMode: vm.hideMode,
                                   fontScale: vm.fontScale,
                                   playingVerse: vm.playingVerse,
+                                  isAudioPaused: vm.isAudioPaused,
                                   revealedVerses: vm.revealedVerses,
                                   revealedClozeWords: vm.revealedClozeWords,
                                   branchProgress: vm.activeSurahBranchProgress,
                                   focusBranchId: vm.focusBranchId,
+                                  jumpBranchId: _jumpBranchId,
+                                  jumpNonce: _jumpNonce,
                                   onPlayVerse: vm.playVerse,
                                   onPlayBranch: vm.playBranch,
                                   onPeekVerse: vm.peekVerse,

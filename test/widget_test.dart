@@ -28,8 +28,13 @@ class _FakeCanonicalAssetService implements CanonicalAssetService {
 }
 
 class _FakeAudioPlaybackService implements AudioPlaybackService {
+  int? _playing;
+  int? _end;
+  bool _paused = false;
+  void Function(AudioPlaybackSnapshot snapshot)? _onSnap;
+
   @override
-  int? get playingVerse => null;
+  int? get playingVerse => _playing;
 
   @override
   Future<void> playVerse({
@@ -40,11 +45,44 @@ class _FakeAudioPlaybackService implements AudioPlaybackService {
     double playbackRate = 1.0,
     int? autoAdvanceEndVerse,
     required void Function(int? verse) onStateChange,
-  }) async {}
+    void Function(AudioPlaybackSnapshot snapshot)? onSnapshot,
+  }) async {
+    _playing = verseNumber;
+    _end = autoAdvanceEndVerse;
+    _paused = false;
+    _onSnap = onSnapshot;
+    onStateChange(_playing);
+    onSnapshot?.call(AudioPlaybackSnapshot(
+      playingVerse: _playing,
+      endVerse: _end,
+      position: const Duration(seconds: 2),
+      duration: const Duration(seconds: 8),
+      isPaused: false,
+    ));
+  }
+
+  @override
+  Future<void> pause() async {
+    _paused = true;
+    _onSnap?.call(AudioPlaybackSnapshot(playingVerse: _playing, endVerse: _end, isPaused: _paused));
+  }
+
+  @override
+  Future<void> resume() async {
+    _paused = false;
+    _onSnap?.call(AudioPlaybackSnapshot(playingVerse: _playing, endVerse: _end, isPaused: _paused));
+  }
+
+  @override
+  Future<void> seek(Duration position) async {}
 
   @override
   Future<void> stop({void Function(int? verse)? onStateChange}) async {
+    _playing = null;
+    _end = null;
+    _paused = false;
     onStateChange?.call(null);
+    _onSnap?.call(const AudioPlaybackSnapshot());
   }
 
   @override
@@ -264,5 +302,34 @@ void main() {
     expect(vm2.inMap, isTrue);
     expect(vm2.activeSurah.surahNumber, 79);
     expect(vm2.focusBranchId, 'naziat-3');
+  });
+
+  test('Milestone 3 whole-Surah play, pause/resume, skip next/prev, and progress fraction', () async {
+    final vm = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: InMemoryLocalStorageService(),
+    );
+    await vm.init();
+
+    await vm.playSurah();
+    expect(vm.playingVerse, 1);
+    expect(vm.audioEndVerse, 40);
+    expect(vm.audioProgressFraction, closeTo(0.25, 0.01));
+
+    await vm.togglePlayPause();
+    expect(vm.isAudioPaused, isTrue);
+
+    await vm.togglePlayPause();
+    expect(vm.isAudioPaused, isFalse);
+
+    await vm.skipNextVerse();
+    expect(vm.playingVerse, 2);
+
+    await vm.skipPrevVerse();
+    expect(vm.playingVerse, 1);
+
+    await vm.stopAudio();
+    expect(vm.playingVerse, isNull);
   });
 }
