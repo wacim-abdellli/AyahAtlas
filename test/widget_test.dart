@@ -6,11 +6,25 @@ import 'package:ayah_atlas/data/surah_trees.dart';
 import 'package:ayah_atlas/data/verse_explanations.dart';
 import 'package:ayah_atlas/domain/models/quran_models.dart';
 import 'package:ayah_atlas/domain/use_cases/fsrs_and_recall.dart';
+import 'package:ayah_atlas/ui/core/widgets/parental_gate_dialog.dart';
 import 'package:ayah_atlas/ui/features/app_shell/view_models/app_view_model.dart';
 
 class _FakeCanonicalAssetService implements CanonicalAssetService {
   @override
   Future<List<CanonicalVerse>> loadSurahVerses(String editionId, int surahNumber) async => const [];
+
+  @override
+  Future<List<CanonicalVerse>> loadAllEditionVerses(String editionId) async => const [
+        CanonicalVerse(
+          verseUid: '78:14',
+          editionId: kHafsEditionId,
+          surahNumber: 78,
+          verseNumber: 14,
+          textUthmani: 'وَأَنزَلْنَا مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا',
+          searchNormalized: 'وانزلنا من المعصرات ماء ثجاجا',
+          sha256VerseHash: 'fake',
+        ),
+      ];
 }
 
 class _FakeAudioPlaybackService implements AudioPlaybackService {
@@ -194,5 +208,33 @@ void main() {
     expect(vm.peekCount, 1);
     vm.revealClozeWord(6, 0); // Idempotent: second tap doesn't double-count peek
     expect(vm.peekCount, 1);
+  });
+
+  test('Step 6 Arabic search normalization, verse lookup, and math parental gate', () async {
+    expect(normalizeArabicForSearch('إِنَّا أَنزَلْنَاهُ مَآءً'), 'انا انزلناه ماء');
+    expect(normalizeArabicForSearch('سُورَةُ النَّبَإِ'), 'سوره النبا');
+
+    final ch = ParentalChallenge.generate();
+    expect(ch.choices.length, 4);
+    expect(ch.choices.contains(ch.answer), isTrue);
+    expect(ch.answer, ch.a * ch.b);
+
+    final store = InMemoryLocalStorageService();
+    final vm = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: store,
+    );
+    await vm.init();
+    await Future<void>.delayed(Duration.zero);
+
+    vm.setSearchQuery('ثجاجا');
+    expect(vm.matchingVerses.length, 1);
+    expect(vm.matchingVerses.first.verse.verseNumber, 14);
+    expect(vm.matchingVerses.first.branch.branchId, 'naba-2');
+
+    vm.setSearchQuery('موسى');
+    expect(vm.matchingBranches.length, 1);
+    expect(vm.matchingBranches.first.branch.branchId, 'naziat-3');
   });
 }

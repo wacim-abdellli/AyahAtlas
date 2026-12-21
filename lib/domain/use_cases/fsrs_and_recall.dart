@@ -51,6 +51,21 @@ AudioResolution resolveAudioForEdition(String editionId, {int? surahNumber}) {
   );
 }
 
+/// Normalizes Arabic query text for resilient offline Surah & Quranic verse search.
+/// Strips tashkeel/Quranic annotation marks and unifies alef/taa marbuta/yaa forms.
+String normalizeArabicForSearch(String input) {
+  var s = input
+      .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]'), '')
+      .replaceAll(RegExp(r'[أإآٱ]'), 'ا')
+      .replaceAll('ة', 'ه')
+      .replaceAll('ى', 'ي')
+      .replaceAll('ؤ', 'و')
+      .replaceAll('ئ', 'ي')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+  return s;
+}
+
 String toArabicDigits(Object value) {
   const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
   final s = value.toString();

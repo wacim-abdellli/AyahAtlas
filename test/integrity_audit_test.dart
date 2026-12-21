@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ayah_atlas/data/services/tree_pack_service.dart';
 import 'package:ayah_atlas/data/surah_trees.dart';
 import 'package:ayah_atlas/domain/models/quran_models.dart';
 import 'package:ayah_atlas/domain/use_cases/fsrs_and_recall.dart';
@@ -97,5 +98,16 @@ void main() {
   test('Surah 79 (An-Nazi\'at) tree covers 46/46 Hafs & 45/45 Warsh with zero gaps or duplicates', () {
     verifyTreeCoverage(kSurah79Tree, kHafsEditionId, false, 46);
     verifyTreeCoverage(kSurah79Tree, kWarshEditionId, true, 45);
+  });
+
+  test('Validated JSON tree pack matches Dart specs and covers all Hafs & Warsh verses', () {
+    final jsonFile = File(TreePackService.defaultAssetPath);
+    expect(jsonFile.existsSync(), isTrue, reason: 'Run dart run tool/export_tree_pack.dart');
+    final trees = TreePackService.parseTreePackJson(jsonFile.readAsStringSync());
+    expect(trees.length, kAllSurahTrees.length);
+    verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 78), kHafsEditionId, false, 40);
+    verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 78), kWarshEditionId, true, 40);
+    verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 79), kHafsEditionId, false, 46);
+    verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 79), kWarshEditionId, true, 45);
   });
 }

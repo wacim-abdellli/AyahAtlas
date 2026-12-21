@@ -6,9 +6,32 @@ import '../../../../data/services/audio_cache_service.dart';
 import '../../../../data/services/audio_playback_service.dart';
 import '../../../../data/services/canonical_asset_service.dart';
 import '../../../../data/services/local_storage_service.dart';
+import '../../../../data/services/tree_pack_service.dart';
 import '../../../../data/surah_trees.dart';
 import '../../../../domain/models/quran_models.dart';
 import '../../../../domain/use_cases/fsrs_and_recall.dart';
+
+class VerseSearchHit {
+  const VerseSearchHit({
+    required this.surah,
+    required this.branch,
+    required this.verse,
+  });
+
+  final SurahTreeSpec surah;
+  final TreeBranch branch;
+  final CanonicalVerse verse;
+}
+
+class BranchSearchHit {
+  const BranchSearchHit({
+    required this.surah,
+    required this.branch,
+  });
+
+  final SurahTreeSpec surah;
+  final TreeBranch branch;
+}
 
 class AppViewModel extends ChangeNotifier {
   AppViewModel({
@@ -16,17 +39,20 @@ class AppViewModel extends ChangeNotifier {
     required AudioPlaybackService audioService,
     required LocalStorageService storageService,
     AudioCacheService? cacheService,
+    TreePackService? treePackService,
     DateTime Function()? clock,
   })  : _canonicalService = canonicalService,
         _audioService = audioService,
         _storageService = storageService,
         _cacheService = cacheService,
+        _treePackService = treePackService,
         _clock = clock ?? DateTime.now;
 
   final CanonicalAssetService _canonicalService;
   final AudioPlaybackService _audioService;
   final LocalStorageService _storageService;
   final AudioCacheService? _cacheService;
+  final TreePackService? _treePackService;
   final DateTime Function() _clock;
 
   bool initialized = false;
@@ -38,8 +64,11 @@ class AppViewModel extends ChangeNotifier {
 
   String activeEditionId = kHafsEditionId;
   ComplexityLevel complexity = ComplexityLevel.standard;
+  List<SurahTreeSpec> surahTrees = kAllSurahTrees;
   SurahTreeSpec activeSurah = kSurah78Tree;
   String? focusBranchId;
+  String searchQuery = '';
+  List<CanonicalVerse> editionSearchIndex = [];
   MapViewMode viewMode = MapViewMode.tree;
   TreeHideMode hideMode = TreeHideMode.full;
   double fontScale = 1.0;
@@ -196,16 +225,96 @@ class AppViewModel extends ChangeNotifier {
       schedules[starter.targetId] = starter;
     }
 
+    if (_treePackService != null) {
+      try {
+        final loaded = await _treePackService.loadSurahTrees();
+        if (loaded.isNotEmpty) {
+          surahTrees = loaded;
+          activeSurah = surahTrees.firstWhere(
+            (s) => s.surahNumber == activeSurah.surahNumber,
+            orElse: () => surahTrees.first,
+          );
+        }
+      } catch (_) {
+        // Safe fallback to built-in declarative definitions if pack missing/invalid.
+      }
+    }
+
     initialized = true;
     await loadActiveSurah();
+    unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
+  }
+
+  Future<void> _refreshSearchIndex() async {
+    try {
+      editionSearchIndex = await _canonicalService.loadAllEditionVerses(activeEditionId);
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  void setSearchQuery(String query) {
+    if (searchQuery == query) return;
+    searchQuery = query;
+    notifyListeners();
+  }
+
+  List<SurahTreeSpec> get matchingSurahs {
+    final q = normalizeArabicForSearch(searchQuery);
+    if (q.isEmpty) return surahTrees;
+    return surahTrees.where((s) {
+      return normalizeArabicForSearch(s.nameAr).contains(q) ||
+          normalizeArabicForSearch(s.subtitleAr).contains(q) ||
+          normalizeArabicForSearch(s.centralThemeAr).contains(q) ||
+          s.surahNumber.toString() == q;
+    }).toList();
+  }
+
+  List<BranchSearchHit> get matchingBranches {
+    final q = normalizeArabicForSearch(searchQuery);
+    if (q.isEmpty) return const [];
+    final out = <BranchSearchHit>[];
+    for (final s in surahTrees) {
+      for (final b in s.branches) {
+        if (normalizeArabicForSearch(b.titleAr).contains(q) ||
+            normalizeArabicForSearch(b.hintAr).contains(q)) {
+          out.add(BranchSearchHit(surah: s, branch: b));
+        }
+      }
+    }
+    return out;
+  }
+
+  List<VerseSearchHit> get matchingVerses {
+    final q = normalizeArabicForSearch(searchQuery);
+    if (q.length < 2) return const [];
+    final out = <VerseSearchHit>[];
+    for (final v in editionSearchIndex) {
+      final norm = normalizeArabicForSearch(v.searchNormalized.isNotEmpty ? v.searchNormalized : v.textUthmani);
+      if (norm.contains(q)) {
+        final su = surahTrees.firstWhere(
+          (s) => s.surahNumber == v.surahNumber,
+          orElse: () => surahTrees.first,
+        );
+        final branch = su.branches.firstWhere(
+          (b) {
+            final r = isWarsh ? b.warshRange : b.hafsRange;
+            return v.verseNumber >= r.$1 && v.verseNumber <= r.$2;
+          },
+          orElse: () => su.branches.first,
+        );
+        out.add(VerseSearchHit(surah: su, branch: branch, verse: v));
+        if (out.length >= 25) break;
+      }
+    }
+    return out;
   }
 
   Future<void> refreshAudioPackStatuses() async {
     final cache = _cacheService;
     if (cache == null) return;
     try {
-      for (final su in kAllSurahTrees) {
+      for (final su in surahTrees) {
         final res = audioResolutionFor(su.surahNumber);
         if (!res.available || res.edition == null) continue;
         final total = isWarsh ? su.warshCount : su.hafsCount;
@@ -303,6 +412,7 @@ class AppViewModel extends ChangeNotifier {
     activeEditionId = editionId;
     _persistSetting('activeEditionId', activeEditionId);
     loadActiveSurah();
+    unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
   }
 
@@ -356,9 +466,9 @@ class AppViewModel extends ChangeNotifier {
   }
 
   void startDueBranchReview(FsrsCardState card) {
-    final spec = kAllSurahTrees.firstWhere(
+    final spec = surahTrees.firstWhere(
       (s) => s.surahNumber == card.surahNumber,
-      orElse: () => kSurah78Tree,
+      orElse: () => surahTrees.first,
     );
     openSurah(
       spec,

@@ -5,11 +5,14 @@ import 'data/services/audio_cache_service.dart';
 import 'data/services/audio_playback_service.dart';
 import 'data/services/canonical_asset_service.dart';
 import 'data/services/local_storage_service.dart';
+import 'data/services/tree_pack_service.dart';
 import 'data/surah_trees.dart';
 import 'domain/models/quran_models.dart';
 import 'domain/use_cases/fsrs_and_recall.dart';
 import 'ui/core/theme.dart';
+import 'ui/core/widgets/ayah_rosette.dart';
 import 'ui/core/widgets/ayah_visual_cue.dart';
+import 'ui/core/widgets/parental_gate_dialog.dart';
 import 'ui/core/widgets/surah_mind_map_tree.dart';
 import 'ui/core/widgets/verse_study_sheet.dart';
 import 'ui/features/app_shell/view_models/app_view_model.dart';
@@ -23,6 +26,7 @@ void main() {
     audioService: AudioPlaybackService(cacheService: audioCache),
     storageService: SqliteLocalStorageService(),
     cacheService: audioCache,
+    treePackService: TreePackService(),
   )..init();
   runApp(AyahAtlasApp(vm: vm));
 }
@@ -450,12 +454,12 @@ class _HomeScreen extends StatelessWidget {
         const SizedBox(height: 10),
         Row(
           children: [
-            for (var i = 0; i < kAllSurahTrees.length; i++) ...[
+            for (var i = 0; i < vm.surahTrees.length; i++) ...[
               if (i > 0) const SizedBox(width: 10),
               Expanded(
                 child: Builder(
                   builder: (context) {
-                    final su = kAllSurahTrees[i];
+                    final su = vm.surahTrees[i];
                     final done = vm.completedBranchCount(su);
                     final total = su.branches.length;
                     final frac = total == 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
@@ -506,86 +510,270 @@ class _HomeScreen extends StatelessWidget {
   }
 }
 
-class _SurahsScreen extends StatelessWidget {
+class _SurahsScreen extends StatefulWidget {
   const _SurahsScreen({required this.vm, required this.p});
   final AppViewModel vm;
   final AtlasPalette p;
 
   @override
+  State<_SurahsScreen> createState() => _SurahsScreenState();
+}
+
+class _SurahsScreenState extends State<_SurahsScreen> {
+  late final TextEditingController _controller = TextEditingController(text: widget.vm.searchQuery);
+
+  AppViewModel get vm => widget.vm;
+  AtlasPalette get p => widget.p;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final hasQuery = vm.searchQuery.trim().isNotEmpty;
+    final surahs = vm.matchingSurahs;
+    final branches = vm.matchingBranches;
+    final verseHits = vm.matchingVerses;
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('السور المتاحة', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: p.textPrimary)),
-        const SizedBox(height: 12),
-        for (final su in kAllSurahTrees) ...[
-          Builder(
-            builder: (context) {
-              final done = vm.completedBranchCount(su);
-              final total = su.branches.length;
-              final frac = total == 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
-              return Material(
-                color: p.bgSurface,
-                borderRadius: BorderRadius.circular(18),
-                child: InkWell(
+        Text('السور والبحث', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: p.textPrimary)),
+        const SizedBox(height: 10),
+        TextField(
+          controller: _controller,
+          onChanged: vm.setSearchQuery,
+          textDirection: TextDirection.rtl,
+          decoration: InputDecoration(
+            hintText: 'ابحث باسم سورة، موضوع، أو لفظ من آية (بلا تشكيل)...',
+            hintStyle: TextStyle(fontSize: 13, color: p.textMuted),
+            prefixIcon: Icon(Icons.search_rounded, color: p.brandPrimary),
+            suffixIcon: hasQuery
+                ? IconButton(
+                    icon: Icon(Icons.close, color: p.textMuted),
+                    onPressed: () {
+                      _controller.clear();
+                      vm.setSearchQuery('');
+                    },
+                  )
+                : null,
+            filled: true,
+            fillColor: p.bgSurface,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide(color: p.borderSubtle),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide(color: p.borderSubtle),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide(color: p.brandPrimary, width: 1.6),
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+        if (!hasQuery || surahs.isNotEmpty) ...[
+          if (hasQuery)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text('السور (${toArabicDigits(surahs.length)})', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: p.textMuted)),
+            ),
+          for (final su in surahs) ...[
+            Builder(
+              builder: (context) {
+                final done = vm.completedBranchCount(su);
+                final total = su.branches.length;
+                final frac = total == 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
+                return Material(
+                  color: p.bgSurface,
                   borderRadius: BorderRadius.circular(18),
-                  onTap: () => vm.openSurah(su),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: () => vm.openSurah(su),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: p.borderSubtle),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 42,
+                            height: 42,
+                            decoration: BoxDecoration(
+                              color: p.swatch(ThematicColorKey.deepGold).fill,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: p.brandAccent),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              toArabicDigits(su.surahNumber),
+                              style: TextStyle(fontWeight: FontWeight.w800, color: p.brandAccent),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(su.nameAr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                                Text(
+                                  '${su.subtitleAr} • ${toArabicDigits(done)}/${toArabicDigits(total)} فروع',
+                                  style: TextStyle(fontSize: 12, color: p.textSecondary),
+                                ),
+                                const SizedBox(height: 6),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(999),
+                                  child: LinearProgressIndicator(
+                                    value: frac,
+                                    minHeight: 5,
+                                    backgroundColor: p.bgElevated,
+                                    valueColor: AlwaysStoppedAnimation<Color>(p.brandPrimary),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Icon(Icons.account_tree_outlined, color: p.brandPrimary),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 10),
+          ],
+        ],
+        if (hasQuery && branches.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 8),
+            child: Text('فروع موضوعية مطابقة (${toArabicDigits(branches.length)})', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: p.textMuted)),
+          ),
+          for (final hit in branches)
+            Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              child: Material(
+                color: p.bgSurface,
+                borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => vm.openSurah(hit.surah, focusBranch: hit.branch.branchId),
                   child: Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: p.borderSubtle),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: p.swatch(hit.branch.colorKey).stroke.withValues(alpha: 0.45)),
                     ),
                     child: Row(
                       children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: p.swatch(ThematicColorKey.deepGold).fill,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: p.brandAccent),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            toArabicDigits(su.surahNumber),
-                            style: TextStyle(fontWeight: FontWeight.w800, color: p.brandAccent),
-                          ),
+                        AyahVisualCue(
+                          kind: hit.branch.headerCue,
+                          color: p.swatch(hit.branch.colorKey).stroke,
+                          backgroundColor: p.bgCanvas,
+                          size: 30,
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 10),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(su.nameAr, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: p.textPrimary)),
-                              Text(
-                                '${su.subtitleAr} • ${toArabicDigits(done)}/${toArabicDigits(total)} فروع',
-                                style: TextStyle(fontSize: 12, color: p.textSecondary),
-                              ),
-                              const SizedBox(height: 6),
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(999),
-                                child: LinearProgressIndicator(
-                                  value: frac,
-                                  minHeight: 5,
-                                  backgroundColor: p.bgElevated,
-                                  valueColor: AlwaysStoppedAnimation<Color>(p.brandPrimary),
-                                ),
-                              ),
+                              Text('${hit.surah.nameAr} • ${hit.branch.titleAr}', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                              Text(hit.branch.hintAr, style: TextStyle(fontSize: 11.5, color: p.textSecondary), maxLines: 1, overflow: TextOverflow.ellipsis),
                             ],
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        Icon(Icons.account_tree_outlined, color: p.brandPrimary),
                       ],
                     ),
                   ),
                 ),
-              );
-            },
-          ),
-          const SizedBox(height: 10),
+              ),
+            ),
         ],
+        if (hasQuery && verseHits.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 8),
+            child: Text(
+              'آيات مطابقة (${vm.isWarsh ? 'ورش' : 'حفص'} • ${toArabicDigits(verseHits.length)})',
+              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: p.textMuted),
+            ),
+          ),
+          for (final hit in verseHits)
+            Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              child: Material(
+                color: p.bgSurface,
+                borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => vm.openSurah(hit.surah, focusBranch: hit.branch.branchId),
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: p.borderSubtle),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            AyahRosette(
+                              label: toArabicDigits(hit.verse.verseNumber),
+                              strokeColor: p.brandAccent,
+                              fillColor: p.bgCanvas,
+                              textColor: p.brandAccent,
+                              size: 24,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                '${hit.surah.nameAr} • ${hit.branch.titleAr}',
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.brandPrimary),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          stripTrailingMarkerForDisplay(hit.verse.textUthmani),
+                          textAlign: TextAlign.right,
+                          style: TextStyle(
+                            fontFamily: vm.isWarsh ? 'KFGQPCWarsh' : 'KFGQPCHafs',
+                            fontSize: 18,
+                            height: 1.8,
+                            color: p.textPrimary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+        if (hasQuery && surahs.isEmpty && branches.isEmpty && verseHits.isEmpty)
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: p.bgSurface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: p.borderSubtle),
+            ),
+            child: Text(
+              'لا توجد نتائج مطابقة داخل السور المحمّلة حاليًا.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: p.textMuted),
+            ),
+          ),
       ],
     );
   }
@@ -1108,7 +1296,7 @@ class _MemorizationScreen extends StatelessWidget {
                   _ => ThematicColorKey.amberOchre,
                 };
                 final sw = p.swatch(colorKey);
-                final surah = kAllSurahTrees.firstWhere(
+                final surah = vm.surahTrees.firstWhere(
                   (s) => s.surahNumber == item.surahNumber,
                   orElse: () => kSurah78Tree,
                 );
@@ -1308,15 +1496,28 @@ class _SettingsScreen extends StatelessWidget {
         ),
         _cardTap(
           title: 'بوابة ولي الأمر (حماية الأطفال)',
-          sub: vm.parentalUnlocked ? 'مفتوحة الآن' : 'مغلقة لحماية الإعدادات والروابط الخارجية (COPPA / GDPR-K)',
+          sub: vm.parentalUnlocked ? 'مفتوحة الآن — اضغط لإعادة القفل' : 'مغلقة بسؤال حسابي لحماية الإعدادات والبيانات (COPPA / GDPR-K)',
           icon: vm.parentalUnlocked ? Icons.lock_open : Icons.lock_outline,
-          onTap: vm.toggleParentalLock,
+          onTap: () async {
+            if (vm.parentalUnlocked) {
+              vm.toggleParentalLock();
+              return;
+            }
+            final passed = await showParentalGateDialog(context: context, palette: p);
+            if (passed) vm.toggleParentalLock();
+          },
         ),
         _cardTap(
           title: 'إعادة ضبط التقدم المحلي',
           sub: 'يمسح سجل الحفظ وجدول المراجعة المحلي مع الإبقاء على الرواية والمظهر.',
           icon: Icons.restart_alt_rounded,
           onTap: () async {
+            if (!vm.parentalUnlocked) {
+              final passed = await showParentalGateDialog(context: context, palette: p);
+              if (!passed) return;
+              vm.toggleParentalLock();
+            }
+            if (!context.mounted) return;
             final confirmed = await showDialog<bool>(
               context: context,
               builder: (ctx) => Directionality(
@@ -1356,7 +1557,7 @@ class _SettingsScreen extends StatelessWidget {
           style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: p.textMuted),
         ),
         const SizedBox(height: 8),
-        for (final su in kAllSurahTrees)
+        for (final su in vm.surahTrees)
           Builder(
             builder: (context) {
               final res = vm.audioResolutionFor(su.surahNumber);

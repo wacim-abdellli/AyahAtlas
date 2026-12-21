@@ -106,6 +106,24 @@ class TreeVerseSlot {
   final String? cueLabelAr;
 
   int resolvedNumber(bool isWarsh) => isWarsh ? (warshVerse ?? verse) : verse;
+
+  Map<String, dynamic> toJson() => {
+        'verse': verse,
+        if (warshVerse != null) 'warshVerse': warshVerse,
+        if (skipLeadingWords != 0) 'skipLeadingWords': skipLeadingWords,
+        if (cueKind != null) 'cueKind': cueKind!.name,
+        if (cueLabelAr != null) 'cueLabelAr': cueLabelAr,
+      };
+
+  factory TreeVerseSlot.fromJson(Map<String, dynamic> json) => TreeVerseSlot(
+        verse: (json['verse'] as num).toInt(),
+        warshVerse: (json['warshVerse'] as num?)?.toInt(),
+        skipLeadingWords: (json['skipLeadingWords'] as num?)?.toInt() ?? 0,
+        cueKind: json['cueKind'] != null
+            ? AyahCueKind.values.firstWhere((c) => c.name == json['cueKind'])
+            : null,
+        cueLabelAr: json['cueLabelAr'] as String?,
+      );
 }
 
 class StemHubSpec {
@@ -121,15 +139,42 @@ class StemHubSpec {
 
   int resolvedNumber(bool isWarsh) =>
       isWarsh ? (warshFromVerse ?? fromVerse) : fromVerse;
+
+  Map<String, dynamic> toJson() => {
+        'fromVerse': fromVerse,
+        if (warshFromVerse != null) 'warshFromVerse': warshFromVerse,
+        'leadingWords': leadingWords,
+      };
+
+  factory StemHubSpec.fromJson(Map<String, dynamic> json) => StemHubSpec(
+        fromVerse: (json['fromVerse'] as num).toInt(),
+        warshFromVerse: (json['warshFromVerse'] as num?)?.toInt(),
+        leadingWords: (json['leadingWords'] as num).toInt(),
+      );
 }
 
 sealed class TreeBlock {
   const TreeBlock();
+  Map<String, dynamic> toJson();
+
+  factory TreeBlock.fromJson(Map<String, dynamic> json) => switch (json['type']) {
+        'single' => SingleBlock.fromJson(json),
+        'fork' => ForkRowBlock.fromJson(json),
+        'contrast' => ContrastColumnsBlock.fromJson(json),
+        _ => throw FormatException('Unknown TreeBlock type: ${json['type']}'),
+      };
 }
 
 class SingleBlock extends TreeBlock {
   const SingleBlock({required this.slot});
   final TreeVerseSlot slot;
+
+  @override
+  Map<String, dynamic> toJson() => {'type': 'single', 'slot': slot.toJson()};
+
+  factory SingleBlock.fromJson(Map<String, dynamic> json) => SingleBlock(
+        slot: TreeVerseSlot.fromJson(json['slot'] as Map<String, dynamic>),
+      );
 }
 
 class ForkRowBlock extends TreeBlock {
@@ -139,6 +184,22 @@ class ForkRowBlock extends TreeBlock {
   });
   final List<TreeVerseSlot> slots;
   final StemHubSpec? stemHub;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': 'fork',
+        'slots': [for (final s in slots) s.toJson()],
+        if (stemHub != null) 'stemHub': stemHub!.toJson(),
+      };
+
+  factory ForkRowBlock.fromJson(Map<String, dynamic> json) => ForkRowBlock(
+        slots: (json['slots'] as List<dynamic>)
+            .map((e) => TreeVerseSlot.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        stemHub: json['stemHub'] != null
+            ? StemHubSpec.fromJson(json['stemHub'] as Map<String, dynamic>)
+            : null,
+      );
 }
 
 class ContrastColumnsBlock extends TreeBlock {
@@ -163,6 +224,32 @@ class ContrastColumnsBlock extends TreeBlock {
   final ThematicColorKey leftColor;
   final List<int> leftVerses;
   final List<int> leftWarshVerses;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': 'contrast',
+        'labelAr': labelAr,
+        'rightHeaderAr': rightHeaderAr,
+        'rightColor': rightColor.name,
+        'rightVerses': rightVerses,
+        'rightWarshVerses': rightWarshVerses,
+        'leftHeaderAr': leftHeaderAr,
+        'leftColor': leftColor.name,
+        'leftVerses': leftVerses,
+        'leftWarshVerses': leftWarshVerses,
+      };
+
+  factory ContrastColumnsBlock.fromJson(Map<String, dynamic> json) => ContrastColumnsBlock(
+        labelAr: json['labelAr'] as String,
+        rightHeaderAr: json['rightHeaderAr'] as String,
+        rightColor: ThematicColorKey.values.firstWhere((c) => c.name == json['rightColor']),
+        rightVerses: (json['rightVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+        rightWarshVerses: (json['rightWarshVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+        leftHeaderAr: json['leftHeaderAr'] as String,
+        leftColor: ThematicColorKey.values.firstWhere((c) => c.name == json['leftColor']),
+        leftVerses: (json['leftVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+        leftWarshVerses: (json['leftWarshVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+      );
 }
 
 class TreeBranch {
@@ -187,6 +274,36 @@ class TreeBranch {
   final (int, int) warshRange;
   final List<TreeBlock> blocks;
   final String? transitionFromPrevAr;
+
+  Map<String, dynamic> toJson() => {
+        'branchId': branchId,
+        'titleAr': titleAr,
+        'hintAr': hintAr,
+        'colorKey': colorKey.name,
+        'headerCue': headerCue.name,
+        'hafsRange': [hafsRange.$1, hafsRange.$2],
+        'warshRange': [warshRange.$1, warshRange.$2],
+        'blocks': [for (final b in blocks) b.toJson()],
+        if (transitionFromPrevAr != null) 'transitionFromPrevAr': transitionFromPrevAr,
+      };
+
+  factory TreeBranch.fromJson(Map<String, dynamic> json) {
+    final hr = json['hafsRange'] as List<dynamic>;
+    final wr = json['warshRange'] as List<dynamic>;
+    return TreeBranch(
+      branchId: json['branchId'] as String,
+      titleAr: json['titleAr'] as String,
+      hintAr: json['hintAr'] as String,
+      colorKey: ThematicColorKey.values.firstWhere((c) => c.name == json['colorKey']),
+      headerCue: AyahCueKind.values.firstWhere((c) => c.name == json['headerCue']),
+      hafsRange: ((hr[0] as num).toInt(), (hr[1] as num).toInt()),
+      warshRange: ((wr[0] as num).toInt(), (wr[1] as num).toInt()),
+      blocks: (json['blocks'] as List<dynamic>)
+          .map((e) => TreeBlock.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      transitionFromPrevAr: json['transitionFromPrevAr'] as String?,
+    );
+  }
 }
 
 class SurahTreeSpec {
@@ -207,6 +324,28 @@ class SurahTreeSpec {
   final int hafsCount;
   final int warshCount;
   final List<TreeBranch> branches;
+
+  Map<String, dynamic> toJson() => {
+        'surahNumber': surahNumber,
+        'nameAr': nameAr,
+        'subtitleAr': subtitleAr,
+        'centralThemeAr': centralThemeAr,
+        'hafsCount': hafsCount,
+        'warshCount': warshCount,
+        'branches': [for (final b in branches) b.toJson()],
+      };
+
+  factory SurahTreeSpec.fromJson(Map<String, dynamic> json) => SurahTreeSpec(
+        surahNumber: (json['surahNumber'] as num).toInt(),
+        nameAr: json['nameAr'] as String,
+        subtitleAr: json['subtitleAr'] as String,
+        centralThemeAr: json['centralThemeAr'] as String,
+        hafsCount: (json['hafsCount'] as num).toInt(),
+        warshCount: (json['warshCount'] as num).toInt(),
+        branches: (json['branches'] as List<dynamic>)
+            .map((e) => TreeBranch.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
 }
 
 class FsrsCardState {
