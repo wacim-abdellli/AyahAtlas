@@ -150,6 +150,7 @@ void main() {
   test('arabic digits, first-words hint, cloze and mastery helpers work accurately', () {
     expect(toArabicDigits(46), '٤٦');
     expect(buildFirstWordsHint('أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا'), 'أَلَمْ نَجْعَلِ ...');
+    expect(sliceTrailingWords('أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا\u00A0٦', 2), 'الْأَرْضَ مِهَادًا');
     expect(buildClozeText('أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا'), contains('______'));
     expect(
       classifyMastery(rating: RecallRating.easy, objectiveAccuracyAvg: 0.9, attempts: 3),

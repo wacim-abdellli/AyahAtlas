@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft_structural_rhythm",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
+    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+  ],
+  "surah": {
+    "surahNumber": 57,
+    "nameAr": "سورة الحديد",
+    "subtitleAr": "مدنية • حفص 29 / ورش 28",
+    "centralThemeAr": "الإنفاق والثبات وخشوع القلوب لذكر الله",
+    "hafsCount": 29,
+    "warshCount": 28,
+    "branches": [
+      {
+        "branchId": "s57-b1",
+        "titleAr": "الاستفتاح والمحور الأول",
+        "hintAr": "بداية السورة — الإنفاق والثبات وخشوع القلوب لذكر الله",
+        "colorKey": "slateTeal",
+        "headerCue": "heartPulse",
+        "hafsRange": [
+          1,
+          15
+        ],
+        "warshRange": [
+          1,
+          14
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "heartPulse"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10
+              },
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14,
+                "warshVerse": 13,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 15,
+                "warshVerse": 14
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s57-b2",
+        "titleAr": "الختام وتثبيت الرسالة",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "indigo",
+        "headerCue": "compassQibla",
+        "hafsRange": [
+          16,
+          29
+        ],
+        "warshRange": [
+          15,
+          28
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16,
+                "warshVerse": 15,
+                "cueKind": "compassQibla"
+              },
+              {
+                "verse": 17,
+                "warshVerse": 16
+              },
+              {
+                "verse": 18,
+                "warshVerse": 17
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19,
+                "warshVerse": 18
+              },
+              {
+                "verse": 20,
+                "warshVerse": 19
+              },
+              {
+                "verse": 21,
+                "warshVerse": 20
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 22,
+                "warshVerse": 21
+              },
+              {
+                "verse": 23,
+                "warshVerse": 22
+              },
+              {
+                "verse": 24,
+                "warshVerse": 23
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 25,
+                "warshVerse": 24
+              },
+              {
+                "verse": 26,
+                "warshVerse": 25
+              },
+              {
+                "verse": 27,
+                "warshVerse": 26
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 28,
+                "warshVerse": 27
+              },
+              {
+                "verse": 29,
+                "warshVerse": 28
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      }
+    ]
+  }
+}

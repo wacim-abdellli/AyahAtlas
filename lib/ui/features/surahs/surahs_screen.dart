@@ -317,11 +317,19 @@ class _SurahsScreenState extends State<SurahsScreen> {
                                 ),
                                 const SizedBox(width: 6),
                                 AtlasPillBadge(
-                                  label: isTree ? 'شجرة تفاعلية' : 'مصحف وتلاوة',
+                                  label: !isTree
+                                      ? 'مصحف وتلاوة'
+                                      : (tree.isDraftStructural ? 'مخطط هيكلي' : 'خريطة شجرية'),
                                   backgroundColor: isTree
-                                      ? p.swatch(ThematicColorKey.slateTeal).fill
+                                      ? (tree.isDraftStructural
+                                          ? p.swatch(ThematicColorKey.amberOchre).fill
+                                          : p.swatch(ThematicColorKey.slateTeal).fill)
                                       : p.bgElevated,
-                                  textColor: isTree ? p.brandPrimary : p.textMuted,
+                                  textColor: isTree
+                                      ? (tree.isDraftStructural
+                                          ? p.swatch(ThematicColorKey.amberOchre).text
+                                          : p.brandPrimary)
+                                      : p.textMuted,
                                   fontSize: 9.5,
                                 ),
                               ],

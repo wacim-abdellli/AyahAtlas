@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../data/verse_explanations.dart';
 import '../../../domain/models/quran_models.dart';
@@ -35,6 +36,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
   final Map<int, Set<int>> _revealedBlanks = {};
   final Set<int> _revealedFullVerses = {};
   int _sessionPeeks = 0;
+  int _oralReps = 0;
   String? _selectedRabtBranchId;
   bool _rabtChecked = false;
 
@@ -377,6 +379,47 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                 child: Text('×${toArabicDigits(vm.repeatCount)}', style: TextStyle(color: p.textPrimary, fontWeight: FontWeight.w700)),
               ),
             ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        // Production Effect: tactile 3x oral-repetition rhythm counter (say aloud before hiding!)
+        InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () {
+            HapticFeedback.selectionClick();
+            setState(() => _oralReps = _oralReps >= 3 ? 0 : _oralReps + 1);
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: _oralReps >= 3 ? swatch.fill : p.bgSurface,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: _oralReps >= 3 ? swatch.stroke : p.borderSubtle),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.record_voice_over_outlined, size: 17, color: swatch.stroke),
+                const SizedBox(width: 8),
+                Text(
+                  _oralReps >= 3
+                      ? 'أتممت ٣ تلاوات جهرية • جاهز للاسترجاع!'
+                      : 'كرّر الفرع بصوتك (${toArabicDigits(_oralReps)}/٣)',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: swatch.text),
+                ),
+                const SizedBox(width: 10),
+                for (var d = 0; d < 3; d++)
+                  Container(
+                    width: 9,
+                    height: 9,
+                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: d < _oralReps ? swatch.stroke : p.borderSubtle,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 12),

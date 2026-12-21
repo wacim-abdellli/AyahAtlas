@@ -115,6 +115,17 @@ String formatRangeAr(int start, int end) => '\u2066${toArabicDigits(start)}–${
 
 String sliceLeadingWords(String text, int count) => splitAtLeadingWords(text, count).$1.trimRight();
 
+String sliceTrailingWords(String text, int count) {
+  final parts = stripTrailingMarkerForDisplay(text)
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((w) => w.isNotEmpty)
+      .toList();
+  if (parts.isEmpty) return '';
+  final start = (parts.length - count).clamp(0, parts.length);
+  return parts.sublist(start).join(' ');
+}
+
 String dropLeadingWords(String text, int count) => splitAtLeadingWords(text, count).$2;
 
 /// Display-only helper: removes KFGQPC's embedded trailing NBSP + Arabic-Indic verse marker

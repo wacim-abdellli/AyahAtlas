@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft_structural_rhythm",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
+    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+  ],
+  "surah": {
+    "surahNumber": 66,
+    "nameAr": "سورة التحريم",
+    "subtitleAr": "مدنية • 12 آية",
+    "centralThemeAr": "التوبة النصوح وحفظ الأهل وصبر الصالحات",
+    "hafsCount": 12,
+    "warshCount": 12,
+    "branches": [
+      {
+        "branchId": "s66-b1",
+        "titleAr": "بناء السورة الكامل",
+        "hintAr": "التوبة النصوح وحفظ الأهل وصبر الصالحات",
+        "colorKey": "indigo",
+        "headerCue": "handsCharity",
+        "hafsRange": [
+          1,
+          12
+        ],
+        "warshRange": [
+          1,
+          12
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "handsCharity"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10
+              },
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

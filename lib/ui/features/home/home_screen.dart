@@ -211,7 +211,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             Text('خرائط شجرية جاهزة', style: AtlasTypography.sectionHeading(p.textMuted)),
             AtlasPillBadge(
-              label: '${toArabicDigits(vm.surahTrees.length)} سور',
+              label: '${toArabicDigits(vm.surahTrees.length)} سورة',
               backgroundColor: p.bgElevated,
               textColor: p.textSecondary,
               fontSize: 10,

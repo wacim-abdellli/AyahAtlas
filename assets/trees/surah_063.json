@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft_structural_rhythm",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
+    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+  ],
+  "surah": {
+    "surahNumber": 63,
+    "nameAr": "سورة المنافقون",
+    "subtitleAr": "مدنية • 11 آية",
+    "centralThemeAr": "كشف صفات النفاق والتحذير من الغفلة بالمال",
+    "hafsCount": 11,
+    "warshCount": 11,
+    "branches": [
+      {
+        "branchId": "s63-b1",
+        "titleAr": "بناء السورة الكامل",
+        "hintAr": "كشف صفات النفاق والتحذير من الغفلة بالمال",
+        "colorKey": "terracotta",
+        "headerCue": "warningFlame",
+        "hafsRange": [
+          1,
+          11
+        ],
+        "warshRange": [
+          1,
+          11
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "warningFlame"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10
+              },
+              {
+                "verse": 11
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

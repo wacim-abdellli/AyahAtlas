@@ -646,6 +646,42 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     );
   }
 
+  Widget _buildBranchAnchorStrip(TreeBranch branch, ThematicSwatch swatch) {
+    final p = widget.palette;
+    final range = widget.isWarsh ? branch.warshRange : branch.hafsRange;
+    final firstText = _textFor(range.$1);
+    final lastText = _textFor(range.$2);
+    if (firstText.isEmpty || lastText.isEmpty) return const SizedBox.shrink();
+    final startCue = sliceLeadingWords(firstText, 2);
+    final endCue = sliceTrailingWords(lastText, 2);
+
+    return Container(
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: p.bgElevated.withValues(alpha: 0.78),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: p.borderSubtle),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.key_outlined, size: 12, color: swatch.stroke),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              'المفتاح: $startCue  •  الخاتمة: $endCue',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: p.textSecondary),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildBranchRatingFooter(TreeBranch branch, ThematicSwatch swatch) {
     final p = widget.palette;
     final prog = widget.branchProgress[branch.branchId];
@@ -1002,6 +1038,36 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             ],
           ),
         ),
+        if (widget.spec.isDraftStructural)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, left: 16, right: 16),
+            child: Text(
+              'مخطط هيكلي ميسّر للحفظ (مقاصد عامة) — قيد المراجعة التفسيرية التفصيلية',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: p.textMuted),
+            ),
+          ),
+        Builder(
+          builder: (_) {
+            final total = widget.spec.branches.length;
+            final done = widget.branchProgress.values.where((pr) =>
+                pr.status == MasteryStatus.memorizedSelfAssessed ||
+                pr.status == MasteryStatus.recentlyRevised ||
+                pr.status == MasteryStatus.stronglyRetained).length;
+            if (done <= 0 || done >= total) return const SizedBox.shrink();
+            final left = total - done;
+            final msg = done * 2 >= total
+                ? 'أحسنت! تجاوزت نصف السورة • بقي ${toArabicDigits(left)} ${left == 1 ? "فرع" : "فروع"} فقط'
+                : 'تقدّمك جميل: ${toArabicDigits(done)} من ${toArabicDigits(total)} فروع مكتملة';
+            return Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                msg,
+                style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: p.brandPrimary),
+              ),
+            );
+          },
+        ),
 
         // Flowing Branching Tree Sections
         for (var i = 0; i < widget.spec.branches.length; i++) ...[
@@ -1190,6 +1256,11 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                         ),
                                       ),
                                     ),
+                                  ),
+                                if (widget.complexity != ComplexityLevel.advanced)
+                                  FractionallySizedBox(
+                                    widthFactor: 0.92,
+                                    child: Center(child: _buildBranchAnchorStrip(branch, swatch)),
                                   ),
                                 const SizedBox(height: 8),
                                 for (var bi = 0; bi < branch.blocks.length; bi++)

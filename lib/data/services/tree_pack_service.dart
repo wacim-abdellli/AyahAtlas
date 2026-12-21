@@ -39,7 +39,10 @@ class TreePackService {
     if (version != expectedSchemaVersion) {
       throw FormatException('Unsupported single Surah pack schemaVersion: $version');
     }
-    return SurahTreeSpec.fromJson(decoded['surah'] as Map<String, dynamic>);
+    return SurahTreeSpec.fromJson(
+      decoded['surah'] as Map<String, dynamic>,
+      reviewStatus: decoded['reviewStatus'] as String?,
+    );
   }
 
   static List<SurahTreeSpec> parseTreePackJson(String rawJson) {

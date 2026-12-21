@@ -111,24 +111,21 @@ void main() {
     verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 79), kWarshEditionId, true, 45);
   });
 
-  test('Wave 3 modular index.json parses all 53 Surah tree packs cleanly', () {
+  test('Wave 4 modular index.json parses ALL 114 Surah tree packs cleanly', () {
     final idxFile = File(TreePackService.indexAssetPath);
     expect(idxFile.existsSync(), isTrue);
     final idx = jsonDecode(idxFile.readAsStringSync()) as Map<String, dynamic>;
     final packs = (idx['packs'] as List<dynamic>).cast<String>();
-    expect(packs.length, 53);
-    final parsedNums = <int>[];
+    expect(packs.length, 114);
+    final parsedNums = <int>{};
     for (final p in packs) {
       final f = File(p);
       expect(f.existsSync(), isTrue, reason: 'Missing pack file $p');
       final spec = TreePackService.parseSingleSurahPackJson(f.readAsStringSync());
       parsedNums.add(spec.surahNumber);
     }
-    for (final required in [1, 18, 36, 55, 56]) {
-      expect(parsedNums.contains(required), isTrue, reason: 'Missing Surah $required in Wave 3');
-    }
-    for (var s = 67; s <= 114; s++) {
-      expect(parsedNums.contains(s), isTrue, reason: 'Missing Surah $s in Juz Tabarak/Amma pack');
+    for (var s = 1; s <= 114; s++) {
+      expect(parsedNums.contains(s), isTrue, reason: 'Missing Surah $s in 114-Surah index');
     }
 
     final expIdxFile = File('assets/explanations/index.json');

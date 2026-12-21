@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft_structural_rhythm",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
+    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+  ],
+  "surah": {
+    "surahNumber": 58,
+    "nameAr": "سورة المجادلة",
+    "subtitleAr": "مدنية • حفص 22 / ورش 21",
+    "centralThemeAr": "سمع الله الواسع وآداب المناجاة والولاء",
+    "hafsCount": 22,
+    "warshCount": 21,
+    "branches": [
+      {
+        "branchId": "s58-b1",
+        "titleAr": "الاستفتاح والمحور الأول",
+        "hintAr": "بداية السورة — سمع الله الواسع وآداب المناجاة والولاء",
+        "colorKey": "emeraldEarth",
+        "headerCue": "echoVoice",
+        "hafsRange": [
+          1,
+          11
+        ],
+        "warshRange": [
+          1,
+          11
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "echoVoice"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10
+              },
+              {
+                "verse": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s58-b2",
+        "titleAr": "الختام وتثبيت الرسالة",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "emeraldEarth",
+        "headerCue": "compassQibla",
+        "hafsRange": [
+          12,
+          22
+        ],
+        "warshRange": [
+          12,
+          21
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 12,
+                "cueKind": "compassQibla"
+              },
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 15
+              },
+              {
+                "verse": 16
+              },
+              {
+                "verse": 17
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 18
+              },
+              {
+                "verse": 19
+              },
+              {
+                "verse": 20
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 21,
+                "warshVerse": 20,
+                "editionOnly": "hafs"
+              },
+              {
+                "verse": 22,
+                "warshVerse": 21
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft_structural_rhythm",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
+    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+  ],
+  "surah": {
+    "surahNumber": 59,
+    "nameAr": "سورة الحشر",
+    "subtitleAr": "مدنية • 24 آية",
+    "centralThemeAr": "هيبة الله وأسماؤه الحسنى والإيثار",
+    "hafsCount": 24,
+    "warshCount": 24,
+    "branches": [
+      {
+        "branchId": "s59-b1",
+        "titleAr": "الاستفتاح والمحور الأول",
+        "hintAr": "بداية السورة — هيبة الله وأسماؤه الحسنى والإيثار",
+        "colorKey": "deepGold",
+        "headerCue": "shieldRefuge",
+        "hafsRange": [
+          1,
+          12
+        ],
+        "warshRange": [
+          1,
+          12
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "shieldRefuge"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10
+              },
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s59-b2",
+        "titleAr": "الختام وتثبيت الرسالة",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "deepGold",
+        "headerCue": "compassQibla",
+        "hafsRange": [
+          13,
+          24
+        ],
+        "warshRange": [
+          13,
+          24
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13,
+                "cueKind": "compassQibla"
+              },
+              {
+                "verse": 14
+              },
+              {
+                "verse": 15
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16
+              },
+              {
+                "verse": 17
+              },
+              {
+                "verse": 18
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19
+              },
+              {
+                "verse": 20
+              },
+              {
+                "verse": 21
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 22
+              },
+              {
+                "verse": 23
+              },
+              {
+                "verse": 24
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      }
+    ]
+  }
+}

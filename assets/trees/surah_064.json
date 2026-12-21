@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft_structural_rhythm",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
+    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+  ],
+  "surah": {
+    "surahNumber": 64,
+    "nameAr": "سورة التغابن",
+    "subtitleAr": "مدنية • 18 آية",
+    "centralThemeAr": "يوم التغابن وحقيقة الاختبار بالأموال والأولاد",
+    "hafsCount": 18,
+    "warshCount": 18,
+    "branches": [
+      {
+        "branchId": "s64-b1",
+        "titleAr": "الاستفتاح والمحور الأول",
+        "hintAr": "بداية السورة — يوم التغابن وحقيقة الاختبار بالأموال والأولاد",
+        "colorKey": "amberOchre",
+        "headerCue": "hourglassTime",
+        "hafsRange": [
+          1,
+          9
+        ],
+        "warshRange": [
+          1,
+          9
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "hourglassTime"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s64-b2",
+        "titleAr": "الختام وتثبيت الرسالة",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "indigo",
+        "headerCue": "compassQibla",
+        "hafsRange": [
+          10,
+          18
+        ],
+        "warshRange": [
+          10,
+          18
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10,
+                "cueKind": "compassQibla"
+              },
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14
+              },
+              {
+                "verse": 15
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16
+              },
+              {
+                "verse": 17
+              },
+              {
+                "verse": 18
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      }
+    ]
+  }
+}

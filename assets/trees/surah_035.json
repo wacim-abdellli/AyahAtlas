@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft_structural_rhythm",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
+    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+  ],
+  "surah": {
+    "surahNumber": 35,
+    "nameAr": "سورة فاطر",
+    "subtitleAr": "مكية • حفص 45 / ورش 46",
+    "centralThemeAr": "تفرد الله بالخلق والرحمة وتنقية النية",
+    "hafsCount": 45,
+    "warshCount": 46,
+    "branches": [
+      {
+        "branchId": "s35-b1",
+        "titleAr": "الاستفتاح والمحور الأول",
+        "hintAr": "بداية السورة — تفرد الله بالخلق والرحمة وتنقية النية",
+        "colorKey": "emeraldEarth",
+        "headerCue": "angelStream",
+        "hafsRange": [
+          1,
+          15
+        ],
+        "warshRange": [
+          1,
+          15
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "angelStream"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10
+              },
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14
+              },
+              {
+                "verse": 15
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s35-b2",
+        "titleAr": "المقطع 2 من 3",
+        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
+        "colorKey": "amberOchre",
+        "headerCue": "bookKitab",
+        "hafsRange": [
+          16,
+          30
+        ],
+        "warshRange": [
+          16,
+          30
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16,
+                "cueKind": "bookKitab"
+              },
+              {
+                "verse": 17
+              },
+              {
+                "verse": 18
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19
+              },
+              {
+                "verse": 20
+              },
+              {
+                "verse": 21
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 22
+              },
+              {
+                "verse": 23
+              },
+              {
+                "verse": 24
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 25
+              },
+              {
+                "verse": 26
+              },
+              {
+                "verse": 27
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 28
+              },
+              {
+                "verse": 29
+              },
+              {
+                "verse": 30
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s35-b3",
+        "titleAr": "الختام وتثبيت الرسالة",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "indigo",
+        "headerCue": "compassQibla",
+        "hafsRange": [
+          31,
+          45
+        ],
+        "warshRange": [
+          31,
+          46
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 31,
+                "cueKind": "compassQibla"
+              },
+              {
+                "verse": 32
+              },
+              {
+                "verse": 33
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 34
+              },
+              {
+                "verse": 35
+              },
+              {
+                "verse": 36
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 37
+              },
+              {
+                "verse": 38
+              },
+              {
+                "verse": 39
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 40
+              },
+              {
+                "verse": 41
+              },
+              {
+                "verse": 42
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 43
+              },
+              {
+                "verse": 43,
+                "warshVerse": 44,
+                "editionOnly": "warsh"
+              },
+              {
+                "verse": 44,
+                "warshVerse": 45
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 45,
+              "warshVerse": 46
+            }
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      }
+    ]
+  }
+}

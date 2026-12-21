@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "draft_structural_rhythm",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
+    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+  ],
+  "surah": {
+    "surahNumber": 32,
+    "nameAr": "سورة السجدة",
+    "subtitleAr": "مكية • 30 آية",
+    "centralThemeAr": "اليقين بالتنزيل والخضوع والسجود لله",
+    "hafsCount": 30,
+    "warshCount": 30,
+    "branches": [
+      {
+        "branchId": "s32-b1",
+        "titleAr": "الاستفتاح والمحور الأول",
+        "hintAr": "بداية السورة — اليقين بالتنزيل والخضوع والسجود لله",
+        "colorKey": "indigo",
+        "headerCue": "prayerMat",
+        "hafsRange": [
+          1,
+          15
+        ],
+        "warshRange": [
+          1,
+          15
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "prayerMat"
+              },
+              {
+                "verse": 2
+              },
+              {
+                "verse": 3
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5
+              },
+              {
+                "verse": 6
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7
+              },
+              {
+                "verse": 8
+              },
+              {
+                "verse": 9
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10
+              },
+              {
+                "verse": 11
+              },
+              {
+                "verse": 12
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13
+              },
+              {
+                "verse": 14
+              },
+              {
+                "verse": 15
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s32-b2",
+        "titleAr": "الختام وتثبيت الرسالة",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "sageGarden",
+        "headerCue": "compassQibla",
+        "hafsRange": [
+          16,
+          30
+        ],
+        "warshRange": [
+          16,
+          30
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16,
+                "cueKind": "compassQibla"
+              },
+              {
+                "verse": 17
+              },
+              {
+                "verse": 18
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19
+              },
+              {
+                "verse": 20
+              },
+              {
+                "verse": 21
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 22
+              },
+              {
+                "verse": 23
+              },
+              {
+                "verse": 24
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 25
+              },
+              {
+                "verse": 26
+              },
+              {
+                "verse": 27
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 28
+              },
+              {
+                "verse": 29
+              },
+              {
+                "verse": 30
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      }
+    ]
+  }
+}

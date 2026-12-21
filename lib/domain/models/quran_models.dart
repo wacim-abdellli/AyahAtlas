@@ -351,6 +351,7 @@ class SurahTreeSpec {
     required this.hafsCount,
     required this.warshCount,
     required this.branches,
+    this.reviewStatus = 'beta_source_grounded',
   });
 
   final int surahNumber;
@@ -360,6 +361,9 @@ class SurahTreeSpec {
   final int hafsCount;
   final int warshCount;
   final List<TreeBranch> branches;
+  final String reviewStatus;
+
+  bool get isDraftStructural => reviewStatus == 'draft_structural_rhythm';
 
   Map<String, dynamic> toJson() => {
         'surahNumber': surahNumber,
@@ -371,7 +375,7 @@ class SurahTreeSpec {
         'branches': [for (final b in branches) b.toJson()],
       };
 
-  factory SurahTreeSpec.fromJson(Map<String, dynamic> json) => SurahTreeSpec(
+  factory SurahTreeSpec.fromJson(Map<String, dynamic> json, {String? reviewStatus}) => SurahTreeSpec(
         surahNumber: (json['surahNumber'] as num).toInt(),
         nameAr: json['nameAr'] as String,
         subtitleAr: json['subtitleAr'] as String,
@@ -381,6 +385,7 @@ class SurahTreeSpec {
         branches: (json['branches'] as List<dynamic>)
             .map((e) => TreeBranch.fromJson(e as Map<String, dynamic>))
             .toList(),
+        reviewStatus: reviewStatus ?? (json['reviewStatus'] as String?) ?? 'beta_source_grounded',
       );
 }
 
