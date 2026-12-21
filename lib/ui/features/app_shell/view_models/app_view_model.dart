@@ -67,6 +67,8 @@ class AppViewModel extends ChangeNotifier {
   List<SurahTreeSpec> surahTrees = kAllSurahTrees;
   SurahTreeSpec activeSurah = kSurah78Tree;
   String? focusBranchId;
+  int lastSurahNumber = 78;
+  String? lastBranchId;
   String searchQuery = '';
   List<CanonicalVerse> editionSearchIndex = [];
   MapViewMode viewMode = MapViewMode.tree;
@@ -173,6 +175,37 @@ class AppViewModel extends ChangeNotifier {
     unawaited(_storageService.saveSetting(key, value).catchError((_) {}));
   }
 
+  SurahTreeSpec get lastSurah => surahTrees.firstWhere(
+        (s) => s.surahNumber == lastSurahNumber,
+        orElse: () => surahTrees.first,
+      );
+
+  TreeBranch? get lastBranch {
+    if (lastBranchId == null) return null;
+    for (final b in lastSurah.branches) {
+      if (b.branchId == lastBranchId) return b;
+    }
+    return null;
+  }
+
+  double surahProgressFraction(SurahTreeSpec spec) {
+    if (spec.branches.isEmpty) return 0;
+    return (completedBranchCount(spec) / spec.branches.length).clamp(0.0, 1.0);
+  }
+
+  void continueLastBranch() {
+    openSurah(lastSurah, focusBranch: lastBranch?.branchId);
+  }
+
+  void _recordLastPosition(int surahNumber, String? branchId) {
+    lastSurahNumber = surahNumber;
+    _persistSetting('lastSurahNumber', surahNumber.toString());
+    if (branchId != null) {
+      lastBranchId = branchId;
+      _persistSetting('lastBranchId', branchId);
+    }
+  }
+
   void _persistCurrentSettings() {
     _persistSetting('onboardingDone', onboardingDone.toString());
     _persistSetting('activeEditionId', activeEditionId);
@@ -181,6 +214,8 @@ class AppViewModel extends ChangeNotifier {
     _persistSetting('fontScale', fontScale.toStringAsFixed(2));
     _persistSetting('playbackRate', playbackRate.toStringAsFixed(2));
     _persistSetting('repeatCount', repeatCount.toString());
+    _persistSetting('lastSurahNumber', lastSurahNumber.toString());
+    if (lastBranchId != null) _persistSetting('lastBranchId', lastBranchId!);
   }
 
   Future<void> init() async {
@@ -208,6 +243,12 @@ class AppViewModel extends ChangeNotifier {
       final parsedRepeat = int.tryParse(savedSettings['repeatCount'] ?? '');
       if (parsedRepeat != null && parsedRepeat >= 1 && parsedRepeat <= 5) {
         repeatCount = parsedRepeat;
+      }
+      final savedLastSurah = int.tryParse(savedSettings['lastSurahNumber'] ?? '');
+      if (savedLastSurah != null) lastSurahNumber = savedLastSurah;
+      final savedLastBranch = savedSettings['lastBranchId'];
+      if (savedLastBranch != null && savedLastBranch.isNotEmpty) {
+        lastBranchId = savedLastBranch;
       }
 
       progress
@@ -462,6 +503,7 @@ class AppViewModel extends ChangeNotifier {
     revealedClozeWords.clear();
     peekCount = 0;
     inMap = true;
+    _recordLastPosition(spec.surahNumber, focusBranch ?? spec.branches.first.branchId);
     loadActiveSurah();
   }
 
@@ -635,6 +677,7 @@ class AppViewModel extends ChangeNotifier {
         );
     final (nextCard, intervalDays) = scheduleNextFsrs(prevCard, rating, now);
     schedules[schedId] = nextCard;
+    _recordLastPosition(surahNum, branch.branchId);
     final recordedPeeks = peekCount;
     peekCount = 0;
     revealedClozeWords.clear();

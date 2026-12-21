@@ -237,4 +237,32 @@ void main() {
     expect(vm.matchingBranches.length, 1);
     expect(vm.matchingBranches.first.branch.branchId, 'naziat-3');
   });
+
+  test('Milestone 2 persists lastSurahNumber and lastBranchId across restart', () async {
+    final store = InMemoryLocalStorageService();
+    final vm1 = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: store,
+    );
+    await vm1.init();
+
+    vm1.openSurah(kSurah79Tree, focusBranch: 'naziat-3');
+    expect(vm1.lastSurahNumber, 79);
+    expect(vm1.lastBranchId, 'naziat-3');
+
+    final vm2 = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: store,
+    );
+    await vm2.init();
+
+    expect(vm2.lastSurah.surahNumber, 79);
+    expect(vm2.lastBranch?.branchId, 'naziat-3');
+    vm2.continueLastBranch();
+    expect(vm2.inMap, isTrue);
+    expect(vm2.activeSurah.surahNumber, 79);
+    expect(vm2.focusBranchId, 'naziat-3');
+  });
 }
