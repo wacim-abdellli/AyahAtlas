@@ -27,7 +27,8 @@ class AppViewModel extends ChangeNotifier {
   SurahTreeSpec activeSurah = kSurah78Tree;
   MapViewMode viewMode = MapViewMode.tree;
   TreeHideMode hideMode = TreeHideMode.full;
-  double zoom = 0.94;
+  double fontScale = 1.0;
+  double playbackRate = 1.0;
   int repeatCount = 1;
 
   List<CanonicalVerse> verses = [];
@@ -144,14 +145,47 @@ class AppViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void adjustZoom(double delta) {
-    zoom = (zoom + delta).clamp(0.74, 1.32);
+  void setFontScale(double scale) {
+    fontScale = scale.clamp(0.84, 1.24);
+    notifyListeners();
+  }
+
+  void cyclePlaybackRate() {
+    playbackRate = playbackRate == 1.0 ? 1.25 : (playbackRate == 1.25 ? 0.75 : 1.0);
     notifyListeners();
   }
 
   void cycleRepeat() {
     repeatCount = repeatCount >= 5 ? 1 : repeatCount + 2;
     notifyListeners();
+  }
+
+  Future<void> playBranch(TreeBranch branch) async {
+    final res = audioResolution;
+    if (!res.available || res.edition == null) {
+      snackMessage = res.reasonAr;
+      notifyListeners();
+      return;
+    }
+    final range = isWarsh ? branch.warshRange : branch.hafsRange;
+    try {
+      await _audioService.playVerse(
+        audioEdition: res.edition!,
+        surahNumber: activeSurah.surahNumber,
+        verseNumber: range.$1,
+        autoAdvanceEndVerse: range.$2,
+        repeatCount: repeatCount,
+        playbackRate: playbackRate,
+        onStateChange: (v) {
+          playingVerse = v;
+          notifyListeners();
+        },
+      );
+    } catch (_) {
+      playingVerse = null;
+      snackMessage = 'تعذّر تشغيل مقطع الصوت (تأكد من الاتصال بالإنترنت).';
+      notifyListeners();
+    }
   }
 
   Future<void> playVerse(int verseNum) async {
@@ -171,6 +205,7 @@ class AppViewModel extends ChangeNotifier {
         surahNumber: activeSurah.surahNumber,
         verseNumber: verseNum,
         repeatCount: repeatCount,
+        playbackRate: playbackRate,
         onStateChange: (v) {
           playingVerse = v;
           notifyListeners();

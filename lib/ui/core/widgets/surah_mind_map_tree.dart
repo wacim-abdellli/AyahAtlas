@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../theme.dart';
+import 'ayah_rosette.dart';
 import 'ayah_visual_cue.dart';
 
 /// Paints smooth, organic cubic-Bezier tree fork curves connecting a parent stem/hub
 /// straight into the top border of 2 or 3 child ayah bubbles below.
-/// When [inverted] is true, merges child branches cleanly back into a single trunk stem below!
+/// When [inverted] is true, merges child branches cleanly back into a single trunk stem below.
 class _TreeForkPainter extends CustomPainter {
   _TreeForkPainter({
     required this.childCount,
@@ -77,10 +78,11 @@ class SurahMindMapTree extends StatefulWidget {
     required this.palette,
     required this.complexity,
     required this.hideMode,
-    required this.zoom,
+    required this.fontScale,
     required this.playingVerse,
     required this.revealedVerses,
     required this.onPlayVerse,
+    required this.onPlayBranch,
     required this.onPeekVerse,
   });
 
@@ -90,10 +92,11 @@ class SurahMindMapTree extends StatefulWidget {
   final AtlasPalette palette;
   final ComplexityLevel complexity;
   final TreeHideMode hideMode;
-  final double zoom;
+  final double fontScale;
   final int? playingVerse;
   final Set<int> revealedVerses;
   final void Function(int verseNum) onPlayVerse;
+  final void Function(TreeBranch branch) onPlayBranch;
   final void Function(int verseNum) onPeekVerse;
 
   @override
@@ -116,18 +119,18 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     return skipLeading > 0 ? dropLeadingWords(cleanDisplay, skipLeading) : cleanDisplay;
   }
 
-  Widget _verticalStem(Color color, {double height = 16}) {
+  Widget _verticalStem(Color color, {double height = 12}) {
     return Container(
       width: 2.2,
       height: height,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.65),
+        color: color.withValues(alpha: 0.68),
         borderRadius: BorderRadius.circular(2),
       ),
     );
   }
 
-  Widget _forkCurves(int count, Color color, {double height = 24, bool inverted = false}) {
+  Widget _forkCurves(int count, Color color, {double height = 22, bool inverted = false}) {
     return SizedBox(
       width: double.infinity,
       height: height,
@@ -140,7 +143,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
   Widget _buildBubbleText(int verseNum, String text, Color textColor, {required bool compact}) {
     final p = widget.palette;
     final revealed = widget.revealedVerses.contains(verseNum);
-    final baseSize = (compact ? 16.5 : 20.5) * widget.zoom;
+    final baseSize = (compact ? 16.5 : 21.0) * widget.fontScale;
 
     if (widget.hideMode == TreeHideMode.full || revealed) {
       return Text(
@@ -150,7 +153,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
         style: TextStyle(
           fontFamily: _fontFamily,
           fontSize: baseSize,
-          height: 1.95,
+          height: 1.9,
           color: textColor,
         ),
       );
@@ -185,9 +188,9 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
       child: Text(
-        '••• اضغط للكشف •••',
+        'اضغط للكشف',
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 12, color: p.textMuted, fontWeight: FontWeight.w600),
       ),
@@ -198,6 +201,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     TreeVerseSlot slot,
     ThematicSwatch swatch, {
     bool compact = false,
+    bool showCueInsideCorner = true,
   }) {
     final p = widget.palette;
     final vNum = slot.resolvedNumber(widget.isWarsh);
@@ -206,65 +210,57 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final isHidden = widget.hideMode != TreeHideMode.full && !widget.revealedVerses.contains(vNum);
     final activeFill = isPlaying ? p.swatch(ThematicColorKey.emeraldEarth).fill : swatch.fill;
     final activeBorder = isPlaying ? p.brandPrimary : swatch.stroke;
+    final rosetteSize = compact ? 24.0 : 28.0;
 
     return Padding(
-      padding: const EdgeInsets.only(top: 13),
+      padding: const EdgeInsets.only(top: 12),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           Material(
             color: activeFill,
-            borderRadius: BorderRadius.circular(compact ? 16 : 20),
-            elevation: p.isDark ? 0 : 1,
-            shadowColor: swatch.stroke.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(compact ? 18 : 24),
+            elevation: p.isDark ? 0 : 1.2,
+            shadowColor: swatch.stroke.withValues(alpha: 0.16),
             child: InkWell(
-              borderRadius: BorderRadius.circular(compact ? 16 : 20),
+              borderRadius: BorderRadius.circular(compact ? 18 : 24),
               onTap: () => isHidden ? widget.onPeekVerse(vNum) : widget.onPlayVerse(vNum),
               child: Container(
-                width: double.infinity,
+                width: compact ? double.infinity : null,
+                constraints: compact
+                    ? null
+                    : const BoxConstraints(minWidth: 146, maxWidth: 300),
                 padding: EdgeInsets.fromLTRB(
-                  compact ? 8 : 14,
-                  compact ? 16 : 14,
-                  compact ? 8 : 14,
-                  compact ? 10 : 12,
+                  compact ? 8 : 20,
+                  compact ? 16 : 12,
+                  compact ? 8 : 20,
+                  compact ? 10 : 11,
                 ),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(compact ? 16 : 20),
-                  border: Border.all(color: activeBorder, width: isPlaying ? 2.4 : 1.4),
+                  borderRadius: BorderRadius.circular(compact ? 18 : 24),
+                  border: Border.all(color: activeBorder, width: isPlaying ? 2.4 : 1.45),
                 ),
                 child: _buildBubbleText(vNum, text, swatch.text, compact: compact),
               ),
             ),
           ),
-          // Ornate brass-gold Ayah rosette badge on top-left corner
+          // Ornate 8-point Islamic geometric star rosette badge!
           Positioned(
-            top: -10,
-            left: 8,
-            child: Container(
-              constraints: const BoxConstraints(minWidth: 23, minHeight: 23),
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              decoration: BoxDecoration(
-                color: p.bgSurface,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: p.brandAccent, width: 1.5),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                toArabicDigits(vNum),
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  color: p.brandAccent,
-                ),
-              ),
+            top: -12,
+            left: compact ? 6 : 12,
+            child: AyahRosette(
+              label: toArabicDigits(vNum),
+              strokeColor: p.brandAccent,
+              fillColor: p.bgSurface,
+              textColor: p.brandAccent,
+              size: rosetteSize,
             ),
           ),
-          // Custom vector semantic illustration medallion on top-right corner!
-          // Shown prominently for simple/standard learners; hidden on advanced Hifz focus mode.
-          if (slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
+          // Compact vector icon badge perched on corner inside 2/3-col forks
+          if (showCueInsideCorner && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
             Positioned(
               top: -12,
-              right: 8,
+              right: compact ? 6 : 12,
               child: Tooltip(
                 message: slot.cueLabelAr ?? '',
                 child: AyahVisualCue(
@@ -273,7 +269,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   backgroundColor: p.bgSurface,
                   size: compact
                       ? (widget.complexity == ComplexityLevel.simple ? 26 : 24)
-                      : (widget.complexity == ComplexityLevel.simple ? 30 : 27),
+                      : 28,
                 ),
               ),
             ),
@@ -288,13 +284,48 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: const Text(
-                  '♪ يتلو الآن',
+                  '♪ يتلو',
                   style: TextStyle(fontSize: 9, color: Colors.white, fontWeight: FontWeight.w700),
                 ),
               ),
             ),
         ],
       ),
+    );
+  }
+
+  Widget _buildSingleRowWithSideCue(TreeVerseSlot slot, ThematicSwatch swatch) {
+    final p = widget.palette;
+    final showSideCue = slot.cueKind != null && widget.complexity != ComplexityLevel.advanced;
+    final showCaption = widget.complexity == ComplexityLevel.simple && slot.cueLabelAr != null;
+
+    if (!showSideCue) {
+      return _buildAyahBubble(slot, swatch, showCueInsideCorner: false);
+    }
+
+    // Content-hugging pill flanked cleanly by a rich two-tone vector illustration!
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      textDirection: TextDirection.rtl,
+      children: [
+        Flexible(child: _buildAyahBubble(slot, swatch, showCueInsideCorner: false)),
+        const SizedBox(width: 10),
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Tooltip(
+            message: slot.cueLabelAr ?? '',
+            child: AyahVisualCue(
+              kind: slot.cueKind!,
+              color: swatch.stroke,
+              backgroundColor: p.bgSurface,
+              size: widget.complexity == ComplexityLevel.simple ? 40 : 34,
+              caption: showCaption ? slot.cueLabelAr : null,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -306,27 +337,27 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       SingleBlock(:final slot) => Column(
           children: [
             if (index > 0) _verticalStem(swatch.stroke, height: 10),
-            FractionallySizedBox(
-              widthFactor: 0.92,
-              child: Stack(
-                alignment: Alignment.topCenter,
-                children: [
-                  if (index > 0)
-                    Container(
-                      width: 2.2,
-                      height: 15,
-                      color: swatch.stroke.withValues(alpha: 0.72),
-                    ),
-                  _buildAyahBubble(slot, swatch),
-                ],
-              ),
+            Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                if (index > 0)
+                  Container(
+                    width: 2.2,
+                    height: 14,
+                    color: swatch.stroke.withValues(alpha: 0.72),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: _buildSingleRowWithSideCue(slot, swatch),
+                ),
+              ],
             ),
           ],
         ),
       ForkRowBlock(:final slots, :final stemHub) => Column(
           children: [
             if (index > 0) _verticalStem(swatch.stroke, height: 10),
-            if (stemHub != null) ...[
+            if (stemHub != null)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 6),
                 decoration: BoxDecoration(
@@ -337,7 +368,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                       ? null
                       : [
                           BoxShadow(
-                            color: p.brandAccent.withValues(alpha: 0.18),
+                            color: p.brandAccent.withValues(alpha: 0.2),
                             blurRadius: 10,
                             offset: const Offset(0, 3),
                           ),
@@ -351,16 +382,14 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   textDirection: TextDirection.rtl,
                   style: TextStyle(
                     fontFamily: _fontFamily,
-                    fontSize: 21 * widget.zoom,
+                    fontSize: 21 * widget.fontScale,
                     height: 1.75,
                     fontWeight: FontWeight.w700,
                     color: p.textPrimary,
                   ),
                 ),
               ),
-            ],
-            _forkCurves(slots.length, swatch.stroke, height: 24),
-            // Connect curve tips straight through the 13px rosette overhang into each card's top border!
+            _forkCurves(slots.length, swatch.stroke, height: 22),
             Row(
               textDirection: TextDirection.rtl,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -373,7 +402,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                       children: [
                         Container(
                           width: 2.2,
-                          height: 15,
+                          height: 14,
                           color: swatch.stroke.withValues(alpha: 0.72),
                         ),
                         _buildAyahBubble(slots[i], swatch, compact: true),
@@ -383,7 +412,6 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 ],
               ],
             ),
-            // Converging merge Bezier curve unifying the fork back into the central trunk!
             if (index < branch.blocks.length - 1 || branch.branchId != widget.spec.branches.last.branchId)
               _forkCurves(slots.length, swatch.stroke, height: 18, inverted: true),
           ],
@@ -399,110 +427,107 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
         :final leftVerses,
         :final leftWarshVerses,
       ) =>
-          // Specific meaningful icons for key contrast verses too (fire / cup / garden / scales!)
-          Builder(
-            builder: (context) {
-              final rSwatch = p.swatch(rightColor);
-              final lSwatch = p.swatch(leftColor);
-              final rList = widget.isWarsh ? rightWarshVerses : rightVerses;
-              final lList = widget.isWarsh ? leftWarshVerses : leftVerses;
+        Builder(
+          builder: (context) {
+            final rSwatch = p.swatch(rightColor);
+            final lSwatch = p.swatch(leftColor);
+            final rList = widget.isWarsh ? rightWarshVerses : rightVerses;
+            final lList = widget.isWarsh ? leftWarshVerses : leftVerses;
 
-              AyahCueKind? contrastCue(int vNum) {
-                if (widget.spec.surahNumber == 78) {
-                  return switch (vNum) {
-                    21 => AyahCueKind.warningFlame,
-                    26 => AyahCueKind.scalesJustice,
-                    31 => AyahCueKind.gardenTree,
-                    32 => AyahCueKind.grainSprout,
-                    34 => AyahCueKind.cupPure,
-                    36 => AyahCueKind.scalesJustice,
-                    _ => null,
-                  };
-                }
-                if (widget.spec.surahNumber == 79) {
-                  if (!widget.isWarsh && vNum == 39) return AyahCueKind.warningFlame;
-                  if (widget.isWarsh && vNum == 38) return AyahCueKind.warningFlame;
-                  if (!widget.isWarsh && vNum == 41) return AyahCueKind.gardenTree;
-                  if (widget.isWarsh && vNum == 40) return AyahCueKind.gardenTree;
-                }
-                return null;
+            AyahCueKind? contrastCue(int vNum) {
+              if (widget.spec.surahNumber == 78) {
+                return switch (vNum) {
+                  21 => AyahCueKind.warningFlame,
+                  26 => AyahCueKind.scalesJustice,
+                  31 => AyahCueKind.gardenTree,
+                  32 => AyahCueKind.grainSprout,
+                  34 => AyahCueKind.cupPure,
+                  36 => AyahCueKind.scalesJustice,
+                  _ => null,
+                };
               }
+              if (widget.spec.surahNumber == 79) {
+                if (!widget.isWarsh && vNum == 39) return AyahCueKind.warningFlame;
+                if (widget.isWarsh && vNum == 38) return AyahCueKind.warningFlame;
+                if (!widget.isWarsh && vNum == 41) return AyahCueKind.gardenTree;
+                if (widget.isWarsh && vNum == 40) return AyahCueKind.gardenTree;
+              }
+              return null;
+            }
 
-              return Column(
-                children: [
-                  _verticalStem(p.brandAccent, height: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: p.bgSurface,
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: p.brandAccent, width: 1.5),
-                    ),
-                    child: Text(
-                      '⇄ $labelAr',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.textPrimary),
-                    ),
+            return Column(
+              children: [
+                _verticalStem(p.brandAccent, height: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: p.bgSurface,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: p.brandAccent, width: 1.5),
                   ),
-                  _forkCurves(2, p.brandAccent, height: 26),
-                  Row(
-                    textDirection: TextDirection.rtl,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Right column: Transgressors
-                      Expanded(
-                        child: Column(
-                          children: [
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 8),
-                              decoration: BoxDecoration(
-                                color: rSwatch.stroke,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Text(
-                                rightHeaderAr,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
-                              ),
-                            ),
-                            for (final vn in rList) ...[
-                              _verticalStem(rSwatch.stroke, height: 8),
-                              _buildAyahBubble(TreeVerseSlot(verse: vn, cueKind: contrastCue(vn)), rSwatch, compact: true),
-                            ],
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      // Left column: God-fearing
-                      Expanded(
-                        child: Column(
-                          children: [
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 8),
-                              decoration: BoxDecoration(
-                                color: lSwatch.stroke,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Text(
-                                leftHeaderAr,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
-                              ),
-                            ),
-                            for (final vn in lList) ...[
-                              _verticalStem(lSwatch.stroke, height: 8),
-                              _buildAyahBubble(TreeVerseSlot(verse: vn, cueKind: contrastCue(vn)), lSwatch, compact: true),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    '⇄ $labelAr',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.textPrimary),
                   ),
-                ],
-              );
-            },
-          ),
+                ),
+                _forkCurves(2, p.brandAccent, height: 22),
+                Row(
+                  textDirection: TextDirection.rtl,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 8),
+                            decoration: BoxDecoration(
+                              color: rSwatch.stroke,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Text(
+                              rightHeaderAr,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          for (final vn in rList) ...[
+                            _verticalStem(rSwatch.stroke, height: 8),
+                            _buildAyahBubble(TreeVerseSlot(verse: vn, cueKind: contrastCue(vn)), rSwatch, compact: true),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 8),
+                            decoration: BoxDecoration(
+                              color: lSwatch.stroke,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Text(
+                              leftHeaderAr,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          for (final vn in lList) ...[
+                            _verticalStem(lSwatch.stroke, height: 8),
+                            _buildAyahBubble(TreeVerseSlot(verse: vn, cueKind: contrastCue(vn)), lSwatch, compact: true),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
     };
   }
 
@@ -511,73 +536,39 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final p = widget.palette;
     return Column(
       children: [
-          // Ornate Surah Root Banner (clean geometric diamond dividers — zero weird font bracket glyphs!)
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.symmetric(horizontal: 6),
-            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-            decoration: BoxDecoration(
-              color: p.bgSurface,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: p.brandAccent, width: 2),
-              boxShadow: p.isDark
-                  ? null
-                  : [
-                      BoxShadow(
-                        color: p.brandAccent.withValues(alpha: 0.14),
-                        blurRadius: 16,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-            ),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(width: 28, height: 1.4, color: p.brandAccent.withValues(alpha: 0.65)),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Transform.rotate(
-                        angle: 0.785398,
-                        child: Container(width: 7, height: 7, color: p.brandAccent),
-                      ),
-                    ),
-                    Text(
-                      widget.spec.nameAr,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: _fontFamily,
-                        fontSize: 28,
-                        color: p.brandPrimary,
-                        height: 1.5,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Transform.rotate(
-                        angle: 0.785398,
-                        child: Container(width: 7, height: 7, color: p.brandAccent),
-                      ),
-                    ),
-                    Container(width: 28, height: 1.4, color: p.brandAccent.withValues(alpha: 0.65)),
-                  ],
-                ),
-                const SizedBox(height: 2),
-                Text(
+        // Slim central thesis ribbon (NO duplicate Surah title card — tree owns the viewport!)
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          decoration: BoxDecoration(
+            color: p.bgSurface,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: p.brandAccent.withValues(alpha: 0.7), width: 1.3),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Transform.rotate(
+                angle: 0.785398,
+                child: Container(width: 6, height: 6, color: p.brandAccent),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
                   widget.spec.centralThemeAr,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12.5, color: p.textSecondary, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.textSecondary),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  'اضغط أي فقاعة للاستماع أو كشف الآية • اضغط عنوان الفرع للطي',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 10.5, color: p.textMuted),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 8),
+              Transform.rotate(
+                angle: 0.785398,
+                child: Container(width: 6, height: 6, color: p.brandAccent),
+              ),
+            ],
           ),
+        ),
 
         // Flowing Branching Tree Sections
         for (var i = 0; i < widget.spec.branches.length; i++) ...[
@@ -590,7 +581,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
               return Column(
                 children: [
-                  _verticalStem(swatch.stroke, height: 18),
+                  _verticalStem(swatch.stroke, height: 14),
                   if (branch.transitionFromPrevAr != null) ...[
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
@@ -604,14 +595,16 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                         style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: swatch.text),
                       ),
                     ),
-                    _verticalStem(swatch.stroke, height: 10),
+                    _verticalStem(swatch.stroke, height: 8),
                   ],
-                  // Collapsible Branch Header Pill
+                  // Collapsible Branch Header Pill WITH Built-In Play Branch Button!
                   FractionallySizedBox(
-                    widthFactor: 0.9,
+                    widthFactor: 0.94,
                     child: Material(
                       color: swatch.stroke,
                       borderRadius: BorderRadius.circular(999),
+                      elevation: p.isDark ? 0 : 1.5,
+                      shadowColor: swatch.stroke.withValues(alpha: 0.25),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(999),
                         onTap: () => setState(() {
@@ -622,7 +615,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           }
                         }),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                           child: Row(
                             textDirection: TextDirection.rtl,
                             children: [
@@ -670,6 +663,21 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                   ],
                                 ),
                               ),
+                              // Direct Play Branch audio button right inside the header!
+                              InkWell(
+                                borderRadius: BorderRadius.circular(999),
+                                onTap: () => widget.onPlayBranch(branch),
+                                child: Container(
+                                  width: 28,
+                                  height: 28,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.22),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 18),
+                                ),
+                              ),
+                              const SizedBox(width: 4),
                               Icon(
                                 isClosed ? Icons.chevron_left : Icons.keyboard_arrow_down,
                                 color: Colors.white,
@@ -682,7 +690,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                     ),
                   ),
                   if (!isClosed) ...[
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     for (var bi = 0; bi < branch.blocks.length; bi++)
                       _buildBlock(branch.blocks[bi], branch, bi),
                   ],

@@ -33,7 +33,7 @@ enum AyahCueKind {
   waterPasture,
 }
 
-/// Renders a crisp, monochrome-tinted custom vector illustration inside a soft rounded medallion.
+/// Renders a rich two-tone custom vector illustration inside a luminous halo medallion.
 /// Zero reliance on inconsistent OS emoji glyphs!
 class AyahVisualCue extends StatelessWidget {
   const AyahVisualCue({
@@ -41,28 +41,63 @@ class AyahVisualCue extends StatelessWidget {
     required this.kind,
     required this.color,
     required this.backgroundColor,
-    this.size = 30,
+    this.size = 32,
+    this.caption,
   });
 
   final AyahCueKind kind;
   final Color color;
   final Color backgroundColor;
   final double size;
+  final String? caption;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final badge = Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: backgroundColor,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            backgroundColor,
+            Color.alphaBlend(color.withValues(alpha: 0.14), backgroundColor),
+          ],
+        ),
         shape: BoxShape.circle,
-        border: Border.all(color: color.withValues(alpha: 0.45), width: 1.2),
+        border: Border.all(color: color.withValues(alpha: 0.55), width: 1.35),
+        boxShadow: [
+          BoxShadow(
+            color: color.withValues(alpha: 0.16),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
-      padding: EdgeInsets.all(size * 0.19),
+      padding: EdgeInsets.all(size * 0.18),
       child: CustomPaint(
         painter: _CuePainter(kind: kind, color: color),
       ),
+    );
+
+    if (caption == null || caption!.isEmpty) return badge;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        badge,
+        const SizedBox(height: 2),
+        Text(
+          caption!,
+          style: TextStyle(
+            fontSize: 9.5,
+            fontWeight: FontWeight.w700,
+            color: color,
+            height: 1.1,
+          ),
+        ),
+      ],
     );
   }
 }

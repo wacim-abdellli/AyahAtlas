@@ -16,6 +16,7 @@ class AudioPlaybackService {
     required int surahNumber,
     required int verseNumber,
     required int repeatCount,
+    double playbackRate = 1.0,
     int? autoAdvanceEndVerse,
     required void Function(int? verse) onStateChange,
   }) async {
@@ -32,6 +33,7 @@ class AudioPlaybackService {
       if (remaining > 1) {
         remaining -= 1;
         await _player.seek(Duration.zero);
+        await _player.setPlaybackRate(playbackRate);
         await _player.resume();
       } else if (autoAdvanceEndVerse != null && verseNumber < autoAdvanceEndVerse) {
         await playVerse(
@@ -39,6 +41,7 @@ class AudioPlaybackService {
           surahNumber: surahNumber,
           verseNumber: verseNumber + 1,
           repeatCount: repeatCount,
+          playbackRate: playbackRate,
           autoAdvanceEndVerse: autoAdvanceEndVerse,
           onStateChange: onStateChange,
         );
@@ -47,6 +50,7 @@ class AudioPlaybackService {
       }
     });
 
+    await _player.setPlaybackRate(playbackRate);
     await _player.play(UrlSource(url));
   }
 
