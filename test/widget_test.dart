@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ayah_atlas/data/services/audio_playback_service.dart';
 import 'package:ayah_atlas/data/services/canonical_asset_service.dart';
@@ -7,6 +8,7 @@ import 'package:ayah_atlas/data/verse_explanations.dart';
 import 'package:ayah_atlas/domain/models/quran_models.dart';
 import 'package:ayah_atlas/domain/use_cases/fsrs_and_recall.dart';
 import 'package:ayah_atlas/ui/core/widgets/parental_gate_dialog.dart';
+import 'package:ayah_atlas/ui/core/widgets/quran_motif_icon.dart';
 import 'package:ayah_atlas/ui/features/app_shell/view_models/app_view_model.dart';
 
 class _FakeCanonicalAssetService implements CanonicalAssetService {
@@ -331,5 +333,30 @@ void main() {
 
     await vm.stopAudio();
     expect(vm.playingVerse, isNull);
+  });
+
+  testWidgets('Milestone 4 renders all 60 multi-color Quranic motifs cleanly in Light & Dark', (tester) async {
+    expect(AyahCueKind.values.length, 60);
+    for (final isDark in [false, true]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: isDark ? ThemeData.dark() : ThemeData.light(),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final kind in AyahCueKind.values)
+                    QuranMotifIcon(kind: kind, size: 32, isDark: isDark),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'Paint exception in isDark=$isDark');
+    }
   });
 }

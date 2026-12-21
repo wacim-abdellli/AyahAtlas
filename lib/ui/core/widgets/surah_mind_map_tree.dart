@@ -855,7 +855,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 return switch (vNum) {
                   21 => AyahCueKind.warningFlame,
                   26 => AyahCueKind.scalesJustice,
-                  31 => AyahCueKind.gardenTree,
+                  31 => AyahCueKind.gateParadise,
                   32 => AyahCueKind.grainSprout,
                   34 => AyahCueKind.cupPure,
                   36 => AyahCueKind.scalesJustice,
@@ -865,8 +865,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
               if (widget.spec.surahNumber == 79) {
                 if (!widget.isWarsh && vNum == 39) return AyahCueKind.warningFlame;
                 if (widget.isWarsh && vNum == 38) return AyahCueKind.warningFlame;
-                if (!widget.isWarsh && vNum == 41) return AyahCueKind.gardenTree;
-                if (widget.isWarsh && vNum == 40) return AyahCueKind.gardenTree;
+                if (!widget.isWarsh && vNum == 41) return AyahCueKind.gateParadise;
+                if (widget.isWarsh && vNum == 40) return AyahCueKind.gateParadise;
               }
               return null;
             }

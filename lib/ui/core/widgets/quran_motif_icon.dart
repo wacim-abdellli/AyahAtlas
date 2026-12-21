@@ -1,0 +1,622 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+part 'quran_motif_painters_ext.dart';
+
+/// 60 dignified, symbolic Quranic memory-anchor motifs covering Juz 'Amma and the full Quran.
+/// Strict Islamic visual integrity: zero depictions of Allah, prophets, or human faces.
+/// The first 25 enum identifiers match existing `surah_trees.json` packs verbatim.
+enum AyahCueKind {
+  // Original 25
+  question,
+  emphasisCheck,
+  earthPath,
+  mountains,
+  pairs,
+  sleepRest,
+  nightMoon,
+  dayDawn,
+  heavensLayers,
+  sunLamp,
+  rainCloud,
+  grainSprout,
+  gardenTree,
+  trumpetHour,
+  skyGates,
+  mirageWaves,
+  warningFlame,
+  scalesJustice,
+  cupPure,
+  ranksMajesty,
+  angelStream,
+  heartPulse,
+  staffSign,
+  clockHour,
+  waterPasture,
+  // 35 new motifs (Milestone 4 — total 60)
+  starNight,
+  dawnLight,
+  seaWaves,
+  shipArk,
+  oliveFig,
+  palmDate,
+  penScroll,
+  bookKitab,
+  mosqueDome,
+  kaabaHouse,
+  shieldRefuge,
+  handsCharity,
+  lanternLight,
+  pathStraight,
+  seedGrowth,
+  stormWind,
+  honeyBee,
+  spiderWeb,
+  mountainCave,
+  crescentMonth,
+  prayerMat,
+  waterSpring,
+  rockSplit,
+  crownKingdom,
+  keyOpening,
+  compassQibla,
+  birdFlock,
+  stonePebble,
+  camelDesert,
+  eclipseShadow,
+  echoVoice,
+  ropeHold,
+  crownHonor,
+  hourglassTime,
+  gateParadise,
+}
+
+enum MotifCategory {
+  skyWater,
+  sunLight,
+  garden,
+  earthMountain,
+  nightCelestial,
+  justiceBook,
+  warningFire,
+  mercyRefuge,
+}
+
+class MotifPalette {
+  const MotifPalette({
+    required this.primary,
+    required this.accent,
+    required this.halo,
+    required this.border,
+  });
+
+  final Color primary;
+  final Color accent;
+  final Color halo;
+  final Color border;
+
+  static MotifPalette forCategory(MotifCategory category, {required bool isDark}) {
+    final (lightP, lightA, darkP, darkA) = switch (category) {
+      MotifCategory.skyWater => (
+          const Color(0xFF2B6CB0),
+          const Color(0xFF93C5FD),
+          const Color(0xFF60A5FA),
+          const Color(0xFFBFDBFE),
+        ),
+      MotifCategory.sunLight => (
+          const Color(0xFFD97706),
+          const Color(0xFFFCD34D),
+          const Color(0xFFF59E0B),
+          const Color(0xFFFDE68A),
+        ),
+      MotifCategory.garden => (
+          const Color(0xFF2F855A),
+          const Color(0xFF86EFAC),
+          const Color(0xFF4ADE80),
+          const Color(0xFFBBF7D0),
+        ),
+      MotifCategory.earthMountain => (
+          const Color(0xFF8B5E3C),
+          const Color(0xFFD6B892),
+          const Color(0xFFC89B72),
+          const Color(0xFFEBD7BE),
+        ),
+      MotifCategory.nightCelestial => (
+          const Color(0xFF4338CA),
+          const Color(0xFFC7D2FE),
+          const Color(0xFF818CF8),
+          const Color(0xFFE0E7FF),
+        ),
+      MotifCategory.justiceBook => (
+          const Color(0xFFB88A3B),
+          const Color(0xFFFDE68A),
+          const Color(0xFFE0B45C),
+          const Color(0xFFFEF3C7),
+        ),
+      MotifCategory.warningFire => (
+          const Color(0xFFC2410C),
+          const Color(0xFFFCA5A5),
+          const Color(0xFFFB923C),
+          const Color(0xFFFECACA),
+        ),
+      MotifCategory.mercyRefuge => (
+          const Color(0xFF0D9488),
+          const Color(0xFF99F6E4),
+          const Color(0xFF2DD4BF),
+          const Color(0xFFCCFBF1),
+        ),
+    };
+
+    final p = isDark ? darkP : lightP;
+    final a = isDark ? darkA : lightA;
+    return MotifPalette(
+      primary: p,
+      accent: a,
+      halo: isDark ? p.withValues(alpha: 0.16) : a.withValues(alpha: 0.28),
+      border: p.withValues(alpha: isDark ? 0.50 : 0.44),
+    );
+  }
+}
+
+MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
+      AyahCueKind.rainCloud ||
+      AyahCueKind.waterPasture ||
+      AyahCueKind.waterSpring ||
+      AyahCueKind.seaWaves ||
+      AyahCueKind.shipArk ||
+      AyahCueKind.mirageWaves ||
+      AyahCueKind.stormWind ||
+      AyahCueKind.cupPure =>
+        MotifCategory.skyWater,
+      AyahCueKind.sunLamp ||
+      AyahCueKind.dayDawn ||
+      AyahCueKind.dawnLight ||
+      AyahCueKind.lanternLight ||
+      AyahCueKind.honeyBee ||
+      AyahCueKind.echoVoice =>
+        MotifCategory.sunLight,
+      AyahCueKind.grainSprout ||
+      AyahCueKind.gardenTree ||
+      AyahCueKind.oliveFig ||
+      AyahCueKind.palmDate ||
+      AyahCueKind.seedGrowth ||
+      AyahCueKind.gateParadise ||
+      AyahCueKind.emphasisCheck =>
+        MotifCategory.garden,
+      AyahCueKind.mountains ||
+      AyahCueKind.earthPath ||
+      AyahCueKind.pathStraight ||
+      AyahCueKind.mountainCave ||
+      AyahCueKind.rockSplit ||
+      AyahCueKind.stonePebble ||
+      AyahCueKind.camelDesert ||
+      AyahCueKind.spiderWeb =>
+        MotifCategory.earthMountain,
+      AyahCueKind.nightMoon ||
+      AyahCueKind.sleepRest ||
+      AyahCueKind.starNight ||
+      AyahCueKind.crescentMonth ||
+      AyahCueKind.heavensLayers ||
+      AyahCueKind.skyGates ||
+      AyahCueKind.eclipseShadow ||
+      AyahCueKind.birdFlock =>
+        MotifCategory.nightCelestial,
+      AyahCueKind.scalesJustice ||
+      AyahCueKind.penScroll ||
+      AyahCueKind.bookKitab ||
+      AyahCueKind.clockHour ||
+      AyahCueKind.hourglassTime ||
+      AyahCueKind.crownKingdom ||
+      AyahCueKind.crownHonor ||
+      AyahCueKind.keyOpening ||
+      AyahCueKind.compassQibla ||
+      AyahCueKind.ranksMajesty ||
+      AyahCueKind.staffSign ||
+      AyahCueKind.question =>
+        MotifCategory.justiceBook,
+      AyahCueKind.warningFlame || AyahCueKind.trumpetHour => MotifCategory.warningFire,
+      AyahCueKind.pairs ||
+      AyahCueKind.angelStream ||
+      AyahCueKind.heartPulse ||
+      AyahCueKind.mosqueDome ||
+      AyahCueKind.kaabaHouse ||
+      AyahCueKind.shieldRefuge ||
+      AyahCueKind.handsCharity ||
+      AyahCueKind.prayerMat ||
+      AyahCueKind.ropeHold =>
+        MotifCategory.mercyRefuge,
+    };
+
+/// Multi-color layered vector medallion for every Quranic motif.
+/// Pass [monochromeOverride] (e.g., `Colors.white`) when rendered on saturated branch headers.
+class QuranMotifIcon extends StatelessWidget {
+  const QuranMotifIcon({
+    super.key,
+    required this.kind,
+    this.size = 34,
+    this.caption,
+    this.isDark,
+    this.monochromeOverride,
+    this.backgroundColor,
+  });
+
+  final AyahCueKind kind;
+  final double size;
+  final String? caption;
+  final bool? isDark;
+  final Color? monochromeOverride;
+  final Color? backgroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = isDark ?? Theme.of(context).brightness == Brightness.dark;
+    final category = motifCategoryFor(kind);
+    final mp = monochromeOverride != null
+        ? MotifPalette(
+            primary: monochromeOverride!,
+            accent: monochromeOverride!.withValues(alpha: 0.55),
+            halo: backgroundColor ?? monochromeOverride!.withValues(alpha: 0.16),
+            border: monochromeOverride!.withValues(alpha: 0.35),
+          )
+        : MotifPalette.forCategory(category, isDark: dark);
+
+    final bg = backgroundColor ?? (dark ? const Color(0xFF141F26) : Colors.white);
+
+    final badge = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        gradient: monochromeOverride != null
+            ? null
+            : LinearGradient(
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
+                colors: [
+                  bg,
+                  Color.alphaBlend(mp.halo, bg),
+                ],
+              ),
+        color: monochromeOverride != null ? mp.halo : null,
+        shape: BoxShape.circle,
+        border: Border.all(color: mp.border, width: 1.3),
+        boxShadow: dark || monochromeOverride != null
+            ? null
+            : [
+                BoxShadow(
+                  color: mp.primary.withValues(alpha: 0.18),
+                  blurRadius: 7,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+      ),
+      padding: EdgeInsets.all(size * 0.18),
+      child: CustomPaint(
+        painter: _QuranMotifPainter(kind: kind, palette: mp),
+      ),
+    );
+
+    if (caption == null || caption!.isEmpty) return badge;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        badge,
+        const SizedBox(height: 2),
+        Text(
+          caption!,
+          style: TextStyle(
+            fontSize: 9.5,
+            fontWeight: FontWeight.w700,
+            color: mp.primary,
+            height: 1.15,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _QuranMotifPainter extends CustomPainter {
+  _QuranMotifPainter({required this.kind, required this.palette});
+
+  final AyahCueKind kind;
+  final MotifPalette palette;
+
+  Paint _stroke([double w = 1.55, Color? c]) => Paint()
+    ..color = c ?? palette.primary
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = w
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
+
+  Paint _fill([Color? c, double alpha = 1.0]) => Paint()
+    ..color = (c ?? palette.primary).withValues(alpha: alpha)
+    ..style = PaintingStyle.fill;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final cx = w / 2;
+    final cy = h / 2;
+    final p = palette.primary;
+    final a = palette.accent;
+
+    switch (kind) {
+      case AyahCueKind.question:
+        final path = Path()
+          ..moveTo(w * 0.30, h * 0.32)
+          ..cubicTo(w * 0.30, h * 0.08, w * 0.72, h * 0.08, w * 0.70, h * 0.34)
+          ..cubicTo(w * 0.68, h * 0.50, w * 0.50, h * 0.48, w * 0.50, h * 0.64);
+        canvas.drawPath(path, _stroke(1.9));
+        canvas.drawCircle(Offset(cx, h * 0.84), w * 0.09, _fill(a));
+        canvas.drawCircle(Offset(cx, h * 0.84), w * 0.09, _stroke(1.1));
+
+      case AyahCueKind.emphasisCheck:
+        canvas.drawCircle(Offset(cx, cy), w * 0.42, _fill(a, 0.38));
+        final path = Path()
+          ..moveTo(w * 0.20, h * 0.54)
+          ..lineTo(w * 0.42, h * 0.76)
+          ..lineTo(w * 0.82, h * 0.26);
+        canvas.drawPath(path, _stroke(2.1));
+
+      case AyahCueKind.earthPath:
+        final hill = Path()
+          ..moveTo(w * 0.06, h * 0.84)
+          ..quadraticBezierTo(cx, h * 0.48, w * 0.94, h * 0.84)
+          ..close();
+        canvas.drawPath(hill, _fill(a, 0.55));
+        canvas.drawLine(Offset(w * 0.06, h * 0.84), Offset(w * 0.94, h * 0.84), _stroke(1.3));
+        final road = Path()
+          ..moveTo(w * 0.46, h * 0.22)
+          ..quadraticBezierTo(w * 0.64, h * 0.48, w * 0.28, h * 0.84);
+        final road2 = Path()
+          ..moveTo(w * 0.56, h * 0.22)
+          ..quadraticBezierTo(w * 0.78, h * 0.50, w * 0.60, h * 0.84);
+        canvas.drawPath(road, _stroke(1.65));
+        canvas.drawPath(road2, _stroke(1.4));
+
+      case AyahCueKind.mountains:
+        final m1 = Path()
+          ..moveTo(w * 0.06, h * 0.80)
+          ..lineTo(w * 0.38, h * 0.18)
+          ..lineTo(w * 0.68, h * 0.80)
+          ..close();
+        canvas.drawPath(m1, _fill(a, 0.65));
+        canvas.drawPath(m1, _stroke(1.45));
+        final m2 = Path()
+          ..moveTo(w * 0.42, h * 0.80)
+          ..lineTo(w * 0.68, h * 0.34)
+          ..lineTo(w * 0.94, h * 0.80)
+          ..close();
+        canvas.drawPath(m2, _fill(p, 0.36));
+        canvas.drawPath(m2, _stroke(1.45));
+        canvas.drawLine(Offset(w * 0.14, h * 0.90), Offset(w * 0.86, h * 0.90), _stroke(1.2));
+
+      case AyahCueKind.pairs:
+        canvas.drawCircle(Offset(w * 0.36, cy), w * 0.24, _fill(a, 0.50));
+        canvas.drawCircle(Offset(w * 0.36, cy), w * 0.24, _stroke(1.5));
+        canvas.drawCircle(Offset(w * 0.64, cy), w * 0.24, _fill(p, 0.26));
+        canvas.drawCircle(Offset(w * 0.64, cy), w * 0.24, _stroke(1.5));
+
+      case AyahCueKind.sleepRest:
+        canvas.drawCircle(Offset(w * 0.68, h * 0.28), w * 0.09, _fill(a, 0.8));
+        final z = Path()
+          ..moveTo(w * 0.16, h * 0.30)
+          ..lineTo(w * 0.48, h * 0.30)
+          ..lineTo(w * 0.16, h * 0.62)
+          ..lineTo(w * 0.48, h * 0.62);
+        canvas.drawPath(z, _stroke(1.7));
+        final z2 = Path()
+          ..moveTo(w * 0.56, h * 0.52)
+          ..lineTo(w * 0.82, h * 0.52)
+          ..lineTo(w * 0.56, h * 0.78)
+          ..lineTo(w * 0.82, h * 0.78);
+        canvas.drawPath(z2, _stroke(1.35, a));
+
+      case AyahCueKind.nightMoon:
+        final outer = Path()..addOval(Rect.fromCircle(center: Offset(cx, cy), radius: w * 0.36));
+        final cut = Path()..addOval(Rect.fromCircle(center: Offset(w * 0.62, h * 0.38), radius: w * 0.30));
+        final crescent = Path.combine(PathOperation.difference, outer, cut);
+        canvas.drawPath(crescent, _fill(p, 0.88));
+        canvas.drawCircle(Offset(w * 0.76, h * 0.24), w * 0.08, _fill(a));
+
+      case AyahCueKind.dayDawn:
+        canvas.drawLine(Offset(w * 0.06, h * 0.76), Offset(w * 0.94, h * 0.76), _stroke(1.55));
+        final arc = Rect.fromCircle(center: Offset(cx, h * 0.76), radius: w * 0.27);
+        canvas.drawArc(arc, math.pi, math.pi, true, _fill(a, 0.85));
+        canvas.drawArc(arc, math.pi, math.pi, false, _stroke(1.55));
+        for (final deg in [205, 238, 270, 302, 335]) {
+          final rad = deg * math.pi / 180;
+          canvas.drawLine(
+            Offset(cx + math.cos(rad) * w * 0.34, h * 0.76 + math.sin(rad) * w * 0.34),
+            Offset(cx + math.cos(rad) * w * 0.45, h * 0.76 + math.sin(rad) * w * 0.45),
+            _stroke(1.4, p),
+          );
+        }
+
+      case AyahCueKind.heavensLayers:
+        for (var i = 0; i < 4; i++) {
+          final pad = i * w * 0.095;
+          final rect = Rect.fromLTRB(pad, h * 0.14 + i * h * 0.15, w - pad, h * 1.15);
+          canvas.drawArc(rect, math.pi * 1.1, math.pi * 0.8, false, _stroke(1.55, i.isEven ? p : a));
+        }
+
+      case AyahCueKind.sunLamp:
+        canvas.drawCircle(Offset(cx, cy), w * 0.23, _fill(a, 0.90));
+        canvas.drawCircle(Offset(cx, cy), w * 0.23, _stroke(1.55));
+        for (var i = 0; i < 8; i++) {
+          final rad = (i * 45) * math.pi / 180;
+          canvas.drawLine(
+            Offset(cx + math.cos(rad) * w * 0.31, cy + math.sin(rad) * w * 0.31),
+            Offset(cx + math.cos(rad) * w * 0.46, cy + math.sin(rad) * w * 0.46),
+            _stroke(1.5, i.isEven ? p : a),
+          );
+        }
+
+      case AyahCueKind.rainCloud:
+        final cloud = Path()
+          ..moveTo(w * 0.22, h * 0.56)
+          ..cubicTo(w * 0.04, h * 0.56, w * 0.06, h * 0.30, w * 0.28, h * 0.30)
+          ..cubicTo(w * 0.34, h * 0.12, w * 0.64, h * 0.12, w * 0.68, h * 0.30)
+          ..cubicTo(w * 0.90, h * 0.28, w * 0.94, h * 0.56, w * 0.76, h * 0.56)
+          ..close();
+        canvas.drawPath(cloud, _fill(a, 0.78));
+        canvas.drawPath(cloud, _stroke(1.5));
+        for (final x in [0.28, 0.50, 0.70]) {
+          canvas.drawLine(Offset(w * x, h * 0.68), Offset(w * (x - 0.09), h * 0.88), _stroke(1.75, p));
+        }
+
+      case AyahCueKind.grainSprout:
+        canvas.drawLine(Offset(cx, h * 0.88), Offset(cx, h * 0.34), _stroke(1.7));
+        final left = Path()
+          ..moveTo(cx, h * 0.68)
+          ..quadraticBezierTo(w * 0.14, h * 0.60, w * 0.18, h * 0.36)
+          ..quadraticBezierTo(w * 0.42, h * 0.42, cx, h * 0.68);
+        final right = Path()
+          ..moveTo(cx, h * 0.54)
+          ..quadraticBezierTo(w * 0.86, h * 0.46, w * 0.82, h * 0.24)
+          ..quadraticBezierTo(w * 0.58, h * 0.28, cx, h * 0.54);
+        canvas.drawPath(left, _fill(a, 0.75));
+        canvas.drawPath(left, _stroke(1.35));
+        canvas.drawPath(right, _fill(p, 0.35));
+        canvas.drawPath(right, _stroke(1.35));
+
+      case AyahCueKind.gardenTree:
+        canvas.drawLine(Offset(cx, h * 0.90), Offset(cx, h * 0.54), _stroke(2.0, const Color(0xFF7C5535)));
+        canvas.drawCircle(Offset(w * 0.32, h * 0.46), w * 0.20, _fill(a, 0.78));
+        canvas.drawCircle(Offset(w * 0.68, h * 0.46), w * 0.20, _fill(a, 0.78));
+        canvas.drawCircle(Offset(cx, h * 0.28), w * 0.23, _fill(p, 0.55));
+        canvas.drawCircle(Offset(cx, h * 0.38), w * 0.27, _stroke(1.25));
+
+      case AyahCueKind.trumpetHour:
+        canvas.drawCircle(Offset(w * 0.20, cy), w * 0.11, _fill(p, 0.85));
+        for (final entry in [(0.26, p), (0.44, a), (0.62, p)]) {
+          final rect = Rect.fromCircle(center: Offset(w * 0.20, cy), radius: w * entry.$1);
+          canvas.drawArc(rect, -0.82, 1.64, false, _stroke(1.55, entry.$2));
+        }
+
+      case AyahCueKind.skyGates:
+        final gate = Path()
+          ..moveTo(w * 0.16, h * 0.86)
+          ..lineTo(w * 0.16, h * 0.44)
+          ..quadraticBezierTo(cx, h * 0.08, w * 0.84, h * 0.44)
+          ..lineTo(w * 0.84, h * 0.86);
+        canvas.drawPath(gate, _fill(a, 0.48));
+        canvas.drawPath(gate, _stroke(1.6));
+        canvas.drawLine(Offset(cx, h * 0.22), Offset(cx, h * 0.86), _stroke(1.3));
+
+      case AyahCueKind.mirageWaves:
+        for (var i = 0; i < 3; i++) {
+          final y = 0.28 + i * 0.22;
+          final path = Path()
+            ..moveTo(w * 0.08, h * y)
+            ..quadraticBezierTo(w * 0.30, h * (y - 0.11), cx, h * y)
+            ..quadraticBezierTo(w * 0.70, h * (y + 0.11), w * 0.92, h * y);
+          canvas.drawPath(path, _stroke(1.55, i == 1 ? a : p));
+        }
+
+      case AyahCueKind.warningFlame:
+        final outer = Path()
+          ..moveTo(cx, h * 0.10)
+          ..cubicTo(w * 0.86, h * 0.40, w * 0.82, h * 0.86, cx, h * 0.88)
+          ..cubicTo(w * 0.18, h * 0.86, w * 0.14, h * 0.42, cx, h * 0.10);
+        canvas.drawPath(outer, _fill(p, 0.38));
+        canvas.drawPath(outer, _stroke(1.55));
+        final inner = Path()
+          ..moveTo(cx, h * 0.40)
+          ..cubicTo(w * 0.66, h * 0.56, w * 0.64, h * 0.82, cx, h * 0.84)
+          ..cubicTo(w * 0.36, h * 0.82, w * 0.34, h * 0.56, cx, h * 0.40);
+        canvas.drawPath(inner, _fill(a, 0.85));
+
+      case AyahCueKind.scalesJustice:
+        canvas.drawLine(Offset(cx, h * 0.18), Offset(cx, h * 0.84), _stroke(1.65));
+        canvas.drawLine(Offset(w * 0.16, h * 0.30), Offset(w * 0.84, h * 0.30), _stroke(1.65));
+        canvas.drawLine(Offset(w * 0.22, h * 0.30), Offset(w * 0.12, h * 0.56), _stroke(1.1));
+        canvas.drawLine(Offset(w * 0.22, h * 0.30), Offset(w * 0.32, h * 0.56), _stroke(1.1));
+        canvas.drawLine(Offset(w * 0.78, h * 0.30), Offset(w * 0.68, h * 0.56), _stroke(1.1));
+        canvas.drawLine(Offset(w * 0.78, h * 0.30), Offset(w * 0.88, h * 0.56), _stroke(1.1));
+        canvas.drawArc(Rect.fromLTRB(w * 0.08, h * 0.50, w * 0.36, h * 0.68), 0, math.pi, true, _fill(a, 0.72));
+        canvas.drawArc(Rect.fromLTRB(w * 0.64, h * 0.50, w * 0.92, h * 0.68), 0, math.pi, true, _fill(a, 0.72));
+        canvas.drawArc(Rect.fromLTRB(w * 0.08, h * 0.50, w * 0.36, h * 0.68), 0, math.pi, false, _stroke(1.4));
+        canvas.drawArc(Rect.fromLTRB(w * 0.64, h * 0.50, w * 0.92, h * 0.68), 0, math.pi, false, _stroke(1.4));
+
+      case AyahCueKind.cupPure:
+        final cup = Path()
+          ..moveTo(w * 0.22, h * 0.20)
+          ..lineTo(w * 0.78, h * 0.20)
+          ..quadraticBezierTo(w * 0.74, h * 0.62, cx, h * 0.62)
+          ..quadraticBezierTo(w * 0.26, h * 0.62, w * 0.22, h * 0.20);
+        canvas.drawPath(cup, _fill(a, 0.70));
+        canvas.drawPath(cup, _stroke(1.5));
+        canvas.drawLine(Offset(cx, h * 0.62), Offset(cx, h * 0.84), _stroke(1.5));
+        canvas.drawLine(Offset(w * 0.30, h * 0.84), Offset(w * 0.70, h * 0.84), _stroke(1.5));
+
+      case AyahCueKind.ranksMajesty:
+        for (var i = 0; i < 4; i++) {
+          final x = 0.20 + i * 0.20;
+          canvas.drawCircle(Offset(w * x, h * 0.24), w * 0.07, _fill(i.isEven ? p : a, 0.9));
+          canvas.drawLine(Offset(w * x, h * 0.38), Offset(w * x, h * 0.84), _stroke(1.55));
+        }
+
+      case AyahCueKind.angelStream:
+        for (var i = 0; i < 2; i++) {
+          final off = i * 0.24;
+          final path = Path()
+            ..moveTo(w * 0.14, h * (0.76 - off))
+            ..cubicTo(
+              w * 0.38,
+              h * (0.70 - off),
+              w * 0.52,
+              h * (0.34 - off * 0.6),
+              w * 0.86,
+              h * (0.28 - off * 0.4),
+            );
+          canvas.drawPath(path, _stroke(1.75, i == 0 ? p : a));
+        }
+
+      case AyahCueKind.heartPulse:
+        final pulse = Path()
+          ..moveTo(w * 0.06, cy)
+          ..lineTo(w * 0.26, cy)
+          ..lineTo(w * 0.40, h * 0.20)
+          ..lineTo(w * 0.56, h * 0.80)
+          ..lineTo(w * 0.68, h * 0.36)
+          ..lineTo(w * 0.78, cy)
+          ..lineTo(w * 0.94, cy);
+        canvas.drawPath(pulse, _stroke(1.8));
+
+      case AyahCueKind.staffSign:
+        canvas.drawLine(Offset(w * 0.26, h * 0.88), Offset(w * 0.74, h * 0.18), _stroke(2.1));
+        canvas.drawCircle(Offset(w * 0.26, h * 0.28), w * 0.10, _fill(a, 0.9));
+        canvas.drawCircle(Offset(w * 0.26, h * 0.28), w * 0.10, _stroke(1.0));
+
+      case AyahCueKind.clockHour:
+        canvas.drawCircle(Offset(cx, cy), w * 0.39, _fill(a, 0.42));
+        canvas.drawCircle(Offset(cx, cy), w * 0.39, _stroke(1.6));
+        canvas.drawLine(Offset(cx, cy), Offset(cx, h * 0.26), _stroke(1.65));
+        canvas.drawLine(Offset(cx, cy), Offset(w * 0.72, cy), _stroke(1.65));
+
+      case AyahCueKind.waterPasture:
+        final drop = Path()
+          ..moveTo(cx, h * 0.12)
+          ..cubicTo(w * 0.78, h * 0.46, w * 0.74, h * 0.68, cx, h * 0.68)
+          ..cubicTo(w * 0.26, h * 0.68, w * 0.22, h * 0.46, cx, h * 0.12);
+        canvas.drawPath(drop, _fill(a, 0.80));
+        canvas.drawPath(drop, _stroke(1.5));
+        final wave = Path()
+          ..moveTo(w * 0.10, h * 0.84)
+          ..quadraticBezierTo(w * 0.32, h * 0.72, cx, h * 0.84)
+          ..quadraticBezierTo(w * 0.68, h * 0.94, w * 0.90, h * 0.84);
+        canvas.drawPath(wave, _stroke(1.5, p));
+
+      default:
+        _paintExtendedMotif(canvas, size, kind, palette);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _QuranMotifPainter oldDelegate) =>
+      oldDelegate.kind != kind || oldDelegate.palette.primary != palette.primary;
+}

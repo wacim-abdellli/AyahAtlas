@@ -36,7 +36,9 @@
             {
               "type": "single",
               "slot": {
-                "verse": 2
+                "verse": 2,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "النبأ"
               }
             },
             {
@@ -316,15 +318,15 @@
               "type": "single",
               "slot": {
                 "verse": 39,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "الحق"
+                "cueKind": "pathStraight",
+                "cueLabelAr": "مآبًا"
               }
             },
             {
               "type": "single",
               "slot": {
                 "verse": 40,
-                "cueKind": "clockHour",
+                "cueKind": "hourglassTime",
                 "cueLabelAr": "قريبًا"
               }
             }
@@ -455,7 +457,7 @@
               "slots": [
                 {
                   "verse": 13,
-                  "cueKind": "trumpetHour",
+                  "cueKind": "echoVoice",
                   "cueLabelAr": "زجرة"
                 },
                 {
@@ -609,7 +611,7 @@
                 },
                 {
                   "verse": 31,
-                  "cueKind": "waterPasture",
+                  "cueKind": "waterSpring",
                   "cueLabelAr": "ماءها ومرعاها"
                 }
               ]
@@ -738,12 +740,14 @@
               "slots": [
                 {
                   "verse": 45,
-                  "warshVerse": 44
+                  "warshVerse": 44,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "منذر"
                 },
                 {
                   "verse": 46,
                   "warshVerse": 45,
-                  "cueKind": "dayDawn",
+                  "cueKind": "dawnLight",
                   "cueLabelAr": "عشية أو ضحاها"
                 }
               ]

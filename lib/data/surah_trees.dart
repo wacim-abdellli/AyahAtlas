@@ -24,7 +24,7 @@ const SurahTreeSpec kSurah78Tree = SurahTreeSpec(
       warshRange: (1, 5),
       blocks: [
         SingleBlock(slot: TreeVerseSlot(verse: 1, cueKind: AyahCueKind.question, cueLabelAr: 'تساؤل')),
-        SingleBlock(slot: TreeVerseSlot(verse: 2)),
+        SingleBlock(slot: TreeVerseSlot(verse: 2, cueKind: AyahCueKind.bookKitab, cueLabelAr: 'النبأ')),
         SingleBlock(slot: TreeVerseSlot(verse: 3)),
         ForkRowBlock(slots: [
           TreeVerseSlot(verse: 4),
@@ -127,8 +127,8 @@ const SurahTreeSpec kSurah78Tree = SurahTreeSpec(
       blocks: [
         SingleBlock(slot: TreeVerseSlot(verse: 37, cueKind: AyahCueKind.heavensLayers, cueLabelAr: 'رب السماوات')),
         SingleBlock(slot: TreeVerseSlot(verse: 38, cueKind: AyahCueKind.ranksMajesty, cueLabelAr: 'صفًا')),
-        SingleBlock(slot: TreeVerseSlot(verse: 39, cueKind: AyahCueKind.emphasisCheck, cueLabelAr: 'الحق')),
-        SingleBlock(slot: TreeVerseSlot(verse: 40, cueKind: AyahCueKind.clockHour, cueLabelAr: 'قريبًا')),
+        SingleBlock(slot: TreeVerseSlot(verse: 39, cueKind: AyahCueKind.pathStraight, cueLabelAr: 'مآبًا')),
+        SingleBlock(slot: TreeVerseSlot(verse: 40, cueKind: AyahCueKind.hourglassTime, cueLabelAr: 'قريبًا')),
       ],
     ),
   ],
@@ -184,7 +184,7 @@ const SurahTreeSpec kSurah79Tree = SurahTreeSpec(
         SingleBlock(slot: TreeVerseSlot(verse: 11, cueKind: AyahCueKind.question)),
         SingleBlock(slot: TreeVerseSlot(verse: 12)),
         ForkRowBlock(slots: [
-          TreeVerseSlot(verse: 13, cueKind: AyahCueKind.trumpetHour, cueLabelAr: 'زجرة'),
+          TreeVerseSlot(verse: 13, cueKind: AyahCueKind.echoVoice, cueLabelAr: 'زجرة'),
           TreeVerseSlot(verse: 14, cueKind: AyahCueKind.earthPath, cueLabelAr: 'الساهرة'),
         ]),
       ],
@@ -231,7 +231,7 @@ const SurahTreeSpec kSurah79Tree = SurahTreeSpec(
         ]),
         ForkRowBlock(slots: [
           TreeVerseSlot(verse: 30, cueKind: AyahCueKind.earthPath, cueLabelAr: 'دحاها'),
-          TreeVerseSlot(verse: 31, cueKind: AyahCueKind.waterPasture, cueLabelAr: 'ماءها ومرعاها'),
+          TreeVerseSlot(verse: 31, cueKind: AyahCueKind.waterSpring, cueLabelAr: 'ماءها ومرعاها'),
         ]),
         ForkRowBlock(slots: [
           TreeVerseSlot(verse: 32, cueKind: AyahCueKind.mountains, cueLabelAr: 'أرساها'),
@@ -283,8 +283,8 @@ const SurahTreeSpec kSurah79Tree = SurahTreeSpec(
           TreeVerseSlot(verse: 44, warshVerse: 43),
         ]),
         ForkRowBlock(slots: [
-          TreeVerseSlot(verse: 45, warshVerse: 44),
-          TreeVerseSlot(verse: 46, warshVerse: 45, cueKind: AyahCueKind.dayDawn, cueLabelAr: 'عشية أو ضحاها'),
+          TreeVerseSlot(verse: 45, warshVerse: 44, cueKind: AyahCueKind.echoVoice, cueLabelAr: 'منذر'),
+          TreeVerseSlot(verse: 46, warshVerse: 45, cueKind: AyahCueKind.dawnLight, cueLabelAr: 'عشية أو ضحاها'),
         ]),
       ],
     ),
