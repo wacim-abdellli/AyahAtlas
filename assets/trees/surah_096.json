@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 96,
+    "nameAr": "سورة العلق",
+    "subtitleAr": "أول ما نزل • حفص ١٩ / ورش ٢٠",
+    "centralThemeAr": "العلم والقلم في مقابل الطغيان والاستغناء",
+    "hafsCount": 19,
+    "warshCount": 20,
+    "branches": [
+      {
+        "branchId": "alaq-1",
+        "titleAr": "أمر القراءة والعلم",
+        "hintAr": "أول الوحي: اقرأ بالقلم الذي علّم الإنسان",
+        "colorKey": "deepGold",
+        "headerCue": "penScroll",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "اقرأ"
+              },
+              {
+                "verse": 2,
+                "cueKind": "seedGrowth",
+                "cueLabelAr": "من علق"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3,
+              "cueKind": "crownHonor",
+              "cueLabelAr": "الأكرم"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "cueKind": "penScroll",
+                "cueLabelAr": "بالقلم"
+              },
+              {
+                "verse": 5,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "ما لم يعلم"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "alaq-2",
+        "titleAr": "طغيان الإنسان وإنكار الرؤية",
+        "hintAr": "خطر الاستغناء ونَهْي العبد المصلّي",
+        "colorKey": "terracotta",
+        "headerCue": "warningFlame",
+        "hafsRange": [
+          6,
+          14
+        ],
+        "warshRange": [
+          6,
+          14
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "ليطغى"
+              },
+              {
+                "verse": 7,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "استغنى"
+              },
+              {
+                "verse": 8,
+                "cueKind": "compassQibla",
+                "cueLabelAr": "الرجعى"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 9,
+                "cueKind": "question",
+                "cueLabelAr": "ينهى"
+              },
+              {
+                "verse": 10,
+                "cueKind": "prayerMat",
+                "cueLabelAr": "إذا صلّى"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 11,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "على الهدى"
+              },
+              {
+                "verse": 12,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "بالتقوى"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13,
+                "cueKind": "question",
+                "cueLabelAr": "كذّب"
+              },
+              {
+                "verse": 14,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "الله يرى"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "التحذير من الطغيان"
+      },
+      {
+        "branchId": "alaq-3",
+        "titleAr": "الوعيد وختام السجود",
+        "hintAr": "فرق العد: حفص ١٥ يقابله ورش ١٥–١٦",
+        "colorKey": "indigo",
+        "headerCue": "prayerMat",
+        "hafsRange": [
+          15,
+          19
+        ],
+        "warshRange": [
+          15,
+          20
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 15,
+              "cueKind": "warningFlame",
+              "cueLabelAr": "لئن لم ينته"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 16,
+              "cueKind": "warningFlame",
+              "cueLabelAr": "لنسفعًا",
+              "editionOnly": "warsh"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16,
+                "warshVerse": 17,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "ناصية"
+              },
+              {
+                "verse": 17,
+                "warshVerse": 18,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "ناديه"
+              },
+              {
+                "verse": 18,
+                "warshVerse": 19,
+                "cueKind": "ranksMajesty",
+                "cueLabelAr": "الزبانية"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 19,
+              "warshVerse": 20,
+              "cueKind": "prayerMat",
+              "cueLabelAr": "واسجد واقترب"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "القرب بالسجود"
+      }
+    ]
+  }
+}

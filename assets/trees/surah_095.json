@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 95,
+    "nameAr": "سورة التين",
+    "subtitleAr": "مكية • ٨ آيات",
+    "centralThemeAr": "تكريم خلق الإنسان وجزاء الإيمان والعمل الصالح",
+    "hafsCount": 8,
+    "warshCount": 8,
+    "branches": [
+      {
+        "branchId": "tin-1",
+        "titleAr": "القسم بالبقاع المباركة",
+        "hintAr": "التين والزيتون وطور سينين والبلد الأمين",
+        "colorKey": "sageGarden",
+        "headerCue": "oliveFig",
+        "hafsRange": [
+          1,
+          3
+        ],
+        "warshRange": [
+          1,
+          3
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "oliveFig",
+                "cueLabelAr": "التين والزيتون"
+              },
+              {
+                "verse": 2,
+                "cueKind": "mountains",
+                "cueLabelAr": "طور سينين"
+              },
+              {
+                "verse": 3,
+                "cueKind": "kaabaHouse",
+                "cueLabelAr": "البلد الأمين"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "tin-2",
+        "titleAr": "أحسن تقويم والمصير",
+        "hintAr": "التقويم ثم الاستثناء بالإيمان والعمل الصالح",
+        "colorKey": "deepGold",
+        "headerCue": "scalesJustice",
+        "hafsRange": [
+          4,
+          8
+        ],
+        "warshRange": [
+          4,
+          8
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 4,
+              "cueKind": "crownHonor",
+              "cueLabelAr": "أحسن تقويم"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 5,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "أسفل سافلين"
+              },
+              {
+                "verse": 6,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "أجر غير ممنون"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7,
+                "cueKind": "question",
+                "cueLabelAr": "يكذّبك"
+              },
+              {
+                "verse": 8,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "أحكم الحاكمين"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "بيان المقسم عليه"
+      }
+    ]
+  }
+}

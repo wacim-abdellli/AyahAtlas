@@ -735,6 +735,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final swatch = p.swatch(branch.colorKey);
 
     return switch (block) {
+      SingleBlock(:final slot) when !slot.appliesTo(widget.isWarsh) => const SizedBox.shrink(),
       SingleBlock(:final slot) => Column(
           children: [
             if (index > 0) _verticalStem(swatch.stroke, height: 10),
@@ -755,82 +756,98 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             ),
           ],
         ),
-      ForkRowBlock(:final slots, :final stemHub) => Column(
-          children: [
-            if (index > 0) _verticalStem(swatch.stroke, height: 10),
-            if (stemHub != null)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 6),
-                decoration: BoxDecoration(
-                  color: p.bgSurface,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: p.brandAccent, width: 2),
-                  boxShadow: p.isDark
-                      ? null
-                      : [
-                          BoxShadow(
-                            color: p.brandAccent.withValues(alpha: 0.2),
-                            blurRadius: 10,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                ),
-                child: Text(
-                  sliceLeadingWords(
-                    _textFor(stemHub.resolvedNumber(widget.isWarsh)),
-                    stemHub.leadingWords,
-                  ),
-                  textDirection: TextDirection.rtl,
-                  style: TextStyle(
-                    fontFamily: _fontFamily,
-                    fontSize: 21 * widget.fontScale,
-                    height: 1.75,
-                    fontWeight: FontWeight.w700,
-                    color: p.textPrimary,
-                  ),
-                ),
-              ),
-            _forkCurves(
-              slots.length,
-              swatch.stroke,
-              height: 22,
-              activeChildIndex: () {
-                final pv = widget.playingVerse;
-                if (pv == null) return null;
-                for (var si = 0; si < slots.length; si++) {
-                  if (slots[si].resolvedNumber(widget.isWarsh) == pv) {
-                    // RTL layout: index 0 is rightmost visually!
-                    return slots.length - 1 - si;
-                  }
-                }
-                return null;
-              }(),
-            ),
-            Row(
-              textDirection: TextDirection.rtl,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (var i = 0; i < slots.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 7),
-                  Expanded(
-                    child: Stack(
-                      alignment: Alignment.topCenter,
-                      children: [
-                        Container(
-                          width: 2.2,
-                          height: 14,
-                          color: swatch.stroke.withValues(alpha: 0.72),
-                        ),
-                        _buildAyahBubble(slots[i], swatch, compact: true),
-                      ],
-                    ),
+      ForkRowBlock(:final slots, :final stemHub) => Builder(
+          builder: (_) {
+            final activeSlots = slots.where((s) => s.appliesTo(widget.isWarsh)).toList();
+            if (activeSlots.isEmpty) return const SizedBox.shrink();
+            if (activeSlots.length == 1) {
+              return Column(
+                children: [
+                  if (index > 0) _verticalStem(swatch.stroke, height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: _buildSingleRowWithSideCue(activeSlots.first, swatch),
                   ),
                 ],
+              );
+            }
+            return Column(
+              children: [
+                if (index > 0) _verticalStem(swatch.stroke, height: 10),
+                if (stemHub != null)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: p.bgSurface,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: p.brandAccent, width: 2),
+                      boxShadow: p.isDark
+                          ? null
+                          : [
+                              BoxShadow(
+                                color: p.brandAccent.withValues(alpha: 0.2),
+                                blurRadius: 10,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                    ),
+                    child: Text(
+                      sliceLeadingWords(
+                        _textFor(stemHub.resolvedNumber(widget.isWarsh)),
+                        stemHub.leadingWords,
+                      ),
+                      textDirection: TextDirection.rtl,
+                      style: TextStyle(
+                        fontFamily: _fontFamily,
+                        fontSize: 21 * widget.fontScale,
+                        height: 1.75,
+                        fontWeight: FontWeight.w700,
+                        color: p.textPrimary,
+                      ),
+                    ),
+                  ),
+                _forkCurves(
+                  activeSlots.length,
+                  swatch.stroke,
+                  height: 22,
+                  activeChildIndex: () {
+                    final pv = widget.playingVerse;
+                    if (pv == null) return null;
+                    for (var si = 0; si < activeSlots.length; si++) {
+                      if (activeSlots[si].resolvedNumber(widget.isWarsh) == pv) {
+                        return activeSlots.length - 1 - si;
+                      }
+                    }
+                    return null;
+                  }(),
+                ),
+                Row(
+                  textDirection: TextDirection.rtl,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var i = 0; i < activeSlots.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 7),
+                      Expanded(
+                        child: Stack(
+                          alignment: Alignment.topCenter,
+                          children: [
+                            Container(
+                              width: 2.2,
+                              height: 14,
+                              color: swatch.stroke.withValues(alpha: 0.72),
+                            ),
+                            _buildAyahBubble(activeSlots[i], swatch, compact: true),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                if (index < branch.blocks.length - 1 || branch.branchId != widget.spec.branches.last.branchId)
+                  _forkCurves(activeSlots.length, swatch.stroke, height: 18, inverted: true),
               ],
-            ),
-            if (index < branch.blocks.length - 1 || branch.branchId != widget.spec.branches.last.branchId)
-              _forkCurves(slots.length, swatch.stroke, height: 18, inverted: true),
-          ],
+            );
+          },
         ),
       ContrastColumnsBlock(
         :final labelAr,

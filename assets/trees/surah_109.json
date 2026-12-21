@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 109,
+    "nameAr": "سورة الكافرون",
+    "subtitleAr": "مكية • ٦ آيات",
+    "centralThemeAr": "المفاصلة الصريحة في التوحيد وإخلاص العبادة",
+    "hafsCount": 6,
+    "warshCount": 6,
+    "branches": [
+      {
+        "branchId": "kafirun-1",
+        "titleAr": "براءة التوحيد",
+        "hintAr": "لا مساومة في أصل العبادة لله وحده",
+        "colorKey": "slateTeal",
+        "headerCue": "keyOpening",
+        "hafsRange": [
+          1,
+          6
+        ],
+        "warshRange": [
+          1,
+          6
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "echoVoice",
+              "cueLabelAr": "يا أيها الكافرون"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 2,
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "لا أعبد"
+              },
+              {
+                "verse": 3,
+                "cueKind": "prayerMat",
+                "cueLabelAr": "ولا أنتم"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "ما عبدتم"
+              },
+              {
+                "verse": 5,
+                "cueKind": "prayerMat",
+                "cueLabelAr": "ما أعبد"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 6,
+              "cueKind": "emphasisCheck",
+              "cueLabelAr": "لكم دينكم"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

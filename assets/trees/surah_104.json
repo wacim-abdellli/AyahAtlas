@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 104,
+    "nameAr": "سورة الهمزة",
+    "subtitleAr": "مكية • ٩ آيات",
+    "centralThemeAr": "وعيد الطعن بالناس والاغترار بالمال",
+    "hafsCount": 9,
+    "warshCount": 9,
+    "branches": [
+      {
+        "branchId": "humazah-1",
+        "titleAr": "صفات الهماز اللمّاز",
+        "hintAr": "العيب بالناس وجمع المال ظنًا بالخلود",
+        "colorKey": "amberOchre",
+        "headerCue": "crownKingdom",
+        "hafsRange": [
+          1,
+          4
+        ],
+        "warshRange": [
+          1,
+          4
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "همزة لمزة"
+              },
+              {
+                "verse": 2,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "جمع مالًا"
+              },
+              {
+                "verse": 3,
+                "cueKind": "clockHour",
+                "cueLabelAr": "أخلده"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 4,
+              "cueKind": "warningFlame",
+              "cueLabelAr": "الحطمة"
+            }
+          }
+        ]
+      },
+      {
+        "branchId": "humazah-2",
+        "titleAr": "وصف الحطمة",
+        "hintAr": "نار الله الموقدة المطبقة على المذنبين",
+        "colorKey": "terracotta",
+        "headerCue": "warningFlame",
+        "hafsRange": [
+          5,
+          9
+        ],
+        "warshRange": [
+          5,
+          9
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 5,
+                "cueKind": "question",
+                "cueLabelAr": "ما الحطمة"
+              },
+              {
+                "verse": 6,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "نار الله"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "الأفئدة"
+              },
+              {
+                "verse": 8,
+                "cueKind": "skyGates",
+                "cueLabelAr": "مؤصدة"
+              },
+              {
+                "verse": 9,
+                "cueKind": "ranksMajesty",
+                "cueLabelAr": "عمد ممددة"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "عاقبة الطغيان"
+      }
+    ]
+  }
+}

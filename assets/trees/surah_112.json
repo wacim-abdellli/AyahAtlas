@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 112,
+    "nameAr": "سورة الإخلاص",
+    "subtitleAr": "تعدل ثلث القرآن • ٤ آيات",
+    "centralThemeAr": "خلاصة التوحيد الخالص وتنزيه الله عن الشريك والمثيل",
+    "hafsCount": 4,
+    "warshCount": 4,
+    "branches": [
+      {
+        "branchId": "ikhlas-1",
+        "titleAr": "أصول التوحيد الأربعة",
+        "hintAr": "الأحدية والصمدية ونفي الولد والمثيل",
+        "colorKey": "deepGold",
+        "headerCue": "sunLamp",
+        "hafsRange": [
+          1,
+          4
+        ],
+        "warshRange": [
+          1,
+          4
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "sunLamp",
+                "cueLabelAr": "الله أحد"
+              },
+              {
+                "verse": 2,
+                "cueKind": "mountains",
+                "cueLabelAr": "الصمد"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 3,
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "لم يلد"
+              },
+              {
+                "verse": 4,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "كفوًا أحد"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

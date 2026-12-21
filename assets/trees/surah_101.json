@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 101,
+    "nameAr": "سورة القارعة",
+    "subtitleAr": "مكية • حفص ١١ / ورش ١٠",
+    "centralThemeAr": "هول الساعة وموازين الأعمال بين الرضى والهاوية",
+    "hafsCount": 11,
+    "warshCount": 10,
+    "branches": [
+      {
+        "branchId": "qariah-1",
+        "titleAr": "نداء القارعة وهولها",
+        "hintAr": "فرق العد: حفص ١–٢ يقابله ورش ١",
+        "colorKey": "indigo",
+        "headerCue": "trumpetHour",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          4
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "trumpetHour",
+              "cueLabelAr": "القارعة"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 2,
+              "cueKind": "question",
+              "cueLabelAr": "ما القارعة",
+              "editionOnly": "hafs"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3,
+              "warshVerse": 2,
+              "cueKind": "question",
+              "cueLabelAr": "وما أدراك"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "warshVerse": 3,
+                "cueKind": "birdFlock",
+                "cueLabelAr": "كالفراش"
+              },
+              {
+                "verse": 5,
+                "warshVerse": 4,
+                "cueKind": "mountains",
+                "cueLabelAr": "كالعهن"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "qariah-2",
+        "titleAr": "الموازين والمصيرين",
+        "hintAr": "من ثقلت موازينه ومن خفت موازينه",
+        "colorKey": "terracotta",
+        "headerCue": "scalesJustice",
+        "hafsRange": [
+          6,
+          11
+        ],
+        "warshRange": [
+          5,
+          10
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6,
+                "warshVerse": 5,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "ثقلت"
+              },
+              {
+                "verse": 7,
+                "warshVerse": 6,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "عيشة راضية"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 8,
+                "warshVerse": 7,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "خفت"
+              },
+              {
+                "verse": 9,
+                "warshVerse": 8,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "هاوية"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 10,
+                "warshVerse": 9,
+                "cueKind": "question",
+                "cueLabelAr": "ما هيه"
+              },
+              {
+                "verse": 11,
+                "warshVerse": 10,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "نار حامية"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "انقسام الموازين"
+      }
+    ]
+  }
+}

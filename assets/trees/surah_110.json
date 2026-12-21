@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 110,
+    "nameAr": "سورة النصر",
+    "subtitleAr": "مدنية • ٣ آيات",
+    "centralThemeAr": "تمام النصر والفتح ويقابله التسبيح والاستغفار",
+    "hafsCount": 3,
+    "warshCount": 3,
+    "branches": [
+      {
+        "branchId": "nasr-1",
+        "titleAr": "الفتح والتسبيح",
+        "hintAr": "نهاية الرسالة بالتواضع والحمد والاستغفار",
+        "colorKey": "sageGarden",
+        "headerCue": "mosqueDome",
+        "hafsRange": [
+          1,
+          3
+        ],
+        "warshRange": [
+          1,
+          3
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "crownHonor",
+              "cueLabelAr": "نصر الله"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 2,
+              "cueKind": "mosqueDome",
+              "cueLabelAr": "أفواجًا"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3,
+              "cueKind": "handsCharity",
+              "cueLabelAr": "فسبّح واستغفره"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

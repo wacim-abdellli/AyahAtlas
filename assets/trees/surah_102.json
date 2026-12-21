@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 102,
+    "nameAr": "سورة التكاثر",
+    "subtitleAr": "مكية • ٨ آيات",
+    "centralThemeAr": "خطر الانشغال بالدنيا والسؤال عن النعيم",
+    "hafsCount": 8,
+    "warshCount": 8,
+    "branches": [
+      {
+        "branchId": "takathur-1",
+        "titleAr": "الانشغال بالتكاثر",
+        "hintAr": "الهوى بالدنيا حتى زيارة المقابر ثم التأكيد",
+        "colorKey": "amberOchre",
+        "headerCue": "hourglassTime",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "التكاثر"
+              },
+              {
+                "verse": 2,
+                "cueKind": "earthPath",
+                "cueLabelAr": "المقابر"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 3,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "ستعلمون"
+              },
+              {
+                "verse": 4,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "ثم كلا"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "cueKind": "lanternLight",
+              "cueLabelAr": "علم اليقين"
+            }
+          }
+        ]
+      },
+      {
+        "branchId": "takathur-2",
+        "titleAr": "رؤية الجحيم وسؤال النعيم",
+        "hintAr": "يوم تُسأل النفوس عن كل نعيم",
+        "colorKey": "terracotta",
+        "headerCue": "warningFlame",
+        "hafsRange": [
+          6,
+          8
+        ],
+        "warshRange": [
+          6,
+          8
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "الجحيم"
+              },
+              {
+                "verse": 7,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "عين اليقين"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 8,
+              "cueKind": "scalesJustice",
+              "cueLabelAr": "عن النعيم"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "السؤال الحاسم"
+      }
+    ]
+  }
+}

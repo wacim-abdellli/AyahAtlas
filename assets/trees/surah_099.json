@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 99,
+    "nameAr": "سورة الزلزلة",
+    "subtitleAr": "مدنية • حفص ٨ / ورش ٩",
+    "centralThemeAr": "زلزلة الأرض وإظهار كل ذرة خير أو شر",
+    "hafsCount": 8,
+    "warshCount": 9,
+    "branches": [
+      {
+        "branchId": "zalzalah-1",
+        "titleAr": "زلزلة الأرض وأخبارها",
+        "hintAr": "تشهد الأرض بما عُمل عليها يوم البعث",
+        "colorKey": "amberOchre",
+        "headerCue": "rockSplit",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "rockSplit",
+                "cueLabelAr": "زلزلت"
+              },
+              {
+                "verse": 2,
+                "cueKind": "earthPath",
+                "cueLabelAr": "أثقالها"
+              },
+              {
+                "verse": 3,
+                "cueKind": "question",
+                "cueLabelAr": "ما لها"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "أخبارها"
+              },
+              {
+                "verse": 5,
+                "cueKind": "angelStream",
+                "cueLabelAr": "أوحى لها"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "zalzalah-2",
+        "titleAr": "الحساب بمثقال الذرة",
+        "hintAr": "فرق العد: حفص ٦ يقابله ورش ٦–٧",
+        "colorKey": "deepGold",
+        "headerCue": "scalesJustice",
+        "hafsRange": [
+          6,
+          8
+        ],
+        "warshRange": [
+          6,
+          9
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 6,
+              "cueKind": "ranksMajesty",
+              "cueLabelAr": "أشتاتًا"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 7,
+              "cueKind": "scalesJustice",
+              "cueLabelAr": "ليروا أعمالهم",
+              "editionOnly": "warsh"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7,
+                "warshVerse": 8,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "ذرة خيرًا"
+              },
+              {
+                "verse": 8,
+                "warshVerse": 9,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "ذرة شرًا"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "دقة الميزان"
+      }
+    ]
+  }
+}

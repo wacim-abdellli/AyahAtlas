@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 78,
+    "nameAr": "سورة النبأ",
+    "subtitleAr": "مرجع التصميم البصري • ٤٠ آية",
+    "centralThemeAr": "إثبات البعث والجزاء وبراهين القدرة الإلهية",
+    "hafsCount": 40,
+    "warshCount": 40,
+    "branches": [
+      {
+        "branchId": "naba-1",
+        "titleAr": "التساؤل والإنذار",
+        "hintAr": "استفتاح بالتساؤل عن النبأ العظيم والتهديد المؤكّد",
+        "colorKey": "slateTeal",
+        "headerCue": "question",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "question",
+              "cueLabelAr": "تساؤل"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 2,
+              "cueKind": "bookKitab",
+              "cueLabelAr": "النبأ"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4
+              },
+              {
+                "verse": 5,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "تأكيد"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "naba-2",
+        "titleAr": "براهين القدرة في الكون",
+        "hintAr": "محوران لفظيان مشتركان: أَلَمْ • لِنُخْرِجَ بِهِ",
+        "colorKey": "amberOchre",
+        "headerCue": "sunLamp",
+        "hafsRange": [
+          6,
+          16
+        ],
+        "warshRange": [
+          6,
+          16
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6,
+                "skipLeadingWords": 1,
+                "cueKind": "earthPath",
+                "cueLabelAr": "مهادًا"
+              },
+              {
+                "verse": 7,
+                "cueKind": "mountains",
+                "cueLabelAr": "أوتادًا"
+              },
+              {
+                "verse": 8,
+                "cueKind": "pairs",
+                "cueLabelAr": "أزواجًا"
+              }
+            ],
+            "stemHub": {
+              "fromVerse": 6,
+              "leadingWords": 1
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 9,
+                "cueKind": "sleepRest",
+                "cueLabelAr": "سباتًا"
+              },
+              {
+                "verse": 10,
+                "cueKind": "nightMoon",
+                "cueLabelAr": "لباسًا"
+              },
+              {
+                "verse": 11,
+                "cueKind": "dayDawn",
+                "cueLabelAr": "معاشًا"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 12,
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "سبعًا شدادًا"
+              },
+              {
+                "verse": 13,
+                "cueKind": "sunLamp",
+                "cueLabelAr": "سراجًا وهاجًا"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 14,
+              "cueKind": "rainCloud",
+              "cueLabelAr": "ماءً ثجاجًا"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 15,
+                "skipLeadingWords": 2,
+                "cueKind": "grainSprout",
+                "cueLabelAr": "حبًا ونباتًا"
+              },
+              {
+                "verse": 16,
+                "cueKind": "gardenTree",
+                "cueLabelAr": "جناتٍ ألفافًا"
+              }
+            ],
+            "stemHub": {
+              "fromVerse": 15,
+              "leadingWords": 2
+            }
+          }
+        ],
+        "transitionFromPrevAr": "رد بالبرهان الكوني"
+      },
+      {
+        "branchId": "naba-3",
+        "titleAr": "مشاهد يوم الفصل",
+        "hintAr": "النفخ في الصور وفتح السماء وتسيير الجبال",
+        "colorKey": "indigo",
+        "headerCue": "scalesJustice",
+        "hafsRange": [
+          17,
+          20
+        ],
+        "warshRange": [
+          17,
+          20
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 17,
+              "cueKind": "scalesJustice",
+              "cueLabelAr": "ميقاتًا"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 18,
+              "cueKind": "trumpetHour",
+              "cueLabelAr": "الصور"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19,
+                "cueKind": "skyGates",
+                "cueLabelAr": "أبوابًا"
+              },
+              {
+                "verse": 20,
+                "cueKind": "mirageWaves",
+                "cueLabelAr": "سرابًا"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "إثبات يوم الفصل والجزاء"
+      },
+      {
+        "branchId": "naba-4",
+        "titleAr": "مصير الفريقين (تقابل)",
+        "hintAr": "تقابل واضح بين مصير الطاغين ومفاز المتقين",
+        "colorKey": "terracotta",
+        "headerCue": "scalesJustice",
+        "hafsRange": [
+          21,
+          36
+        ],
+        "warshRange": [
+          21,
+          36
+        ],
+        "blocks": [
+          {
+            "type": "contrast",
+            "labelAr": "تقابل المصيرين",
+            "rightHeaderAr": "للطاغين: جهنم",
+            "rightColor": "terracotta",
+            "rightVerses": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "rightWarshVerses": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "leftHeaderAr": "للمتقين: مفازًا",
+            "leftColor": "sageGarden",
+            "leftVerses": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "leftWarshVerses": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "تفصيل الجزاء العادل"
+      },
+      {
+        "branchId": "naba-5",
+        "titleAr": "عظمة الملك والإنذار الأخير",
+        "hintAr": "المشهد المهيب ونداء الاتعاظ والإنذار",
+        "colorKey": "deepGold",
+        "headerCue": "ranksMajesty",
+        "hafsRange": [
+          37,
+          40
+        ],
+        "warshRange": [
+          37,
+          40
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 37,
+              "cueKind": "heavensLayers",
+              "cueLabelAr": "رب السماوات"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 38,
+              "cueKind": "ranksMajesty",
+              "cueLabelAr": "صفًا"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 39,
+              "cueKind": "pathStraight",
+              "cueLabelAr": "مآبًا"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 40,
+              "cueKind": "hourglassTime",
+              "cueLabelAr": "قريبًا"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      }
+    ]
+  }
+}

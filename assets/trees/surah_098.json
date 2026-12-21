@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 98,
+    "nameAr": "سورة البينة",
+    "subtitleAr": "مدنية • ٨ آيات",
+    "centralThemeAr": "مجيء الرسول والكتاب الفاصل وجزاء الفريقين",
+    "hafsCount": 8,
+    "warshCount": 8,
+    "branches": [
+      {
+        "branchId": "bayyinah-1",
+        "titleAr": "البينة وحقيقة الدين",
+        "hintAr": "رسول يتلو صحفًا مطهّرة وإخلاص العبادة",
+        "colorKey": "slateTeal",
+        "headerCue": "bookKitab",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "البينة"
+              },
+              {
+                "verse": 2,
+                "cueKind": "penScroll",
+                "cueLabelAr": "صحفًا مطهرة"
+              },
+              {
+                "verse": 3,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "كتب قيّمة"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "cueKind": "question",
+                "cueLabelAr": "تفرقوا"
+              },
+              {
+                "verse": 5,
+                "cueKind": "prayerMat",
+                "cueLabelAr": "مخلصين"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "bayyinah-2",
+        "titleAr": "شرّ البرية وخير البرية",
+        "hintAr": "مقابلة حاسمة بين المصيرين",
+        "colorKey": "sageGarden",
+        "headerCue": "gateParadise",
+        "hafsRange": [
+          6,
+          8
+        ],
+        "warshRange": [
+          6,
+          8
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 6,
+              "cueKind": "warningFlame",
+              "cueLabelAr": "شر البرية"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "خير البرية"
+              },
+              {
+                "verse": 8,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "جنات عدن"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "الجزاء العادل"
+      }
+    ]
+  }
+}

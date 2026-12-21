@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 103,
+    "nameAr": "سورة العصر",
+    "subtitleAr": "مكية • ٣ آيات",
+    "centralThemeAr": "منهج النجاة الأربعي: الإيمان والعمل والحق والصبر",
+    "hafsCount": 3,
+    "warshCount": 3,
+    "branches": [
+      {
+        "branchId": "asr-1",
+        "titleAr": "الزمان وحال الإنسان",
+        "hintAr": "أصول النجاة في أربع صفات جامعة",
+        "colorKey": "deepGold",
+        "headerCue": "hourglassTime",
+        "hafsRange": [
+          1,
+          3
+        ],
+        "warshRange": [
+          1,
+          3
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "hourglassTime",
+              "cueLabelAr": "والعصر"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 2,
+              "cueKind": "warningFlame",
+              "cueLabelAr": "في خسر"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3,
+              "cueKind": "ropeHold",
+              "cueLabelAr": "إلا الذين آمنوا"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

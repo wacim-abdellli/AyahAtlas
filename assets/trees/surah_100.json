@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 100,
+    "nameAr": "سورة العاديات",
+    "subtitleAr": "مكية • ١١ آية",
+    "centralThemeAr": "كفران الإنسان لنعم ربه وكشف السرائر يوم القيامة",
+    "hafsCount": 11,
+    "warshCount": 11,
+    "branches": [
+      {
+        "branchId": "adiyat-1",
+        "titleAr": "القسم بالعاديات",
+        "hintAr": "مشهد الخيل المسرعة ضبحًا وقدحًا وصبحًا",
+        "colorKey": "amberOchre",
+        "headerCue": "stormWind",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "stormWind",
+                "cueLabelAr": "ضبحًا"
+              },
+              {
+                "verse": 2,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "قدحًا"
+              },
+              {
+                "verse": 3,
+                "cueKind": "dawnLight",
+                "cueLabelAr": "صبحًا"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "cueKind": "camelDesert",
+                "cueLabelAr": "نقعًا"
+              },
+              {
+                "verse": 5,
+                "cueKind": "ranksMajesty",
+                "cueLabelAr": "جمعًا"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "adiyat-2",
+        "titleAr": "كنود الإنسان وكشف الصدور",
+        "hintAr": "التنبيه على الجحود وعلم الله بالسرائر",
+        "colorKey": "terracotta",
+        "headerCue": "heartPulse",
+        "hafsRange": [
+          6,
+          11
+        ],
+        "warshRange": [
+          6,
+          11
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "لكنود"
+              },
+              {
+                "verse": 7,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "لشهيد"
+              },
+              {
+                "verse": 8,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "لحب الخير"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 9,
+                "cueKind": "rockSplit",
+                "cueLabelAr": "القبور"
+              },
+              {
+                "verse": 10,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "في الصدور"
+              },
+              {
+                "verse": 11,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "لخبير"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "بيان المقسم عليه"
+      }
+    ]
+  }
+}

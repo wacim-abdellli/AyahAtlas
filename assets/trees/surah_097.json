@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 97,
+    "nameAr": "سورة القدر",
+    "subtitleAr": "مكية • ٥ آيات",
+    "centralThemeAr": "فضل ليلة القدر ونزول القرآن والملائكة بالسلام",
+    "hafsCount": 5,
+    "warshCount": 5,
+    "branches": [
+      {
+        "branchId": "qadr-1",
+        "titleAr": "شرف الليلة المباركة",
+        "hintAr": "نزول القرآن ليلة خير من ألف شهر",
+        "colorKey": "indigo",
+        "headerCue": "crescentMonth",
+        "hafsRange": [
+          1,
+          3
+        ],
+        "warshRange": [
+          1,
+          3
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "ليلة القدر"
+              },
+              {
+                "verse": 2,
+                "cueKind": "question",
+                "cueLabelAr": "ما ليلة القدر"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3,
+              "cueKind": "starNight",
+              "cueLabelAr": "خير من ألف شهر"
+            }
+          }
+        ]
+      },
+      {
+        "branchId": "qadr-2",
+        "titleAr": "نزول الملائكة والسلام",
+        "hintAr": "سكينة وأمان حتى مطلع الفجر",
+        "colorKey": "emeraldEarth",
+        "headerCue": "dawnLight",
+        "hafsRange": [
+          4,
+          5
+        ],
+        "warshRange": [
+          4,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 4,
+              "cueKind": "angelStream",
+              "cueLabelAr": "تنزل الملائكة"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "cueKind": "dawnLight",
+              "cueLabelAr": "مطلع الفجر"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "بركة الليلة"
+      }
+    ]
+  }
+}

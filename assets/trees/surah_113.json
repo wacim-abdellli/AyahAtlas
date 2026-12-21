@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 113,
+    "nameAr": "سورة الفلق",
+    "subtitleAr": "المعوذتان • ٥ آيات",
+    "centralThemeAr": "الاعتصام برب الصبح من كل شر ظاهر وخفي",
+    "hafsCount": 5,
+    "warshCount": 5,
+    "branches": [
+      {
+        "branchId": "falaq-1",
+        "titleAr": "الاستعاذة برب الفلق",
+        "hintAr": "أربع استعاذات متدرجة بالله من كل شر",
+        "colorKey": "emeraldEarth",
+        "headerCue": "shieldRefuge",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "dawnLight",
+              "cueLabelAr": "رب الفلق"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 2,
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "ما خلق"
+              },
+              {
+                "verse": 3,
+                "cueKind": "eclipseShadow",
+                "cueLabelAr": "غاسق"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "cueKind": "ropeHold",
+                "cueLabelAr": "النفاثات"
+              },
+              {
+                "verse": 5,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "حاسد"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

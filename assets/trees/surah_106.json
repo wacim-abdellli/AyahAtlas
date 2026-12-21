@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 106,
+    "nameAr": "سورة قريش",
+    "subtitleAr": "مكية • حفص ٤ / ورش ٥",
+    "centralThemeAr": "نعمة الأمن والرزق تستوجب عبادة رب البيت",
+    "hafsCount": 4,
+    "warshCount": 5,
+    "branches": [
+      {
+        "branchId": "quraysh-1",
+        "titleAr": "نعمة الإيلاف والعبادة",
+        "hintAr": "فرق العد: حفص ٤ يقابله ورش ٤–٥",
+        "colorKey": "emeraldEarth",
+        "headerCue": "kaabaHouse",
+        "hafsRange": [
+          1,
+          4
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "camelDesert",
+                "cueLabelAr": "قريش"
+              },
+              {
+                "verse": 2,
+                "cueKind": "compassQibla",
+                "cueLabelAr": "الشتاء والصيف"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3,
+              "cueKind": "kaabaHouse",
+              "cueLabelAr": "رب هذا البيت"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 4,
+              "cueKind": "grainSprout",
+              "cueLabelAr": "من جوع"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "من خوف",
+              "editionOnly": "warsh"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

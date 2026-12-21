@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 114,
+    "nameAr": "سورة الناس",
+    "subtitleAr": "خاتمة المصحف • ٦ آيات",
+    "centralThemeAr": "الاعتصام برب الناس وملكهم وإلههم من شر الوسواس",
+    "hafsCount": 6,
+    "warshCount": 6,
+    "branches": [
+      {
+        "branchId": "nas-1",
+        "titleAr": "صفات الربوبية والحفظ",
+        "hintAr": "رب الناس، ملك الناس، إله الناس",
+        "colorKey": "slateTeal",
+        "headerCue": "shieldRefuge",
+        "hafsRange": [
+          1,
+          3
+        ],
+        "warshRange": [
+          1,
+          3
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "رب الناس"
+              },
+              {
+                "verse": 2,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "ملك الناس"
+              },
+              {
+                "verse": 3,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "إله الناس"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "nas-2",
+        "titleAr": "النجاة من الوسواس",
+        "hintAr": "شر الوسواس الخناس من الجنة والناس",
+        "colorKey": "indigo",
+        "headerCue": "heartPulse",
+        "hafsRange": [
+          4,
+          6
+        ],
+        "warshRange": [
+          4,
+          6
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 4,
+              "cueKind": "echoVoice",
+              "cueLabelAr": "الوسواس الخناس"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 5,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "في صدور الناس"
+              },
+              {
+                "verse": 6,
+                "cueKind": "pairs",
+                "cueLabelAr": "الجنة والناس"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "المستعاذ منه"
+      }
+    ]
+  }
+}

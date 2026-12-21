@@ -122,6 +122,7 @@ class TreeVerseSlot {
     this.skipLeadingWords = 0,
     this.cueKind,
     this.cueLabelAr,
+    this.editionOnly,
   });
 
   final int verse;
@@ -129,6 +130,14 @@ class TreeVerseSlot {
   final int skipLeadingWords;
   final AyahCueKind? cueKind;
   final String? cueLabelAr;
+  /// When set (`'hafs'` or `'warsh'`), renders this slot only in that edition
+  /// to handle exact 1:N / N:1 verse-count divergences without gaps or duplicates.
+  final String? editionOnly;
+
+  bool appliesTo(bool isWarsh) =>
+      editionOnly == null ||
+      (editionOnly == 'warsh' && isWarsh) ||
+      (editionOnly == 'hafs' && !isWarsh);
 
   int resolvedNumber(bool isWarsh) => isWarsh ? (warshVerse ?? verse) : verse;
 
@@ -138,6 +147,7 @@ class TreeVerseSlot {
         if (skipLeadingWords != 0) 'skipLeadingWords': skipLeadingWords,
         if (cueKind != null) 'cueKind': cueKind!.name,
         if (cueLabelAr != null) 'cueLabelAr': cueLabelAr,
+        if (editionOnly != null) 'editionOnly': editionOnly,
       };
 
   factory TreeVerseSlot.fromJson(Map<String, dynamic> json) => TreeVerseSlot(
@@ -148,6 +158,7 @@ class TreeVerseSlot {
             ? AyahCueKind.values.firstWhere((c) => c.name == json['cueKind'])
             : null,
         cueLabelAr: json['cueLabelAr'] as String?,
+        editionOnly: json['editionOnly'] as String?,
       );
 }
 

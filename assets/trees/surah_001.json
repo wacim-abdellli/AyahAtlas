@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 1,
+    "nameAr": "سورة الفاتحة",
+    "subtitleAr": "أم الكتاب • ٧ آيات",
+    "centralThemeAr": "تمجيد الله وتوحيده في العبادة والدعاء بالهداية",
+    "hafsCount": 7,
+    "warshCount": 7,
+    "branches": [
+      {
+        "branchId": "fatiha-1",
+        "titleAr": "الثناء والتمجيد",
+        "hintAr": "افتتاح بالحمد والرحمة وملك يوم الدين",
+        "colorKey": "deepGold",
+        "headerCue": "bookKitab",
+        "hafsRange": [
+          1,
+          4
+        ],
+        "warshRange": [
+          1,
+          3
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "bookKitab",
+              "cueLabelAr": "البسملة",
+              "editionOnly": "hafs"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 2,
+              "warshVerse": 1,
+              "cueKind": "crownHonor",
+              "cueLabelAr": "الحمد لله"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 3,
+                "warshVerse": 2,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "الرحمن"
+              },
+              {
+                "verse": 4,
+                "warshVerse": 3,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "يوم الدين"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "fatiha-2",
+        "titleAr": "عهد العبادة والاستعانة",
+        "hintAr": "محور السورة الفاصل بين العبد وربه",
+        "colorKey": "emeraldEarth",
+        "headerCue": "prayerMat",
+        "hafsRange": [
+          5,
+          5
+        ],
+        "warshRange": [
+          4,
+          4
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "warshVerse": 4,
+              "cueKind": "prayerMat",
+              "cueLabelAr": "إياك نعبد"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "من الثناء إلى العهد"
+      },
+      {
+        "branchId": "fatiha-3",
+        "titleAr": "دعاء الصراط المستقيم",
+        "hintAr": "طلب الهداية والثبات على طريق المنعم عليهم",
+        "colorKey": "sageGarden",
+        "headerCue": "pathStraight",
+        "hafsRange": [
+          6,
+          7
+        ],
+        "warshRange": [
+          5,
+          7
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 6,
+              "warshVerse": 5,
+              "cueKind": "pathStraight",
+              "cueLabelAr": "الصراط المستقيم"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 7,
+              "warshVerse": 6,
+              "cueKind": "emphasisCheck",
+              "cueLabelAr": "أنعمت عليهم"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 7,
+              "warshVerse": 7,
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "غير المغضوب",
+              "editionOnly": "warsh"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "أعظم مطلوب في الدعاء"
+      }
+    ]
+  }
+}

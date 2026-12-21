@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 111,
+    "nameAr": "سورة المسد",
+    "subtitleAr": "مكية • ٥ آيات",
+    "centralThemeAr": "بطلان المال والعصبية أمام عدل الله",
+    "hafsCount": 5,
+    "warshCount": 5,
+    "branches": [
+      {
+        "branchId": "masad-1",
+        "titleAr": "خسارة الطغيان",
+        "hintAr": "المال والجاه لا يغنيان عن صاحبهما شيئًا",
+        "colorKey": "terracotta",
+        "headerCue": "warningFlame",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "تبّت"
+              },
+              {
+                "verse": 2,
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "ما أغنى ماله"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3,
+              "cueKind": "warningFlame",
+              "cueLabelAr": "ذات لهب"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "cueKind": "ropeHold",
+                "cueLabelAr": "حمالة الحطب"
+              },
+              {
+                "verse": 5,
+                "cueKind": "ropeHold",
+                "cueLabelAr": "مسد"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

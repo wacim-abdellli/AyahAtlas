@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 94,
+    "nameAr": "سورة الشرح",
+    "subtitleAr": "مكية • ٨ آيات",
+    "centralThemeAr": "انشراح الصدر وبشارة اليسر بعد العسر",
+    "hafsCount": 8,
+    "warshCount": 8,
+    "branches": [
+      {
+        "branchId": "sharh-1",
+        "titleAr": "منن الله على نبيه",
+        "hintAr": "انشراح الصدر وحط الوزر ورفع الذكر",
+        "colorKey": "slateTeal",
+        "headerCue": "heartPulse",
+        "hafsRange": [
+          1,
+          4
+        ],
+        "warshRange": [
+          1,
+          4
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "نشرح صدرك"
+              },
+              {
+                "verse": 2,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "وزرك"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 3,
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "ظهرك"
+              },
+              {
+                "verse": 4,
+                "cueKind": "crownHonor",
+                "cueLabelAr": "ذكرك"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "sharh-2",
+        "titleAr": "قاعدة اليسر والعبادة",
+        "hintAr": "تكرار البشارة باليسر ثم الإقبال على الرب",
+        "colorKey": "sageGarden",
+        "headerCue": "dawnLight",
+        "hafsRange": [
+          5,
+          8
+        ],
+        "warshRange": [
+          5,
+          8
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 5,
+                "cueKind": "dawnLight",
+                "cueLabelAr": "يسرًا"
+              },
+              {
+                "verse": 6,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "يسرًا"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 7,
+                "cueKind": "prayerMat",
+                "cueLabelAr": "فانصب"
+              },
+              {
+                "verse": 8,
+                "cueKind": "compassQibla",
+                "cueLabelAr": "فارغب"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "من المنّة إلى الطمأنينة"
+      }
+    ]
+  }
+}

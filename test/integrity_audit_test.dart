@@ -102,12 +102,32 @@ void main() {
 
   test('Validated JSON tree pack matches Dart specs and covers all Hafs & Warsh verses', () {
     final jsonFile = File(TreePackService.defaultAssetPath);
-    expect(jsonFile.existsSync(), isTrue, reason: 'Run dart run tool/export_tree_pack.dart');
+    expect(jsonFile.existsSync(), isTrue, reason: 'Legacy pack missing');
     final trees = TreePackService.parseTreePackJson(jsonFile.readAsStringSync());
     expect(trees.length, kAllSurahTrees.length);
     verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 78), kHafsEditionId, false, 40);
     verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 78), kWarshEditionId, true, 40);
     verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 79), kHafsEditionId, false, 46);
     verifyTreeCoverage(trees.firstWhere((s) => s.surahNumber == 79), kWarshEditionId, true, 45);
+  });
+
+  test('Milestone 6 Wave 1 modular index.json parses all 25 Surah tree packs cleanly', () {
+    final idxFile = File(TreePackService.indexAssetPath);
+    expect(idxFile.existsSync(), isTrue);
+    final idx = jsonDecode(idxFile.readAsStringSync()) as Map<String, dynamic>;
+    final packs = (idx['packs'] as List<dynamic>).cast<String>();
+    expect(packs.length, 25);
+    final parsedNums = <int>[];
+    for (final p in packs) {
+      final f = File(p);
+      expect(f.existsSync(), isTrue, reason: 'Missing pack file $p');
+      final spec = TreePackService.parseSingleSurahPackJson(f.readAsStringSync());
+      parsedNums.add(spec.surahNumber);
+    }
+    expect(parsedNums.contains(1), isTrue);
+    expect(parsedNums.contains(78), isTrue);
+    expect(parsedNums.contains(79), isTrue);
+    expect(parsedNums.contains(93), isTrue);
+    expect(parsedNums.contains(114), isTrue);
   });
 }

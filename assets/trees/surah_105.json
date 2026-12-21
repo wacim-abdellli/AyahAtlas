@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 105,
+    "nameAr": "سورة الفيل",
+    "subtitleAr": "مكية • ٥ آيات",
+    "centralThemeAr": "حفظ الله لبيته الحرام وهزيمة كيد المعتدين",
+    "hafsCount": 5,
+    "warshCount": 5,
+    "branches": [
+      {
+        "branchId": "fil-1",
+        "titleAr": "كيد أصحاب الفيل",
+        "hintAr": "إبطال الكيد بإرسال الطير الأبابيل",
+        "colorKey": "slateTeal",
+        "headerCue": "kaabaHouse",
+        "hafsRange": [
+          1,
+          5
+        ],
+        "warshRange": [
+          1,
+          5
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "kaabaHouse",
+                "cueLabelAr": "أصحاب الفيل"
+              },
+              {
+                "verse": 2,
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "كيدهم"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 3,
+                "cueKind": "birdFlock",
+                "cueLabelAr": "طيرًا أبابيل"
+              },
+              {
+                "verse": 4,
+                "cueKind": "stonePebble",
+                "cueLabelAr": "سجيل"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "cueKind": "grainSprout",
+              "cueLabelAr": "كعصف مأكول"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

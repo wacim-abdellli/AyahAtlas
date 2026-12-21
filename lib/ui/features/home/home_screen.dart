@@ -219,63 +219,68 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            for (var i = 0; i < vm.surahTrees.length; i++) ...[
-              if (i > 0) const SizedBox(width: 10),
-              Expanded(
-                child: Builder(
-                  builder: (context) {
-                    final su = vm.surahTrees[i];
-                    final done = vm.completedBranchCount(su);
-                    final total = su.branches.length;
-                    final frac = vm.surahProgressFraction(su);
-                    final firstSw = p.swatch(su.branches.first.colorKey);
-                    return AtlasSurfaceCard(
-                      palette: p,
-                      padding: const EdgeInsets.all(14),
-                      borderRadius: AtlasRadii.lg,
-                      onTap: () => vm.openSurah(su),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+        SizedBox(
+          height: 122,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: vm.surahTrees.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (_, i) {
+              final su = vm.surahTrees[i];
+              final done = vm.completedBranchCount(su);
+              final total = su.branches.length;
+              final frac = vm.surahProgressFraction(su);
+              final firstSw = p.swatch(su.branches.first.colorKey);
+              return SizedBox(
+                width: 148,
+                child: AtlasSurfaceCard(
+                  palette: p,
+                  padding: const EdgeInsets.all(14),
+                  borderRadius: AtlasRadii.lg,
+                  onTap: () => vm.openSurah(su),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              AyahVisualCue(
-                                kind: su.branches.first.headerCue,
-                                color: firstSw.stroke,
-                                backgroundColor: firstSw.fill,
-                                size: 32,
-                              ),
-                              AtlasProgressRing(
-                                progress: frac,
-                                activeColor: firstSw.stroke,
-                                trackColor: p.bgElevated,
-                                size: 36,
-                                strokeWidth: 3.5,
-                                child: Text(
-                                  toArabicDigits(done),
-                                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: p.textPrimary),
-                                ),
-                              ),
-                            ],
+                          AyahVisualCue(
+                            kind: su.branches.first.headerCue,
+                            color: firstSw.stroke,
+                            backgroundColor: firstSw.fill,
+                            size: 32,
                           ),
-                          const SizedBox(height: 10),
-                          Text(su.nameAr, style: AtlasTypography.cardTitle(p.textPrimary)),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${toArabicDigits(vm.isWarsh ? su.warshCount : su.hafsCount)} آية • ${toArabicDigits(total)} فروع',
-                            style: AtlasTypography.caption(p.textMuted),
+                          AtlasProgressRing(
+                            progress: frac,
+                            activeColor: firstSw.stroke,
+                            trackColor: p.bgElevated,
+                            size: 36,
+                            strokeWidth: 3.5,
+                            child: Text(
+                              toArabicDigits(done),
+                              style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+                            ),
                           ),
                         ],
                       ),
-                    );
-                  },
+                      const Spacer(),
+                      Text(
+                        su.nameAr,
+                        style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14.5),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${toArabicDigits(vm.isWarsh ? su.warshCount : su.hafsCount)} آية • ${toArabicDigits(total)} فروع',
+                        style: AtlasTypography.caption(p.textMuted),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ],
+              );
+            },
+          ),
         ),
         const SizedBox(height: 14),
 

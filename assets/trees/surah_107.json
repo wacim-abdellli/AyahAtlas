@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 107,
+    "nameAr": "سورة الماعون",
+    "subtitleAr": "مكية • حفص ٧ / ورش ٦",
+    "centralThemeAr": "الصلة الوثيقة بين الإيمان والرحمة والصدق في العبادة",
+    "hafsCount": 7,
+    "warshCount": 6,
+    "branches": [
+      {
+        "branchId": "maun-1",
+        "titleAr": "علامات التكذيب بالدين",
+        "hintAr": "قهر اليتيم وترك إطعام المسكين",
+        "colorKey": "terracotta",
+        "headerCue": "handsCharity",
+        "hafsRange": [
+          1,
+          3
+        ],
+        "warshRange": [
+          1,
+          3
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "question",
+              "cueLabelAr": "يكذب بالدين"
+            }
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 2,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "اليتيم"
+              },
+              {
+                "verse": 3,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "المسكين"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "maun-2",
+        "titleAr": "السهو والرياء في العبادة",
+        "hintAr": "فرق العد: حفص ٦–٧ يقابله ورش ٦",
+        "colorKey": "amberOchre",
+        "headerCue": "prayerMat",
+        "hafsRange": [
+          4,
+          7
+        ],
+        "warshRange": [
+          4,
+          6
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 4,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "للمصلين"
+              },
+              {
+                "verse": 5,
+                "cueKind": "prayerMat",
+                "cueLabelAr": "ساهون"
+              }
+            ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 6,
+              "cueKind": "lanternLight",
+              "cueLabelAr": "يراؤون"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 7,
+              "cueKind": "cupPure",
+              "cueLabelAr": "الماعون",
+              "editionOnly": "hafs"
+            }
+          }
+        ],
+        "transitionFromPrevAr": "من القسوة إلى الرياء"
+      }
+    ]
+  }
+}

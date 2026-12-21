@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "beta_source_grounded",
+  "sources": [
+    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
+    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+  ],
+  "surah": {
+    "surahNumber": 108,
+    "nameAr": "سورة الكوثر",
+    "subtitleAr": "مكية • ٣ آيات",
+    "centralThemeAr": "العطاء الرباني الواسع وشكره بالصلاة والنحر",
+    "hafsCount": 3,
+    "warshCount": 3,
+    "branches": [
+      {
+        "branchId": "kawthar-1",
+        "titleAr": "الكوثر والشكر واليقين",
+        "hintAr": "الخير الكثير وبشارة بقاء الذكر",
+        "colorKey": "emeraldEarth",
+        "headerCue": "waterSpring",
+        "hafsRange": [
+          1,
+          3
+        ],
+        "warshRange": [
+          1,
+          3
+        ],
+        "blocks": [
+          {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "waterSpring",
+              "cueLabelAr": "الكوثر"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 2,
+              "cueKind": "prayerMat",
+              "cueLabelAr": "فصلّ لربك"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 3,
+              "cueKind": "emphasisCheck",
+              "cueLabelAr": "الأبتر"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
