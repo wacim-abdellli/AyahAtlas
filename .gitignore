@@ -1,51 +1,74 @@
-# Dependencies & package managers
-node_modules/
-.pnpm-store/
+# Miscellaneous & OS
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
 
-# Environment variables & secrets (never commit!)
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+*.ipr
+*.iws
+
+# Flutter / Dart / Pub
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+app.*.symbols
+app.*.map.json
+*.apk
+*.aab
+*.ipa
+
+# Android / iOS generated build outputs
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/.gradle/
+/android/local.properties
+/android/key.properties
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/Flutter.framework
+/ios/Flutter/Flutter.podspec
+
+# Environment variables & secrets (NEVER commit!)
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 *.p12
+*.jks
 *.mobileprovision
 
-# Expo / React Native / Next.js build outputs
-.expo/
-.next/
-dist/
-build/
-web-build/
-android/
-ios/
-
-# Restricted / raw licensed Quran datasets & bulk audio (never commit to Git!)
-/data/
-apps/mobile_flutter/assets/data/
-apps/mobile_flutter/assets/fonts/
+# Licensed Quran datasets, unaltered fonts & bulk audio (NEVER commit!)
+/assets/data/
+/assets/fonts/
+*.ttf
+*.otf
+*.woff2
 *.mp3
 *.m4a
 *.aac
 *.opus
-*.ttf
-*.otf
-*.woff2
-
-# Logs & OS junk
-*.log
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Editor / IDE
-.vscode/*
-!.vscode/extensions.json
-.idea/
-
-# Local SQLite databases & temporary caches
 *.sqlite
 *.sqlite3
 *.db
 tmp/
-.turbo/

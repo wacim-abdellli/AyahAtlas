@@ -7,45 +7,21 @@ on:
     branches: [main]
 
 jobs:
-  verify:
+  flutter_verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build shared packages
-        run: pnpm build
-
-      - name: Run unit & validator tests
-        run: pnpm test
-
-      - name: Build Next.js Content Studio
-        run: pnpm --filter @ayahatlas/admin build
-
-  flutter_mobile:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.38.7"
           channel: stable
-      - name: Flutter pub get & analyze
-        working-directory: apps/mobile_flutter
-        run: |
-          flutter pub get
-          flutter analyze
-      - name: Flutter domain unit tests
-        working-directory: apps/mobile_flutter
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Static analysis
+        run: flutter analyze
+
+      - name: Run domain & logic unit tests
         run: flutter test test/widget_test.dart
