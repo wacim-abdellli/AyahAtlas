@@ -169,6 +169,8 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                     ),
                   ),
 
+                  _buildInlineAudioBar(),
+
                   Expanded(
                     child: ListView(
                       padding: const EdgeInsets.all(16),
@@ -362,8 +364,86 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
     );
   }
 
+  Widget _buildInlineAudioBar() {
+    final vNum = vm.playingVerse;
+    if (vNum == null) return const SizedBox.shrink();
+    final isPaused = vm.isAudioPaused;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(14, 4, 14, 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: p.bgSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: p.brandAccent.withValues(alpha: 0.65), width: 1.25),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: p.isDark ? 0.35 : 0.08),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          AyahRosette(
+            label: formatNum(vNum),
+            strokeColor: p.brandAccent,
+            fillColor: p.bgCanvas,
+            textColor: p.brandAccent,
+            size: 28,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  isPaused ? 'تلاوة متوقفة مؤقتًا' : 'يتلو الآن • آية ${formatNum(vNum)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+                ),
+                Text(
+                  vm.activeReciter.nameAr,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 10.5, color: p.textMuted),
+                ),
+              ],
+            ),
+          ),
+          IconButton.filledTonal(
+            tooltip: isPaused ? 'استئناف التلاوة' : 'إيقاف مؤقت',
+            style: IconButton.styleFrom(
+              backgroundColor: p.brandPrimary,
+              foregroundColor: p.brandPrimaryText,
+              visualDensity: VisualDensity.compact,
+            ),
+            onPressed: vm.togglePlayPause,
+            icon: Icon(isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded, size: 22),
+          ),
+          const SizedBox(width: 6),
+          IconButton.outlined(
+            tooltip: 'إيقاف التلاوة',
+            style: IconButton.styleFrom(
+              foregroundColor: p.swatch(ThematicColorKey.terracotta).stroke,
+              side: BorderSide(color: p.swatch(ThematicColorKey.terracotta).stroke.withValues(alpha: 0.6)),
+              visualDensity: VisualDensity.compact,
+            ),
+            onPressed: vm.stopAudio,
+            icon: const Icon(Icons.stop_rounded, size: 20),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildStepListen() {
     final audioRes = vm.audioResolution;
+    final range = vm.isWarsh ? branch.warshRange : branch.hafsRange;
+    final isBranchPlaying =
+        vm.playingVerse != null && vm.playingVerse! >= range.$1 && vm.playingVerse! <= range.$2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -390,15 +470,38 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
               Expanded(
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: swatch.stroke,
+                    backgroundColor: isBranchPlaying ? p.brandPrimary : swatch.stroke,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
-                  onPressed: () => vm.playBranch(branch),
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  label: const Text('استمع للفرع', style: TextStyle(fontWeight: FontWeight.w700)),
+                  onPressed: () {
+                    if (isBranchPlaying) {
+                      vm.togglePlayPause();
+                    } else {
+                      vm.playBranch(branch);
+                    }
+                  },
+                  icon: Icon(
+                    isBranchPlaying
+                        ? (vm.isAudioPaused ? Icons.play_arrow_rounded : Icons.pause_rounded)
+                        : Icons.play_arrow_rounded,
+                  ),
+                  label: Text(
+                    isBranchPlaying
+                        ? (vm.isAudioPaused ? 'استئناف' : 'إيقاف مؤقت')
+                        : 'استمع للفرع',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ),
               ),
+              if (isBranchPlaying) ...[
+                const SizedBox(width: 6),
+                IconButton.outlined(
+                  tooltip: 'إيقاف التلاوة',
+                  onPressed: vm.stopAudio,
+                  icon: Icon(Icons.stop_rounded, color: p.swatch(ThematicColorKey.terracotta).stroke),
+                ),
+              ],
               const SizedBox(width: 8),
               OutlinedButton(
                 onPressed: vm.cyclePlaybackRate,
@@ -785,15 +888,15 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'قيّم استحضارك لهذا الفرع (FSRS)',
+                'كيف كان حفظك لهذا المقطع؟',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: p.textPrimary),
               ),
               const SizedBox(height: 4),
               Text(
-                'عدد الكشوفات المسجّلة: ${formatNum(_sessionPeeks)}',
+                'تذكير ذكي يعيد لك المراجعة في الوقت الأنسب • الكشوفات: ${formatNum(_sessionPeeks)}',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: p.textMuted),
+                style: TextStyle(fontSize: 11.5, color: p.textMuted),
               ),
               const SizedBox(height: 12),
               Row(
@@ -811,11 +914,31 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                               RecallRating.easy => p.swatch(ThematicColorKey.sageGarden).stroke,
                             },
                             foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                           onPressed: () => _submitRating(rt),
-                          child: Text(ratingLabelAr(rt), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                ratingLabelAr(rt),
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                switch (rt) {
+                                  RecallRating.again => 'اليوم',
+                                  RecallRating.hard => 'قريبًا',
+                                  RecallRating.good => 'مراجعة قادمة',
+                                  RecallRating.easy => 'بعد مدة أطول',
+                                },
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 9, color: Colors.white.withValues(alpha: 0.88)),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
