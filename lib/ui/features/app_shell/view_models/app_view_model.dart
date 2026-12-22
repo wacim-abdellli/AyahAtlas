@@ -8,6 +8,7 @@ import '../../../../data/services/ayat_timing_service.dart';
 import '../../../../data/services/canonical_asset_service.dart';
 import '../../../../data/services/local_storage_service.dart';
 import '../../../../data/services/mutashabihat_service.dart';
+import '../../../../data/services/review_notification_service.dart';
 import '../../../../data/services/tree_pack_service.dart';
 import '../../../../data/surah_trees.dart';
 import '../../../../domain/models/quran_models.dart';
@@ -118,6 +119,9 @@ class AppViewModel extends ChangeNotifier {
   final List<BookmarkEntry> bookmarks = [];
   final List<QuizResult> quizResults = [];
   final Set<int> favoriteReciters = {};
+  bool reviewRemindersEnabled = true;
+  int reminderHour = 20;
+  int reminderMinute = 0;
   Timer? _positionSaveDebounce;
   final Map<String, AudioPackStatus> audioPacks = {};
   String? downloadingPackKey;
@@ -272,7 +276,10 @@ class AppViewModel extends ChangeNotifier {
     _persistSetting('playbackRate', playbackRate.toStringAsFixed(2));
     _persistSetting('repeatCount', repeatCount.toString());
     _persistSetting('lastSurahNumber', lastSurahNumber.toString());
-    if (lastBranchId != null) _persistSetting('lastBranchId', lastBranchId!);
+      if (lastBranchId != null) _persistSetting('lastBranchId', lastBranchId!);
+    _persistSetting('reviewRemindersEnabled', reviewRemindersEnabled.toString());
+    _persistSetting('reminderHour', reminderHour.toString());
+    _persistSetting('reminderMinute', reminderMinute.toString());
   }
 
   Future<void> init() async {
@@ -330,6 +337,13 @@ class AppViewModel extends ChangeNotifier {
       if (savedLastBranch != null && savedLastBranch.isNotEmpty) {
         lastBranchId = savedLastBranch;
       }
+      if (savedSettings.containsKey('reviewRemindersEnabled')) {
+        reviewRemindersEnabled = savedSettings['reviewRemindersEnabled'] == 'true';
+      }
+      final savedHour = int.tryParse(savedSettings['reminderHour'] ?? '');
+      if (savedHour != null && savedHour >= 0 && savedHour <= 23) reminderHour = savedHour;
+      final savedMin = int.tryParse(savedSettings['reminderMinute'] ?? '');
+      if (savedMin != null && savedMin >= 0 && savedMin <= 59) reminderMinute = savedMin;
 
       progress
         ..clear()
@@ -381,6 +395,43 @@ class AppViewModel extends ChangeNotifier {
     unawaited(_loadCatalog());
     unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
+    unawaited(syncReviewNotifications());
+  }
+
+  Future<void> syncReviewNotifications() async {
+    await ReviewNotificationService.instance.syncSchedules(
+      allCards: schedules.values.toList(),
+      enabled: reviewRemindersEnabled,
+      hour: reminderHour,
+      minute: reminderMinute,
+      now: _clock(),
+    );
+  }
+
+  Future<bool> setReviewRemindersEnabled(bool enabled) async {
+    var allowed = true;
+    if (enabled) {
+      allowed = await ReviewNotificationService.instance.requestPermission();
+    }
+    reviewRemindersEnabled = enabled;
+    _persistSetting('reviewRemindersEnabled', enabled.toString());
+    notifyListeners();
+    await syncReviewNotifications();
+    return allowed;
+  }
+
+  Future<void> setReminderTime(int hour, int minute) async {
+    reminderHour = hour.clamp(0, 23);
+    reminderMinute = minute.clamp(0, 59);
+    _persistSetting('reminderHour', reminderHour.toString());
+    _persistSetting('reminderMinute', reminderMinute.toString());
+    notifyListeners();
+    await syncReviewNotifications();
+  }
+
+  Future<void> sendTestReviewNotification() async {
+    await ReviewNotificationService.instance.requestPermission();
+    await ReviewNotificationService.instance.showTestNotification();
   }
 
   void _upsertTreeSpec(SurahTreeSpec spec) {
@@ -671,6 +722,7 @@ class AppViewModel extends ChangeNotifier {
     loadActiveSurah();
     unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
+    unawaited(syncReviewNotifications());
   }
 
   void setRiwaya(QuranRiwaya next) => setEdition(next.editionId);
@@ -1184,6 +1236,7 @@ class AppViewModel extends ChangeNotifier {
     }
 
     snackMessage = 'تم حفظ فرع «${branch.titleAr}» • المراجعة القادمة بعد ${formatNum(intervalDays, style: numeralStyle)} يوم';
+    unawaited(syncReviewNotifications());
     notifyListeners();
   }
 
