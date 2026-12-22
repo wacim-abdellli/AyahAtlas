@@ -151,6 +151,101 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
         ),
       );
 
+  ({String branchTitle, TreeBlockRelation? relation, String? relationLabel})? _lookupContextRelation(int vNum) {
+    for (final b in widget.spec.branches) {
+      final r = widget.isWarsh ? b.warshRange : b.hafsRange;
+      if (vNum < r.$1 || vNum > r.$2) continue;
+      for (final blk in b.blocks) {
+        switch (blk) {
+          case SingleBlock(:final slot, :final relation, :final relationLabelAr):
+            if (slot.resolvedNumber(widget.isWarsh) == vNum) {
+              return (branchTitle: b.titleAr, relation: relation, relationLabel: relationLabelAr);
+            }
+          case ForkRowBlock(:final slots, :final leadSlot, :final relation, :final relationLabelAr):
+            final leadMatch = leadSlot != null && leadSlot.resolvedNumber(widget.isWarsh) == vNum;
+            final slotMatch = slots.any((s) => s.resolvedNumber(widget.isWarsh) == vNum);
+            if (leadMatch || slotMatch) {
+              return (branchTitle: b.titleAr, relation: relation, relationLabel: relationLabelAr);
+            }
+          case ContrastColumnsBlock(:final labelAr, :final rightVerses, :final rightWarshVerses, :final leftVerses, :final leftWarshVerses):
+            final rv = widget.isWarsh ? rightWarshVerses : rightVerses;
+            final lv = widget.isWarsh ? leftWarshVerses : leftVerses;
+            if (rv.contains(vNum) || lv.contains(vNum)) {
+              return (branchTitle: b.titleAr, relation: TreeBlockRelation.contrast, relationLabel: labelAr);
+            }
+        }
+      }
+      return (branchTitle: b.titleAr, relation: null, relationLabel: null);
+    }
+    return null;
+  }
+
+  Widget _buildContextRelationChip(AtlasPalette palette, ThematicSwatch swatch) {
+    final info = _lookupContextRelation(_verse.verseNumber);
+    if (info == null) return const SizedBox.shrink();
+    final rel = info.relation;
+    final hasMeaningfulRel = rel != null && rel != TreeBlockRelation.parallel;
+    return Container(
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: palette.bgSurface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: (hasMeaningfulRel ? palette.brandAccent : swatch.stroke).withValues(alpha: 0.45),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.account_tree_outlined,
+            size: 16,
+            color: hasMeaningfulRel ? palette.brandAccent : swatch.stroke,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      info.branchTitle,
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: palette.textPrimary),
+                    ),
+                    if (hasMeaningfulRel)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
+                        decoration: BoxDecoration(
+                          color: palette.brandAccent.withValues(alpha: palette.isDark ? 0.16 : 0.13),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          '${rel.symbol} ${info.relationLabel?.trim().isNotEmpty == true ? info.relationLabel! : rel.labelAr}',
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: palette.brandAccent),
+                        ),
+                      ),
+                  ],
+                ),
+                if (hasMeaningfulRel) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    rel.hintAr,
+                    style: TextStyle(fontSize: 11, color: palette.textMuted, height: 1.35),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final palette = widget.palette;
@@ -214,7 +309,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                       tooltip: 'الآية السابقة',
                       onPressed: _hasPrev ? () => _stepVerse(-1) : null,
                       icon: Icon(
-                        Icons.chevron_left_rounded,
+                        Icons.chevron_right_rounded,
                         color: _hasPrev ? palette.brandPrimary : palette.textMuted.withValues(alpha: 0.35),
                       ),
                     ),
@@ -223,7 +318,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                       tooltip: 'الآية التالية',
                       onPressed: _hasNext ? () => _stepVerse(1) : null,
                       icon: Icon(
-                        Icons.chevron_right_rounded,
+                        Icons.chevron_left_rounded,
                         color: _hasNext ? palette.brandPrimary : palette.textMuted.withValues(alpha: 0.35),
                       ),
                     ),
@@ -248,7 +343,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                   decoration: BoxDecoration(
-                    color: palette.isDark ? const Color(0xFF201A15) : const Color(0xFFFFFDF7),
+                    color: palette.isDark ? const Color(0xFF1A1E26) : const Color(0xFFFFFDF7),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: palette.brandAccent.withValues(alpha: 0.28), width: 0.9),
                   ),
@@ -265,6 +360,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                   ),
                 ),
               ),
+              _buildContextRelationChip(palette, swatch),
               const SizedBox(height: 12),
 
               // Primary Actions Row
