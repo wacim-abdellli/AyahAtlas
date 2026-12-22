@@ -8,6 +8,7 @@ import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../design_system/atlas_tokens.dart';
 import '../theme.dart';
 import 'ayah_rosette.dart';
+import 'ayah_sub_tree_sheet.dart';
 import 'ayah_visual_cue.dart';
 import 'muqattaat_hub_badge.dart';
 
@@ -626,7 +627,33 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   ),
                   boxShadow: AtlasShadows.soft(p.isDark, tint: swatch.stroke),
                 ),
-                child: _buildBubbleText(vNum, cleanSlice, swatch.text, compact: isCompact),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (cl.cueLabelAr != null && cl.cueLabelAr!.isNotEmpty) ...[
+                      Container(
+                        margin: const EdgeInsets.only(bottom: 5),
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
+                        decoration: BoxDecoration(
+                          color: p.bgSurface.withValues(alpha: p.isDark ? 0.8 : 0.9),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: swatch.stroke.withValues(alpha: 0.35)),
+                        ),
+                        child: Text(
+                          cl.cueLabelAr!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 9.2,
+                            fontWeight: FontWeight.w800,
+                            color: swatch.text,
+                          ),
+                        ),
+                      ),
+                    ],
+                    _buildBubbleText(vNum, cleanSlice, swatch.text, compact: isCompact),
+                  ],
+                ),
               ),
             ),
           ),
@@ -682,9 +709,62 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
     return Padding(
       key: _keyForVerse(vNum),
-      padding: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.only(top: 10),
       child: Column(
         children: [
+          // V10 Long-Ayah Header Bar with 1-tap full-screen "شجرة الآية" Focus Sheet
+          Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: p.bgSurface,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: swatch.stroke.withValues(alpha: 0.55)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.account_tree_outlined, size: 13.5, color: swatch.stroke),
+                const SizedBox(width: 5),
+                Text(
+                  'آية ${formatNum(vNum)} • ${formatNum(slot.clauses.length)} مقاطع',
+                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: p.textSecondary),
+                ),
+                const SizedBox(width: 8),
+                InkWell(
+                  borderRadius: BorderRadius.circular(999),
+                  onTap: () => showAyahSubTreeSheet(
+                    context: context,
+                    spec: widget.spec,
+                    verse: rawVerse,
+                    clauses: slot.clauses,
+                    fontFamily: _fontFamily,
+                    palette: p,
+                    swatch: swatch,
+                    onPlayVerse: () => widget.onPlayVerse(vNum),
+                    onOpenTafsir: widget.onInspectVerse != null
+                        ? () => widget.onInspectVerse!(rawVerse, swatch)
+                        : null,
+                  ),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: p.brandPrimary,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      'شجرة الآية',
+                      style: TextStyle(
+                        fontSize: 9.8,
+                        fontWeight: FontWeight.w800,
+                        color: p.brandPrimaryText,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           for (var ri = 0; ri < pairRows.length; ri++) ...[
             if (ri > 0)
               pairRows[ri].length == 2
