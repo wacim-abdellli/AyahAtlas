@@ -55,14 +55,21 @@ class OnboardingScreen extends StatelessWidget {
                   _editionTile(
                     kHafsEditionId,
                     'حفص عن عاصم',
-                    'العد الكوفي • ٤٦ آية في النازعات • ٤٠ في النبأ',
+                    'العد الكوفي • ${formatNum(46)} آية في النازعات • ${formatNum(40)} في النبأ',
                     'الكوفي',
                   ),
                   const SizedBox(height: AtlasSpacing.xs),
                   _editionTile(
                     kWarshEditionId,
                     'ورش عن نافع',
-                    'العد المدني الأخير • ٤٥ آية في النازعات • ٤٠ في النبأ',
+                    'العد المدني الأخير • ${formatNum(45)} آية في النازعات • ${formatNum(40)} في النبأ',
+                    'المدني الأخير',
+                  ),
+                  const SizedBox(height: AtlasSpacing.xs),
+                  _editionTile(
+                    kQalunEditionId,
+                    'قالون عن نافع',
+                    'العد المدني الأخير • ${formatNum(45)} آية في النازعات • ${formatNum(40)} في النبأ',
                     'المدني الأخير',
                   ),
                   const SizedBox(height: AtlasSpacing.md),
@@ -99,7 +106,7 @@ class OnboardingScreen extends StatelessWidget {
                       shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
                     ),
                     onPressed: vm.finishOnboarding,
-                    icon: const Icon(Icons.arrow_back_rounded, size: 19),
+                    icon: const Icon(Icons.arrow_forward_rounded, size: 19),
                     label: const Text(
                       'ابدأ كضيف الآن (بدون حساب)',
                       style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
