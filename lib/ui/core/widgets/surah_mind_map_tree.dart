@@ -1182,6 +1182,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
         text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
+        textAlign: TextAlign.center,
         style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: textColor),
       ),
     );
@@ -1586,7 +1587,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                             height: 20,
                             activeChildIndex: activeChildIdx,
                           ),
-                          if (row.any((s) => (s.edgeLabelAr ?? '').trim().isNotEmpty))
+                          if (row.every((s) => (s.edgeLabelAr ?? '').trim().isNotEmpty))
                             IntrinsicHeight(
                               child: Row(
                                 textDirection: TextDirection.rtl,
