@@ -33,6 +33,116 @@ class ListenBranchStep extends StatelessWidget {
   final int oralReps;
   final VoidCallback onTapOralRep;
 
+  void _openReciterPicker(BuildContext context, bool isBranchPlaying) {
+    final p = palette;
+    final reciters = vm.availableReciters;
+    var query = '';
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: p.bgSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final q = query.trim();
+          final filtered = q.isEmpty
+              ? reciters
+              : reciters
+                  .where((r) => r.nameAr.contains(q) || r.styleAr.contains(q))
+                  .toList();
+          return Directionality(
+            textDirection: TextDirection.rtl,
+            child: DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.65,
+              minChildSize: 0.42,
+              maxChildSize: 0.90,
+              builder: (_, scrollCtrl) => Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: p.borderSubtle,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'اختر القارئ (${vm.riwaya.shortLabelAr} • ${formatNum(reciters.length)})',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: p.textPrimary),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      onChanged: (v) => setSheetState(() => query = v),
+                      decoration: InputDecoration(
+                        hintText: 'ابحث باسم القارئ...',
+                        prefixIcon: const Icon(Icons.search_rounded, size: 19),
+                        isDense: true,
+                        filled: true,
+                        fillColor: p.bgElevated,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Expanded(
+                      child: ListView.separated(
+                        controller: scrollCtrl,
+                        itemCount: filtered.length,
+                        separatorBuilder: (_, _) => Divider(height: 1, color: p.borderSubtle),
+                        itemBuilder: (_, i) {
+                          final r = filtered[i];
+                          final selected = r.readId == vm.activeReciter.readId;
+                          return ListTile(
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 6),
+                            leading: Icon(
+                              selected ? Icons.radio_button_checked : Icons.radio_button_off,
+                              color: selected ? p.brandPrimary : p.textMuted,
+                            ),
+                            title: Text(
+                              r.nameAr,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                                color: p.textPrimary,
+                              ),
+                            ),
+                            subtitle: Text(
+                              r.styleAr,
+                              style: TextStyle(fontSize: 11, color: p.textMuted),
+                            ),
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              vm.setReciter(r.readId);
+                              Navigator.pop(ctx);
+                              if (isBranchPlaying) {
+                                vm.playBranch(branch);
+                              }
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = palette;
@@ -146,11 +256,33 @@ class ListenBranchStep extends StatelessWidget {
                             color: p.textPrimary,
                           ),
                         ),
-                        Text(
-                          vm.activeReciter.nameAr,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 11.5, color: p.textMuted),
+                        InkWell(
+                          borderRadius: BorderRadius.circular(999),
+                          onTap: () => _openReciterPicker(context, isBranchPlaying),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 2),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.record_voice_over_rounded, size: 12.5, color: p.brandAccent),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    vm.activeReciter.nameAr,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: p.brandAccent,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 2),
+                                Icon(Icons.expand_more_rounded, size: 15, color: p.brandAccent),
+                              ],
+                            ),
+                          ),
                         ),
                       ],
                     ),
