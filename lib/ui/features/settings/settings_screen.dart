@@ -7,6 +7,7 @@ import '../../core/design_system/atlas_tokens.dart';
 import '../../core/design_system/atlas_typography.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/icon_style_picker_sheet.dart';
+import '../../core/widgets/offline_downloads_sheet.dart';
 import '../../core/widgets/quran_motif_icon.dart';
 import '../../core/widgets/reciter_picker_sheet.dart';
 import '../app_shell/view_models/app_view_model.dart';
@@ -20,16 +21,8 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final downloadedOrFeatured = <int>{
-      78,
-      79,
-      1,
-      vm.activeSurah.surahNumber,
-      ...vm.audioPacks.entries
-          .where((e) => e.value.cachedCount > 0)
-          .map((e) => e.value.surahNumber),
-    };
-    final packSurahs = vm.surahTrees.where((s) => downloadedOrFeatured.contains(s.surahNumber)).toList();
+    final downCount = vm.downloadedSurahCount;
+    final downMb = (vm.downloadedTotalBytes / (1024 * 1024)).toStringAsFixed(1);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 32),
@@ -179,13 +172,22 @@ class SettingsScreen extends StatelessWidget {
         ]),
         const SizedBox(height: 20),
 
-        // Group 2: Offline Audio Packs (compact curated list)
+        // Group 2: Offline Audio Manager (ALL 114 Surahs)
         _groupLabel('التلاوة بدون إنترنت'),
         _groupBox([
-          for (var i = 0; i < packSurahs.length; i++) ...[
-            _packRow(packSurahs[i]),
-            if (i < packSurahs.length - 1) _divider(),
-          ],
+          _rowTile(
+            icon: downCount > 0 ? Icons.offline_pin_rounded : Icons.cloud_download_outlined,
+            iconColor: downCount > 0 ? p.success : p.brandPrimary,
+            title: 'مدير تحميل السور (114 سورة)',
+            subtitle: downCount > 0
+                ? 'محمّل: ${formatNum(downCount)} من ${formatNum(114)} • ${formatNum(downMb)} م.ب (${vm.activeReciter.nameAr})'
+                : 'حمّل أي سورة للاستماع بدون إنترنت (${vm.activeReciter.nameAr})',
+            trailing: Text(
+              'إدارة',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.brandPrimary),
+            ),
+            onTap: () => showOfflineDownloadsSheet(context: context, vm: vm, palette: p),
+          ),
         ]),
         const SizedBox(height: 20),
 
@@ -439,82 +441,4 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
       );
-
-  Widget _packRow(SurahTreeSpec su) {
-    final res = vm.audioResolutionFor(su.surahNumber);
-    final total = vm.isWarsh ? su.warshCount : su.hafsCount;
-    final key = res.edition != null ? AppViewModel.packKey(res.edition!.audioEditionId, su.surahNumber) : '';
-    final pack = res.edition != null ? vm.audioPacks[key] : null;
-    final isDownloading = res.edition != null && vm.downloadingPackKey == key;
-    final mb = pack != null ? (pack.bytes / (1024 * 1024)).toStringAsFixed(1) : '0.0';
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Icon(
-                !res.available
-                    ? Icons.lock_clock_outlined
-                    : (pack?.isComplete == true ? Icons.offline_pin_rounded : Icons.cloud_download_outlined),
-                color: !res.available ? p.warning : p.brandPrimary,
-                size: 21,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      su.nameAr,
-                      style: AtlasTypography.body(p.textPrimary, size: 14, weight: FontWeight.w700),
-                    ),
-                    Text(
-                      !res.available
-                          ? res.reasonAr
-                          : isDownloading
-                              ? 'جارٍ التحميل ${formatNum(vm.downloadDone)}/${formatNum(vm.downloadTotal)}...'
-                              : (pack?.isComplete == true
-                                  ? 'محمّل بالكامل (${formatNum(mb)} م.ب)'
-                                  : '${res.edition!.reciterNameAr} • ${formatNum(pack?.cachedCount ?? 0)}/${formatNum(total)}'),
-                      style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500),
-                    ),
-                  ],
-                ),
-              ),
-              if (res.available && !isDownloading)
-                pack?.isComplete == true
-                    ? IconButton(
-                        tooltip: 'حذف الملفات الصوتية',
-                        onPressed: () => vm.deleteSurahAudio(su),
-                        icon: Icon(Icons.delete_outline_rounded, color: p.error, size: 20),
-                      )
-                    : TextButton(
-                        onPressed: vm.downloadingPackKey == null ? () => vm.downloadSurahAudio(su) : null,
-                        child: Text('تحميل', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.brandPrimary)),
-                      ),
-              if (isDownloading)
-                TextButton(
-                  onPressed: vm.cancelAudioDownload,
-                  child: Text('إيقاف', style: TextStyle(fontSize: 12, color: p.error, fontWeight: FontWeight.w700)),
-                ),
-            ],
-          ),
-          if (isDownloading && vm.downloadTotal > 0) ...[
-            const SizedBox(height: 6),
-            ClipRRect(
-              borderRadius: AtlasRadii.pillBorder,
-              child: LinearProgressIndicator(
-                value: vm.downloadDone / vm.downloadTotal,
-                minHeight: 4,
-                backgroundColor: p.bgElevated,
-                valueColor: AlwaysStoppedAnimation<Color>(p.brandPrimary),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
 }
