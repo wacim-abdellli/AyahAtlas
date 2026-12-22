@@ -1056,14 +1056,49 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     return _buildAyahBubble(slot, swatch, showCueInsideCorner: true);
   }
 
-  Widget _buildRelationPill(String text, Color strokeColor, Color fillColor, Color textColor) {
-    return Container(
+  Color _relationAccent(TreeBlockRelation? rel, ThematicSwatch fallback) {
+    final p = widget.palette;
+    return switch (rel) {
+      TreeBlockRelation.oathResponse ||
+      TreeBlockRelation.contrast ||
+      TreeBlockRelation.commandReward ||
+      TreeBlockRelation.refrainAnchor =>
+        p.brandAccent,
+      TreeBlockRelation.questionAnswer ||
+      TreeBlockRelation.parableLesson =>
+        p.swatch(ThematicColorKey.slateTeal).stroke,
+      TreeBlockRelation.proof => p.swatch(ThematicColorKey.indigo).stroke,
+      TreeBlockRelation.causeEffect => p.swatch(ThematicColorKey.terracotta).stroke,
+      TreeBlockRelation.chronological ||
+      TreeBlockRelation.dialogue =>
+        p.swatch(ThematicColorKey.emeraldEarth).stroke,
+      _ => fallback.stroke,
+    };
+  }
+
+  Widget _buildRelationPill(
+    String text,
+    Color strokeColor,
+    Color fillColor,
+    Color textColor, {
+    String? tooltip,
+  }) {
+    final pill = Container(
       margin: const EdgeInsets.symmetric(vertical: 2),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2.5),
       decoration: BoxDecoration(
         color: fillColor,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: strokeColor.withValues(alpha: 0.7), width: 1.1),
+        border: Border.all(color: strokeColor.withValues(alpha: 0.78), width: 1.15),
+        boxShadow: widget.palette.isDark
+            ? null
+            : [
+                BoxShadow(
+                  color: strokeColor.withValues(alpha: 0.12),
+                  blurRadius: 4,
+                  offset: const Offset(0, 1),
+                ),
+              ],
       ),
       child: Text(
         text,
@@ -1072,6 +1107,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
         style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: textColor),
       ),
     );
+    if (tooltip == null || tooltip.isEmpty) return pill;
+    return Tooltip(message: tooltip, child: pill);
   }
 
   Widget _buildBranchAnchorStrip(TreeBranch branch, ThematicSwatch swatch) {
@@ -1233,25 +1270,53 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
     return switch (block) {
       SingleBlock(:final slot) when !slot.appliesTo(widget.isWarsh) => const SizedBox.shrink(),
-      SingleBlock(:final slot) => Column(
-          children: [
-            if (index > 0) _verticalStem(swatch.stroke, height: 10),
-            Stack(
-              alignment: Alignment.topCenter,
+      SingleBlock(:final slot, :final relation, :final relationLabelAr) => Builder(
+          builder: (_) {
+            final relText = relationLabelAr?.trim().isNotEmpty == true
+                ? (relation != null && relation.symbol.isNotEmpty
+                    ? '${relation.symbol} $relationLabelAr'
+                    : relationLabelAr!)
+                : (relation != null && relation != TreeBlockRelation.parallel
+                    ? '${relation.symbol} ${relation.labelAr}'
+                    : null);
+            final relColor = _relationAccent(relation, swatch);
+            final relFill = relation == TreeBlockRelation.oathResponse ||
+                    relation == TreeBlockRelation.commandReward ||
+                    relation == TreeBlockRelation.refrainAnchor
+                ? p.swatch(ThematicColorKey.deepGold).fill
+                : p.bgSurface;
+            return Column(
               children: [
-                if (index > 0)
-                  Container(
-                    width: 2.2,
-                    height: 14,
-                    color: swatch.stroke.withValues(alpha: 0.72),
+                if (index > 0) _verticalStem(swatch.stroke, height: 10),
+                if (relText != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 3),
+                    child: _buildRelationPill(
+                      relText,
+                      relColor,
+                      relFill,
+                      relColor,
+                      tooltip: relation?.hintAr,
+                    ),
                   ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: _buildSingleRowWithSideCue(slot, swatch),
+                Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    if (index > 0)
+                      Container(
+                        width: 2.2,
+                        height: 14,
+                        color: swatch.stroke.withValues(alpha: 0.72),
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: _buildSingleRowWithSideCue(slot, swatch),
+                    ),
+                  ],
                 ),
               ],
-            ),
-          ],
+            );
+          },
         ),
       ForkRowBlock(:final slots, :final stemHub, :final leadSlot, :final relation, :final relationLabelAr) => Builder(
           builder: (_) {
@@ -1279,13 +1344,19 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 : (relation != null && relation != TreeBlockRelation.parallel
                     ? '${relation.symbol} ${relation.labelAr}'
                     : null);
-            final relColor = relation == TreeBlockRelation.contrast ? p.brandAccent : swatch.stroke;
-            final relFill = relation == TreeBlockRelation.contrast
+            final relColor = _relationAccent(relation, swatch);
+            final relFill = relation == TreeBlockRelation.contrast ||
+                    relation == TreeBlockRelation.oathResponse ||
+                    relation == TreeBlockRelation.commandReward ||
+                    relation == TreeBlockRelation.refrainAnchor
                 ? p.swatch(ThematicColorKey.deepGold).fill
                 : p.bgSurface;
-            final relTextColor = relation == TreeBlockRelation.contrast
+            final relTextColor = relation == TreeBlockRelation.contrast ||
+                    relation == TreeBlockRelation.oathResponse ||
+                    relation == TreeBlockRelation.commandReward ||
+                    relation == TreeBlockRelation.refrainAnchor
                 ? p.swatch(ThematicColorKey.deepGold).text
-                : swatch.text;
+                : relColor;
             return Column(
               children: [
                 if (index > 0) _verticalStem(swatch.stroke, height: 10),
@@ -1297,7 +1368,13 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   _verticalStem(relColor, height: 6),
                 ],
                 if (relText != null && activeSlots.isNotEmpty)
-                  _buildRelationPill(relText, relColor, relFill, relTextColor),
+                  _buildRelationPill(
+                    relText,
+                    relColor,
+                    relFill,
+                    relTextColor,
+                    tooltip: relation?.hintAr,
+                  ),
                 if (stemHub != null)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 6),
