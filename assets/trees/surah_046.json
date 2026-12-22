@@ -38,7 +38,9 @@
                 "category": "tawhidCreation",
                 "cueKind": "keyOpening",
                 "cueLabelAr": "فواتح السور المقطعة",
-                "edgeLabelAr": "فواتح السور المقطعة"
+                "edgeLabelAr": "فواتح السور المقطعة",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 2,
@@ -47,7 +49,9 @@
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
                 "cueLabelAr": "تنزيل القرآن من العزيز",
-                "edgeLabelAr": "تنزيل القرآن من العزيز"
+                "edgeLabelAr": "تنزيل القرآن من العزيز",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 3,
@@ -55,10 +59,13 @@
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "خلق السماوات بالحق",
-                "edgeLabelAr": "خلق السماوات بالحق"
+                "edgeLabelAr": "خلق السماوات بالحق",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ],
-            "relation": "proof"
+            "relation": "proof",
+            "relationLabelAr": "فواتح السور المقطعة"
           },
           {
             "type": "fork",
@@ -72,14 +79,17 @@
                 {
                   "startWord": 0,
                   "endWord": 17,
-                  "cueKind": "earthPath",
-                  "cueLabelAr": "افتتاح المعنى"
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "أمر بإعلان الحق",
+                  "linkKind": "link"
                 },
                 {
                   "startWord": 17,
                   "endWord": 30,
                   "cueKind": "contractScroll",
-                  "cueLabelAr": "توثيق وكتابة"
+                  "cueLabelAr": "توثيق وكتابة",
+                  "linkKind": "insight",
+                  "edgeFromPrevAr": "تتمة الآية"
                 }
               ]
             },
@@ -92,7 +102,9 @@
                 "category": "tawhidCreation",
                 "cueKind": "brokenIdol",
                 "cueLabelAr": "ضلال دعاء الأصنام",
-                "edgeLabelAr": "غفلة المعبودات"
+                "edgeLabelAr": "غفلة المعبودات",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 6,
@@ -100,7 +112,9 @@
                 "category": "hereafterUnseen",
                 "cueKind": "ranksMajesty",
                 "cueLabelAr": "تبرؤ المعبودات يوم الحشر",
-                "edgeLabelAr": "عداوتها يوم الحشر"
+                "edgeLabelAr": "عداوتها يوم الحشر",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           },
@@ -122,7 +136,9 @@
                 "category": "tawhidCreation",
                 "cueKind": "emphasisCheck",
                 "cueLabelAr": "شهادة الله على القرآن",
-                "edgeLabelAr": "شهادة الله بالحق"
+                "edgeLabelAr": "شهادة الله بالحق",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 9,
@@ -130,7 +146,9 @@
                 "category": "prophetsStory",
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "اتباع الوحي والنذارة المبينة",
-                "edgeLabelAr": "اتباع الوحي والنذارة المبينة"
+                "edgeLabelAr": "اتباع الوحي والنذارة المبينة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -152,7 +170,9 @@
                 "category": "warningHell",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "كبر الكفار وطعنهم بالحق",
-                "edgeLabelAr": "طعن الكافرين"
+                "edgeLabelAr": "طعن الكافرين",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 12,
@@ -160,7 +180,9 @@
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
                 "cueLabelAr": "القرآن مصدق للتوراة وإماما",
-                "edgeLabelAr": "القرآن مصدقا للتوراة"
+                "edgeLabelAr": "القرآن مصدقا للتوراة",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           }
@@ -191,7 +213,9 @@
                 "cueKind": "pathStraight",
                 "category": "paradiseMercy",
                 "cueLabelAr": "الاستقامة والأمان من الخوف",
-                "edgeLabelAr": "الاستقامة والأمان من الخوف"
+                "edgeLabelAr": "الاستقامة والأمان من الخوف",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 14,
@@ -199,10 +223,13 @@
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
                 "cueLabelAr": "خلود المستقيمين في الجنة",
-                "edgeLabelAr": "خلود المستقيمين في الجنة"
+                "edgeLabelAr": "خلود المستقيمين في الجنة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ],
-            "relation": "causeEffect"
+            "relation": "causeEffect",
+            "relationLabelAr": "الاستقامة والأمان من الخوف"
           },
           {
             "type": "contrast",
@@ -273,7 +300,9 @@
                 "category": "prophetsStory",
                 "cueKind": "question",
                 "cueLabelAr": "تحدي عاد لهود بالعذاب",
-                "edgeLabelAr": "استعجال العذاب"
+                "edgeLabelAr": "استعجال العذاب",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 23,
@@ -281,7 +310,9 @@
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
                 "cueLabelAr": "رد هود بالبلاغ",
-                "edgeLabelAr": "تفويض العلم لله"
+                "edgeLabelAr": "تفويض العلم لله",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 24,
@@ -289,12 +320,14 @@
                 "category": "prophetsStory",
                 "cueKind": "stormWind",
                 "cueLabelAr": "ريح العذاب على عاد",
-                "edgeLabelAr": "مجيء ريح العذاب"
+                "edgeLabelAr": "مجيء ريح العذاب",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع",
+        "transitionFromPrevAr": "إلى الاستقامة وبر الوالدين وعاد",
         "category": "paradiseMercy"
       },
       {
@@ -330,7 +363,26 @@
                 "category": "warningHell",
                 "cueKind": "soundWaveBlock",
                 "cueLabelAr": "تعطل الأسماع والأبصار",
-                "edgeLabelAr": "تمكين لم يغن"
+                "edgeLabelAr": "تمكين لم يغن",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 15,
+                    "cueKind": "scrollOpen",
+                    "cueLabelAr": "مشهد من التاريخ",
+                    "linkKind": "insight"
+                  },
+                  {
+                    "startWord": 15,
+                    "endWord": 33,
+                    "cueKind": "soundWaveBlock",
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
+                  }
+                ],
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 27,
@@ -338,7 +390,9 @@
                 "category": "warningHell",
                 "cueKind": "warningStop",
                 "cueLabelAr": "هلاك القرى حول مكة",
-                "edgeLabelAr": "هلاك القرى حولكم"
+                "edgeLabelAr": "هلاك القرى حولكم",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 28,
@@ -346,7 +400,9 @@
                 "category": "warningHell",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "خذلان الأصنام عند الهلاك",
-                "edgeLabelAr": "خذلان الآلهة"
+                "edgeLabelAr": "خذلان الآلهة",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           },
@@ -359,7 +415,9 @@
                 "category": "prophetsStory",
                 "cueKind": "bookKitab",
                 "cueLabelAr": "استماع الجن للقرآن وإنذارهم",
-                "edgeLabelAr": "استماع الجن للقرآن وإنذارهم"
+                "edgeLabelAr": "استماع الجن للقرآن وإنذارهم",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 30,
@@ -367,10 +425,13 @@
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
                 "cueLabelAr": "إنذار الجن لقومهم",
-                "edgeLabelAr": "إنذار الجن لقومهم"
+                "edgeLabelAr": "إنذار الجن لقومهم",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ],
-            "relation": "dialogue"
+            "relation": "dialogue",
+            "relationLabelAr": "استماع الجن للقرآن وإنذارهم"
           },
           {
             "type": "contrast",
@@ -415,7 +476,9 @@
                 "category": "warningHell",
                 "cueKind": "warningFlame",
                 "cueLabelAr": "إقرار الكفار على النار",
-                "edgeLabelAr": "إقرار المكذبين بالنار"
+                "edgeLabelAr": "إقرار المكذبين بالنار",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 35,
@@ -423,7 +486,9 @@
                 "category": "warningHell",
                 "cueKind": "clockHour",
                 "cueLabelAr": "صبر الرسل وقصر الدنيا",
-                "edgeLabelAr": "الوصية بالصبر"
+                "edgeLabelAr": "الوصية بالصبر",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           }

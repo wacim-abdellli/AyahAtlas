@@ -45,20 +45,25 @@
                 {
                   "startWord": 0,
                   "endWord": 32,
-                  "cueKind": "warningStop",
-                  "cueLabelAr": "افتتاح المعنى"
+                  "cueKind": "emphasisCheck",
+                  "cueLabelAr": "تقرير وتوكيد",
+                  "linkKind": "sign"
                 },
                 {
                   "startWord": 32,
                   "endWord": 41,
                   "cueKind": "warningStop",
-                  "cueLabelAr": "متابعة المعنى (2)"
+                  "cueLabelAr": "بيان وتفصيل",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "تفصيل متصل"
                 },
                 {
                   "startWord": 41,
                   "endWord": 49,
                   "cueKind": "warningStop",
-                  "cueLabelAr": "شرط وجزاء"
+                  "cueLabelAr": "شرط وجزاء",
+                  "linkKind": "sign",
+                  "edgeFromPrevAr": "توكيد المعنى"
                 }
               ]
             },
@@ -70,14 +75,18 @@
                 "category": "warningHell",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "عداوة الكفار وأذاهم",
-                "edgeLabelAr": "عداوة الكفار وأذاهم"
+                "edgeLabelAr": "عداوة الكفار وأذاهم",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 3,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "الفصل بين الناس يوم القيامة",
-                "edgeLabelAr": "لا تنفع القرابة"
+                "edgeLabelAr": "لا تنفع القرابة",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           },
@@ -92,14 +101,17 @@
                 {
                   "startWord": 0,
                   "endWord": 45,
-                  "cueKind": "crownHonor",
-                  "cueLabelAr": "حوار ومقولة"
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة",
+                  "linkKind": "link"
                 },
                 {
                   "startWord": 45,
                   "endWord": 53,
                   "cueKind": "crownHonor",
-                  "cueLabelAr": "خاتمة الآية"
+                  "cueLabelAr": "تمام الحكم والبيان",
+                  "linkKind": "insight",
+                  "edgeFromPrevAr": "تتمة الآية"
                 }
               ]
             },
@@ -111,14 +123,18 @@
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
                 "cueLabelAr": "دعاء إبراهيم بالمغفرة والعصمة",
-                "edgeLabelAr": "دعاء التضرع"
+                "edgeLabelAr": "دعاء التضرع",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 6,
                 "category": "legislationEthics",
                 "cueKind": "pathStraight",
                 "cueLabelAr": "الاقتداء بالأنبياء وطلب الآخرة",
-                "edgeLabelAr": "شروط الاقتداء"
+                "edgeLabelAr": "شروط الاقتداء",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ]
           },
@@ -172,37 +188,48 @@
                   "startWord": 0,
                   "endWord": 11,
                   "cueKind": "familyHome",
-                  "cueLabelAr": "افتتاح المعنى"
+                  "cueLabelAr": "أصل المعنى",
+                  "linkKind": "sign"
                 },
                 {
                   "startWord": 11,
                   "endWord": 18,
                   "cueKind": "familyHome",
-                  "cueLabelAr": "متابعة المعنى (2)"
+                  "cueLabelAr": "ترتّب وتعقيب",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "فينتج عنه"
                 },
                 {
                   "startWord": 18,
                   "endWord": 29,
-                  "cueKind": "familyHome",
-                  "cueLabelAr": "متابعة المعنى (3)"
+                  "cueKind": "grainSprout",
+                  "cueLabelAr": "حق الإنفاق والضعفاء",
+                  "linkKind": "rule",
+                  "edgeFromPrevAr": "بذل وعطاء"
                 },
                 {
                   "startWord": 29,
                   "endWord": 37,
                   "cueKind": "familyHome",
-                  "cueLabelAr": "نهي أو رخصة"
+                  "cueLabelAr": "نهي أو رخصة",
+                  "linkKind": "rule",
+                  "edgeFromPrevAr": "رخصة وتخفيف"
                 },
                 {
                   "startWord": 37,
                   "endWord": 47,
                   "cueKind": "familyHome",
-                  "cueLabelAr": "نهي أو رخصة"
+                  "cueLabelAr": "نهي أو رخصة",
+                  "linkKind": "rule",
+                  "edgeFromPrevAr": "بذل وعطاء"
                 },
                 {
                   "startWord": 47,
                   "endWord": 56,
                   "cueKind": "lighthouseGuide",
-                  "cueLabelAr": "حكمة وتعليل"
+                  "cueLabelAr": "حكمة وتعليل",
+                  "linkKind": "sign",
+                  "edgeFromPrevAr": "تعليل وتشريف"
                 }
               ]
             },
@@ -214,7 +241,9 @@
                 "category": "legislationEthics",
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "إنصاف الأزواج برد المهور",
-                "edgeLabelAr": "إنصاف المهور"
+                "edgeLabelAr": "إنصاف المهور",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 12,
@@ -227,16 +256,21 @@
                   {
                     "startWord": 0,
                     "endWord": 34,
-                    "cueKind": "covenantSeal",
-                    "cueLabelAr": "افتتاح المعنى"
+                    "cueKind": "pairs",
+                    "cueLabelAr": "آداب الأسرة والعدة",
+                    "linkKind": "rule"
                   },
                   {
                     "startWord": 34,
                     "endWord": 39,
                     "cueKind": "lighthouseGuide",
-                    "cueLabelAr": "ختام بالتعظيم"
+                    "cueLabelAr": "ختام بالتعظيم",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "رجاء ورحمة"
                   }
-                ]
+                ],
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ]
           },
@@ -252,7 +286,8 @@
               "refrainTotal": 3,
               "cueLabelAr": "النهي عن موالاة المغضوب عليهم"
             },
-            "relation": "refrainAnchor"
+            "relation": "refrainAnchor",
+            "relationLabelAr": "تثبيت المحور"
           }
         ],
         "category": "legislationEthics"

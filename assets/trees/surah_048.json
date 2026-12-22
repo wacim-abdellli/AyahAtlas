@@ -46,21 +46,27 @@
                 "category": "paradiseMercy",
                 "cueKind": "pathStraight",
                 "cueLabelAr": "الصراط المستقيم",
-                "edgeLabelAr": "المغفرة والهداية"
+                "edgeLabelAr": "المغفرة والهداية",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 3,
                 "category": "paradiseMercy",
                 "cueKind": "keyOpening",
                 "cueLabelAr": "الفتح والنصر",
-                "edgeLabelAr": "النصر العزيز"
+                "edgeLabelAr": "النصر العزيز",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 4,
                 "category": "paradiseMercy",
                 "cueKind": "heartPulse",
                 "cueLabelAr": "السكينة في القلوب",
-                "edgeLabelAr": "إنزال السكينة"
+                "edgeLabelAr": "إنزال السكينة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -114,14 +120,18 @@
                 "category": "tawhidCreation",
                 "cueKind": "heartPulse",
                 "cueLabelAr": "الإيمان والتسبيح بكرة",
-                "edgeLabelAr": "التعزير والتسبيح"
+                "edgeLabelAr": "التعزير والتسبيح",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 10,
                 "category": "paradiseMercy",
                 "cueKind": "covenantSeal",
                 "cueLabelAr": "العهد والميثاق",
-                "edgeLabelAr": "بيعة الرضوان"
+                "edgeLabelAr": "بيعة الرضوان",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -137,25 +147,32 @@
                   "startWord": 0,
                   "endWord": 10,
                   "cueKind": "echoVoice",
-                  "cueLabelAr": "افتتاح المعنى"
+                  "cueLabelAr": "أصل المعنى",
+                  "linkKind": "sign"
                 },
                 {
                   "startWord": 10,
                   "endWord": 16,
                   "cueKind": "echoVoice",
-                  "cueLabelAr": "متابعة المعنى (2)"
+                  "cueLabelAr": "حوار ومقولة",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "ردّ ومحاورة"
                 },
                 {
                   "startWord": 16,
                   "endWord": 31,
                   "cueKind": "lockedSeal",
-                  "cueLabelAr": "شرط وجزاء"
+                  "cueLabelAr": "شرط وجزاء",
+                  "linkKind": "rule",
+                  "edgeFromPrevAr": "قاعدة الجزاء"
                 },
                 {
                   "startWord": 31,
                   "endWord": 38,
                   "cueKind": "lockedSeal",
-                  "cueLabelAr": "خاتمة الآية"
+                  "cueLabelAr": "تمام الحكم والبيان",
+                  "linkKind": "insight",
+                  "edgeFromPrevAr": "تتمة الآية"
                 }
               ]
             },
@@ -167,14 +184,18 @@
                 "category": "warningHell",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "ظن السوء والهلاك",
-                "edgeLabelAr": "ظن السوء بالله"
+                "edgeLabelAr": "ظن السوء بالله",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 13,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
                 "cueLabelAr": "سعير الكافرين بالله",
-                "edgeLabelAr": "السعير للكافرين"
+                "edgeLabelAr": "السعير للكافرين",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           },
@@ -197,25 +218,32 @@
                     "startWord": 0,
                     "endWord": 9,
                     "cueKind": "echoVoice",
-                    "cueLabelAr": "افتتاح المعنى"
+                    "cueLabelAr": "أصل المعنى",
+                    "linkKind": "sign"
                   },
                   {
                     "startWord": 9,
                     "endWord": 14,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "متابعة المعنى (2)"
+                    "cueLabelAr": "بيان وتفصيل",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "تفصيل متصل"
                   },
                   {
                     "startWord": 14,
                     "endWord": 25,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "حكمة وتعليل"
+                    "cueLabelAr": "حكمة وتعليل",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تعليل وحكمة"
                   },
                   {
                     "startWord": 25,
                     "endWord": 32,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "خاتمة الآية"
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
                   }
                 ]
               }
@@ -248,17 +276,22 @@
                 "cueKind": "ironForge",
                 "category": "prophetsStory",
                 "cueLabelAr": "اختبار المخلفين بالقتال",
-                "edgeLabelAr": "اختبار المخلفين بالقتال"
+                "edgeLabelAr": "اختبار المخلفين بالقتال",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 17,
                 "category": "legislationEthics",
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "رفع الحرج عن المعذورين",
-                "edgeLabelAr": "رفع الحرج عن المعذورين"
+                "edgeLabelAr": "رفع الحرج عن المعذورين",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "اختبار المخلفين بالقتال"
           },
           {
             "type": "fork",
@@ -276,21 +309,27 @@
                 "category": "prophetsStory",
                 "cueKind": "coinWealth",
                 "cueLabelAr": "مغانم خيبر الكثيرة",
-                "edgeLabelAr": "مغانم خيبر الكثيرة"
+                "edgeLabelAr": "مغانم خيبر الكثيرة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 20,
                 "category": "prophetsStory",
                 "cueKind": "giftChest",
                 "cueLabelAr": "المغانم المعجلة والحفظ",
-                "edgeLabelAr": "مغانم معجلة وآمنة"
+                "edgeLabelAr": "مغانم معجلة وآمنة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 21,
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
                 "cueLabelAr": "مغانم موعودة بالفتح",
-                "edgeLabelAr": "مغانم موعودة بالفتح"
+                "edgeLabelAr": "مغانم موعودة بالفتح",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -310,14 +349,18 @@
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
                 "cueLabelAr": "الفتح والنصر",
-                "edgeLabelAr": "سنة الله الثابتة"
+                "edgeLabelAr": "سنة الله الثابتة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 24,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "كف الأيدي بالحديبية",
-                "edgeLabelAr": "كف الأيدي بمكة"
+                "edgeLabelAr": "كف الأيدي بمكة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -333,25 +376,32 @@
                   "startWord": 0,
                   "endWord": 12,
                   "cueKind": "kaabaHouse",
-                  "cueLabelAr": "افتتاح المعنى"
+                  "cueLabelAr": "شعائر وفدية الحج",
+                  "linkKind": "rule"
                 },
                 {
                   "startWord": 12,
                   "endWord": 26,
                   "cueKind": "kaabaHouse",
-                  "cueLabelAr": "نهي أو رخصة"
+                  "cueLabelAr": "نهي أو رخصة",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "ثم إضافة"
                 },
                 {
                   "startWord": 26,
                   "endWord": 32,
                   "cueKind": "kaabaHouse",
-                  "cueLabelAr": "متابعة المعنى (3)"
+                  "cueLabelAr": "بيان وتفصيل",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "تفصيل متصل"
                 },
                 {
                   "startWord": 32,
                   "endWord": 41,
-                  "cueKind": "warningFlame",
-                  "cueLabelAr": "خاتمة الآية"
+                  "cueKind": "lockedSeal",
+                  "cueLabelAr": "حال المعرضين",
+                  "linkKind": "sign",
+                  "edgeFromPrevAr": "كشف الموقف"
                 }
               ]
             },
@@ -373,14 +423,18 @@
                 "category": "prophetsStory",
                 "cueKind": "kaabaHouse",
                 "cueLabelAr": "تحقيق الرؤيا بدخول الحرم",
-                "edgeLabelAr": "دخول الحرم آمنين"
+                "edgeLabelAr": "دخول الحرم آمنين",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 28,
                 "category": "tawhidCreation",
                 "cueKind": "lanternLight",
                 "cueLabelAr": "الهدى ودين الحق",
-                "edgeLabelAr": "إظهار دين الحق"
+                "edgeLabelAr": "إظهار دين الحق",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 29,
@@ -392,34 +446,45 @@
                   {
                     "startWord": 0,
                     "endWord": 10,
-                    "cueKind": "rainCloud",
-                    "cueLabelAr": "افتتاح المعنى"
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "وصف حال الفريق",
+                    "linkKind": "sign"
                   },
                   {
                     "startWord": 10,
                     "endWord": 18,
                     "cueKind": "prayerMat",
-                    "cueLabelAr": "متابعة المعنى (2)"
+                    "cueLabelAr": "بيان وتفصيل",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "تفصيل متصل"
                   },
                   {
                     "startWord": 18,
                     "endWord": 28,
                     "cueKind": "prayerMat",
-                    "cueLabelAr": "متابعة المعنى (3)"
+                    "cueLabelAr": "بيان إضافي",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "تفصيل متصل"
                   },
                   {
                     "startWord": 28,
                     "endWord": 44,
                     "cueKind": "prayerMat",
-                    "cueLabelAr": "متابعة المعنى (4)"
+                    "cueLabelAr": "عطف وزيادة بيان",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "ثم إضافة"
                   },
                   {
                     "startWord": 44,
                     "endWord": 55,
                     "cueKind": "prayerMat",
-                    "cueLabelAr": "خاتمة الآية"
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
                   }
-                ]
+                ],
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           }

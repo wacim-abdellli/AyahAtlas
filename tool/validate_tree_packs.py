@@ -63,8 +63,8 @@ def slice_word_range(text: str, start_word: int, end_word: int) -> str:
     hi = len(text) if ce >= len(starts) else starts[ce]
     return text[lo:hi]
 
-def validate_clauses(slot: dict, vn: int, verses_by_num: dict, motif_names: set[str], errors: list[str], tag: str):
-    clauses = slot.get("clauses")
+def validate_clauses(slot: dict, vn: int, verses_by_num: dict, motif_names: set[str], errors: list[str], tag: str, is_warsh: bool = False):
+    clauses = (slot.get("warshClauses") if is_warsh and slot.get("warshClauses") else slot.get("clauses"))
     if not clauses:
         return
     if vn not in verses_by_num:
@@ -77,6 +77,11 @@ def validate_clauses(slot: dict, vn: int, verses_by_num: dict, motif_names: set[
     for cl in clauses:
         if cl.get("cueKind") and cl["cueKind"] not in motif_names:
             errors.append(f"{tag}: unknown clause cueKind '{cl['cueKind']}'")
+        if cl.get("linkKind") and cl["linkKind"] not in VALID_LINK_KINDS:
+            errors.append(f"{tag}: unknown clause linkKind '{cl['linkKind']}'")
+        cl_lbl = (cl.get("cueLabelAr") or "").strip()
+        if cl_lbl and ROBOTIC_CLAUSE_RE.search(cl_lbl):
+            errors.append(f"{tag}: robotic clause title '{cl_lbl}' on verse {vn}")
         sw = cl["startWord"]
         ew = cl["endWord"]
         if sw != cursor or ew <= sw or ew > total_words:
@@ -98,6 +103,13 @@ VALID_NIDA = {
     "believers", "mankind", "baniAdam", "baniIsrael", "peopleOfBook",
     "prophet", "messenger", "myPeople", "myServants", "myFatherOrSon", "disbelievers",
 }
+VALID_LINK_KINDS = {"rule", "insight", "link", "sign"}
+BANNED_EDGE_LABELS = {
+    "متابعة الحدث", "شاهد وبرهان", "تفصيل وتوضيح", "جزاء الأمر",
+    "ردّ ومحاورة", "نتيجة مترتّبة", "بيان السؤال", "العبرة من المثل",
+    "جواب القسم", "تكرار للتثبيت", "مقابلة واضحة",
+}
+ROBOTIC_CLAUSE_RE = re.compile(r"^(افتتاح المعنى|خاتمة الآية|متابعة المعنى|مقطع وقف)")
 GENERIC_TITLE_RE = re.compile(r"^(المقطع|المحور|الجزء|القسم|الفرع)\s*[\d٠-٩]")
 GENERIC_PHRASES = (
     "الاستفتاح والمحور الأول",
@@ -131,7 +143,7 @@ def collect_verses(surah: dict, is_warsh: bool, verses_by_num: dict, motif_names
                 eo = sl.get("editionOnly")
                 if eo is None or (eo == "warsh" and is_warsh) or (eo == "hafs" and not is_warsh):
                     vn = sl.get("warshVerse", sl["verse"]) if is_warsh else sl["verse"]
-                    validate_clauses(sl, vn, verses_by_num, motif_names, errors, tag)
+                    validate_clauses(sl, vn, verses_by_num, motif_names, errors, tag, is_warsh=is_warsh)
                     seen.append(vn)
             elif btype == "fork":
                 hub = blk.get("stemHub")
@@ -153,7 +165,7 @@ def collect_verses(surah: dict, is_warsh: bool, verses_by_num: dict, motif_names
                     eo = sl.get("editionOnly")
                     if eo is None or (eo == "warsh" and is_warsh) or (eo == "hafs" and not is_warsh):
                         vn = sl.get("warshVerse", sl["verse"]) if is_warsh else sl["verse"]
-                        validate_clauses(sl, vn, verses_by_num, motif_names, errors, tag)
+                        validate_clauses(sl, vn, verses_by_num, motif_names, errors, tag, is_warsh=is_warsh)
                         seen.append(vn)
             elif btype == "contrast":
                 if blk.get("splitVerse") is not None:
@@ -203,7 +215,22 @@ def main():
         s_no = surah["surahNumber"]
 
         for b in surah["branches"]:
+            if (b.get("transitionFromPrevAr") or "").strip() == "انتقال متتابع":
+                errors.append(f"Surah {s_no:03d} {b['branchId']}: banned generic transitionFromPrevAr 'انتقال متتابع'")
             for blk in b["blocks"]:
+                if blk["type"] == "fork" and len(blk["slots"]) >= 2:
+                    edges = [(s.get("edgeLabelAr") or "").strip() for s in blk["slots"]]
+                    if any(edges) and not all(edges):
+                        errors.append(f"Surah {s_no:03d} {b['branchId']}: asymmetric edgeLabelAr row {edges}")
+                    non_empty_e = [e for e in edges if e]
+                    if len(non_empty_e) != len(set(non_empty_e)):
+                        errors.append(f"Surah {s_no:03d} {b['branchId']}: duplicate sibling edgeLabelAr {non_empty_e}")
+                    for s in blk["slots"]:
+                        el = (s.get("edgeLabelAr") or "").strip()
+                        if el in BANNED_EDGE_LABELS:
+                            errors.append(f"Surah {s_no:03d} {b['branchId']}: banned generic edgeLabelAr '{el}'")
+                        if s.get("linkKind") and s["linkKind"] not in VALID_LINK_KINDS:
+                            errors.append(f"Surah {s_no:03d} {b['branchId']}: unknown linkKind '{s['linkKind']}'")
                 if blk["type"] == "single":
                     sl = blk["slot"]
                     total_slots += 1

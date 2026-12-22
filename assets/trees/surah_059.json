@@ -38,7 +38,8 @@
               "category": "tawhidCreation",
               "cueLabelAr": "تسبيح السماوات والأرض لله"
             },
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "تسبيح السماوات والأرض لله"
           },
           {
             "type": "fork",
@@ -46,7 +47,73 @@
               "verse": 2,
               "category": "prophetsStory",
               "cueKind": "fortressWall",
-              "cueLabelAr": "إجلاء بني النضير من حصونهم"
+              "cueLabelAr": "إجلاء بني النضير من حصونهم",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 16,
+                  "cueKind": "lockedSeal",
+                  "cueLabelAr": "حال المعرضين",
+                  "linkKind": "sign"
+                },
+                {
+                  "startWord": 16,
+                  "endWord": 32,
+                  "cueKind": "fortressWall",
+                  "cueLabelAr": "عطف وزيادة بيان",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "ثم إضافة"
+                },
+                {
+                  "startWord": 32,
+                  "endWord": 41,
+                  "cueKind": "fortressWall",
+                  "cueLabelAr": "تمام الحكم والبيان",
+                  "linkKind": "insight",
+                  "edgeFromPrevAr": "تتمة الآية"
+                }
+              ],
+              "warshClauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 16,
+                  "cueKind": "lockedSeal",
+                  "cueLabelAr": "حال المعرضين",
+                  "linkKind": "sign"
+                },
+                {
+                  "startWord": 16,
+                  "endWord": 22,
+                  "cueKind": "fortressWall",
+                  "cueLabelAr": "عطف وزيادة بيان",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "ثم إضافة"
+                },
+                {
+                  "startWord": 22,
+                  "endWord": 28,
+                  "cueKind": "fortressWall",
+                  "cueLabelAr": "ترتّب وتعقيب",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "فينتج عنه"
+                },
+                {
+                  "startWord": 28,
+                  "endWord": 33,
+                  "cueKind": "fortressWall",
+                  "cueLabelAr": "معنى رديف",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "وإضافة"
+                },
+                {
+                  "startWord": 33,
+                  "endWord": 42,
+                  "cueKind": "fortressWall",
+                  "cueLabelAr": "تمام الحكم والبيان",
+                  "linkKind": "insight",
+                  "edgeFromPrevAr": "تتمة الآية"
+                }
+              ]
             },
             "relation": "causeEffect",
             "relationLabelAr": "سبب الجلاء وعقابه",
@@ -56,14 +123,18 @@
                 "category": "warningHell",
                 "cueKind": "warningFlame",
                 "cueLabelAr": "إجلاء الدنيا وعذاب النار",
-                "edgeLabelAr": "الجلاء وعذاب النار"
+                "edgeLabelAr": "الجلاء وعذاب النار",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 4,
                 "category": "warningHell",
                 "cueKind": "warningStop",
                 "cueLabelAr": "عقاب من يشاق الله",
-                "edgeLabelAr": "عاقبة المشاقة"
+                "edgeLabelAr": "عاقبة المشاقة",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           },
@@ -97,19 +168,24 @@
                   "startWord": 0,
                   "endWord": 23,
                   "cueKind": "measureScale",
-                  "cueLabelAr": "افتتاح المعنى"
+                  "cueLabelAr": "أصل المعنى",
+                  "linkKind": "sign"
                 },
                 {
                   "startWord": 23,
                   "endWord": 33,
                   "cueKind": "shieldRefuge",
-                  "cueLabelAr": "أمر بالتقوى"
+                  "cueLabelAr": "أمر بالتقوى",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "ثم إضافة"
                 },
                 {
                   "startWord": 33,
                   "endWord": 38,
-                  "cueKind": "measureScale",
-                  "cueLabelAr": "خاتمة الآية"
+                  "cueKind": "warningFlame",
+                  "cueLabelAr": "تحذير ووعيد",
+                  "linkKind": "sign",
+                  "edgeFromPrevAr": "إنذار العاقبة"
                 }
               ]
             },
@@ -121,7 +197,9 @@
                 "category": "legislationEthics",
                 "cueKind": "crownHonor",
                 "cueLabelAr": "فضل المهاجرين الصادقين",
-                "edgeLabelAr": "المهاجرون الصادقون"
+                "edgeLabelAr": "المهاجرون الصادقون",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 9,
@@ -134,22 +212,29 @@
                     "startWord": 0,
                     "endWord": 24,
                     "cueKind": "communityCircle",
-                    "cueLabelAr": "صفة الفريق"
+                    "cueLabelAr": "صفة الفريق",
+                    "linkKind": "sign"
                   },
                   {
                     "startWord": 24,
                     "endWord": 32,
                     "cueKind": "communityCircle",
-                    "cueLabelAr": "خاتمة الآية"
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
                   }
-                ]
+                ],
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 10,
                 "category": "legislationEthics",
                 "cueKind": "duaHands",
                 "cueLabelAr": "دعاء المؤمنين لإخوانهم بالمغفرة",
-                "edgeLabelAr": "التابعون المستغفرون"
+                "edgeLabelAr": "التابعون المستغفرون",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ]
           },
@@ -161,17 +246,39 @@
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "موالاة المنافقين لليهود ووعدهم",
-                "edgeLabelAr": "موالاة المنافقين لليهود ووعدهم"
+                "edgeLabelAr": "موالاة المنافقين لليهود ووعدهم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 17,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة",
+                    "linkKind": "link"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 30,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
+                  }
+                ],
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 12,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "خذلان المنافقين وفرارهم",
-                "edgeLabelAr": "خذلان المنافقين وفرارهم"
+                "edgeLabelAr": "خذلان المنافقين وفرارهم",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ],
-            "relation": "questionAnswer"
+            "relation": "questionAnswer",
+            "relationLabelAr": "موالاة المنافقين لليهود ووعدهم"
           }
         ],
         "category": "legislationEthics"
@@ -199,17 +306,22 @@
                 "cueKind": "lockedSeal",
                 "category": "warningHell",
                 "cueLabelAr": "خوفهم من المؤمنين لقلة فقههم",
-                "edgeLabelAr": "خوفهم من المؤمنين لقلة فقههم"
+                "edgeLabelAr": "خوفهم من المؤمنين لقلة فقههم",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 14,
                 "category": "warningHell",
                 "cueKind": "fortressWall",
                 "cueLabelAr": "تحصنهم وشتات قلوبهم",
-                "edgeLabelAr": "تحصنهم وشتات قلوبهم"
+                "edgeLabelAr": "تحصنهم وشتات قلوبهم",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ],
-            "relation": "proof"
+            "relation": "proof",
+            "relationLabelAr": "برهان في الخلق"
           },
           {
             "type": "fork",
@@ -227,14 +339,18 @@
                 "category": "warningHell",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "تبرؤ الشيطان ممن أغواه",
-                "edgeLabelAr": "تبرؤ الشيطان ممن أغواه"
+                "edgeLabelAr": "تبرؤ الشيطان ممن أغواه",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 17,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
                 "cueLabelAr": "خلود الشيطان وأتباعه بالنار",
-                "edgeLabelAr": "خلودهما في النار"
+                "edgeLabelAr": "خلودهما في النار",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           },
@@ -247,17 +363,22 @@
                 "category": "nidaCall",
                 "cueKind": "clockHour",
                 "cueLabelAr": "التقوى والنظر ليوم القيامة",
-                "edgeLabelAr": "التقوى والنظر ليوم القيامة"
+                "edgeLabelAr": "التقوى والنظر ليوم القيامة",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 19,
                 "category": "legislationEthics",
                 "cueKind": "warningStop",
                 "cueLabelAr": "التحذير من نسيان الله",
-                "edgeLabelAr": "التحذير من نسيان الله"
+                "edgeLabelAr": "التحذير من نسيان الله",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "التقوى والنظر ليوم القيامة"
           },
           {
             "type": "fork",
@@ -267,17 +388,22 @@
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
                 "cueLabelAr": "تفاوت أصحاب النار والجنة",
-                "edgeLabelAr": "تفاوت أصحاب النار والجنة"
+                "edgeLabelAr": "تفاوت أصحاب النار والجنة",
+                "linkKind": "link",
+                "linkHintAr": "ربط منطقي يوضح كيف تتّصل الآية بما قبلها."
               },
               {
                 "verse": 21,
                 "category": "tawhidCreation",
                 "cueKind": "mountains",
                 "cueLabelAr": "خشوع الجبل وتصدعه للقرآن",
-                "edgeLabelAr": "خشوع الجبل وتصدعه للقرآن"
+                "edgeLabelAr": "خشوع الجبل وتصدعه للقرآن",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ],
-            "relation": "proof"
+            "relation": "proof",
+            "relationLabelAr": "تفاوت أصحاب النار والجنة"
           },
           {
             "type": "fork",
@@ -291,14 +417,18 @@
               {
                 "verse": 23,
                 "category": "tawhidCreation",
-                "edgeLabelAr": "القدوس السلام المهيمن"
+                "edgeLabelAr": "القدوس السلام المهيمن",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 24,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "أسماء الله وتسبيح الكون",
-                "edgeLabelAr": "الخالق البارئ المصور"
+                "edgeLabelAr": "الخالق البارئ المصور",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           }

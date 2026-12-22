@@ -42,7 +42,9 @@
                 "refrainIndex": 1,
                 "refrainTotal": 5,
                 "cueLabelAr": "الأدب مع الله ورسوله",
-                "edgeLabelAr": "الأدب مع الله ورسوله"
+                "edgeLabelAr": "الأدب مع الله ورسوله",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 2,
@@ -53,10 +55,13 @@
                 "refrainIndex": 2,
                 "refrainTotal": 5,
                 "cueLabelAr": "النهي عن رفع الصوت",
-                "edgeLabelAr": "النهي عن رفع الصوت"
+                "edgeLabelAr": "النهي عن رفع الصوت",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "refrainAnchor"
+            "relation": "refrainAnchor",
+            "relationLabelAr": "الأدب مع الله ورسوله"
           },
           {
             "type": "fork",
@@ -66,24 +71,31 @@
                 "category": "paradiseMercy",
                 "cueKind": "heartPulse",
                 "cueLabelAr": "امتحان القلوب للتقوى",
-                "edgeLabelAr": "امتحان القلوب للتقوى"
+                "edgeLabelAr": "امتحان القلوب للتقوى",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 4,
                 "category": "legislationEthics",
                 "cueKind": "familyHome",
                 "cueLabelAr": "آداب الحجرات",
-                "edgeLabelAr": "آداب الحجرات"
+                "edgeLabelAr": "آداب الحجرات",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 5,
                 "category": "legislationEthics",
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "الرحمة والمغفرة",
-                "edgeLabelAr": "الرحمة والمغفرة"
+                "edgeLabelAr": "الرحمة والمغفرة",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "expansion"
+            "relation": "expansion",
+            "relationLabelAr": "امتحان القلوب للتقوى"
           },
           {
             "type": "fork",
@@ -105,14 +117,18 @@
                 "category": "legislationEthics",
                 "cueKind": "heartPulse",
                 "cueLabelAr": "تحبيب الإيمان في القلوب",
-                "edgeLabelAr": "تحبيب الإيمان في القلوب"
+                "edgeLabelAr": "تحبيب الإيمان في القلوب",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 8,
                 "category": "legislationEthics",
                 "cueKind": "crownHonor",
                 "cueLabelAr": "التكريم والفضل",
-                "edgeLabelAr": "فضل الله ونعمته"
+                "edgeLabelAr": "فضل الله ونعمته",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ]
           },
@@ -122,7 +138,65 @@
               "verse": 9,
               "category": "legislationEthics",
               "cueKind": "oliveBranch",
-              "cueLabelAr": "الإصلاح بين الطائفتين"
+              "cueLabelAr": "الإصلاح بين الطائفتين",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 7,
+                  "cueKind": "oliveBranch",
+                  "cueLabelAr": "أصل المعنى",
+                  "linkKind": "sign"
+                },
+                {
+                  "startWord": 7,
+                  "endWord": 20,
+                  "cueKind": "oliveBranch",
+                  "cueLabelAr": "ترتّب وتعقيب",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "فينتج عنه"
+                },
+                {
+                  "startWord": 20,
+                  "endWord": 26,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "توثيق الدين بالعدل",
+                  "linkKind": "rule",
+                  "edgeFromPrevAr": "حفظ الحقوق"
+                },
+                {
+                  "startWord": 26,
+                  "endWord": 31,
+                  "cueKind": "oliveBranch",
+                  "cueLabelAr": "تمام الحكم والبيان",
+                  "linkKind": "insight",
+                  "edgeFromPrevAr": "تتمة الآية"
+                }
+              ],
+              "warshClauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 8,
+                  "cueKind": "oliveBranch",
+                  "cueLabelAr": "أصل المعنى",
+                  "linkKind": "sign"
+                },
+                {
+                  "startWord": 8,
+                  "endWord": 21,
+                  "cueKind": "oliveBranch",
+                  "cueLabelAr": "ترتّب وتعقيب",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "فينتج عنه"
+                },
+                {
+                  "startWord": 21,
+                  "endWord": 32,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "توثيق الدين بالعدل",
+                  "linkKind": "rule",
+                  "edgeFromPrevAr": "حفظ الحقوق"
+                }
+              ]
             },
             "relation": "parallel"
           }
@@ -170,27 +244,36 @@
                     "startWord": 0,
                     "endWord": 22,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "افتتاح المعنى"
+                    "cueLabelAr": "نهي وتحذير",
+                    "linkKind": "rule"
                   },
                   {
                     "startWord": 22,
                     "endWord": 28,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "نهي أو رخصة"
+                    "cueLabelAr": "نهي أو رخصة",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "ثم إضافة"
                   },
                   {
                     "startWord": 28,
                     "endWord": 33,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "متابعة المعنى (3)"
+                    "cueLabelAr": "بيان وتفصيل",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "تفصيل متصل"
                   },
                   {
                     "startWord": 33,
                     "endWord": 40,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "خاتمة الآية"
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
                   }
-                ]
+                ],
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 12,
@@ -207,27 +290,36 @@
                     "startWord": 0,
                     "endWord": 11,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "افتتاح المعنى"
+                    "cueLabelAr": "أصل المعنى",
+                    "linkKind": "sign"
                   },
                   {
                     "startWord": 11,
                     "endWord": 17,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "نهي أو رخصة"
+                    "cueLabelAr": "نهي أو رخصة",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "ثم إضافة"
                   },
                   {
                     "startWord": 17,
                     "endWord": 27,
                     "cueKind": "shieldRefuge",
-                    "cueLabelAr": "أمر بالتقوى"
+                    "cueLabelAr": "أمر بالتقوى",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "تفصيل متصل"
                   },
                   {
                     "startWord": 27,
                     "endWord": 32,
                     "cueKind": "warningStop",
-                    "cueLabelAr": "خاتمة الآية"
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
                   }
-                ]
+                ],
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ]
           },
@@ -240,24 +332,31 @@
                 "category": "nidaCall",
                 "cueKind": "communityCircle",
                 "cueLabelAr": "تعارف الشعوب وميزان التقوى",
-                "edgeLabelAr": "تعارف الشعوب وميزان التقوى"
+                "edgeLabelAr": "تعارف الشعوب وميزان التقوى",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 14,
                 "category": "contrastPair",
                 "cueKind": "desertTents",
                 "cueLabelAr": "إسلام الأعراب وحقيقة الإيمان",
-                "edgeLabelAr": "إسلام الأعراب وحقيقة الإيمان"
+                "edgeLabelAr": "إسلام الأعراب وحقيقة الإيمان",
+                "linkKind": "link",
+                "linkHintAr": "ربط منطقي يوضح كيف تتّصل الآية بما قبلها."
               },
               {
                 "verse": 15,
                 "category": "legislationEthics",
                 "cueKind": "emphasisCheck",
                 "cueLabelAr": "صدق الإيمان والجهاد",
-                "edgeLabelAr": "صدق الإيمان والجهاد"
+                "edgeLabelAr": "صدق الإيمان والجهاد",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "تعارف الشعوب وميزان التقوى"
           },
           {
             "type": "fork",
@@ -275,14 +374,18 @@
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "منة الله بالهداية",
-                "edgeLabelAr": "منة الله بالهداية"
+                "edgeLabelAr": "منة الله بالهداية",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 18,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "علم غيب السماوات والأرض",
-                "edgeLabelAr": "علم غيب السماوات والأرض"
+                "edgeLabelAr": "علم غيب السماوات والأرض",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           }

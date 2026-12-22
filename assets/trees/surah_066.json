@@ -42,17 +42,22 @@
                 "refrainIndex": 1,
                 "refrainTotal": 2,
                 "cueLabelAr": "عتاب في شأن الأزواج",
-                "edgeLabelAr": "عتاب في شأن الأزواج"
+                "edgeLabelAr": "عتاب في شأن الأزواج",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 2,
                 "category": "legislationEthics",
                 "cueKind": "covenantSeal",
                 "cueLabelAr": "تحلة الأيمان بالكفارة",
-                "edgeLabelAr": "تحلة الأيمان بالكفارة"
+                "edgeLabelAr": "تحلة الأيمان بالكفارة",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "عتاب في شأن الأزواج"
           },
           {
             "type": "fork",
@@ -66,19 +71,24 @@
                   "startWord": 0,
                   "endWord": 18,
                   "cueKind": "familyHome",
-                  "cueLabelAr": "مشهد وتذكير"
+                  "cueLabelAr": "مشهد وتذكير",
+                  "linkKind": "insight"
                 },
                 {
                   "startWord": 18,
                   "endWord": 25,
                   "cueKind": "familyHome",
-                  "cueLabelAr": "متابعة المعنى (2)"
+                  "cueLabelAr": "ترتّب وتعقيب",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "فينتج عنه"
                 },
                 {
                   "startWord": 25,
                   "endWord": 30,
                   "cueKind": "echoVoice",
-                  "cueLabelAr": "حوار ومقولة"
+                  "cueLabelAr": "حوار ومقولة",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "ردّ ومحاورة"
                 }
               ]
             },
@@ -90,14 +100,18 @@
                 "category": "prophetsStory",
                 "cueKind": "angelStream",
                 "cueLabelAr": "التوبة ونصرة الملائكة",
-                "edgeLabelAr": "أمر التوبة ونصرة الله"
+                "edgeLabelAr": "أمر التوبة ونصرة الله",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 5,
                 "category": "prophetsStory",
                 "cueKind": "familyHome",
                 "cueLabelAr": "أزواج مؤمنات قانتات",
-                "edgeLabelAr": "الوعد بالإبدال خيرا"
+                "edgeLabelAr": "الوعد بالإبدال خيرا",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -113,7 +127,9 @@
                 "refrainIndex": 1,
                 "refrainTotal": 2,
                 "cueLabelAr": "وقاية الأهل من النار",
-                "edgeLabelAr": "وقاية الأهل من النار"
+                "edgeLabelAr": "وقاية الأهل من النار",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 7,
@@ -121,10 +137,13 @@
                 "category": "nidaCall",
                 "cueKind": "warningStop",
                 "cueLabelAr": "لا عذر للكافرين اليوم",
-                "edgeLabelAr": "لا عذر للكافرين اليوم"
+                "edgeLabelAr": "لا عذر للكافرين اليوم",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "وقاية الأهل من النار"
           },
           {
             "type": "fork",
@@ -138,7 +157,59 @@
                 "refrainIndex": 2,
                 "refrainTotal": 2,
                 "cueLabelAr": "التوبة النصوح والجنات",
-                "edgeLabelAr": "التوبة النصوح والجنات"
+                "edgeLabelAr": "التوبة النصوح والجنات",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 28,
+                    "cueKind": "crescentMonth",
+                    "cueLabelAr": "دعوة إلى التوبة",
+                    "linkKind": "insight"
+                  },
+                  {
+                    "startWord": 28,
+                    "endWord": 40,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "ردّ ومحاورة"
+                  },
+                  {
+                    "startWord": 40,
+                    "endWord": 46,
+                    "cueKind": "openDoorMercy",
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
+                  }
+                ],
+                "warshClauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 34,
+                    "cueKind": "crescentMonth",
+                    "cueLabelAr": "دعوة إلى التوبة",
+                    "linkKind": "insight"
+                  },
+                  {
+                    "startWord": 34,
+                    "endWord": 41,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "ردّ ومحاورة"
+                  },
+                  {
+                    "startWord": 41,
+                    "endWord": 47,
+                    "cueKind": "openDoorMercy",
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
+                  }
+                ],
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 9,
@@ -149,7 +220,9 @@
                 "refrainIndex": 2,
                 "refrainTotal": 2,
                 "cueLabelAr": "جهاد الكفار والمنافقين",
-                "edgeLabelAr": "جهاد الكفار والمنافقين"
+                "edgeLabelAr": "جهاد الكفار والمنافقين",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
             "relation": "parallel"
@@ -162,24 +235,31 @@
                 "category": "prophetsStory",
                 "cueKind": "familyHome",
                 "cueLabelAr": "مثل امرأتي نوح ولوط",
-                "edgeLabelAr": "مثل امرأتي نوح ولوط"
+                "edgeLabelAr": "مثل امرأتي نوح ولوط",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 11,
                 "category": "prophetsStory",
                 "cueKind": "gateParadise",
                 "cueLabelAr": "دعاء امرأة فرعون بالجنة",
-                "edgeLabelAr": "دعاء امرأة فرعون بالجنة"
+                "edgeLabelAr": "دعاء امرأة فرعون بالجنة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 12,
                 "category": "prophetsStory",
                 "cueKind": "angelStream",
                 "cueLabelAr": "عفة مريم ونفخ الروح",
-                "edgeLabelAr": "عفة مريم ونفخ الروح"
+                "edgeLabelAr": "عفة مريم ونفخ الروح",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ],
-            "relation": "parableLesson"
+            "relation": "parableLesson",
+            "relationLabelAr": "مثل امرأتي نوح ولوط"
           }
         ],
         "category": "prophetsStory"

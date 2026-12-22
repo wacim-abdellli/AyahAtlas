@@ -38,7 +38,9 @@
                 "cueKind": "heavensLayers",
                 "category": "tawhidCreation",
                 "cueLabelAr": "تسبيح السماوات والأرض لله",
-                "edgeLabelAr": "تسبيح السماوات والأرض لله"
+                "edgeLabelAr": "تسبيح السماوات والأرض لله",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 2,
@@ -49,10 +51,13 @@
                 "refrainIndex": 1,
                 "refrainTotal": 3,
                 "cueLabelAr": "إنكار مخالفة القول للعمل",
-                "edgeLabelAr": "إنكار مخالفة القول للعمل"
+                "edgeLabelAr": "إنكار مخالفة القول للعمل",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "تسبيح السماوات والأرض لله"
           },
           {
             "type": "fork",
@@ -81,7 +86,9 @@
                 "category": "nidaCall",
                 "cueKind": "staffSign",
                 "cueLabelAr": "نداء موسى وزيغ قومه",
-                "edgeLabelAr": "نداء موسى وزيغ قومه"
+                "edgeLabelAr": "نداء موسى وزيغ قومه",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 6,
@@ -95,18 +102,24 @@
                     "startWord": 0,
                     "endWord": 24,
                     "cueKind": "echoVoice",
-                    "cueLabelAr": "مشهد وتذكير"
+                    "cueLabelAr": "مشهد وتذكير",
+                    "linkKind": "link"
                   },
                   {
                     "startWord": 24,
                     "endWord": 32,
-                    "cueKind": "bookKitab",
-                    "cueLabelAr": "حوار ومقولة"
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "ردّ ومحاورة"
                   }
-                ]
+                ],
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "نداء موسى وزيغ قومه"
           },
           {
             "type": "fork",
@@ -124,14 +137,18 @@
                 "category": "tawhidCreation",
                 "cueKind": "lanternLight",
                 "cueLabelAr": "إتمام نور الله رغم المكذبين",
-                "edgeLabelAr": "إتمام نور الله رغم المكذبين"
+                "edgeLabelAr": "إتمام نور الله رغم المكذبين",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 9,
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "إظهار دين الحق على الأديان",
-                "edgeLabelAr": "إظهار دين الحق على الأديان"
+                "edgeLabelAr": "إظهار دين الحق على الأديان",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           },
@@ -155,21 +172,27 @@
                 "category": "legislationEthics",
                 "cueKind": "ironForge",
                 "cueLabelAr": "الإيمان والجهاد بالمال والنفس",
-                "edgeLabelAr": "الإيمان والجهاد بالمال والنفس"
+                "edgeLabelAr": "الإيمان والجهاد بالمال والنفس",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 12,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
                 "cueLabelAr": "مغفرة وجنات عدن",
-                "edgeLabelAr": "المغفرة والجنات"
+                "edgeLabelAr": "المغفرة والجنات",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 13,
                 "category": "paradiseMercy",
                 "cueKind": "keyOpening",
                 "cueLabelAr": "نصر الله والفتح القريب",
-                "edgeLabelAr": "النصر والفتح"
+                "edgeLabelAr": "النصر والفتح",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -188,30 +211,38 @@
                 {
                   "startWord": 0,
                   "endWord": 16,
-                  "cueKind": "communityCircle",
-                  "cueLabelAr": "حوار ومقولة"
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة",
+                  "linkKind": "link"
                 },
                 {
                   "startWord": 16,
                   "endWord": 21,
                   "cueKind": "echoVoice",
-                  "cueLabelAr": "حوار ومقولة"
+                  "cueLabelAr": "بيان إضافي",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "ردّ ومحاورة"
                 },
                 {
                   "startWord": 21,
                   "endWord": 28,
                   "cueKind": "communityCircle",
-                  "cueLabelAr": "متابعة المعنى (3)"
+                  "cueLabelAr": "ترتّب وتعقيب",
+                  "linkKind": "link",
+                  "edgeFromPrevAr": "فينتج عنه"
                 },
                 {
                   "startWord": 28,
                   "endWord": 36,
                   "cueKind": "communityCircle",
-                  "cueLabelAr": "خاتمة الآية"
+                  "cueLabelAr": "تمام الحكم والبيان",
+                  "linkKind": "insight",
+                  "edgeFromPrevAr": "تتمة الآية"
                 }
               ]
             },
-            "relation": "refrainAnchor"
+            "relation": "refrainAnchor",
+            "relationLabelAr": "نصرة دين الله كالحواريين"
           }
         ],
         "category": "prophetsStory"

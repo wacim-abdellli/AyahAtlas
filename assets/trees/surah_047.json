@@ -38,24 +38,31 @@
                 "cueKind": "warningStop",
                 "category": "contrastPair",
                 "cueLabelAr": "إبطال أعمال الصادين",
-                "edgeLabelAr": "إبطال أعمال الصادين"
+                "edgeLabelAr": "إبطال أعمال الصادين",
+                "linkKind": "link",
+                "linkHintAr": "ربط منطقي يوضح كيف تتّصل الآية بما قبلها."
               },
               {
                 "verse": 2,
                 "category": "contrastPair",
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "إيمانهم بالحق وتكفير سيئاتهم",
-                "edgeLabelAr": "إيمانهم بالحق وتكفير سيئاتهم"
+                "edgeLabelAr": "إيمانهم بالحق وتكفير سيئاتهم",
+                "linkKind": "link",
+                "linkHintAr": "ربط منطقي يوضح كيف تتّصل الآية بما قبلها."
               },
               {
                 "verse": 3,
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
                 "cueLabelAr": "اتباع الباطل واتباع الحق",
-                "edgeLabelAr": "اتباع الباطل واتباع الحق"
+                "edgeLabelAr": "اتباع الباطل واتباع الحق",
+                "linkKind": "link",
+                "linkHintAr": "ربط منطقي يوضح كيف تتّصل الآية بما قبلها."
               }
             ],
-            "relation": "causeEffect"
+            "relation": "causeEffect",
+            "relationLabelAr": "إبطال أعمال الصادين"
           },
           {
             "type": "fork",
@@ -75,7 +82,9 @@
                 "category": "legislationEthics",
                 "cueKind": "ironForge",
                 "cueLabelAr": "أحكام القتال والأسرى",
-                "edgeLabelAr": "أحكام القتال والأسرى"
+                "edgeLabelAr": "أحكام القتال والأسرى",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 5,
@@ -83,7 +92,9 @@
                 "category": "paradiseMercy",
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "هداية الشهداء وإصلاح بالهم",
-                "edgeLabelAr": "هداية وإصلاح بال"
+                "edgeLabelAr": "هداية وإصلاح بال",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 6,
@@ -91,7 +102,9 @@
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
                 "cueLabelAr": "إدخالهم الجنة وتعريفهم منازلهم",
-                "edgeLabelAr": "إدخال الجنة"
+                "edgeLabelAr": "إدخال الجنة",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -117,7 +130,9 @@
                 "category": "warningHell",
                 "cueKind": "warningStop",
                 "cueLabelAr": "تعس الكافرين وضياع أعمالهم",
-                "edgeLabelAr": "تعس الكافرين وضياع أعمالهم"
+                "edgeLabelAr": "تعس الكافرين وضياع أعمالهم",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 9,
@@ -125,7 +140,9 @@
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "كراهيتهم للوحي وإحباط أعمالهم",
-                "edgeLabelAr": "إحباط أعمالهم"
+                "edgeLabelAr": "إحباط أعمالهم",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 10,
@@ -133,7 +150,9 @@
                 "category": "prophetsStory",
                 "cueKind": "earthPath",
                 "cueLabelAr": "الاعتبار بعاقبة المكذبين",
-                "edgeLabelAr": "عاقبة المكذبين"
+                "edgeLabelAr": "عاقبة المكذبين",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               }
             ]
           },
@@ -257,29 +276,38 @@
                   {
                     "startWord": 0,
                     "endWord": 5,
-                    "cueKind": "gateParadise",
-                    "cueLabelAr": "افتتاح المعنى"
+                    "cueKind": "lanternLight",
+                    "cueLabelAr": "مَثَل لتقريب المعنى",
+                    "linkKind": "insight"
                   },
                   {
                     "startWord": 5,
                     "endWord": 26,
                     "cueKind": "rainCloud",
-                    "cueLabelAr": "متابعة المعنى (2)"
+                    "cueLabelAr": "نعمة الماء والرزق",
+                    "linkKind": "sign",
+                    "edgeFromPrevAr": "نعمة ظاهرة"
                   },
                   {
                     "startWord": 26,
                     "endWord": 34,
                     "cueKind": "waterSpring",
-                    "cueLabelAr": "متابعة المعنى (3)"
+                    "cueLabelAr": "عطف وزيادة بيان",
+                    "linkKind": "link",
+                    "edgeFromPrevAr": "ثم إضافة"
                   },
                   {
                     "startWord": 34,
                     "endWord": 45,
                     "cueKind": "warningFlame",
-                    "cueLabelAr": "خاتمة الآية"
+                    "cueLabelAr": "تحذير ووعيد",
+                    "linkKind": "sign",
+                    "edgeFromPrevAr": "إنذار العاقبة"
                   }
                 ],
-                "edgeLabelAr": "أنهار الجنة الأربعة للمتقين"
+                "edgeLabelAr": "أنهار الجنة الأربعة للمتقين",
+                "linkKind": "insight",
+                "linkHintAr": "فائدة أو عبرة تدبّرية ترسّخ المعنى في القلب."
               },
               {
                 "verse": 16,
@@ -287,10 +315,13 @@
                 "category": "contrastPair",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "طبع الله على قلوبهم",
-                "edgeLabelAr": "طبع الله على قلوبهم"
+                "edgeLabelAr": "طبع الله على قلوبهم",
+                "linkKind": "link",
+                "linkHintAr": "ربط منطقي يوضح كيف تتّصل الآية بما قبلها."
               }
             ],
-            "relation": "parableLesson"
+            "relation": "parableLesson",
+            "relationLabelAr": "أنهار الجنة الأربعة للمتقين"
           },
           {
             "type": "fork",
@@ -301,7 +332,9 @@
                 "category": "contrastPair",
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "زيادة المهتدين هدى وتقوى",
-                "edgeLabelAr": "زيادة المهتدين هدى وتقوى"
+                "edgeLabelAr": "زيادة المهتدين هدى وتقوى",
+                "linkKind": "link",
+                "linkHintAr": "ربط منطقي يوضح كيف تتّصل الآية بما قبلها."
               },
               {
                 "verse": 18,
@@ -309,7 +342,9 @@
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
                 "cueLabelAr": "إتيان الساعة وظهور أشراطها",
-                "edgeLabelAr": "إتيان الساعة وظهور أشراطها"
+                "edgeLabelAr": "إتيان الساعة وظهور أشراطها",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 19,
@@ -317,10 +352,13 @@
                 "category": "tawhidCreation",
                 "cueKind": "duaHands",
                 "cueLabelAr": "العلم بالتوحيد وطلب المغفرة",
-                "edgeLabelAr": "العلم بالتوحيد وطلب المغفرة"
+                "edgeLabelAr": "العلم بالتوحيد وطلب المغفرة",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ],
-            "relation": "expansion"
+            "relation": "expansion",
+            "relationLabelAr": "زيادة المهتدين هدى وتقوى"
           },
           {
             "type": "fork",
@@ -340,7 +378,9 @@
                 "category": "legislationEthics",
                 "cueKind": "emphasisCheck",
                 "cueLabelAr": "الطاعة والقول المعروف والصدق",
-                "edgeLabelAr": "الطاعة والصدق خير"
+                "edgeLabelAr": "الطاعة والصدق خير",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 22,
@@ -348,7 +388,9 @@
                 "category": "warningHell",
                 "cueKind": "warningStop",
                 "cueLabelAr": "الإفساد وقطيعة الرحم",
-                "edgeLabelAr": "الإفساد عند التولي"
+                "edgeLabelAr": "الإفساد عند التولي",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 23,
@@ -356,7 +398,9 @@
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "لعن المفسدين وإصمامهم وإعماؤهم",
-                "edgeLabelAr": "لعن وإصمام وإعماء"
+                "edgeLabelAr": "لعن وإصمام وإعماء",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           },
@@ -378,7 +422,9 @@
                 "category": "warningHell",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "الارتداد وتسويل الشيطان لهم",
-                "edgeLabelAr": "الارتداد وتسويل الشيطان لهم"
+                "edgeLabelAr": "الارتداد وتسويل الشيطان لهم",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 26,
@@ -386,12 +432,14 @@
                 "category": "warningHell",
                 "cueKind": "echoVoice",
                 "cueLabelAr": "ممالأة المنافقين سرا",
-                "edgeLabelAr": "ممالأة المشركين سرا"
+                "edgeLabelAr": "ممالأة المشركين سرا",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع",
+        "transitionFromPrevAr": "إلى مثل الجنة وعاقبة النفاق",
         "category": "contrastPair"
       },
       {
@@ -418,7 +466,9 @@
                 "cueKind": "warningStop",
                 "category": "warningHell",
                 "cueLabelAr": "ضرب الملائكة وجوههم بالموت",
-                "edgeLabelAr": "ضرب الملائكة وجوههم بالموت"
+                "edgeLabelAr": "ضرب الملائكة وجوههم بالموت",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 28,
@@ -426,10 +476,13 @@
                 "category": "warningHell",
                 "cueKind": "dustScatter",
                 "cueLabelAr": "إحباط أعمال المسخطين",
-                "edgeLabelAr": "إحباط أعمال المسخطين"
+                "edgeLabelAr": "إحباط أعمال المسخطين",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               }
             ],
-            "relation": "causeEffect"
+            "relation": "causeEffect",
+            "relationLabelAr": "ضرب الملائكة وجوههم بالموت"
           },
           {
             "type": "fork",
@@ -449,7 +502,9 @@
                 "category": "contrastPair",
                 "cueKind": "echoVoice",
                 "cueLabelAr": "كشف المنافقين بلحن القول",
-                "edgeLabelAr": "كشفهم بلحن القول"
+                "edgeLabelAr": "كشفهم بلحن القول",
+                "linkKind": "link",
+                "linkHintAr": "ربط منطقي يوضح كيف تتّصل الآية بما قبلها."
               },
               {
                 "verse": 31,
@@ -457,7 +512,9 @@
                 "category": "legislationEthics",
                 "cueKind": "ironForge",
                 "cueLabelAr": "الابتلاء بالجهاد والصبر",
-                "edgeLabelAr": "الابتلاء بالجهاد والصبر"
+                "edgeLabelAr": "الابتلاء بالجهاد والصبر",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ]
           },
@@ -470,7 +527,9 @@
                 "category": "warningHell",
                 "cueKind": "warningStop",
                 "cueLabelAr": "حبوط أعمال الكافرين",
-                "edgeLabelAr": "حبوط أعمال الكافرين"
+                "edgeLabelAr": "حبوط أعمال الكافرين",
+                "linkKind": "sign",
+                "linkHintAr": "أصل عقدي أو شاهد كوني يُثبّت اليقين والتدبّر."
               },
               {
                 "verse": 33,
@@ -482,10 +541,13 @@
                 "refrainIndex": 2,
                 "refrainTotal": 2,
                 "cueLabelAr": "طاعة الله والرسول",
-                "edgeLabelAr": "طاعة الله والرسول"
+                "edgeLabelAr": "طاعة الله والرسول",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ],
-            "relation": "commandReward"
+            "relation": "commandReward",
+            "relationLabelAr": "حبوط أعمال الكافرين"
           },
           {
             "type": "fork",
@@ -525,7 +587,9 @@
                 "category": "legislationEthics",
                 "cueKind": "handsCharity",
                 "cueLabelAr": "الرفق في الإنفاق",
-                "edgeLabelAr": "الرفق في الطلب"
+                "edgeLabelAr": "الرفق في الطلب",
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               },
               {
                 "verse": 38,
@@ -538,22 +602,29 @@
                   {
                     "startWord": 0,
                     "endWord": 10,
-                    "cueKind": "coinWealth",
-                    "cueLabelAr": "افتتاح المعنى"
+                    "cueKind": "shieldRefuge",
+                    "cueLabelAr": "أحكام القتال والعهد",
+                    "linkKind": "rule"
                   },
                   {
                     "startWord": 10,
                     "endWord": 20,
-                    "cueKind": "coinWealth",
-                    "cueLabelAr": "متابعة المعنى (2)"
+                    "cueKind": "emphasisCheck",
+                    "cueLabelAr": "تقرير وتوكيد",
+                    "linkKind": "sign",
+                    "edgeFromPrevAr": "توكيد المعنى"
                   },
                   {
                     "startWord": 20,
                     "endWord": 30,
                     "cueKind": "coinWealth",
-                    "cueLabelAr": "خاتمة الآية"
+                    "cueLabelAr": "تمام الحكم والبيان",
+                    "linkKind": "insight",
+                    "edgeFromPrevAr": "تتمة الآية"
                   }
-                ]
+                ],
+                "linkKind": "rule",
+                "linkHintAr": "حكم أو توجيه عملي يُضبط به العمل والالتزام."
               }
             ]
           }
