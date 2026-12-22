@@ -146,7 +146,7 @@ class HomeScreen extends StatelessWidget {
           ),
           child: AtlasGeometricHeaderBg(
             palette: p,
-            opacity: p.isDark ? 0.04 : 0.05,
+            opacity: p.isDark ? 0.16 : 0.12,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -663,7 +663,7 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.chevron_left_rounded, color: emSw.stroke),
+                Icon(Icons.chevron_right_rounded, color: emSw.stroke),
               ],
             ),
           ),

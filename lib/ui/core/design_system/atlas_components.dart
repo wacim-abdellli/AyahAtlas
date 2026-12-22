@@ -82,7 +82,7 @@ class AtlasGeometricHeaderBg extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       painter: _StarLatticePainter(
-        color: palette.brandAccent.withValues(alpha: opacity ?? (palette.isDark ? 0.06 : 0.075)),
+        color: palette.brandAccent.withValues(alpha: opacity ?? (palette.isDark ? 0.16 : 0.13)),
       ),
       child: child,
     );
@@ -98,18 +98,24 @@ class _StarLatticePainter extends CustomPainter {
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.9;
+      ..strokeWidth = 1.1;
+
+    final circlePaint = Paint()
+      ..color = color.withValues(alpha: color.a * 0.72)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.85;
 
     const cell = 56.0;
     final cols = (size.width / cell).ceil() + 1;
     final rows = (size.height / cell).ceil() + 1;
-    const r = 16.0;
+    const r = 16.5;
 
     for (var gy = 0; gy < rows; gy++) {
       for (var gx = 0; gx < cols; gx++) {
         final cx = gx * cell + (gy.isOdd ? cell / 2 : 0);
         final cy = gy * cell;
         _drawOctagram(canvas, Offset(cx, cy), r, paint);
+        canvas.drawCircle(Offset(cx, cy), r * 0.62, circlePaint);
       }
     }
   }
