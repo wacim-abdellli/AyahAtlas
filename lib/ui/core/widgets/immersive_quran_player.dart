@@ -558,113 +558,142 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            if (prevObj != null)
-                              AnimatedOpacity(
-                                duration: const Duration(milliseconds: 260),
-                                opacity: isActive ? 0.42 : 0.34,
-                                child: Text(
-                                  stripTrailingMarkerForDisplay(prevObj.textUthmani),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontFamily: vm.riwaya.fontFamily,
-                                    fontSize: 14.5,
-                                    color: p.textMuted,
-                                  ),
-                                ),
+                            SizedBox(
+                              height: 26,
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 300),
+                                child: prevObj != null
+                                    ? Text(
+                                        stripTrailingMarkerForDisplay(prevObj.textUthmani),
+                                        key: ValueKey('prev-${prevObj.verseNumber}'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontFamily: vm.riwaya.fontFamily,
+                                          fontSize: 14.5,
+                                          color: p.textMuted.withValues(alpha: isActive ? 0.44 : 0.34),
+                                        ),
+                                      )
+                                    : const SizedBox.shrink(),
                               ),
-                            const SizedBox(height: 14),
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 380),
-                              transitionBuilder: (child, anim) {
-                                final curved = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
-                                return FadeTransition(
-                                  opacity: curved,
-                                  child: ScaleTransition(
-                                    scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
-                                    child: SlideTransition(
-                                      position: Tween<Offset>(
-                                        begin: const Offset(0, 0.10),
-                                        end: Offset.zero,
-                                      ).animate(curved),
-                                      child: child,
-                                    ),
-                                  ),
-                                );
+                            ),
+                            const SizedBox(height: 12),
+                            GestureDetector(
+                              onHorizontalDragEnd: (details) {
+                                final v = details.primaryVelocity ?? 0;
+                                if (v > 260) {
+                                  HapticFeedback.selectionClick();
+                                  vm.skipNextVerse();
+                                } else if (v < -260) {
+                                  HapticFeedback.selectionClick();
+                                  vm.skipPrevVerse();
+                                }
                               },
-                              child: Container(
-                                key: ValueKey('stage-$liveVerseNum'),
-                                width: double.infinity,
-                                padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-                                decoration: BoxDecoration(
-                                  color: p.bgSurface.withValues(alpha: p.isDark ? 0.72 : 0.76),
-                                  borderRadius: BorderRadius.circular(24),
-                                  border: Border.all(
-                                    color: isActive
-                                        ? p.brandAccent.withValues(alpha: p.isDark ? 0.32 : 0.42)
-                                        : p.borderSubtle.withValues(alpha: 0.8),
-                                    width: 1.1,
-                                  ),
-                                  boxShadow: p.isDark
-                                      ? null
-                                      : [
-                                          BoxShadow(
-                                            color: p.brandAccent.withValues(alpha: isActive ? 0.10 : 0.04),
-                                            blurRadius: 18,
-                                            offset: const Offset(0, 6),
-                                          ),
-                                        ],
-                                ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    AyahRosette(
-                                      label: formatNum(liveVerseNum),
-                                      strokeColor: p.brandAccent,
-                                      fillColor: p.bgCanvas,
-                                      textColor: p.brandAccent,
-                                      size: 36,
-                                    ),
-                                    const SizedBox(height: 12),
-                                    ConstrainedBox(
-                                      constraints: const BoxConstraints(maxHeight: 210),
-                                      child: SingleChildScrollView(
-                                        child: Text(
-                                          verseObj != null
-                                              ? stripTrailingMarkerForDisplay(verseObj.textUthmani)
-                                              : 'آية ${formatNum(liveVerseNum)}',
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                            fontFamily: vm.riwaya.fontFamily,
-                                            fontSize: 24.5,
-                                            height: 2.0,
-                                            color: p.textPrimary,
+                              child: RepaintBoundary(
+                                child: AnimatedSize(
+                                  duration: const Duration(milliseconds: 320),
+                                  curve: Curves.easeOutCubic,
+                                  alignment: Alignment.center,
+                                  child: AnimatedSwitcher(
+                                    duration: const Duration(milliseconds: 340),
+                                    switchInCurve: Curves.easeOutCubic,
+                                    switchOutCurve: Curves.easeInCubic,
+                                    transitionBuilder: (child, anim) {
+                                      return FadeTransition(
+                                        opacity: anim,
+                                        child: ScaleTransition(
+                                          scale: Tween<double>(begin: 0.965, end: 1.0).animate(anim),
+                                          child: SlideTransition(
+                                            position: Tween<Offset>(
+                                              begin: const Offset(0, 0.08),
+                                              end: Offset.zero,
+                                            ).animate(anim),
+                                            child: child,
                                           ),
                                         ),
+                                      );
+                                    },
+                                    child: Container(
+                                      key: ValueKey('stage-$liveVerseNum'),
+                                      width: double.infinity,
+                                      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                                      decoration: BoxDecoration(
+                                        color: p.bgSurface.withValues(alpha: p.isDark ? 0.78 : 0.82),
+                                        borderRadius: BorderRadius.circular(24),
+                                        border: Border.all(
+                                          color: isActive
+                                              ? p.brandAccent.withValues(alpha: p.isDark ? 0.36 : 0.42)
+                                              : p.borderSubtle.withValues(alpha: 0.85),
+                                          width: 1.15,
+                                        ),
+                                        boxShadow: p.isDark
+                                            ? null
+                                            : [
+                                                BoxShadow(
+                                                  color: p.brandAccent.withValues(alpha: isActive ? 0.10 : 0.04),
+                                                  blurRadius: 18,
+                                                  offset: const Offset(0, 6),
+                                                ),
+                                              ],
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          AyahRosette(
+                                            label: formatNum(liveVerseNum),
+                                            strokeColor: p.brandAccent,
+                                            fillColor: p.bgCanvas,
+                                            textColor: p.brandAccent,
+                                            size: 36,
+                                          ),
+                                          const SizedBox(height: 12),
+                                          ConstrainedBox(
+                                            constraints: const BoxConstraints(maxHeight: 215),
+                                            child: SingleChildScrollView(
+                                              physics: const BouncingScrollPhysics(),
+                                              child: Text(
+                                                verseObj != null
+                                                    ? stripTrailingMarkerForDisplay(verseObj.textUthmani)
+                                                    : 'آية ${formatNum(liveVerseNum)}',
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  fontFamily: vm.riwaya.fontFamily,
+                                                  fontSize: 24.5,
+                                                  height: 2.0,
+                                                  color: p.textPrimary,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 14),
-                            if (nextObj != null)
-                              AnimatedOpacity(
-                                duration: const Duration(milliseconds: 260),
-                                opacity: isActive ? 0.42 : 0.34,
-                                child: Text(
-                                  stripTrailingMarkerForDisplay(nextObj.textUthmani),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontFamily: vm.riwaya.fontFamily,
-                                    fontSize: 14.5,
-                                    color: p.textMuted,
-                                  ),
-                                ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              height: 26,
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 300),
+                                child: nextObj != null
+                                    ? Text(
+                                        stripTrailingMarkerForDisplay(nextObj.textUthmani),
+                                        key: ValueKey('next-${nextObj.verseNumber}'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontFamily: vm.riwaya.fontFamily,
+                                          fontSize: 14.5,
+                                          color: p.textMuted.withValues(alpha: isActive ? 0.44 : 0.34),
+                                        ),
+                                      )
+                                    : const SizedBox.shrink(),
                               ),
+                            ),
                           ],
                         ),
                       ),
@@ -716,7 +745,7 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                 ),
                 const SizedBox(height: 12),
 
-                // Floating Scrub Callout + Precision LTR Seconds Slider
+                // Floating Scrub Callout + Precision RTL Seconds Slider (starts from right!)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
@@ -738,7 +767,7 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                         ),
                       ),
                       Directionality(
-                        textDirection: TextDirection.ltr,
+                        textDirection: TextDirection.rtl,
                         child: Column(
                           children: [
                             SliderTheme(
@@ -774,13 +803,23 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    formatDurationMmSs(Duration(milliseconds: curMs.round())),
-                                    style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w700),
+                                  Directionality(
+                                    textDirection: TextDirection.ltr,
+                                    child: Text(
+                                      formatDurationMmSs(Duration(milliseconds: curMs.round())),
+                                      style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w700).copyWith(
+                                        fontFeatures: const [FontFeature.tabularFigures()],
+                                      ),
+                                    ),
                                   ),
-                                  Text(
-                                    formatDurationMmSs(vm.audioDuration),
-                                    style: AtlasTypography.caption(p.textMuted),
+                                  Directionality(
+                                    textDirection: TextDirection.ltr,
+                                    child: Text(
+                                      formatDurationMmSs(vm.audioDuration),
+                                      style: AtlasTypography.caption(p.textMuted).copyWith(
+                                        fontFeatures: const [FontFeature.tabularFigures()],
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
