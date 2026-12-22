@@ -6,12 +6,12 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../domain/models/quran_models.dart';
 
-/// Fast offline indexed SQLite reader for ALL 114 Surahs (`6,236` Hafs Kufi + `6,214` Warsh Madani II).
-/// Copies the immutable pre-built `assets/data/quran_canonical_v1.db` once to device storage on first run.
-/// Zero large JSON bundles loaded into RAM!
+/// Fast offline indexed SQLite reader for ALL 114 Surahs:
+/// Hafs Kufi (`6,236`) + Warsh Madani II (`6,214`) + Qalun Madani II (`6,214`) = `18,664` verses!
+/// Copies `assets/data/quran_canonical_v2.db` once to device storage on first run or upgrade.
 class CanonicalAssetService {
-  static const String _dbAssetPath = 'assets/data/quran_canonical_v1.db';
-  static const String _dbFileName = 'quran_canonical_v1.db';
+  static const String _dbAssetPath = 'assets/data/quran_canonical_v3.db';
+  static const String _dbFileName = 'quran_canonical_v3.db';
 
   Database? _db;
 
@@ -44,6 +44,7 @@ class CanonicalAssetService {
           revelationPlace: r['revelation_place'] as String,
           hafsCount: r['hafs_count'] as int,
           warshCount: r['warsh_count'] as int,
+          qalunCount: (r['qalun_count'] as int?) ?? (r['warsh_count'] as int),
           juzStart: r['juz_start'] as int,
           pageStart: r['page_start'] as int,
         ),

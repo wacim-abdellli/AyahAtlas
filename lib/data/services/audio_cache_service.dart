@@ -46,6 +46,72 @@ class AudioCacheService {
   String _fileName(int surahNumber, int verseNumber) =>
       '${surahNumber.toString().padLeft(3, '0')}${verseNumber.toString().padLeft(3, '0')}.mp3';
 
+  Future<File?> getCachedSurahFile(int readId, int surahNumber) async {
+    final base = await _baseDir();
+    final sStr = surahNumber.toString().padLeft(3, '0');
+    final file = File(p.join(base.path, 'mp3quran', '$readId', '$sStr.mp3'));
+    if (await file.exists() && await file.length() > 16384) {
+      return file;
+    }
+    return null;
+  }
+
+  Future<File> downloadFullSurahMp3({
+    required ReciterInfo reciter,
+    required int surahNumber,
+    required void Function(int receivedBytes, int totalBytes) onProgress,
+    bool Function()? isCancelled,
+  }) async {
+    final base = await _baseDir();
+    final sStr = surahNumber.toString().padLeft(3, '0');
+    final target = File(p.join(base.path, 'mp3quran', '${reciter.readId}', '$sStr.mp3'));
+    await target.parent.create(recursive: true);
+    if (await target.exists() && await target.length() > 16384) {
+      return target;
+    }
+    final temp = File('${target.path}.part');
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
+    try {
+      final req = await client.getUrl(Uri.parse(reciter.surahMp3Url(surahNumber)));
+      final res = await req.close();
+      if (res.statusCode != 200) {
+        throw HttpException('HTTP ${res.statusCode} for ${reciter.surahMp3Url(surahNumber)}');
+      }
+      final total = res.contentLength;
+      var received = 0;
+      final sink = temp.openWrite();
+      try {
+        await for (final chunk in res) {
+          if (isCancelled?.call() == true) {
+            await sink.close();
+            if (await temp.exists()) await temp.delete();
+            throw const FileSystemException('Download cancelled');
+          }
+          sink.add(chunk);
+          received += chunk.length;
+          onProgress(received, total);
+        }
+      } finally {
+        await sink.close();
+      }
+      if (await temp.length() <= 16384) {
+        await temp.delete();
+        throw const FormatException('Downloaded MP3 too small');
+      }
+      await temp.rename(target.path);
+      return target;
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  Future<void> deleteFullSurahMp3(int readId, int surahNumber) async {
+    final base = await _baseDir();
+    final sStr = surahNumber.toString().padLeft(3, '0');
+    final file = File(p.join(base.path, 'mp3quran', '$readId', '$sStr.mp3'));
+    if (await file.exists()) await file.delete();
+  }
+
   Future<File?> getCachedFile(String audioEditionId, int surahNumber, int verseNumber) async {
     final dir = await _surahDir(audioEditionId, surahNumber);
     final file = File(p.join(dir.path, _fileName(surahNumber, verseNumber)));

@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 
 import '../../domain/models/quran_models.dart';
 import 'audio_cache_service.dart';
+import 'ayat_timing_service.dart';
 
 class AudioPlaybackSnapshot {
   const AudioPlaybackSnapshot({
@@ -13,6 +14,7 @@ class AudioPlaybackSnapshot {
     this.position = Duration.zero,
     this.duration = Duration.zero,
     this.isPaused = false,
+    this.isContinuousSurah = false,
   });
 
   final int? playingVerse;
@@ -21,6 +23,7 @@ class AudioPlaybackSnapshot {
   final Duration position;
   final Duration duration;
   final bool isPaused;
+  final bool isContinuousSurah;
 
   bool get isActive => playingVerse != null;
 
@@ -31,12 +34,12 @@ class AudioPlaybackSnapshot {
 }
 
 class AudioPlaybackService {
-  AudioPlaybackService({AudioCacheService? cacheService}) : _cacheService = cacheService {
-    _posSub = _player.onPositionChanged.listen((pos) {
-      if (_playingVerse == null) return;
-      _position = pos;
-      _emitSnapshot();
-    });
+  AudioPlaybackService({
+    AudioCacheService? cacheService,
+    AyatTimingService? timingService,
+  })  : _cacheService = cacheService,
+        _timingService = timingService ?? AyatTimingService() {
+    _posSub = _player.onPositionChanged.listen(_onPosition);
     _durSub = _player.onDurationChanged.listen((dur) {
       if (_playingVerse == null) return;
       _duration = dur;
@@ -45,6 +48,7 @@ class AudioPlaybackService {
   }
 
   final AudioCacheService? _cacheService;
+  final AyatTimingService _timingService;
   final AudioPlayer _player = AudioPlayer();
   StreamSubscription<void>? _completeSub;
   StreamSubscription<Duration>? _posSub;
@@ -56,9 +60,44 @@ class AudioPlaybackService {
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
   bool _isPaused = false;
+  bool _isContinuousSurah = false;
+  SurahTimingTable? _activeTiming;
   void Function(AudioPlaybackSnapshot snapshot)? _onSnapshot;
 
+  // For continuous full-Surah range/repeat playback
+  int? _rangeEndMs;
+  int? _rangeStartMs;
+  int _remainingRepeats = 1;
+  double _activeRate = 1.0;
+
   int? get playingVerse => _playingVerse;
+  SurahTimingTable? get activeTiming => _activeTiming;
+
+  void _onPosition(Duration pos) {
+    if (_playingVerse == null) return;
+    _position = pos;
+
+    if (_isContinuousSurah && _activeTiming != null) {
+      final matched = _activeTiming!.ayahAtPositionMs(pos.inMilliseconds);
+      if (matched != null && matched != _playingVerse) {
+        _previousVerse = _playingVerse;
+        _playingVerse = matched;
+      }
+
+      final endBound = _rangeEndMs;
+      if (endBound != null && pos.inMilliseconds >= endBound) {
+        if (_remainingRepeats > 1 && _rangeStartMs != null) {
+          _remainingRepeats -= 1;
+          unawaited(_player.seek(Duration(milliseconds: _rangeStartMs!)));
+        } else {
+          unawaited(stop());
+          return;
+        }
+      }
+    }
+
+    _emitSnapshot();
+  }
 
   void _emitSnapshot() {
     _onSnapshot?.call(AudioPlaybackSnapshot(
@@ -68,9 +107,86 @@ class AudioPlaybackService {
       position: _position,
       duration: _duration,
       isPaused: _isPaused,
+      isContinuousSurah: _isContinuousSurah,
     ));
   }
 
+  /// Streams or plays cached continuous full-Surah MP3 from `mp3quran.net`
+  /// synchronized millisecond-by-millisecond with `AyatTimingService`.
+  Future<SurahTimingTable?> playContinuousSurah({
+    required ReciterInfo reciter,
+    required int surahNumber,
+    required int startVerse,
+    required int expectedVerseCount,
+    int? endVerse,
+    int repeatCount = 1,
+    double playbackRate = 1.0,
+    required void Function(int? verse) onStateChange,
+    void Function(AudioPlaybackSnapshot snapshot)? onSnapshot,
+  }) async {
+    await _completeSub?.cancel();
+    _completeSub = null;
+    await _player.stop();
+
+    _onSnapshot = onSnapshot;
+    _isContinuousSurah = true;
+    _previousVerse = _playingVerse;
+    _playingVerse = startVerse;
+    _endVerse = endVerse ?? expectedVerseCount;
+    _position = Duration.zero;
+    _duration = Duration.zero;
+    _isPaused = false;
+    _remainingRepeats = repeatCount;
+    _activeRate = playbackRate;
+    _rangeStartMs = null;
+    _rangeEndMs = null;
+    onStateChange(_playingVerse);
+    _emitSnapshot();
+
+    final timing = await _timingService.loadTiming(
+      readId: reciter.readId,
+      surahNumber: surahNumber,
+      expectedVerseCount: expectedVerseCount,
+    );
+    _activeTiming = timing;
+
+    final startSpan = timing?.spanForAyah(startVerse);
+    final endSpan = (endVerse != null) ? timing?.spanForAyah(endVerse) : null;
+    if (startSpan != null && (startVerse > 1 || endSpan != null)) {
+      _rangeStartMs = startSpan.startMs;
+    }
+    if (endSpan != null) {
+      _rangeEndMs = endSpan.endMs;
+    }
+
+    _completeSub = _player.onPlayerComplete.listen((_) async {
+      if (_remainingRepeats > 1 && _isContinuousSurah) {
+        _remainingRepeats -= 1;
+        await _player.seek(Duration(milliseconds: _rangeStartMs ?? 0));
+        await _player.setPlaybackRate(_activeRate);
+        await _player.resume();
+      } else {
+        await stop(onStateChange: onStateChange);
+      }
+    });
+
+    await _player.setPlaybackRate(playbackRate);
+    final cachedSurah = await _cacheService?.getCachedSurahFile(reciter.readId, surahNumber);
+    if (cachedSurah != null) {
+      await _player.play(DeviceFileSource(cachedSurah.path));
+    } else {
+      await _player.play(UrlSource(reciter.surahMp3Url(surahNumber)));
+    }
+
+    if (startSpan != null && startSpan.startMs > 0) {
+      await _player.seek(Duration(milliseconds: startSpan.startMs));
+      _position = Duration(milliseconds: startSpan.startMs);
+    }
+    _emitSnapshot();
+    return timing;
+  }
+
+  /// Legacy per-verse playback path (EveryAyah) retained as fallback when unit tests mock it.
   Future<void> playVerse({
     required AudioEdition audioEdition,
     required int surahNumber,
@@ -85,6 +201,10 @@ class AudioPlaybackService {
     _completeSub = null;
     await _player.stop();
 
+    _isContinuousSurah = false;
+    _activeTiming = null;
+    _rangeStartMs = null;
+    _rangeEndMs = null;
     _onSnapshot = onSnapshot;
     _previousVerse = _playingVerse;
     _playingVerse = verseNumber;
@@ -127,7 +247,6 @@ class AudioPlaybackService {
 
     await _player.setPlaybackRate(playbackRate);
 
-    // Prefer verified offline local MP3 cache when available; stream otherwise.
     final cached = await _cacheService?.getCachedFile(
       audioEdition.audioEditionId,
       surahNumber,
@@ -137,6 +256,13 @@ class AudioPlaybackService {
       await _player.play(DeviceFileSource(cached.path));
     } else {
       await _player.play(UrlSource(url));
+    }
+  }
+
+  Future<void> setPlaybackRateLive(double rate) async {
+    _activeRate = rate;
+    if (_playingVerse != null) {
+      await _player.setPlaybackRate(rate);
     }
   }
 
@@ -158,6 +284,13 @@ class AudioPlaybackService {
     if (_playingVerse == null) return;
     await _player.seek(position);
     _position = position;
+    if (_isContinuousSurah && _activeTiming != null) {
+      final matched = _activeTiming!.ayahAtPositionMs(position.inMilliseconds);
+      if (matched != null) {
+        _previousVerse = _playingVerse;
+        _playingVerse = matched;
+      }
+    }
     _emitSnapshot();
   }
 
@@ -171,6 +304,10 @@ class AudioPlaybackService {
     _position = Duration.zero;
     _duration = Duration.zero;
     _isPaused = false;
+    _isContinuousSurah = false;
+    _activeTiming = null;
+    _rangeStartMs = null;
+    _rangeEndMs = null;
     onStateChange?.call(null);
     _emitSnapshot();
   }
