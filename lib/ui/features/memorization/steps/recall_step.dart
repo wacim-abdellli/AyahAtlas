@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -56,8 +54,6 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
   int _hintsUsed = 0;
   final Set<int> _missedVerses = {};
 
-  Timer? _advanceTimer;
-
   late final Map<int, AyahCueKind> _cueMap =
       extractBranchCueMap(widget.branch, isWarsh: widget.vm.isWarsh);
   late final Map<int, SmartFillItem> _smartFillByVerse = {
@@ -88,7 +84,6 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
 
   @override
   void dispose() {
-    _advanceTimer?.cancel();
     super.dispose();
   }
 
@@ -104,7 +99,6 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
   }
 
   void _resetCardState() {
-    _advanceTimer?.cancel();
     _selectedChoiceId = null;
     _choiceLocked = false;
     _missedCurrent = false;
@@ -163,8 +157,6 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
           _firstTryCorrect += 1;
         }
         _emitMetrics();
-        _advanceTimer?.cancel();
-        _advanceTimer = Timer(const Duration(milliseconds: 560), _advanceCard);
       } else {
         _missedCurrent = true;
         _missedVerses.add(verseNum);
@@ -319,7 +311,29 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
               correctId: item.correctChoiceId,
             ),
           ),
+        if (_choiceLocked) _nextDeckCardButton(),
       ],
+    );
+  }
+
+  Widget _nextDeckCardButton() {
+    final isLast = _cursor + 1 >= _activeVerseOrder.length;
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: FilledButton.icon(
+        style: FilledButton.styleFrom(
+          backgroundColor: p.swatch(ThematicColorKey.sageGarden).stroke,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        onPressed: _advanceCard,
+        icon: Icon(isLast ? Icons.check_circle_outline_rounded : Icons.arrow_back_rounded, size: 19),
+        label: Text(
+          isLast ? 'إظهار نتيجة الاسترجاع' : 'الآية التالية (${formatNum(_cursor + 2)}/${formatNum(_activeVerseOrder.length)})',
+          style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
+        ),
+      ),
     );
   }
 
@@ -377,6 +391,7 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
               correctId: item.correctChoiceId,
             ),
           ),
+        if (_choiceLocked) _nextDeckCardButton(),
       ],
     );
   }

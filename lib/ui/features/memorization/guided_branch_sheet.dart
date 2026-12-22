@@ -309,29 +309,29 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                     ),
                   ),
 
-                  if (_step < 3)
-                    Container(
-                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
-                      decoration: BoxDecoration(
-                        color: p.bgSurface,
-                        border: Border(top: BorderSide(color: p.borderSubtle)),
-                      ),
-                      child: Row(
-                        children: [
-                          if (_step > 0) ...[
-                            OutlinedButton(
-                              onPressed: () => _goToStep(_step - 1),
-                              style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                                side: BorderSide(color: p.borderSubtle),
-                              ),
-                              child: Text(
-                                'السابق',
-                                style: TextStyle(color: p.textPrimary, fontWeight: FontWeight.w700),
-                              ),
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                    decoration: BoxDecoration(
+                      color: p.bgSurface,
+                      border: Border(top: BorderSide(color: p.borderSubtle)),
+                    ),
+                    child: Row(
+                      children: [
+                        if (_step > 0) ...[
+                          OutlinedButton(
+                            onPressed: () => _goToStep(_step - 1),
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                              side: BorderSide(color: p.borderSubtle),
                             ),
-                            const SizedBox(width: 10),
-                          ],
+                            child: Text(
+                              'السابق',
+                              style: TextStyle(color: p.textPrimary, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          if (_step < 3) const SizedBox(width: 10),
+                        ],
+                        if (_step < 3)
                           Expanded(
                             child: FilledButton(
                               style: FilledButton.styleFrom(
@@ -346,10 +346,18 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                                 style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
                               ),
                             ),
+                          )
+                        else
+                          Expanded(
+                            child: Text(
+                              'اختر إجاباتك ثم اعتمد تقييمك أعلاه',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: p.textMuted),
+                            ),
                           ),
-                        ],
-                      ),
+                      ],
                     ),
+                  ),
                 ],
               ),
             ),
