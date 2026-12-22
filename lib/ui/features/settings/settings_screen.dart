@@ -11,6 +11,7 @@ import '../../core/widgets/offline_downloads_sheet.dart';
 import '../../core/widgets/quran_motif_icon.dart';
 import '../../core/widgets/reciter_picker_sheet.dart';
 import '../app_shell/view_models/app_view_model.dart';
+import 'sources_licenses_sheet.dart';
 
 /// Grouped, calm editorial Settings screen with live font preview, numeral toggle,
 /// compact offline pack manager, and parental privacy gate.
@@ -237,22 +238,20 @@ class SettingsScreen extends StatelessWidget {
         ]),
         const SizedBox(height: 20),
 
-        // Group 4: Sources & Transparency
+        // Group 4: Sources & Licenses (dedicated verifiable sheet)
         _groupLabel('المصادر والتراخيص'),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: p.bgElevated.withValues(alpha: 0.65),
-            borderRadius: AtlasRadii.lgBorder,
-            border: Border.all(color: p.borderSubtle),
+        _groupBox([
+          _rowTile(
+            icon: Icons.verified_user_outlined,
+            title: 'المصادر والتراخيص الرسمية',
+            subtitle: 'تحقّق من مراجع المصحف والخطوط والتلاوات والتفاسير',
+            trailing: Text(
+              'عرض',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.brandPrimary),
+            ),
+            onTap: () => showSourcesAndLicensesSheet(context: context, p: p),
           ),
-          child: Text(
-            '• النصوص والخطوط الرسمية: مجمع الملك فهد لطباعة المصحف الشريف (KFGQPC) — دون أي تعديل.\n'
-            '• التحقق الثانوي لحفص: مشروع تنزيل (CC BY 3.0).\n'
-            '• خالٍ تمامًا من الإعلانات أو التتبع.',
-            style: AtlasTypography.body(p.textSecondary, size: 12.5),
-          ),
-        ),
+        ]),
         const SizedBox(height: 20),
 
         // Group 5: Origin of the name «مثاني» (exact canonical KFGQPC Hafs 39:23)
