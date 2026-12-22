@@ -64,6 +64,14 @@ class _FakeAudioPlaybackService implements AudioPlaybackService {
   SurahTimingTable? get activeTiming => _timing;
 
   @override
+  Future<SurahTimingTable?> preloadTiming({
+    required int readId,
+    required int surahNumber,
+    required int expectedVerseCount,
+  }) async =>
+      null;
+
+  @override
   Future<SurahTimingTable?> playContinuousSurah({
     required ReciterInfo reciter,
     required int surahNumber,

@@ -608,84 +608,134 @@ class AppViewModel extends ChangeNotifier {
     return out;
   }
 
+  bool isSurahDownloaded(int surahNumber) {
+    final key = packKey('mp3quran-${activeReciter.readId}', surahNumber);
+    return audioPacks[key]?.isComplete == true;
+  }
+
+  int get downloadedSurahCount {
+    final prefix = 'mp3quran-${activeReciter.readId}:';
+    return audioPacks.entries.where((e) => e.key.startsWith(prefix) && e.value.isComplete).length;
+  }
+
+  int get downloadedTotalBytes {
+    final prefix = 'mp3quran-${activeReciter.readId}:';
+    return audioPacks.entries
+        .where((e) => e.key.startsWith(prefix) && e.value.isComplete)
+        .fold<int>(0, (sum, e) => sum + e.value.bytes);
+  }
+
   Future<void> refreshAudioPackStatuses() async {
     final cache = _cacheService;
     if (cache == null) return;
     try {
-      for (final su in surahTrees) {
-        final res = audioResolutionFor(su.surahNumber);
-        if (!res.available || res.edition == null) continue;
-        final total = isWarsh ? su.warshCount : su.hafsCount;
-        final st = await cache.inspectSurahPack(
-          audioEditionId: res.edition!.audioEditionId,
-          surahNumber: su.surahNumber,
-          totalVerses: total,
-        );
-        audioPacks[packKey(res.edition!.audioEditionId, su.surahNumber)] = st;
+      final edId = 'mp3quran-${activeReciter.readId}';
+      audioPacks.removeWhere((k, _) => k.startsWith('$edId:'));
+      for (var sNum = 1; sNum <= 114; sNum++) {
+        final file = await cache.getCachedSurahFile(activeReciter.readId, sNum);
+        if (file != null) {
+          final bytes = await file.length();
+          audioPacks[packKey(edId, sNum)] = AudioPackStatus(
+            audioEditionId: edId,
+            surahNumber: sNum,
+            cachedCount: 1,
+            totalVerses: 1,
+            bytes: bytes,
+          );
+        }
       }
       notifyListeners();
     } catch (_) {}
   }
 
-  Future<void> downloadSurahAudio(SurahTreeSpec spec) async {
+  Future<void> downloadSurahByNumber(int surahNumber, {String? nameAr}) async {
     final cache = _cacheService;
-    final res = audioResolutionFor(spec.surahNumber);
-    if (cache == null || !res.available || res.edition == null) {
-      snackMessage = res.reasonAr;
-      notifyListeners();
-      return;
-    }
+    if (cache == null) return;
     if (downloadingPackKey != null) return;
 
-    final edition = res.edition!;
-    final total = isWarsh ? spec.warshCount : spec.hafsCount;
-    final key = packKey(edition.audioEditionId, spec.surahNumber);
+    final reciter = activeReciter;
+    final edId = 'mp3quran-${reciter.readId}';
+    final key = packKey(edId, surahNumber);
+    final label = nameAr ??
+        surahCatalog.where((e) => e.surahNumber == surahNumber).map((e) => e.nameAr).firstOrNull ??
+        'سورة ${formatNum(surahNumber, style: numeralStyle)}';
+
     downloadingPackKey = key;
     downloadDone = 0;
-    downloadTotal = total;
+    downloadTotal = 1;
     _cancelDownload = false;
     notifyListeners();
 
     try {
-      await cache.downloadSurahPack(
-        edition: edition,
-        surahNumber: spec.surahNumber,
-        totalVerses: total,
+      final file = await cache.downloadFullSurahMp3(
+        reciter: reciter,
+        surahNumber: surahNumber,
         isCancelled: () => _cancelDownload,
-        onProgress: (done, tot) {
-          downloadDone = done;
-          downloadTotal = tot;
+        onProgress: (received, total) {
+          downloadDone = received;
+          downloadTotal = total > 0 ? total : received + 1;
           notifyListeners();
         },
       );
       if (_cancelDownload) {
-        snackMessage = 'تم إيقاف تحميل ${spec.nameAr}.';
+        snackMessage = 'تم إيقاف تحميل $label.';
       } else {
-        snackMessage = 'اكتمل تحميل تلاوة ${spec.nameAr} للاستماع بدون إنترنت!';
+        final bytes = await file.length();
+        audioPacks[key] = AudioPackStatus(
+          audioEditionId: edId,
+          surahNumber: surahNumber,
+          cachedCount: 1,
+          totalVerses: 1,
+          bytes: bytes,
+        );
+        // Also pre-cache millisecond ayah timing for offline scrubbing/sync!
+        final cat = surahCatalog.where((e) => e.surahNumber == surahNumber).firstOrNull;
+        final expected = cat?.verseCountFor(riwaya) ?? (isWarsh ? activeSurah.warshCount : activeSurah.hafsCount);
+        unawaited(
+          _audioService.preloadTiming(
+            readId: reciter.readId,
+            surahNumber: surahNumber,
+            expectedVerseCount: expected,
+          ),
+        );
+        snackMessage = 'اكتمل تحميل $label للاستماع بدون إنترنت!';
       }
     } catch (_) {
-      snackMessage = 'تعذّر إكمال التحميل الصوتي (تحقق من الاتصال بالإنترنت).';
+      snackMessage = _cancelDownload
+          ? 'تم إيقاف تحميل $label.'
+          : 'تعذّر تحميل $label (تحقق من الاتصال بالإنترنت).';
     } finally {
       downloadingPackKey = null;
-      await refreshAudioPackStatuses();
+      downloadDone = 0;
+      downloadTotal = 0;
       notifyListeners();
     }
   }
+
+  Future<void> downloadSurahAudio(SurahTreeSpec spec) =>
+      downloadSurahByNumber(spec.surahNumber, nameAr: spec.nameAr);
 
   void cancelAudioDownload() {
     _cancelDownload = true;
     notifyListeners();
   }
 
-  Future<void> deleteSurahAudio(SurahTreeSpec spec) async {
+  Future<void> deleteSurahAudioByNumber(int surahNumber, {String? nameAr}) async {
     final cache = _cacheService;
-    final res = audioResolutionFor(spec.surahNumber);
-    if (cache == null || !res.available || res.edition == null) return;
-    await cache.deleteSurahPack(res.edition!.audioEditionId, spec.surahNumber);
-    audioPacks.remove(packKey(res.edition!.audioEditionId, spec.surahNumber));
-    snackMessage = 'تم حذف الملفات الصوتية المحلية لـ ${spec.nameAr}.';
+    if (cache == null) return;
+    final reciter = activeReciter;
+    final edId = 'mp3quran-${reciter.readId}';
+    await cache.deleteFullSurahMp3(reciter.readId, surahNumber);
+    audioPacks.remove(packKey(edId, surahNumber));
+    final label = nameAr ??
+        surahCatalog.where((e) => e.surahNumber == surahNumber).map((e) => e.nameAr).firstOrNull ??
+        'سورة ${formatNum(surahNumber, style: numeralStyle)}';
+    snackMessage = 'تم حذف التلاوة المحلية لـ $label.';
     notifyListeners();
   }
+
+  Future<void> deleteSurahAudio(SurahTreeSpec spec) =>
+      deleteSurahAudioByNumber(spec.surahNumber, nameAr: spec.nameAr);
 
   Future<void> loadActiveSurah() async {
     final sw = Stopwatch()..start();

@@ -73,6 +73,17 @@ class AudioPlaybackService {
   int? get playingVerse => _playingVerse;
   SurahTimingTable? get activeTiming => _activeTiming;
 
+  Future<SurahTimingTable?> preloadTiming({
+    required int readId,
+    required int surahNumber,
+    required int expectedVerseCount,
+  }) =>
+      _timingService.loadTiming(
+        readId: readId,
+        surahNumber: surahNumber,
+        expectedVerseCount: expectedVerseCount,
+      );
+
   void _onPosition(Duration pos) {
     if (_playingVerse == null) return;
     _position = pos;
