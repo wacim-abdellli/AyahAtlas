@@ -443,14 +443,21 @@ class QuranMotifIcon extends StatelessWidget {
     final category = motifCategoryFor(kind);
     final bg = backgroundColor ?? (dark ? const Color(0xFF131A26) : Colors.white);
 
-    // Style 1: Delicate antique-brass parchment line-art medallion (inspired by founder screenshot!)
+    // Style 1: Rich double-ringed antique-brass manuscript seal (warm tinted parchment wash + crisp ink)
     if (monochromeOverride == null && effectiveStyle == AyahIconStyle.brassLine) {
-      final brassInk = dark ? const Color(0xFFDCC08A) : const Color(0xFF7D6239);
-      final brassBorder = dark ? const Color(0xFF4A515E) : const Color(0xFFBFA478);
-      final medallionBg = dark ? const Color(0xFF1D2129) : const Color(0xFFFFFCF5);
+      final catPalette = MotifPalette.forCategory(category, isDark: dark);
+      final brassInk = dark
+          ? Color.lerp(const Color(0xFFE5C98E), catPalette.accent, 0.26)!
+          : Color.lerp(const Color(0xFF70532A), catPalette.primary, 0.34)!;
+      final brassBorder = dark
+          ? Color.lerp(const Color(0xFF555E6F), catPalette.primary, 0.35)!
+          : Color.lerp(const Color(0xFFC2A36F), catPalette.primary, 0.28)!;
+      final medallionBg = dark
+          ? Color.alphaBlend(catPalette.primary.withValues(alpha: 0.14), const Color(0xFF1A1E26))
+          : Color.alphaBlend(catPalette.halo.withValues(alpha: 0.56), const Color(0xFFFFFCF4));
       final brassPalette = MotifPalette(
         primary: brassInk,
-        accent: brassInk.withValues(alpha: dark ? 0.55 : 0.42),
+        accent: brassInk.withValues(alpha: dark ? 0.58 : 0.45),
         halo: medallionBg,
         border: brassBorder,
       );
@@ -459,30 +466,55 @@ class QuranMotifIcon extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: medallionBg,
+          gradient: RadialGradient(
+            center: const Alignment(-0.25, -0.30),
+            radius: 0.92,
+            colors: [
+              dark
+                  ? Color.alphaBlend(Colors.white.withValues(alpha: 0.06), medallionBg)
+                  : Colors.white.withValues(alpha: 0.92),
+              medallionBg,
+            ],
+          ),
           shape: BoxShape.circle,
-          border: Border.all(color: brassBorder, width: size >= 40 ? 1.25 : 1.05),
+          border: Border.all(color: brassBorder, width: size >= 40 ? 1.35 : 1.15),
           boxShadow: dark
-              ? null
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.32),
+                    blurRadius: 5,
+                    offset: const Offset(0, 1.5),
+                  ),
+                ]
               : [
                   BoxShadow(
-                    color: const Color(0xFF6B5335).withValues(alpha: 0.12),
-                    blurRadius: 4,
-                    offset: const Offset(0, 1.5),
+                    color: brassInk.withValues(alpha: 0.16),
+                    blurRadius: 5,
+                    offset: const Offset(0, 2),
                   ),
                 ],
         ),
-        padding: EdgeInsets.all(lucide != null ? 0 : size * 0.16),
-        child: lucide != null
-            ? Center(child: Icon(lucide, size: size * 0.56, color: brassInk))
-            : CustomPaint(
-                painter: _QuranMotifPainter(
-                  kind: kind,
-                  palette: brassPalette,
-                  isDark: dark,
-                  brassLineMode: true,
+        child: Container(
+          margin: const EdgeInsets.all(2.2),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: brassBorder.withValues(alpha: dark ? 0.35 : 0.42),
+              width: 0.65,
+            ),
+          ),
+          padding: EdgeInsets.all(lucide != null ? 0 : size * 0.11),
+          child: lucide != null
+              ? Center(child: Icon(lucide, size: size * 0.50, color: brassInk))
+              : CustomPaint(
+                  painter: _QuranMotifPainter(
+                    kind: kind,
+                    palette: brassPalette,
+                    isDark: dark,
+                    brassLineMode: true,
+                  ),
                 ),
-              ),
+        ),
       );
       if (caption == null || caption!.isEmpty) return badge;
       return Column(

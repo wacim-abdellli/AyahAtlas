@@ -203,12 +203,22 @@ bool _paintBrassLineGlyph(
       return true;
 
     case AyahCueKind.lockedSeal:
-      canvas.drawArc(Rect.fromLTWH(w * 0.30, h * 0.14, w * 0.40, h * 0.36), math.pi, math.pi, false, st(sw * 1.1));
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.20, h * 0.42, w * 0.60, h * 0.42), Radius.circular(w * 0.10)),
-        st(sw * 1.05),
+      // Solid-tinted brass heart-seal padlock (clear symbol of sealed hearts / barrier)
+      canvas.drawArc(
+        Rect.fromLTWH(w * 0.30, h * 0.13, w * 0.40, h * 0.36),
+        math.pi,
+        math.pi,
+        false,
+        st(sw * 1.2),
       );
-      canvas.drawCircle(Offset(cx, h * 0.62), w * 0.065, fl(0.85));
+      final lockBody = RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.19, h * 0.42, w * 0.62, h * 0.44),
+        Radius.circular(w * 0.12),
+      );
+      canvas.drawRRect(lockBody, fl(0.18));
+      canvas.drawRRect(lockBody, st(sw * 1.15));
+      canvas.drawCircle(Offset(cx, h * 0.60), w * 0.075, fl(0.92));
+      canvas.drawLine(Offset(cx, h * 0.65), Offset(cx, h * 0.74), st(sw * 1.05));
       return true;
 
     case AyahCueKind.warningFlame:
@@ -243,15 +253,17 @@ bool _paintBrassLineGlyph(
       return true;
 
     case AyahCueKind.shadowDark:
-      final c1 = Path()
-        ..moveTo(w * 0.16, h * 0.62)
-        ..cubicTo(w * 0.06, h * 0.62, w * 0.08, h * 0.34, w * 0.28, h * 0.36)
-        ..cubicTo(w * 0.36, h * 0.18, w * 0.66, h * 0.18, w * 0.72, h * 0.36)
-        ..cubicTo(w * 0.90, h * 0.36, w * 0.92, h * 0.62, w * 0.76, h * 0.62)
-        ..close();
-      canvas.drawPath(c1, st());
-      canvas.drawLine(Offset(w * 0.20, h * 0.74), Offset(w * 0.80, h * 0.74), st(sw * 0.85, 0.72));
-      canvas.drawLine(Offset(w * 0.30, h * 0.85), Offset(w * 0.70, h * 0.85), st(sw * 0.75, 0.55));
+      // Shaded eclipse-crescent & veil bands (unmistakable darkness/concealment vs plain cloud)
+      final veilCircle = Rect.fromCircle(center: Offset(cx, h * 0.46), radius: w * 0.28);
+      canvas.drawOval(veilCircle, fl(0.16));
+      canvas.drawArc(veilCircle, math.pi * 0.22, math.pi * 1.56, false, st(sw * 1.12));
+      // Darkened inner crescent slice
+      final shadowArc = Path()
+        ..addArc(veilCircle, -math.pi * 0.48, math.pi * 0.96)
+        ..quadraticBezierTo(w * 0.44, h * 0.46, cx + w * 0.02, h * 0.18);
+      canvas.drawPath(shadowArc, fl(0.38));
+      canvas.drawLine(Offset(w * 0.20, h * 0.80), Offset(w * 0.80, h * 0.80), st(sw * 1.0, 0.85));
+      canvas.drawLine(Offset(w * 0.32, h * 0.90), Offset(w * 0.68, h * 0.90), st(sw * 0.85, 0.60));
       return true;
 
     case AyahCueKind.ranksMajesty:
@@ -267,15 +279,21 @@ bool _paintBrassLineGlyph(
       return true;
 
     case AyahCueKind.truthMirror:
-      final d = Path()
-        ..moveTo(cx, h * 0.12)
-        ..lineTo(w * 0.84, cy)
-        ..lineTo(cx, h * 0.88)
-        ..lineTo(w * 0.16, cy)
-        ..close();
-      canvas.drawPath(d, st(sw * 1.0));
-      canvas.drawLine(Offset(cx, h * 0.12), Offset(cx, h * 0.88), st(sw * 0.85));
-      canvas.drawLine(Offset(w * 0.28, cy), Offset(cx, cy), st(sw * 0.75, 0.65));
+      // Clear framed standing hand-mirror with diagonal gleam lines (zero hollow diamond!)
+      final mirrorGlass = Rect.fromCenter(center: Offset(cx, h * 0.40), width: w * 0.52, height: h * 0.56);
+      canvas.drawOval(mirrorGlass, fl(0.18));
+      canvas.drawOval(mirrorGlass, st(sw * 1.15));
+      // Inner bevel ring
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(cx, h * 0.40), width: w * 0.36, height: h * 0.40),
+        st(sw * 0.72, 0.58),
+      );
+      // Gleaming reflection diagonal slashes
+      canvas.drawLine(Offset(w * 0.40, h * 0.30), Offset(w * 0.56, h * 0.46), st(sw * 0.92, 0.92));
+      canvas.drawLine(Offset(w * 0.49, h * 0.25), Offset(w * 0.61, h * 0.37), st(sw * 0.75, 0.75));
+      // Mirror handle & base collar
+      canvas.drawLine(Offset(cx, h * 0.68), Offset(cx, h * 0.90), st(sw * 1.35));
+      canvas.drawLine(Offset(w * 0.38, h * 0.90), Offset(w * 0.62, h * 0.90), st(sw * 1.05));
       return true;
 
     case AyahCueKind.soundWaveBlock:
