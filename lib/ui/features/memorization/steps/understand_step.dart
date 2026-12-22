@@ -38,26 +38,24 @@ class UnderstandBranchStep extends StatefulWidget {
 class _UnderstandBranchStepState extends State<UnderstandBranchStep> {
   final TafsirService _tafsirService = TafsirService();
   int _selectedVerseIdx = 0;
+  bool _showAllVerses = true;
   TafsirSource _source = TafsirSource.mukhtasar;
-  Future<TafsirResult?>? _tafsirFuture;
-  int _loadedVerseNum = -1;
-  TafsirSource? _loadedSource;
+  final Map<String, Future<TafsirResult?>> _tafsirCache = {};
 
   AtlasPalette get p => widget.palette;
   ThematicSwatch get swatch => widget.swatch;
   TreeBranch get branch => widget.branch;
 
-  void _ensureTafsirLoaded(CanonicalVerse verse) {
-    if (_loadedVerseNum == verse.verseNumber && _loadedSource == _source && _tafsirFuture != null) {
-      return;
-    }
-    _loadedVerseNum = verse.verseNumber;
-    _loadedSource = _source;
-    _tafsirFuture = _tafsirService.loadVerseTafsir(
-      source: _source,
-      riwaya: widget.vm.riwaya,
-      surahNumber: widget.vm.activeSurah.surahNumber,
-      verseNumber: verse.verseNumber,
+  Future<TafsirResult?> _tafsirFor(CanonicalVerse verse) {
+    final key = '${_source.name}:${widget.vm.riwaya.name}:${widget.vm.activeSurah.surahNumber}:${verse.verseNumber}';
+    return _tafsirCache.putIfAbsent(
+      key,
+      () => _tafsirService.loadVerseTafsir(
+        source: _source,
+        riwaya: widget.vm.riwaya,
+        surahNumber: widget.vm.activeSurah.surahNumber,
+        verseNumber: verse.verseNumber,
+      ),
     );
   }
 
@@ -83,7 +81,6 @@ class _UnderstandBranchStepState extends State<UnderstandBranchStep> {
     final verses = widget.branchVerses;
     if (_selectedVerseIdx >= verses.length) _selectedVerseIdx = 0;
     final activeVerse = verses.isNotEmpty ? verses[_selectedVerseIdx] : null;
-    if (activeVerse != null) _ensureTafsirLoaded(activeVerse);
 
     final relations = extractBranchRelations(branch);
     final estMinutes = estimateBranchMinutes(verses);
@@ -216,126 +213,68 @@ class _UnderstandBranchStepState extends State<UnderstandBranchStep> {
           ),
         ],
 
-        // Interactive Per-Ayah Tafsir Explorer (ALL verses!)
+        // Interactive Per-Ayah Tafsir Explorer (Default: continuous all-verse flow, zero yo-yo scrolling!)
         if (activeVerse != null) ...[
           const SizedBox(height: 16),
           Row(
             children: [
               Text(
-                'تفسير الآيات (اضغط رقم الآية)',
+                'تفسير الآيات',
                 style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: p.textMuted),
               ),
+              const SizedBox(width: 8),
+              _modePill(true, 'الكل'),
+              const SizedBox(width: 4),
+              _modePill(false, 'آية بآية'),
               const Spacer(),
               _sourceToggle(TafsirSource.mukhtasar, 'المختصر'),
-              const SizedBox(width: 6),
+              const SizedBox(width: 5),
               _sourceToggle(TafsirSource.muyassar, 'الميسّر'),
             ],
           ),
-          const SizedBox(height: 8),
-          SizedBox(
-            height: 36,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: verses.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 6),
-              itemBuilder: (_, idx) {
-                final v = verses[idx];
-                final active = idx == _selectedVerseIdx;
-                return InkWell(
-                  borderRadius: BorderRadius.circular(999),
-                  onTap: () => setState(() => _selectedVerseIdx = idx),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 13),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: active ? swatch.stroke : p.bgSurface,
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(
-                        color: active ? swatch.stroke : p.borderSubtle,
-                      ),
-                    ),
-                    child: Text(
-                      formatNum(v.verseNumber),
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w800,
-                        color: active ? Colors.white : p.textSecondary,
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
           const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: p.bgSurface,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: p.borderSubtle),
+          if (_showAllVerses)
+            for (final v in verses)
+              _buildSingleTafsirCard(v, showNavFooter: false, totalCount: verses.length)
+          else ...[
+            SizedBox(
+              height: 34,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: verses.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 6),
+                itemBuilder: (_, idx) {
+                  final v = verses[idx];
+                  final active = idx == _selectedVerseIdx;
+                  return InkWell(
+                    borderRadius: BorderRadius.circular(999),
+                    onTap: () => setState(() => _selectedVerseIdx = idx),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: active ? swatch.stroke : p.bgSurface,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: active ? swatch.stroke : p.borderSubtle,
+                        ),
+                      ),
+                      child: Text(
+                        formatNum(v.verseNumber),
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: active ? Colors.white : p.textSecondary,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  stripTrailingMarkerForDisplay(activeVerse.textUthmani),
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                    fontFamily: widget.vm.riwaya.fontFamily,
-                    fontSize: 20 * widget.vm.fontScale,
-                    height: 1.85,
-                    color: p.textPrimary,
-                  ),
-                ),
-                const Divider(height: 18),
-                FutureBuilder<TafsirResult?>(
-                  future: _tafsirFuture,
-                  builder: (context, snap) {
-                    if (snap.connectionState == ConnectionState.waiting) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Center(
-                          child: SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: swatch.stroke),
-                          ),
-                        ),
-                      );
-                    }
-                    final data = snap.data;
-                    if (data == null || data.textAr.trim().isEmpty) {
-                      return Text(
-                        'تأمّل معنى الآية وعلاقتها بسابقتها؛ يمكنك متابعة الاستماع في الخطوة التالية.',
-                        style: TextStyle(fontSize: 13, color: p.textMuted, height: 1.5),
-                      );
-                    }
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _source == TafsirSource.mukhtasar
-                              ? 'المختصر في تفسير القرآن الكريم:'
-                              : 'التفسير الميسّر:',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w800,
-                            color: p.brandPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          data.textAr,
-                          style: TextStyle(fontSize: 13.5, color: p.textPrimary, height: 1.65),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
+            const SizedBox(height: 8),
+            _buildSingleTafsirCard(activeVerse, showNavFooter: true, totalCount: verses.length),
+          ],
         ],
 
         // Compact 2-Column Gharib Flashcards
@@ -422,6 +361,142 @@ class _UnderstandBranchStepState extends State<UnderstandBranchStep> {
             style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.textPrimary),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildSingleTafsirCard(
+    CanonicalVerse verse, {
+    required bool showNavFooter,
+    required int totalCount,
+  }) {
+    final hasPrev = _selectedVerseIdx > 0;
+    final hasNext = _selectedVerseIdx + 1 < totalCount;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: p.bgSurface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: p.borderSubtle),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: AyahRosette(
+                  label: formatNum(verse.verseNumber),
+                  strokeColor: p.brandAccent,
+                  fillColor: p.bgCanvas,
+                  textColor: p.brandAccent,
+                  size: 26,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  stripTrailingMarkerForDisplay(verse.textUthmani),
+                  textAlign: TextAlign.right,
+                  style: TextStyle(
+                    fontFamily: widget.vm.riwaya.fontFamily,
+                    fontSize: 19.5 * widget.vm.fontScale,
+                    height: 1.85,
+                    color: p.textPrimary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Divider(height: 16),
+          FutureBuilder<TafsirResult?>(
+            future: _tafsirFor(verse),
+            builder: (context, snap) {
+              if (snap.connectionState == ConnectionState.waiting) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Center(
+                    child: SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: swatch.stroke),
+                    ),
+                  ),
+                );
+              }
+              final data = snap.data;
+              if (data == null || data.textAr.trim().isEmpty) {
+                return Text(
+                  'تأمّل معنى الآية وعلاقتها بسابقتها؛ يمكنك متابعة الاستماع في الخطوة التالية.',
+                  style: TextStyle(fontSize: 12.5, color: p.textMuted, height: 1.5),
+                );
+              }
+              return Text(
+                data.textAr,
+                style: TextStyle(fontSize: 13.5, color: p.textPrimary, height: 1.62),
+              );
+            },
+          ),
+          if (showNavFooter && totalCount > 1) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: hasPrev ? () => setState(() => _selectedVerseIdx -= 1) : null,
+                    icon: const Icon(Icons.chevron_right_rounded, size: 18),
+                    label: const Text('السابقة', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                    style: OutlinedButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: hasNext ? () => setState(() => _selectedVerseIdx += 1) : null,
+                    icon: const Icon(Icons.chevron_left_rounded, size: 18),
+                    label: const Text('التالية', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                    style: FilledButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      backgroundColor: swatch.stroke,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _modePill(bool showAll, String label) {
+    final active = _showAllVerses == showAll;
+    return InkWell(
+      borderRadius: BorderRadius.circular(999),
+      onTap: () => setState(() => _showAllVerses = showAll),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3.5),
+        decoration: BoxDecoration(
+          color: active ? swatch.stroke.withValues(alpha: 0.16) : p.bgElevated,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: active ? swatch.stroke : Colors.transparent),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w700,
+            color: active ? swatch.text : p.textMuted,
+          ),
+        ),
       ),
     );
   }
