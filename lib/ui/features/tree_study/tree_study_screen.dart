@@ -540,7 +540,17 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                   }
                   return false;
                 },
-                child: vm.loadingVerses
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 240),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (child, anim) => FadeTransition(
+                    opacity: anim,
+                    child: child,
+                  ),
+                  child: KeyedSubtree(
+                    key: ValueKey('mode-${vm.loadingVerses ? "load" : vm.viewMode.name}'),
+                    child: vm.loadingVerses
                   ? const Center(child: CircularProgressIndicator())
                   : vm.loadError != null
                       ? Center(
@@ -682,6 +692,8 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                               ),
                             )
                           : _buildInteractiveOverviewTable(),
+                  ),
+                ),
               ),
             ),
           ],
