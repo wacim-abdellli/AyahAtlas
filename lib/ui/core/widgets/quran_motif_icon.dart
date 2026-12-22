@@ -445,9 +445,9 @@ class QuranMotifIcon extends StatelessWidget {
 
     // Style 1: Delicate antique-brass parchment line-art medallion (inspired by founder screenshot!)
     if (monochromeOverride == null && effectiveStyle == AyahIconStyle.brassLine) {
-      final brassInk = dark ? const Color(0xFFE0C694) : const Color(0xFF7D6239);
-      final brassBorder = dark ? const Color(0xFF9C8052) : const Color(0xFFBFA478);
-      final medallionBg = dark ? const Color(0xFF211C17) : const Color(0xFFFFFCF5);
+      final brassInk = dark ? const Color(0xFFDCC08A) : const Color(0xFF7D6239);
+      final brassBorder = dark ? const Color(0xFF4A515E) : const Color(0xFFBFA478);
+      final medallionBg = dark ? const Color(0xFF1D2129) : const Color(0xFFFFFCF5);
       final brassPalette = MotifPalette(
         primary: brassInk,
         accent: brassInk.withValues(alpha: dark ? 0.55 : 0.42),
