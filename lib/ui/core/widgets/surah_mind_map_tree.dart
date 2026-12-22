@@ -1201,7 +1201,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
               const SizedBox(width: 5),
               Text(
                 prog == null
-                    ? 'قيّم هذا الفرع لجدولته بـ FSRS'
+                    ? 'قيّم حفظك ليُعاد تذكيرك في الوقت الأنسب'
                     : '${masteryLabelAr(prog.status)} • الدقة ${formatNum((prog.objectiveAccuracyAvg * 100).round())}%',
                 style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: p.textSecondary),
               ),

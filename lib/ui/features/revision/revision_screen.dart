@@ -32,7 +32,7 @@ class RevisionScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('كيف تعمل المراجعة الذكية (FSRS)؟', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
+              Text('كيف تعمل المراجعة الذكية؟', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
               const SizedBox(height: 10),
               Text(
                 'يقترح التطبيق موعد مراجعة كل فرع قبل نسيانه بقليل اعتمادًا على ثبات حفظك وتقييمك الصادق بعد كل جلسة. '

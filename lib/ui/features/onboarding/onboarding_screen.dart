@@ -169,7 +169,7 @@ class OnboardingScreen extends StatelessWidget {
                         child: _pillarCard(
                           icon: Icons.auto_awesome_outlined,
                           title: 'مراجعة ذكية',
-                          sub: 'جدولة FSRS واختبارات',
+                          sub: 'مراجعة ذكية واختبارات',
                           colorKey: ThematicColorKey.emeraldEarth,
                         ),
                       ),
