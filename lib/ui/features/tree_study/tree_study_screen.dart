@@ -13,6 +13,7 @@ import '../../core/widgets/verse_study_sheet.dart';
 import '../../core/widgets/wide_branch_canvas.dart';
 import '../app_shell/view_models/app_view_model.dart';
 import '../memorization/guided_branch_sheet.dart';
+import '../memorization/surah_mastery_exam_screen.dart';
 import 'study_sheets.dart';
 
 class TreeStudyScreen extends StatefulWidget {
@@ -363,15 +364,45 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                         ),
                       ),
                       IconButton(
+                        onPressed: vm.activeSurah.surahNumber > 1
+                            ? () => vm.openSurahByNumber(vm.activeSurah.surahNumber - 1)
+                            : null,
+                        tooltip: vm.activeSurah.surahNumber > 1
+                            ? 'السابقة: ${vm.surahNameForNumber(vm.activeSurah.surahNumber - 1)}'
+                            : 'بداية المصحف',
+                        // RTL: chevron_left_rounded visually points RIGHT (>) = previous
+                        icon: Icon(
+                          Icons.chevron_left_rounded,
+                          color: vm.activeSurah.surahNumber > 1 ? p.brandPrimary : p.textMuted.withValues(alpha: 0.35),
+                          size: 23,
+                        ),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      IconButton(
+                        onPressed: vm.activeSurah.surahNumber < 114
+                            ? () => vm.openSurahByNumber(vm.activeSurah.surahNumber + 1)
+                            : null,
+                        tooltip: vm.activeSurah.surahNumber < 114
+                            ? 'التالية: ${vm.surahNameForNumber(vm.activeSurah.surahNumber + 1)}'
+                            : 'نهاية المصحف',
+                        // RTL: chevron_right_rounded visually points LEFT (<) = next
+                        icon: Icon(
+                          Icons.chevron_right_rounded,
+                          color: vm.activeSurah.surahNumber < 114 ? p.brandAccent : p.textMuted.withValues(alpha: 0.35),
+                          size: 23,
+                        ),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      IconButton(
                         onPressed: _openGoToAyah,
                         tooltip: 'بحث أو انتقال إلى آية',
-                        icon: Icon(Icons.search_rounded, color: p.brandPrimary, size: 23),
+                        icon: Icon(Icons.search_rounded, color: p.brandPrimary, size: 22),
                         visualDensity: VisualDensity.compact,
                       ),
                       IconButton(
                         onPressed: _openDisplaySheet,
                         tooltip: 'إعدادات العرض والألوان',
-                        icon: Icon(Icons.tune_rounded, color: p.brandPrimary, size: 21),
+                        icon: Icon(Icons.tune_rounded, color: p.brandPrimary, size: 20),
                         visualDensity: VisualDensity.compact,
                       ),
                     ],
@@ -681,6 +712,27 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                   onRevealOrFocus: () => vm.peekVerse(verse.verseNumber),
                                   allVerses: vm.verses,
                                 ),
+                                onStartSurahExam: () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => SurahMasteryExamScreen(
+                                      vm: vm,
+                                      palette: p,
+                                      spec: vm.activeSurah,
+                                    ),
+                                  ),
+                                ),
+                                onPreviousSurah: vm.activeSurah.surahNumber > 1
+                                    ? () => vm.openSurahByNumber(vm.activeSurah.surahNumber - 1)
+                                    : null,
+                                onNextSurah: vm.activeSurah.surahNumber < 114
+                                    ? () => vm.openSurahByNumber(vm.activeSurah.surahNumber + 1)
+                                    : null,
+                                previousSurahName: vm.activeSurah.surahNumber > 1
+                                    ? vm.surahNameForNumber(vm.activeSurah.surahNumber - 1)
+                                    : null,
+                                nextSurahName: vm.activeSurah.surahNumber < 114
+                                    ? vm.surahNameForNumber(vm.activeSurah.surahNumber + 1)
+                                    : null,
                                 onStartGuidedBranch: (branchIdx) {
                                   Navigator.of(context).push(
                                     MaterialPageRoute<void>(

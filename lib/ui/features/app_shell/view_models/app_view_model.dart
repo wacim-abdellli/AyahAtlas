@@ -108,6 +108,9 @@ class AppViewModel extends ChangeNotifier {
   int? audioEndVerse;
   Duration audioPosition = Duration.zero;
   Duration audioDuration = Duration.zero;
+  /// Dedicated lightweight notifier for high-frequency audio progress ticks so
+  /// the Surah mind-map tree never rebuilds 5+ times per second during playback.
+  final ValueNotifier<int> audioProgressNotifier = ValueNotifier<int>(0);
   bool isAudioPaused = false;
   final Set<int> revealedVerses = {};
   final Map<int, Set<int>> revealedClozeWords = {};
@@ -422,10 +425,16 @@ class AppViewModel extends ChangeNotifier {
     }
   }
 
-  String _surahNameForNotif(int surahNumber) =>
+  String _surahNameForNotif(int surahNumber) => surahNameForNumber(surahNumber);
+
+  String surahNameForNumber(int surahNumber) =>
       surahCatalog
           .where((e) => e.surahNumber == surahNumber)
           .map((e) => e.nameAr)
+          .firstOrNull ??
+      surahTrees
+          .where((s) => s.surahNumber == surahNumber)
+          .map((s) => s.nameAr)
           .firstOrNull ??
       'سورة ${formatNum(surahNumber, style: numeralStyle)}';
 
@@ -1044,17 +1053,24 @@ class AppViewModel extends ChangeNotifier {
   }
 
   void _handleAudioSnapshot(AudioPlaybackSnapshot snap) {
-    final changed = playingVerse != snap.playingVerse ||
+    final structuralChanged = playingVerse != snap.playingVerse ||
         isAudioPaused != snap.isPaused ||
+        audioEndVerse != snap.endVerse;
+    final progressChanged =
         (snap.position.inMilliseconds - audioPosition.inMilliseconds).abs() >= 180 ||
-        audioDuration != snap.duration;
+            audioDuration != snap.duration;
     playingVerse = snap.playingVerse;
     previousPlayingVerse = snap.previousVerse;
     audioEndVerse = snap.endVerse;
     audioPosition = snap.position;
     audioDuration = snap.duration;
     isAudioPaused = snap.isPaused;
-    if (changed) notifyListeners();
+    if (progressChanged || structuralChanged) {
+      audioProgressNotifier.value++;
+    }
+    if (structuralChanged) {
+      notifyListeners();
+    }
   }
 
   static const String _offlineAudioMsg =
@@ -1291,6 +1307,7 @@ class AppViewModel extends ChangeNotifier {
     audioPosition = Duration.zero;
     audioDuration = Duration.zero;
     isAudioPaused = false;
+    audioProgressNotifier.value++;
     notifyListeners();
   }
 
@@ -1368,6 +1385,99 @@ class AppViewModel extends ChangeNotifier {
     }
 
     snackMessage = 'تم حفظ فرع «${branch.titleAr}» • المراجعة القادمة بعد ${formatNum(intervalDays, style: numeralStyle)} يوم';
+    unawaited(syncReviewNotifications());
+    notifyListeners();
+  }
+
+  /// Checks every branch/part of [spec] after the learner finishes the unified
+  /// Surah Mastery Exam and schedules all parts inside `المراجعة` in one pass.
+  Future<void> recordSurahMasteryExam({
+    required SurahTreeSpec spec,
+    required Map<String, ({int correct, int total})> partScores,
+  }) async {
+    final now = _clock();
+    final surahNum = spec.surahNumber;
+    var totalCorrect = 0;
+    var totalQuestions = 0;
+    int? earliestDays;
+
+    for (final branch in spec.branches) {
+      final score = partScores[branch.branchId];
+      final correct = score?.correct ?? 0;
+      final total = score?.total ?? 0;
+      totalCorrect += correct;
+      totalQuestions += total;
+      final accuracy = total > 0 ? (correct / total).clamp(0.0, 1.0) : 0.75;
+      final rating = accuracy >= 0.90
+          ? RecallRating.easy
+          : accuracy >= 0.70
+              ? RecallRating.good
+              : accuracy >= 0.45
+                  ? RecallRating.hard
+                  : RecallRating.again;
+
+      final pKey = progressKey(activeEditionId, surahNum, branch.branchId);
+      final prevProg = progress[pKey];
+      final attempts = (prevProg?.attempts ?? 0) + 1;
+      final avg = prevProg == null
+          ? accuracy
+          : ((prevProg.objectiveAccuracyAvg * (attempts - 1)) + accuracy) / attempts;
+
+      final nextProg = SectionProgress(
+        surahNumber: surahNum,
+        branchId: branch.branchId,
+        titleAr: '${spec.nameAr} • ${branch.titleAr}',
+        editionId: activeEditionId,
+        status: classifyMastery(rating: rating, objectiveAccuracyAvg: avg, attempts: attempts),
+        objectiveAccuracyAvg: avg,
+        attempts: attempts,
+        lastPracticedAt: now,
+      );
+      progress[pKey] = nextProg;
+
+      final schedId = scheduleKey(surahNum, branch.branchId);
+      final prevCard = schedules[schedId] ??
+          FsrsCardState(
+            targetId: schedId,
+            surahNumber: surahNum,
+            branchId: branch.branchId,
+            titleAr: '${spec.nameAr} • ${branch.titleAr}',
+            stability: 1.0,
+            difficulty: 5.0,
+            reps: 0,
+            lapses: 0,
+            state: 'new',
+            dueAt: now,
+          );
+      final (nextCard, intervalDays) = scheduleNextFsrs(prevCard, rating, now);
+      schedules[schedId] = nextCard;
+      if (earliestDays == null || intervalDays < earliestDays) {
+        earliestDays = intervalDays;
+      }
+
+      try {
+        await _storageService.saveProgress(nextProg);
+        await _storageService.saveSchedule(nextCard);
+        await _storageService.appendRecallHistory(
+          surahNumber: surahNum,
+          branchId: branch.branchId,
+          editionId: activeEditionId,
+          rating: rating,
+          accuracy: accuracy,
+          peekCount: 0,
+          createdAt: now,
+        );
+      } catch (_) {
+        // Keep UI responsive even on transient I/O errors.
+      }
+    }
+
+    if (spec.branches.isNotEmpty) {
+      _recordLastPosition(surahNum, spec.branches.last.branchId);
+    }
+    final pct = totalQuestions > 0 ? ((totalCorrect / totalQuestions) * 100).round() : 100;
+    snackMessage = 'تم اعتماد اختبار ${spec.nameAr} (${formatNum(pct, style: numeralStyle)}%) • '
+        'أُضيفت جميع المقاطع (${formatNum(spec.branches.length, style: numeralStyle)}) إلى المراجعة';
     unawaited(syncReviewNotifications());
     notifyListeners();
   }
@@ -1590,6 +1700,7 @@ class AppViewModel extends ChangeNotifier {
   void dispose() {
     _positionSaveDebounce?.cancel();
     _sleepTimer?.cancel();
+    audioProgressNotifier.dispose();
     _audioService.dispose();
     super.dispose();
   }

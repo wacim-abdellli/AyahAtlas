@@ -12,6 +12,7 @@ import '../../core/widgets/ayah_visual_cue.dart';
 import '../../core/widgets/immersive_quran_player.dart';
 import '../../core/widgets/offline_downloads_sheet.dart';
 import '../app_shell/view_models/app_view_model.dart';
+import '../memorization/surah_mastery_exam_screen.dart';
 import '../quizzes/quiz_center_screen.dart';
 import '../quizzes/thematic_atlas_screen.dart';
 
@@ -287,6 +288,124 @@ class HomeScreen extends StatelessWidget {
                             },
                             icon: Icon(Icons.headphones_rounded, size: 17, color: p.brandAccent),
                             label: const Text('استمع', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      // Full-Surah Mastery Exam button directly on the last-read Surah card
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: p.brandPrimary,
+                            backgroundColor: p.bgElevated.withValues(alpha: 0.55),
+                            side: BorderSide(color: p.brandAccent.withValues(alpha: 0.5)),
+                            padding: const EdgeInsets.symmetric(vertical: 9),
+                            shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
+                          ),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => SurahMasteryExamScreen(
+                                vm: vm,
+                                palette: p,
+                                spec: lastSu,
+                              ),
+                            ),
+                          ),
+                          icon: Icon(Icons.fact_check_rounded, size: 17, color: p.brandAccent),
+                          label: Text(
+                            'الاختبار الشامل للسورة (${formatNum(lastSu.branches.length)} مقاطع)',
+                            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12.2),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Divider(height: 1, color: p.borderSubtle),
+                      const SizedBox(height: 6),
+                      // Direct Prev / Next Surah navigation strip (RTL-accurate arrows)
+                      Row(
+                        children: [
+                          Expanded(
+                            child: InkWell(
+                              borderRadius: AtlasRadii.smBorder,
+                              onTap: lastSu.surahNumber > 1
+                                  ? () => vm.openSurahByNumber(lastSu.surahNumber - 1)
+                                  : null,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    // RTL: chevron_left_rounded visually points RIGHT (>) = previous
+                                    Icon(
+                                      Icons.chevron_left_rounded,
+                                      size: 17,
+                                      color: lastSu.surahNumber > 1
+                                          ? p.brandPrimary
+                                          : p.textMuted.withValues(alpha: 0.35),
+                                    ),
+                                    Flexible(
+                                      child: Text(
+                                        lastSu.surahNumber > 1
+                                            ? 'السابقة: ${vm.surahNameForNumber(lastSu.surahNumber - 1)}'
+                                            : 'بداية المصحف',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 11.2,
+                                          fontWeight: FontWeight.w700,
+                                          color: lastSu.surahNumber > 1
+                                              ? p.textSecondary
+                                              : p.textMuted.withValues(alpha: 0.45),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Container(width: 1, height: 18, color: p.borderSubtle),
+                          Expanded(
+                            child: InkWell(
+                              borderRadius: AtlasRadii.smBorder,
+                              onTap: lastSu.surahNumber < 114
+                                  ? () => vm.openSurahByNumber(lastSu.surahNumber + 1)
+                                  : null,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        lastSu.surahNumber < 114
+                                            ? 'التالية: ${vm.surahNameForNumber(lastSu.surahNumber + 1)}'
+                                            : 'نهاية المصحف',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 11.2,
+                                          fontWeight: FontWeight.w800,
+                                          color: lastSu.surahNumber < 114
+                                              ? p.brandPrimary
+                                              : p.textMuted.withValues(alpha: 0.45),
+                                        ),
+                                      ),
+                                    ),
+                                    // RTL: chevron_right_rounded visually points LEFT (<) = next
+                                    Icon(
+                                      Icons.chevron_right_rounded,
+                                      size: 17,
+                                      color: lastSu.surahNumber < 114
+                                          ? p.brandAccent
+                                          : p.textMuted.withValues(alpha: 0.35),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),

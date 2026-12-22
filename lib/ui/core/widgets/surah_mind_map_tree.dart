@@ -53,31 +53,33 @@ class _AudioWaveBarsState extends State<_AudioWaveBars> with SingleTickerProvide
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 14,
-      height: 11,
-      child: AnimatedBuilder(
-        animation: _ctrl,
-        builder: (_, _) {
-          final t = _ctrl.value * 2 * math.pi;
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              for (var i = 0; i < 3; i++)
-                Container(
-                  width: 3,
-                  height: widget.paused
-                      ? 4.0
-                      : 3.5 + (math.sin(t + i * 1.4).abs() * 7.5),
-                  decoration: BoxDecoration(
-                    color: widget.color,
-                    borderRadius: BorderRadius.circular(2),
+    return RepaintBoundary(
+      child: SizedBox(
+        width: 14,
+        height: 11,
+        child: AnimatedBuilder(
+          animation: _ctrl,
+          builder: (_, _) {
+            final t = _ctrl.value * 2 * math.pi;
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (var i = 0; i < 3; i++)
+                  Container(
+                    width: 3,
+                    height: widget.paused
+                        ? 4.0
+                        : 3.5 + (math.sin(t + i * 1.4).abs() * 7.5),
+                    decoration: BoxDecoration(
+                      color: widget.color,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
-                ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -208,6 +210,10 @@ class _BranchFooterItem extends _TreeListItem {
   final TreeBranch branch;
 }
 
+class _SurahFinalExamItem extends _TreeListItem {
+  const _SurahFinalExamItem();
+}
+
 class SurahMindMapTree extends StatefulWidget {
   const SurahMindMapTree({
     super.key,
@@ -229,6 +235,11 @@ class SurahMindMapTree extends StatefulWidget {
     this.onRevealClozeWord,
     this.onInspectVerse,
     this.onStartGuidedBranch,
+    this.onStartSurahExam,
+    this.onPreviousSurah,
+    this.onNextSurah,
+    this.previousSurahName,
+    this.nextSurahName,
     this.branchProgress = const {},
     this.onRateBranch,
     this.focusBranchId,
@@ -265,6 +276,11 @@ class SurahMindMapTree extends StatefulWidget {
   final void Function(int verseNum, int blankIndex)? onRevealClozeWord;
   final void Function(CanonicalVerse verse, ThematicSwatch swatch)? onInspectVerse;
   final void Function(int branchIndex)? onStartGuidedBranch;
+  final VoidCallback? onStartSurahExam;
+  final VoidCallback? onPreviousSurah;
+  final VoidCallback? onNextSurah;
+  final String? previousSurahName;
+  final String? nextSurahName;
   final void Function(TreeBranch branch, RecallRating rating)? onRateBranch;
   final String? focusBranchId;
   final String? jumpBranchId;
@@ -385,6 +401,12 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       }
     }
 
+    if (widget.onStartSurahExam != null ||
+        widget.onPreviousSurah != null ||
+        widget.onNextSurah != null) {
+      list.add(const _SurahFinalExamItem());
+    }
+
     _items = list;
     _branchItemIndex = bIdx;
     _verseItemIndex = vIdx;
@@ -403,6 +425,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       _ThesisHeaderItem() => 68.0,
       _BranchHeaderItem() => 148.0,
       _BranchFooterItem() => 78.0,
+      _SurahFinalExamItem() => 190.0,
       _TreeBlockItem(:final block) => switch (block) {
           SingleBlock(:final slot) => (_estimateSlotHeight(slot, compact: false) + 22.0) * scale,
           ForkRowBlock(:final slots, :final leadSlot) => () {
@@ -427,15 +450,43 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     return sum;
   }
 
-  void _jumpToItemIndex(int targetIndex, {GlobalKey? exactKey, double alignment = 0.14, int attemptsLeft = 3}) {
+  /// Smoothly animates `_scrollCtrl` to reveal `exactKey` at `alignment` without
+  /// abrupt snapping or micro-jitter. Falls back to estimated jump only when
+  /// the target card is far outside the pre-mounted cache window.
+  void _jumpToItemIndex(
+    int targetIndex, {
+    GlobalKey? exactKey,
+    double alignment = 0.14,
+    int attemptsLeft = 3,
+    bool smoothAutoFollow = false,
+  }) {
     if (!_scrollCtrl.hasClients) return;
     final exactCtx = exactKey?.currentContext;
     if (exactCtx != null && exactCtx.mounted) {
+      if (smoothAutoFollow) {
+        final ro = exactCtx.findRenderObject();
+        if (ro is RenderBox && ro.hasSize && ro.attached) {
+          final mq = MediaQuery.maybeOf(context);
+          final vh = mq?.size.height ?? 800.0;
+          final currentTop = ro.localToGlobal(Offset.zero).dy;
+          final desiredTop = (vh * alignment) - (ro.size.height * 0.5);
+          final delta = currentTop - desiredTop;
+          if (delta.abs() < 18.0) return;
+          final target = (_scrollCtrl.offset + delta)
+              .clamp(0.0, _scrollCtrl.position.maxScrollExtent);
+          _scrollCtrl.animateTo(
+            target,
+            duration: const Duration(milliseconds: 520),
+            curve: Curves.easeInOutCubic,
+          );
+          return;
+        }
+      }
       Scrollable.ensureVisible(
         exactCtx,
         alignment: alignment,
-        duration: AtlasMotion.normal,
-        curve: AtlasMotion.easeOut,
+        duration: smoothAutoFollow ? const Duration(milliseconds: 520) : AtlasMotion.normal,
+        curve: smoothAutoFollow ? Curves.easeInOutCubic : AtlasMotion.easeOut,
       );
       return;
     }
@@ -445,7 +496,13 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     if (attemptsLeft > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        _jumpToItemIndex(targetIndex, exactKey: exactKey, alignment: alignment, attemptsLeft: attemptsLeft - 1);
+        _jumpToItemIndex(
+          targetIndex,
+          exactKey: exactKey,
+          alignment: alignment,
+          attemptsLeft: attemptsLeft - 1,
+          smoothAutoFollow: smoothAutoFollow,
+        );
       });
     }
   }
@@ -463,7 +520,24 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     });
   }
 
-  void _scrollToVerse(int verseNum, {double alignment = 0.3}) {
+  /// Returns true ONLY when the verse card is comfortably inside the middle
+  /// reading band of the screen (clear of both the top study header and the
+  /// bottom navigation bar). If the card is offscreen or drifting near either
+  /// edge, auto-follow smoothly centers it at `alignment: 0.44`.
+  bool _isVerseComfortablyVisible(int verseNum) {
+    final ctx = _verseKeys[verseNum]?.currentContext;
+    if (ctx == null || !ctx.mounted) return false;
+    final ro = ctx.findRenderObject();
+    if (ro is! RenderBox || !ro.hasSize || !ro.attached) return false;
+    final mq = MediaQuery.maybeOf(context);
+    final vh = mq?.size.height ?? 800.0;
+    final top = ro.localToGlobal(Offset.zero).dy;
+    final bottom = top + ro.size.height;
+    return top >= vh * 0.22 && bottom <= vh * 0.68;
+  }
+
+  void _scrollToVerse(int verseNum, {double alignment = 0.3, bool onlyIfOffscreen = false}) {
+    if (onlyIfOffscreen && _isVerseComfortablyVisible(verseNum)) return;
     final bId = _verseBranchId[verseNum];
     if (bId != null && _collapsed.remove(bId)) {
       _itemsDirty = true;
@@ -473,7 +547,14 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final idx = _verseItemIndex[verseNum];
     if (idx == null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _jumpToItemIndex(idx, exactKey: _verseKeys[verseNum], alignment: alignment);
+      if (!mounted) return;
+      if (onlyIfOffscreen && _isVerseComfortablyVisible(verseNum)) return;
+      _jumpToItemIndex(
+        idx,
+        exactKey: _verseKeys[verseNum],
+        alignment: alignment,
+        smoothAutoFollow: onlyIfOffscreen,
+      );
     });
   }
 
@@ -512,7 +593,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       }
     }
     if (widget.playingVerse != null && widget.playingVerse != oldWidget.playingVerse) {
-      _scrollToVerse(widget.playingVerse!, alignment: 0.35);
+      _scrollToVerse(widget.playingVerse!, alignment: 0.44, onlyIfOffscreen: true);
     }
   }
 
@@ -674,7 +755,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                         ),
                       ),
                     ],
-                    _buildBubbleText(vNum, cleanSlice, swatch.text, compact: isCompact),
+                    _buildBubbleText(vNum, cleanSlice, swatch.text, compact: isCompact, isPlaying: isPlaying),
                   ],
                 ),
               ),
@@ -841,10 +922,16 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     );
   }
 
-  Widget _buildBubbleText(int verseNum, String text, Color textColor, {required bool compact}) {
+  Widget _buildBubbleText(
+    int verseNum,
+    String text,
+    Color textColor, {
+    required bool compact,
+    bool isPlaying = false,
+  }) {
     final p = widget.palette;
     final revealed = widget.revealedVerses.contains(verseNum);
-    final baseSize = (compact ? 15.0 : 20.5) * widget.fontScale;
+    final baseSize = ((compact ? 15.0 : 20.5) + (isPlaying ? (compact ? 1.8 : 2.2) : 0.0)) * widget.fontScale;
 
     if (widget.hideMode == TreeHideMode.full || revealed) {
       return Text(
@@ -855,6 +942,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
           fontFamily: _fontFamily,
           fontSize: baseSize,
           height: 1.9,
+          fontWeight: isPlaying ? FontWeight.w600 : FontWeight.w400,
           color: textColor,
         ),
       );
@@ -1045,11 +1133,9 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   ],
                 ),
               ),
-            AnimatedScale(
-              scale: isPlaying ? 1.022 : 1.0,
-              duration: AtlasMotion.fast,
-              curve: AtlasMotion.easeOut,
-              child: Stack(
+            // Zero Transform.scale on text so every Arabic glyph & diacritic renders
+            // at exact native pixel density (0% bilinear blur!).
+            Stack(
                 clipBehavior: Clip.none,
                 children: [
                   Material(
@@ -1101,7 +1187,48 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                 ]
                               : AtlasShadows.soft(p.isDark, tint: effectiveSwatch.stroke),
                         ),
-                        child: _buildBubbleText(vNum, text, effectiveSwatch.text, compact: compact),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _buildBubbleText(vNum, text, effectiveSwatch.text, compact: compact, isPlaying: isPlaying),
+                            if (isPlaying)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                                    decoration: BoxDecoration(
+                                      color: p.brandPrimary,
+                                      borderRadius: BorderRadius.circular(999),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: p.playingGlow.withValues(alpha: 0.28),
+                                          blurRadius: 6,
+                                        ),
+                                      ],
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        _AudioWaveBars(color: p.brandPrimaryText, paused: widget.isAudioPaused),
+                                        const SizedBox(width: 5),
+                                        Text(
+                                          widget.isAudioPaused ? 'متوقف' : 'يتلو',
+                                          style: TextStyle(
+                                            fontSize: 9,
+                                            color: p.brandPrimaryText,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -1178,38 +1305,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                         ),
                       ),
                     ),
-                  if (isPlaying)
-                    Positioned(
-                      bottom: -9,
-                      right: 14,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: p.brandPrimary,
-                          borderRadius: BorderRadius.circular(999),
-                          boxShadow: [
-                            BoxShadow(
-                              color: p.playingGlow.withValues(alpha: 0.35),
-                              blurRadius: 8,
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _AudioWaveBars(color: p.brandPrimaryText, paused: widget.isAudioPaused),
-                            const SizedBox(width: 5),
-                            Text(
-                              widget.isAudioPaused ? 'متوقف' : 'يتلو',
-                              style: TextStyle(fontSize: 9, color: p.brandPrimaryText, fontWeight: FontWeight.w700),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                 ],
               ),
-            ),
           ],
         ),
       ),
@@ -1912,7 +2009,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                   ),
                                   boxShadow: AtlasShadows.soft(p.isDark, tint: sw.stroke),
                                 ),
-                                child: _buildBubbleText(vNum, body, sw.text, compact: true),
+                                child: _buildBubbleText(vNum, body, sw.text, compact: true, isPlaying: isPlaying),
                               ),
                             ),
                           ),
@@ -2283,16 +2380,6 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                   bg: swatch.fill,
                                   onTap: () => widget.onPlayBranch(branch),
                                 ),
-                                if (widget.onStartGuidedBranch != null) ...[
-                                  const SizedBox(width: 8),
-                                  _branchActionBtn(
-                                    icon: Icons.quiz_outlined,
-                                    label: 'احفظ واختبر',
-                                    fg: p.brandPrimaryText,
-                                    bg: p.brandPrimary,
-                                    onTap: () => widget.onStartGuidedBranch!(i),
-                                  ),
-                                ],
                                 const Spacer(),
                                 InkWell(
                                   borderRadius: BorderRadius.circular(999),
@@ -2391,7 +2478,166 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             widthFactor: 0.94,
             child: _buildBranchRatingFooter(branch, widget.palette.swatch(branch.colorKey)),
           ),
+        _SurahFinalExamItem() => _buildSurahFinalExamCard(),
       };
+
+  Widget _buildSurahFinalExamCard() {
+    final p = widget.palette;
+    final total = widget.spec.branches.length;
+    final checked = widget.spec.branches
+        .where((b) => widget.branchProgress.containsKey(b.branchId))
+        .length;
+    final allDone = total > 0 && checked >= total;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 22, 6, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.onStartSurahExam != null)
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: p.bgSurface,
+                borderRadius: AtlasRadii.xlBorder,
+                border: Border.all(
+                  color: p.brandAccent.withValues(alpha: allDone ? 0.72 : 0.45),
+                  width: 1.25,
+                ),
+                boxShadow: AtlasShadows.soft(p.isDark, tint: p.brandAccent),
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: p.brandAccent.withValues(alpha: 0.14),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      allDone ? Icons.verified_rounded : Icons.fact_check_rounded,
+                      color: p.brandAccent,
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'الاختبار الشامل • ${widget.spec.nameAr}',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: p.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'يختبرك في جميع مقاطع السورة (${formatNum(total)}) دفعةً واحدة ويضيفها مباشرةً إلى المراجعة.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12.2,
+                      height: 1.5,
+                      color: p.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'المقاطع المفحوصة: ${formatNum(checked)} / ${formatNum(total)}',
+                    style: TextStyle(
+                      fontSize: 11.2,
+                      fontWeight: FontWeight.w800,
+                      color: allDone ? p.success : p.brandAccent,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: p.brandPrimary,
+                        foregroundColor: p.brandPrimaryText,
+                        padding: const EdgeInsets.symmetric(vertical: 12.5),
+                        shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
+                      ),
+                      onPressed: widget.onStartSurahExam,
+                      icon: const Icon(Icons.quiz_rounded, size: 19),
+                      label: Text(
+                        allDone ? 'إعادة الاختبار الشامل للسورة' : 'ابدأ الاختبار الشامل للسورة',
+                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (widget.onPreviousSurah != null || widget.onNextSurah != null) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                if (widget.onPreviousSurah != null)
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: p.textPrimary,
+                        side: BorderSide(color: p.borderSubtle),
+                        backgroundColor: p.bgSurface,
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
+                        shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
+                      ),
+                      onPressed: widget.onPreviousSurah,
+                      // RTL: chevron_left_rounded visually points RIGHT (>) = previous
+                      icon: Icon(Icons.chevron_left_rounded, size: 18, color: p.brandPrimary),
+                      label: Text(
+                        widget.previousSurahName != null
+                            ? 'السابقة: ${widget.previousSurahName}'
+                            : 'السورة السابقة',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 11.8, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+                if (widget.onPreviousSurah != null && widget.onNextSurah != null)
+                  const SizedBox(width: 8),
+                if (widget.onNextSurah != null)
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: p.brandPrimary,
+                        side: BorderSide(color: p.brandAccent.withValues(alpha: 0.55)),
+                        backgroundColor: p.bgSurface,
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
+                        shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
+                      ),
+                      onPressed: widget.onNextSurah,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              widget.nextSurahName != null
+                                  ? 'التالية: ${widget.nextSurahName}'
+                                  : 'السورة التالية',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 11.8, fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                          const SizedBox(width: 2),
+                          // RTL: chevron_right_rounded visually points LEFT (<) = next
+                          Icon(Icons.chevron_right_rounded, size: 18, color: p.brandAccent),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 
   int? _lastReportedVerse;
   bool _userScrolled = false;
@@ -2453,6 +2699,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       case _BranchFooterItem(:final branch):
         bId = branch.branchId;
         vNum = (widget.isWarsh ? branch.warshRange : branch.hafsRange).$2;
+      case _SurahFinalExamItem():
+        return;
       case _TreeBlockItem(:final branch, :final block):
         bId = branch.branchId;
         vNum = switch (block) {
@@ -2500,13 +2748,15 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       },
       child: CustomScrollView(
         controller: _scrollCtrl,
-        cacheExtent: 640,
+        cacheExtent: 1200,
         slivers: [
           SliverPadding(
             padding: widget.padding,
             sliver: SliverList.builder(
               itemCount: _items.length,
-              itemBuilder: (_, idx) => Center(child: _buildListItem(_items[idx])),
+              itemBuilder: (_, idx) => RepaintBoundary(
+                child: Center(child: _buildListItem(_items[idx])),
+              ),
             ),
           ),
         ],
