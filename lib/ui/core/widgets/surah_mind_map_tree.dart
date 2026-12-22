@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
+import '../design_system/atlas_motion_widgets.dart';
 import '../design_system/atlas_tokens.dart';
 import '../theme.dart';
 import 'ayah_rosette.dart';
@@ -2247,9 +2248,21 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       );
 
   Widget _buildListItem(_TreeListItem item) => switch (item) {
-        _ThesisHeaderItem() => _buildThesisHeader(),
-        _BranchHeaderItem(:final branchIndex, :final branch) => _buildBranchHeader(branchIndex, branch),
-        _TreeBlockItem(:final block, :final branch, :final blockIndex) => _buildBlock(block, branch, blockIndex),
+        _ThesisHeaderItem() => AtlasFadeSlideEntrance(
+            duration: const Duration(milliseconds: 240),
+            offsetY: 8,
+            child: _buildThesisHeader(),
+          ),
+        _BranchHeaderItem(:final branchIndex, :final branch) => AtlasFadeSlideEntrance(
+            duration: const Duration(milliseconds: 260),
+            offsetY: 12,
+            child: _buildBranchHeader(branchIndex, branch),
+          ),
+        _TreeBlockItem(:final block, :final branch, :final blockIndex) => AtlasFadeSlideEntrance(
+            duration: const Duration(milliseconds: 240),
+            offsetY: 10,
+            child: _buildBlock(block, branch, blockIndex),
+          ),
         _BranchFooterItem(:final branch) => FractionallySizedBox(
             widthFactor: 0.94,
             child: _buildBranchRatingFooter(branch, widget.palette.swatch(branch.colorKey)),
