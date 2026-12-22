@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
+import '../../../domain/use_cases/quiz_academy_engine.dart';
 import '../../core/design_system/atlas_components.dart';
 import '../../core/design_system/atlas_tokens.dart';
 import '../../core/design_system/atlas_typography.dart';
@@ -72,6 +73,8 @@ class HomeScreen extends StatelessWidget {
     final lastDone = vm.completedBranchCount(lastSu);
     final savedPos = vm.readingPositionFor(lastSu.surahNumber);
     final bookmarks = vm.activeEditionBookmarks;
+    final recentList = vm.recentSurahs;
+    final quizStats = vm.quizAcademyStats;
     final goldSw = p.swatch(ThematicColorKey.deepGold);
 
     return ListView(
@@ -248,20 +251,129 @@ class HomeScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
 
-        // 3. Tactile 2×2 Quick Hub Grid (Quizzes, Player, Review, Thematic Nida' Atlas)
+        // 3. Recent Surahs Shelf («السور الأخيرة») — real SQLite history!
+        if (recentList.isNotEmpty) ...[
+          Row(
+            children: [
+              Text('السور الأخيرة', style: AtlasTypography.sectionHeading(p.textMuted)),
+              const Spacer(),
+              Text(
+                'آخر ${formatNum(recentList.length)} سور',
+                style: AtlasTypography.caption(p.textMuted),
+              ),
+            ],
+          ),
+          const SizedBox(height: 9),
+          SizedBox(
+            height: 112,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: recentList.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              itemBuilder: (_, idx) {
+                final rec = recentList[idx];
+                return InkWell(
+                  borderRadius: AtlasRadii.lgBorder,
+                  onTap: () => vm.openSurahByNumber(
+                    rec.surahNumber,
+                    focusVerse: rec.lastVerseNumber > 1 ? rec.lastVerseNumber : null,
+                  ),
+                  child: Container(
+                    width: 152,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: p.bgSurface,
+                      borderRadius: AtlasRadii.lgBorder,
+                      border: Border.all(
+                        color: rec.isComplete
+                            ? p.brandAccent.withValues(alpha: 0.7)
+                            : p.borderSubtle,
+                      ),
+                      boxShadow: AtlasShadows.soft(p.isDark),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: rec.isComplete ? goldSw.fill : p.bgElevated,
+                                borderRadius: AtlasRadii.pillBorder,
+                              ),
+                              child: Text(
+                                rec.isComplete
+                                    ? 'مكتملة ✓'
+                                    : 'آية ${formatNum(rec.lastVerseNumber)}',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  color: rec.isComplete ? p.brandAccent : p.textSecondary,
+                                ),
+                              ),
+                            ),
+                            const Spacer(),
+                            if (rec.totalBranches > 0)
+                              Text(
+                                '${formatNum(rec.doneBranches)}/${formatNum(rec.totalBranches)}',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: p.textMuted,
+                                ),
+                              ),
+                          ],
+                        ),
+                        const Spacer(),
+                        Text(
+                          rec.nameAr,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14.5),
+                        ),
+                        Text(
+                          '${formatNum(rec.totalVerses)} آية • اضغط للاستئناف',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AtlasTypography.caption(p.textMuted).copyWith(fontSize: 10),
+                        ),
+                        const SizedBox(height: 6),
+                        ClipRRect(
+                          borderRadius: AtlasRadii.pillBorder,
+                          child: LinearProgressIndicator(
+                            value: rec.progressFraction.clamp(0.0, 1.0),
+                            minHeight: 3.5,
+                            backgroundColor: p.bgElevated,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              rec.isComplete ? p.brandAccent : p.brandPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 18),
+        ],
+
+        // 4. Upgraded Quiz Academy Live Showcase Card («الاختبارات والتثبيت»)
+        _buildQuizAcademyHomeCard(context, quizStats),
+        const SizedBox(height: 14),
+
+        // 5. Quick Access Row (Review, Player, Nida' Atlas)
         Row(
           children: [
             Expanded(
               child: _hubCard(
-                icon: Icons.quiz_outlined,
-                title: 'الاختبارات والتثبيت',
-                subtitle: vm.quizResults.isEmpty
-                    ? '${formatNum(6)} أوضاع تفاعلية'
-                    : '${formatNum(vm.quizResults.length)} اختبار محفوظ',
-                colorKey: ThematicColorKey.emeraldEarth,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => QuizCenterScreen(vm: vm, p: p)),
-                ),
+                icon: Icons.psychology_alt_outlined,
+                title: 'مراجعة اليوم',
+                subtitle: due.isNotEmpty ? '${formatNum(due.length)} فرع مستحق' : 'مُنجز اليوم ✓',
+                colorKey: ThematicColorKey.sageGarden,
+                onTap: () => due.isNotEmpty ? vm.startDueBranchReview(due.first) : vm.setTab(3),
               ),
             ),
             const SizedBox(width: 10),
@@ -269,7 +381,7 @@ class HomeScreen extends StatelessWidget {
               child: _hubCard(
                 icon: Icons.graphic_eq_rounded,
                 title: 'مشغّل التلاوة',
-                subtitle: '${vm.activeReciter.nameAr.split(' ').first} • ${formatNum(vm.availableReciters.length)} قارئ',
+                subtitle: '${vm.activeReciter.nameAr.split(' ').first} • ${formatNum(vm.availableReciters.length)}',
                 colorKey: ThematicColorKey.indigo,
                 onTap: () {
                   if (vm.playingVerse == null) vm.playSurah();
@@ -280,30 +392,14 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              child: _hubCard(
-                icon: Icons.psychology_alt_outlined,
-                title: 'مراجعة اليوم',
-                subtitle: due.isNotEmpty ? '${formatNum(due.length)} فرع مستحق الآن' : 'مُنجز اليوم ✓',
-                colorKey: ThematicColorKey.sageGarden,
-                onTap: () => due.isNotEmpty ? vm.startDueBranchReview(due.first) : vm.setTab(3),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _hubCard(
-                icon: Icons.campaign_outlined,
-                title: 'أطلس النداءات',
-                subtitle: 'يا بني آدم، المؤمنين، الخلق...',
-                colorKey: ThematicColorKey.deepGold,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => ThematicAtlasScreen(vm: vm, p: p)),
-                ),
-              ),
-            ),
-          ],
+        _hubWideCard(
+          icon: Icons.campaign_outlined,
+          title: 'أطلس النداءات والمواضيع',
+          subtitle: 'استكشف نداءات بني آدم والمؤمنين ومواضيع السور في مكان واحد',
+          colorKey: ThematicColorKey.deepGold,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => ThematicAtlasScreen(vm: vm, p: p)),
+          ),
         ),
         const SizedBox(height: 18),
 
@@ -502,6 +598,194 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildQuizAcademyHomeCard(BuildContext context, QuizAcademyStats stats) {
+    final emSw = p.swatch(ThematicColorKey.emeraldEarth);
+    final modes = const [
+      (QuizMode.cloze, Icons.edit_note_rounded, 'إكمال'),
+      (QuizMode.nextAyah, Icons.skip_next_rounded, 'التالية'),
+      (QuizMode.thematicLink, Icons.account_tree_outlined, 'ربط'),
+      (QuizMode.nidaCategory, Icons.campaign_outlined, 'نداءات'),
+      (QuizMode.audioRecall, Icons.headphones_rounded, 'سمعي'),
+      (QuizMode.ayahOrdering, Icons.format_list_numbered_rtl_rounded, 'ترتيب'),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: p.bgSurface,
+        borderRadius: AtlasRadii.xlBorder,
+        border: Border.all(color: emSw.stroke.withValues(alpha: 0.48), width: 1.15),
+        boxShadow: AtlasShadows.soft(p.isDark),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+            borderRadius: AtlasRadii.mdBorder,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => QuizCenterScreen(vm: vm, p: p)),
+            ),
+            child: Row(
+              children: [
+                AtlasProgressRing(
+                  progress: stats.totalQuizzes == 0 ? 0.08 : stats.levelProgress,
+                  activeColor: emSw.stroke,
+                  trackColor: p.bgElevated,
+                  size: 50,
+                  strokeWidth: 4.5,
+                  child: Text(
+                    'م${formatNum(stats.level)}',
+                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: emSw.stroke),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'الاختبارات والتثبيت • ${stats.rankTitleAr}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14.5),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        stats.totalQuizzes == 0
+                            ? '6 أوضاع × 3 مستويات لجميع السور (114)'
+                            : '${formatNum(stats.xp)} نقطة • دقة ${formatNum(stats.avgAccuracyPct)}% • ${formatNum(stats.totalQuizzes)} اختبار',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AtlasTypography.caption(p.textMuted).copyWith(fontSize: 11),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_left_rounded, color: emSw.stroke),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          // 6 compact mode pills
+          Row(
+            children: [
+              for (final (mode, icon, label) in modes)
+                Expanded(
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => QuizCenterScreen(vm: vm, p: p, initialMode: mode),
+                      ),
+                    ),
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      decoration: BoxDecoration(
+                        color: p.bgElevated,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: p.borderSubtle),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(icon, size: 17, color: emSw.stroke),
+                          const SizedBox(height: 2),
+                          Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w700,
+                              color: p.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          if (stats.missedCount > 0) ...[
+            const SizedBox(height: 10),
+            InkWell(
+              borderRadius: AtlasRadii.pillBorder,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => QuizCenterScreen(vm: vm, p: p)),
+              ),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                decoration: BoxDecoration(
+                  color: p.swatch(ThematicColorKey.amberOchre).fill,
+                  borderRadius: AtlasRadii.pillBorder,
+                  border: Border.all(color: p.swatch(ThematicColorKey.amberOchre).stroke.withValues(alpha: 0.55)),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.replay_rounded, size: 15, color: p.swatch(ThematicColorKey.amberOchre).stroke),
+                    const SizedBox(width: 6),
+                    Text(
+                      'بنك أخطائك: ${formatNum(stats.missedCount)} آية تحتاج تثبيتًا',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                        color: p.swatch(ThematicColorKey.amberOchre).text,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _hubWideCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required ThematicColorKey colorKey,
+    required VoidCallback onTap,
+  }) {
+    final sw = p.swatch(colorKey);
+    return InkWell(
+      borderRadius: AtlasRadii.lgBorder,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          gradient: sw.softGradient,
+          borderRadius: AtlasRadii.lgBorder,
+          border: Border.all(color: sw.stroke.withValues(alpha: 0.42)),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: sw.stroke, size: 22),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AtlasTypography.cardTitle(sw.text).copyWith(fontSize: 13.5)),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500).copyWith(fontSize: 10.5),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_left_rounded, color: sw.stroke),
+          ],
+        ),
+      ),
     );
   }
 
