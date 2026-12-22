@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
@@ -9,8 +10,19 @@ import '../../core/theme.dart';
 import '../../core/widgets/ayah_rosette.dart';
 import '../app_shell/view_models/app_view_model.dart';
 
-/// Redesigned «حفظي» screen with clean segmented switch (`تقدّم الحفظ` | `الإشارات المرجعية`),
-/// proportional mastery spectrum bar, and Surah-grouped progress rows.
+const List<String> _kBmMonthsAr = [
+  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+];
+
+String _formatBmDate(DateTime dt) =>
+    '${formatNum(dt.day)} ${_kBmMonthsAr[(dt.month - 1).clamp(0, 11)]}';
+
+/// Polished «حفظي» screen with:
+/// - Clean segmented switch (`تقدّم الحفظ` | `الإشارات المرجعية`)
+/// - Surah-grouped memorization progress with spectrum bar & completion stats
+/// - Upgraded Bookmarks UX with search filter, Surah grouping, exact saved date,
+///   1-tap jump to the exact ayah, and undoable removal.
 class MemorizationScreen extends StatefulWidget {
   const MemorizationScreen({super.key, required this.vm, required this.p});
   final AppViewModel vm;
@@ -22,9 +34,17 @@ class MemorizationScreen extends StatefulWidget {
 
 class _MemorizationScreenState extends State<MemorizationScreen> {
   int _section = 0; // 0 = Progress, 1 = Bookmarks
+  String _bmQuery = '';
 
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.p;
+
+  String _surahName(int surahNumber) =>
+      vm.surahCatalog
+          .where((e) => e.surahNumber == surahNumber)
+          .map((e) => e.nameAr)
+          .firstOrNull ??
+      'سورة ${formatNum(surahNumber)}';
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +59,33 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('حفظي', style: AtlasTypography.screenTitle(p.textPrimary)),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('حفظي', style: AtlasTypography.screenTitle(p.textPrimary)),
+                        Text(
+                          vm.riwaya.fullLabelAr,
+                          style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (vm.dueBranches.isNotEmpty)
+                    InkWell(
+                      borderRadius: AtlasRadii.pillBorder,
+                      onTap: () => vm.setTab(3),
+                      child: AtlasPillBadge(
+                        label: '${formatNum(vm.dueBranches.length)} للمراجعة',
+                        backgroundColor: p.swatch(ThematicColorKey.deepGold).fill,
+                        textColor: p.brandPrimary,
+                        fontSize: 10.5,
+                      ),
+                    ),
+                ],
+              ),
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.all(3),
@@ -72,10 +118,13 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
     final active = _section == idx;
     return Expanded(
       child: GestureDetector(
-        onTap: () => setState(() => _section = idx),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          setState(() => _section = idx);
+        },
         child: AnimatedContainer(
           duration: AtlasMotion.fast,
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 9),
           decoration: BoxDecoration(
             color: active ? p.bgSurface : Colors.transparent,
             borderRadius: BorderRadius.circular(9),
@@ -128,7 +177,7 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'افتح أي سورة وقيّم فروعها أسفل فقاعات الآيات، وسيُحفظ تقدّمك وموعد مراجعتك تلقائيًا دون إنترنت.',
+            'افتح أي سورة وقيّم فروعها من استوديو الحفظ، وسيُحفظ تقدّمك وموعد مراجعتك تلقائيًا دون إنترنت.',
             textAlign: TextAlign.center,
             style: AtlasTypography.body(p.textSecondary, size: 13),
           ),
@@ -150,11 +199,18 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
       );
     }
 
+    // Group progress cleanly by Surah
+    final grouped = <int, List<SectionProgress>>{};
+    for (final it in items) {
+      grouped.putIfAbsent(it.surahNumber, () => []).add(it);
+    }
+    final surahOrder = grouped.keys.toList()..sort();
+
     return ListView(
       key: const ValueKey('prog-list'),
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
       children: [
-        // Editorial Mastery Spectrum Bar (replaces cramped 3-box KPI strip)
+        // Editorial Mastery Spectrum Bar
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -167,11 +223,13 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
             children: [
               Row(
                 children: [
-                  Text('طيف الإتقان', style: AtlasTypography.sectionHeading(p.textPrimary)),
+                  Text('ملخّص الإتقان', style: AtlasTypography.sectionHeading(p.textPrimary)),
                   const Spacer(),
-                  Text(
-                    'الدقة ${formatNum(avgAcc)}%',
-                    style: AtlasTypography.caption(p.brandPrimary, weight: FontWeight.w800),
+                  AtlasPillBadge(
+                    label: 'الدقة ${formatNum(avgAcc)}%',
+                    backgroundColor: p.bgElevated,
+                    textColor: p.brandPrimary,
+                    fontSize: 10.5,
                   ),
                 ],
               ),
@@ -203,9 +261,48 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        for (var i = 0; i < items.length; i++) ...[
-          _progressRow(items[i]),
-          if (i < items.length - 1) Divider(height: 1, color: p.borderSubtle),
+
+        // Surah-grouped cards
+        for (final sNum in surahOrder) ...[
+          Builder(builder: (_) {
+            final rows = grouped[sNum]!;
+            return Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+              decoration: BoxDecoration(
+                color: p.bgSurface,
+                borderRadius: AtlasRadii.lgBorder,
+                border: Border.all(color: p.borderSubtle),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.menu_book_rounded, size: 17, color: p.brandAccent),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _surahName(sNum),
+                          style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14.5),
+                        ),
+                      ),
+                      Text(
+                        '${formatNum(rows.length)} فروع',
+                        style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Divider(height: 1, color: p.borderSubtle),
+                  for (var i = 0; i < rows.length; i++) ...[
+                    _progressRow(rows[i]),
+                    if (i < rows.length - 1) Divider(height: 1, color: p.borderSubtle),
+                  ],
+                ],
+              ),
+            );
+          }),
         ],
       ],
     );
@@ -232,23 +329,26 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
       _ => ThematicColorKey.amberOchre,
     };
     final sw = p.swatch(colorKey);
+    final shortTitle = item.titleAr.contains('•')
+        ? item.titleAr.split('•').last.trim()
+        : item.titleAr;
     return InkWell(
       onTap: () => vm.openSurahByNumber(item.surahNumber, focusBranch: item.branchId),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 13),
+        padding: const EdgeInsets.symmetric(vertical: 11),
         child: Row(
           children: [
             Container(
               width: 4,
-              height: 40,
+              height: 36,
               decoration: BoxDecoration(color: sw.stroke, borderRadius: BorderRadius.circular(4)),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 11),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(item.titleAr, style: AtlasTypography.body(p.textPrimary, size: 14, weight: FontWeight.w700)),
+                  Text(shortTitle, style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w700)),
                   const SizedBox(height: 2),
                   Text(
                     'المحاولات: ${formatNum(item.attempts)} • الدقة ${formatNum((item.objectiveAccuracyAvg * 100).round())}%',
@@ -276,8 +376,17 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
         padding: const EdgeInsets.all(24),
         children: [
           const SizedBox(height: 28),
-          Icon(Icons.bookmark_border_rounded, size: 46, color: p.brandAccent.withValues(alpha: 0.7)),
-          const SizedBox(height: 14),
+          Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              color: p.swatch(ThematicColorKey.deepGold).fill,
+              shape: BoxShape.circle,
+              border: Border.all(color: p.brandAccent.withValues(alpha: 0.4)),
+            ),
+            child: Icon(Icons.bookmark_border_rounded, size: 34, color: p.brandAccent),
+          ),
+          const SizedBox(height: 16),
           Text(
             'لا توجد إشارات مرجعية بعد',
             textAlign: TextAlign.center,
@@ -285,7 +394,7 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'اضغط مطولًا على أي آية أو افتح بطاقة الآية لحفظ إشارة مرجعية والعودة إليها بضغطة واحدة.',
+            'اضغط مطولًا على أي آية أو افتح بطاقة التفسير لحفظ إشارة مرجعية — وسيظهر رمز الحفظ بجانبها مباشرةً في الشجرة.',
             textAlign: TextAlign.center,
             style: AtlasTypography.body(p.textSecondary, size: 13),
           ),
@@ -293,55 +402,161 @@ class _MemorizationScreenState extends State<MemorizationScreen> {
       );
     }
 
-    return ListView.separated(
+    final q = _bmQuery.trim();
+    final filtered = q.isEmpty
+        ? bookmarks
+        : bookmarks.where((bm) {
+            final name = _surahName(bm.surahNumber);
+            final lbl = bm.labelAr ?? '';
+            return name.contains(q) || lbl.contains(q) || bm.verseNumber.toString() == q;
+          }).toList();
+
+    final grouped = <int, List<BookmarkEntry>>{};
+    for (final bm in filtered) {
+      grouped.putIfAbsent(bm.surahNumber, () => []).add(bm);
+    }
+    final order = grouped.keys.toList()..sort();
+
+    return ListView(
       key: const ValueKey('bm-list'),
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
-      itemCount: bookmarks.length,
-      separatorBuilder: (_, _) => Divider(height: 1, color: p.borderSubtle),
-      itemBuilder: (_, idx) {
-        final bm = bookmarks[idx];
-        final name = vm.surahCatalog
-                .where((e) => e.surahNumber == bm.surahNumber)
-                .map((e) => e.nameAr)
-                .firstOrNull ??
-            'سورة ${formatNum(bm.surahNumber)}';
-        return InkWell(
-          onTap: () => vm.openSurahByNumber(bm.surahNumber, focusVerse: bm.verseNumber),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Row(
-              children: [
-                AyahRosette(
-                  label: formatNum(bm.verseNumber),
-                  strokeColor: p.brandAccent,
-                  fillColor: p.swatch(ThematicColorKey.deepGold).fill,
-                  textColor: p.brandAccent,
-                  size: 36,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '$name • آية ${formatNum(bm.verseNumber)}',
-                        style: AtlasTypography.body(p.textPrimary, size: 14.5, weight: FontWeight.w700),
-                      ),
-                      if (bm.labelAr != null && bm.labelAr!.isNotEmpty)
-                        Text(bm.labelAr!, style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500)),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'حذف الإشارة',
-                  onPressed: () => vm.removeBookmark(bm.id),
-                  icon: Icon(Icons.delete_outline_rounded, size: 19, color: p.textMuted),
-                ),
-              ],
+      children: [
+        if (bookmarks.length >= 3) ...[
+          TextField(
+            onChanged: (v) => setState(() => _bmQuery = v),
+            decoration: InputDecoration(
+              hintText: 'ابحث باسم السورة أو رقم الآية أو الملاحظة...',
+              prefixIcon: const Icon(Icons.search_rounded, size: 19),
+              isDense: true,
+              filled: true,
+              fillColor: p.bgSurface,
+              border: OutlineInputBorder(
+                borderRadius: AtlasRadii.mdBorder,
+                borderSide: BorderSide(color: p.borderSubtle),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: AtlasRadii.mdBorder,
+                borderSide: BorderSide(color: p.borderSubtle),
+              ),
             ),
           ),
-        );
-      },
+          const SizedBox(height: 12),
+        ],
+        if (order.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 30),
+            child: Text(
+              'لا توجد إشارة مرجعية مطابقة لبحثك.',
+              textAlign: TextAlign.center,
+              style: AtlasTypography.body(p.textMuted, size: 13),
+            ),
+          )
+        else
+          for (final sNum in order)
+            Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+              decoration: BoxDecoration(
+                color: p.bgSurface,
+                borderRadius: AtlasRadii.lgBorder,
+                border: Border.all(color: p.borderSubtle),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.bookmark_rounded, size: 17, color: p.brandAccent),
+                      const SizedBox(width: 7),
+                      Expanded(
+                        child: Text(
+                          _surahName(sNum),
+                          style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14.5),
+                        ),
+                      ),
+                      AtlasPillBadge(
+                        label: '${formatNum(grouped[sNum]!.length)} آيات',
+                        backgroundColor: p.bgElevated,
+                        textColor: p.textSecondary,
+                        fontSize: 10,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Divider(height: 1, color: p.borderSubtle),
+                  for (var i = 0; i < grouped[sNum]!.length; i++) ...[
+                    _bookmarkRow(grouped[sNum]![i]),
+                    if (i < grouped[sNum]!.length - 1) Divider(height: 1, color: p.borderSubtle),
+                  ],
+                ],
+              ),
+            ),
+      ],
+    );
+  }
+
+  Widget _bookmarkRow(BookmarkEntry bm) {
+    return InkWell(
+      onTap: () => vm.openSurahByNumber(bm.surahNumber, focusVerse: bm.verseNumber),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        child: Row(
+          children: [
+            AyahRosette(
+              label: formatNum(bm.verseNumber),
+              strokeColor: p.brandAccent,
+              fillColor: p.swatch(ThematicColorKey.deepGold).fill,
+              textColor: p.brandAccent,
+              size: 36,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'آية ${formatNum(bm.verseNumber)}',
+                    style: AtlasTypography.body(p.textPrimary, size: 14, weight: FontWeight.w700),
+                  ),
+                  if (bm.labelAr != null && bm.labelAr!.isNotEmpty)
+                    Text(
+                      bm.labelAr!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500),
+                    ),
+                  Text(
+                    'أُضيفت في ${_formatBmDate(bm.createdAt)}',
+                    style: TextStyle(fontSize: 10.5, color: p.textMuted),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: 'الانتقال إلى الآية',
+              onPressed: () => vm.openSurahByNumber(bm.surahNumber, focusVerse: bm.verseNumber),
+              icon: Icon(Icons.chevron_right_rounded, color: p.brandAccent, size: 22),
+            ),
+            IconButton(
+              tooltip: 'حذف الإشارة',
+              onPressed: () {
+                HapticFeedback.selectionClick();
+                vm.removeBookmark(bm.id);
+                ScaffoldMessenger.of(context)
+                  ..clearSnackBars()
+                  ..showSnackBar(
+                    SnackBar(
+                      behavior: SnackBarBehavior.floating,
+                      duration: const Duration(seconds: 2),
+                      content: Text('تم حذف إشارة الآية ${formatNum(bm.verseNumber)}.'),
+                    ),
+                  );
+              },
+              icon: Icon(Icons.delete_outline_rounded, size: 19, color: p.textMuted),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
