@@ -121,6 +121,7 @@ class AppViewModel extends ChangeNotifier {
   final List<QuizResult> quizResults = [];
   final Set<int> favoriteReciters = {};
   bool reviewRemindersEnabled = false;
+  bool _welcomeNotifShown = false;
   int reminderHour = 20;
   int reminderMinute = 0;
   Timer? _positionSaveDebounce;
@@ -345,6 +346,7 @@ class AppViewModel extends ChangeNotifier {
       if (savedHour != null && savedHour >= 0 && savedHour <= 23) reminderHour = savedHour;
       final savedMin = int.tryParse(savedSettings['reminderMinute'] ?? '');
       if (savedMin != null && savedMin >= 0 && savedMin <= 59) reminderMinute = savedMin;
+      _welcomeNotifShown = savedSettings['welcomeNotificationShown'] == 'true';
 
       progress
         ..clear()
@@ -396,10 +398,44 @@ class AppViewModel extends ChangeNotifier {
     unawaited(_loadCatalog());
     unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
+    if (!_welcomeNotifShown) {
+      _welcomeNotifShown = true;
+      _persistSetting('welcomeNotificationShown', 'true');
+      unawaited(() async {
+        final ayah = await _shortCanonicalAyahForSurah(activeSurah.surahNumber);
+        await ReviewNotificationService.instance.showWelcomeLowNotification(
+          motivationalAyah: ayah,
+        );
+      }());
+    }
     if (reviewRemindersEnabled) {
       unawaited(syncReviewNotifications());
     }
   }
+
+  Future<String?> _shortCanonicalAyahForSurah(int surahNumber) async {
+    try {
+      final list = await _canonicalService.loadSurahVerses(activeEditionId, surahNumber);
+      if (list.isEmpty) return null;
+      // Pick the first concise verse (<= 14 words) or fall back to verse 1 cleanly trimmed.
+      for (final v in list) {
+        final clean = stripTrailingMarkerForDisplay(v.textUthmani).trim();
+        if (clean.split(RegExp(r'\s+')).length <= 14) return clean;
+      }
+      final first = stripTrailingMarkerForDisplay(list.first.textUthmani).trim();
+      final words = first.split(RegExp(r'\s+'));
+      return words.length <= 12 ? first : '${words.take(12).join(' ')} …';
+    } catch (_) {
+      return null;
+    }
+  }
+
+  String _surahNameForNotif(int surahNumber) =>
+      surahCatalog
+          .where((e) => e.surahNumber == surahNumber)
+          .map((e) => e.nameAr)
+          .firstOrNull ??
+      'سورة ${formatNum(surahNumber, style: numeralStyle)}';
 
   Future<void> syncReviewNotifications() async {
     await ReviewNotificationService.instance.syncSchedules(
@@ -408,6 +444,8 @@ class AppViewModel extends ChangeNotifier {
       hour: reminderHour,
       minute: reminderMinute,
       now: _clock(),
+      surahNameLookup: _surahNameForNotif,
+      shortAyahLookup: _shortCanonicalAyahForSurah,
     );
   }
 
@@ -434,7 +472,11 @@ class AppViewModel extends ChangeNotifier {
 
   Future<void> sendTestReviewNotification() async {
     await ReviewNotificationService.instance.requestPermission();
-    await ReviewNotificationService.instance.showTestNotification();
+    final ayah = await _shortCanonicalAyahForSurah(activeSurah.surahNumber);
+    await ReviewNotificationService.instance.showTestNotification(
+      surahNameAr: activeSurah.nameAr,
+      shortAyah: ayah,
+    );
   }
 
   void _upsertTreeSpec(SurahTreeSpec spec) {
@@ -1080,10 +1122,12 @@ class AppViewModel extends ChangeNotifier {
         },
         onSnapshot: _handleAudioSnapshot,
       );
+      return true;
     } catch (_) {
       playingVerse = null;
       snackMessage = _offlineAudioMsg;
       notifyListeners();
+      return false;
     }
   }
 
@@ -1164,12 +1208,10 @@ class AppViewModel extends ChangeNotifier {
         },
         onSnapshot: _handleAudioSnapshot,
       );
-      return true;
     } catch (_) {
       playingVerse = null;
       snackMessage = _offlineAudioMsg;
       notifyListeners();
-      return false;
     }
   }
 
