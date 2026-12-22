@@ -813,7 +813,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             if (showNidaRibbon)
               Container(
                 margin: const EdgeInsets.only(bottom: 16),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2.5),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
                 decoration: BoxDecoration(
                   color: p.swatch(ThematicColorKey.deepGold).fill,
                   borderRadius: BorderRadius.circular(999),
@@ -825,6 +825,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           ? '${slot.nidaKind!.labelAr} • ${formatNum(slot.refrainIndex!)}/${formatNum(slot.refrainTotal!)}'
                           : slot.nidaKind!.labelAr)
                       : 'تكرار ${formatNum(slot.refrainIndex ?? 1)}/${formatNum(slot.refrainTotal ?? 1)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 9.5,
                     fontWeight: FontWeight.w800,
@@ -1579,15 +1581,19 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                             Row(
                               children: [
                                 if (branch.category != null) ...[
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2.5),
-                                    decoration: BoxDecoration(
-                                      color: swatch.fill,
-                                      borderRadius: BorderRadius.circular(999),
-                                    ),
-                                    child: Text(
-                                      branch.category!.labelAr,
-                                      style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: swatch.text),
+                                  Flexible(
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2.5),
+                                      decoration: BoxDecoration(
+                                        color: swatch.fill,
+                                        borderRadius: BorderRadius.circular(999),
+                                      ),
+                                      child: Text(
+                                        branch.category!.labelAr,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: swatch.text),
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(width: 8),
