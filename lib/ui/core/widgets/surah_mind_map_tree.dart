@@ -959,12 +959,12 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                         width: compact ? double.infinity : null,
                         constraints: compact
                             ? null
-                            : const BoxConstraints(minWidth: 146, maxWidth: 300),
+                            : const BoxConstraints(minWidth: 168, maxWidth: 332),
                         padding: EdgeInsets.fromLTRB(
-                          compact ? 8 : 20,
-                          compact ? 20 : 12,
-                          compact ? 8 : 20,
-                          compact ? 10 : 11,
+                          compact ? 8 : 18,
+                          compact ? 20 : (showCueInsideCorner && slot.cueKind != null && widget.showStoryIcons ? 22 : 16),
+                          compact ? 8 : 18,
+                          compact ? 10 : 12,
                         ),
                         decoration: BoxDecoration(
                           color: activeFill,
@@ -1008,7 +1008,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   ),
                   if (showCueInsideCorner && slot.cueKind != null && widget.showStoryIcons)
                     Positioned(
-                      top: compact ? -20 : -20,
+                      top: compact ? -19 : -19,
                       right: compact ? 4 : 10,
                       child: Tooltip(
                         message: slot.cueLabelAr ?? '',
@@ -1018,8 +1018,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           backgroundColor: p.bgSurface,
                           stickerMode: true,
                           size: compact
-                              ? (widget.complexity == ComplexityLevel.simple ? 40 : 36)
-                              : 42,
+                              ? (widget.complexity == ComplexityLevel.simple ? 38 : 34)
+                              : 40,
                         ),
                       ),
                     ),
@@ -1063,36 +1063,9 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
   }
 
   Widget _buildSingleRowWithSideCue(TreeVerseSlot slot, ThematicSwatch swatch) {
-    final p = widget.palette;
-    final showSideCue = slot.cueKind != null && widget.showStoryIcons;
-
-    if (!showSideCue) {
-      return _buildAyahBubble(slot, swatch, showCueInsideCorner: false);
-    }
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      textDirection: TextDirection.rtl,
-      children: [
-        Flexible(child: _buildAyahBubble(slot, swatch, showCueInsideCorner: false)),
-        const SizedBox(width: 8),
-        Padding(
-          padding: const EdgeInsets.only(top: 10),
-          child: Tooltip(
-            message: slot.cueLabelAr ?? '',
-            child: AyahVisualCue(
-              kind: slot.cueKind!,
-              color: swatch.stroke,
-              backgroundColor: p.bgSurface,
-              stickerMode: true,
-              size: widget.complexity == ComplexityLevel.simple ? 48 : 42,
-            ),
-          ),
-        ),
-      ],
-    );
+    // Always place the motif icon on the top-right corner of the ayah box,
+    // opposite the ayah rosette number on the top-left (never beside the box!).
+    return _buildAyahBubble(slot, swatch, showCueInsideCorner: true);
   }
 
   Widget _buildRelationPill(String text, Color strokeColor, Color fillColor, Color textColor) {
