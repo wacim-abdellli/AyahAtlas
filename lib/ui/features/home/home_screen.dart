@@ -97,10 +97,37 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('مَثاني', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 18)),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Text(
+                        'مثاني',
+                        style: AtlasTypography.displayTitle(p.textPrimary).copyWith(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          height: 1.15,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Mathani',
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.1,
+                          color: p.brandAccent.withValues(alpha: 0.85),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 1),
                   Text(
-                    'وردك اليومي في رحاب المعنى والبناء',
-                    style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500),
+                    'تلاوةٌ بتدبّر، وحفظٌ يثبت في القلب',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w600),
                   ),
                 ],
               ),

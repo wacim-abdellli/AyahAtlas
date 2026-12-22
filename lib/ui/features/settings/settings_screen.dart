@@ -253,6 +253,10 @@ class SettingsScreen extends StatelessWidget {
             style: AtlasTypography.body(p.textSecondary, size: 12.5),
           ),
         ),
+        const SizedBox(height: 20),
+
+        // Group 5: Origin of the name «مثاني» (exact canonical KFGQPC Hafs 39:23)
+        _MathaniOriginCard(p: p),
       ],
     );
   }
@@ -441,4 +445,184 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// Illuminated manuscript plaque displaying the exact canonical KFGQPC Hafs
+/// text of Az-Zumar 39:23 (CD-01), broken into three balanced rhythmic lines.
+class _MathaniOriginCard extends StatelessWidget {
+  const _MathaniOriginCard({required this.p});
+  final AtlasPalette p;
+
+  static const _line1 =
+      '﴿ٱللَّهُ نَزَّلَ أَحۡسَنَ ٱلۡحَدِيثِ كِتَٰبٗا مُّتَشَٰبِهٗا مَّثَانِيَ';
+  static const _line2 =
+      'تَقۡشَعِرُّ مِنۡهُ جُلُودُ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُمۡ';
+  static const _line3 =
+      'ثُمَّ تَلِينُ جُلُودُهُمۡ وَقُلُوبُهُمۡ إِلَىٰ ذِكۡرِ ٱللَّهِۚ﴾';
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = p.isDark;
+    final outerBorder = isDark
+        ? p.brandAccent.withValues(alpha: 0.38)
+        : p.brandAccent.withValues(alpha: 0.52);
+    final innerBorder = isDark
+        ? p.brandAccent.withValues(alpha: 0.16)
+        : p.brandAccent.withValues(alpha: 0.24);
+    final gradientColors = isDark
+        ? const [Color(0xFF1E170F), Color(0xFF14100C), Color(0xFF1A140D)]
+        : const [Color(0xFFFDF8EC), Color(0xFFF6EBD5), Color(0xFFF0E2C5)];
+    final verseColor = isDark ? const Color(0xFFF9F3E6) : const Color(0xFF231A12);
+    final labelColor = isDark ? p.brandAccent : const Color(0xFF8C621C);
+    final pillBg = isDark
+        ? const Color(0xFF261D12).withValues(alpha: 0.85)
+        : const Color(0xFFEBDAB8).withValues(alpha: 0.65);
+
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: gradientColors,
+        ),
+        border: Border.all(color: outerBorder, width: 1.15),
+        boxShadow: [
+          BoxShadow(
+            color: (isDark ? Colors.black : const Color(0xFF8E6B32))
+                .withValues(alpha: isDark ? 0.38 : 0.10),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          // Soft ambient antique-gold glow behind the verse
+          Positioned.fill(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(21),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(0, -0.05),
+                    radius: 0.95,
+                    colors: [
+                      p.brandAccent.withValues(alpha: isDark ? 0.10 : 0.14),
+                      Colors.transparent,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Inner manuscript hairline frame
+          Padding(
+            padding: const EdgeInsets.all(5.5),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(14, 18, 14, 16),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(17),
+                border: Border.all(color: innerBorder, width: 0.9),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Top ornamental header rule
+                  Row(
+                    children: [
+                      Expanded(child: _ornamentLine(isDark, fadeStart: true)),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Text(
+                          'سُمِّي التطبيق تيمنًا بقوله تعالى',
+                          style: AtlasTypography.caption(
+                            labelColor,
+                            weight: FontWeight.w800,
+                          ).copyWith(fontSize: 11.5, letterSpacing: 0.1),
+                        ),
+                      ),
+                      Expanded(child: _ornamentLine(isDark, fadeStart: false)),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  // Three balanced rhythmic lines of canonical KFGQPC Hafs 39:23
+                  for (final line in const [_line1, _line2, _line3])
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          line,
+                          maxLines: 1,
+                          textAlign: TextAlign.center,
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(
+                            fontFamily: 'KFGQPCHafs',
+                            fontSize: 20.5,
+                            height: 1.95,
+                            color: verseColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 14),
+                  // Subtle bottom divider dot
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(width: 36, child: _ornamentLine(isDark, fadeStart: true)),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 8),
+                        width: 5,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: labelColor.withValues(alpha: 0.72),
+                        ),
+                      ),
+                      SizedBox(width: 36, child: _ornamentLine(isDark, fadeStart: false)),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  // Reference pill
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: pillBg,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: p.brandAccent.withValues(alpha: isDark ? 0.22 : 0.30),
+                        width: 0.8,
+                      ),
+                    ),
+                    child: Text(
+                      'سورة الزمر • الآية 23 • حفص عن عاصم',
+                      style: AtlasTypography.caption(
+                        isDark ? p.textSecondary : const Color(0xFF6B532B),
+                        weight: FontWeight.w700,
+                      ).copyWith(fontSize: 11),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _ornamentLine(bool isDark, {required bool fadeStart}) {
+    final c = p.brandAccent.withValues(alpha: isDark ? 0.45 : 0.55);
+    return Container(
+      height: 1,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: fadeStart ? [Colors.transparent, c] : [c, Colors.transparent],
+        ),
+      ),
+    );
+  }
 }
