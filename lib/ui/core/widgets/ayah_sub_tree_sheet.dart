@@ -165,12 +165,40 @@ class _AyahSubTreeBodyState extends State<_AyahSubTreeBody> {
 
                   return Column(
                     children: [
-                      if (idx > 0)
+                      if (idx > 0) ...[
                         Container(
                           width: 1.8,
-                          height: 18,
+                          height: 8,
                           color: sw.stroke.withValues(alpha: 0.55),
                         ),
+                        if ((cl.edgeFromPrevAr ?? '').trim().isNotEmpty)
+                          Container(
+                            margin: const EdgeInsets.symmetric(vertical: 2),
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2.5),
+                            decoration: BoxDecoration(
+                              color: p.bgSurface,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: sw.stroke.withValues(alpha: 0.65),
+                              ),
+                            ),
+                            child: Text(
+                              cl.linkKind != null
+                                  ? '${cl.linkKind!.shortAr} • ${cl.edgeFromPrevAr!}'
+                                  : cl.edgeFromPrevAr!,
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                color: sw.text,
+                              ),
+                            ),
+                          ),
+                        Container(
+                          width: 1.8,
+                          height: 8,
+                          color: sw.stroke.withValues(alpha: 0.55),
+                        ),
+                      ],
                       Material(
                         color: p.bgSurface,
                         borderRadius: BorderRadius.circular(18),

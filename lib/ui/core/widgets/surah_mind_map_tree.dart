@@ -599,10 +599,13 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final isHidden = widget.hideMode != TreeHideMode.full && !widget.revealedVerses.contains(vNum);
     final activeBorder = isPlaying ? p.playingGlow : swatch.stroke;
 
+    final activeClauses = slot.clausesFor(widget.isWarsh);
+
     Widget buildClauseNode(int ci, {required bool isCompact}) {
-      final cl = slot.clauses[ci];
+      final cl = activeClauses[ci];
       final sliceRaw = sliceWordRange(full, cl.startWord, cl.endWord);
       final cleanSlice = stripTrailingMarkerForDisplay(sliceRaw).trim();
+      final kindAccent = _connectorAccent(cl.linkKind, swatch);
       return Stack(
         clipBehavior: Clip.none,
         children: [
@@ -633,19 +636,37 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                         margin: const EdgeInsets.only(bottom: 5),
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
                         decoration: BoxDecoration(
-                          color: p.bgSurface.withValues(alpha: p.isDark ? 0.8 : 0.9),
+                          color: p.bgSurface.withValues(alpha: p.isDark ? 0.85 : 0.94),
                           borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: swatch.stroke.withValues(alpha: 0.35)),
+                          border: Border.all(color: kindAccent.withValues(alpha: 0.5)),
                         ),
-                        child: Text(
-                          cl.cueLabelAr!,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 9.2,
-                            fontWeight: FontWeight.w800,
-                            color: swatch.text,
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (cl.linkKind != null) ...[
+                              Container(
+                                width: 5,
+                                height: 5,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: kindAccent,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                            ],
+                            Flexible(
+                              child: Text(
+                                cl.cueLabelAr!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 9.2,
+                                  fontWeight: FontWeight.w800,
+                                  color: cl.linkKind != null ? kindAccent : swatch.text,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -691,13 +712,13 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
     // Group clauses into crisp 2-column branching rows (never a dull mini-list!)
     final pairRows = <List<int>>[];
-    if (compact || slot.clauses.length <= 1) {
-      for (var ci = 0; ci < slot.clauses.length; ci++) {
+    if (compact || activeClauses.length <= 1) {
+      for (var ci = 0; ci < activeClauses.length; ci++) {
         pairRows.add([ci]);
       }
     } else {
-      for (var ci = 0; ci < slot.clauses.length; ci += 2) {
-        if (ci + 1 < slot.clauses.length) {
+      for (var ci = 0; ci < activeClauses.length; ci += 2) {
+        if (ci + 1 < activeClauses.length) {
           pairRows.add([ci, ci + 1]);
         } else {
           pairRows.add([ci]);
@@ -725,7 +746,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 Icon(Icons.account_tree_outlined, size: 13.5, color: swatch.stroke),
                 const SizedBox(width: 5),
                 Text(
-                  'آية ${formatNum(vNum)} • ${formatNum(slot.clauses.length)} مقاطع',
+                  'آية ${formatNum(vNum)} • ${formatNum(activeClauses.length)} مقاطع',
                   style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: p.textSecondary),
                 ),
                 const SizedBox(width: 8),
@@ -735,7 +756,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                     context: context,
                     spec: widget.spec,
                     verse: rawVerse,
-                    clauses: slot.clauses,
+                    clauses: activeClauses,
                     fontFamily: _fontFamily,
                     palette: p,
                     swatch: swatch,
@@ -764,10 +785,22 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             ),
           ),
           for (var ri = 0; ri < pairRows.length; ri++) ...[
-            if (ri > 0)
+            if (ri > 0) ...[
+              if ((activeClauses[pairRows[ri].first].edgeFromPrevAr ?? '').trim().isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: _buildRelationPill(
+                    activeClauses[pairRows[ri].first].edgeFromPrevAr!,
+                    _connectorAccent(activeClauses[pairRows[ri].first].linkKind, swatch),
+                    p.bgSurface,
+                    _connectorAccent(activeClauses[pairRows[ri].first].linkKind, swatch),
+                    linkKind: activeClauses[pairRows[ri].first].linkKind,
+                  ),
+                ),
               pairRows[ri].length == 2
                   ? _forkCurves(2, swatch.stroke, height: 18)
                   : _verticalStem(swatch.stroke, height: 10),
+            ],
             if (pairRows[ri].length == 1)
               buildClauseNode(pairRows[ri].first, isCompact: compact)
             else
@@ -880,7 +913,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
   }
 
   int _wordCountForSlot(TreeVerseSlot slot) {
-    if (slot.clauses.isNotEmpty) return 99;
+    if (slot.clausesFor(widget.isWarsh).isNotEmpty) return 99;
     final vNum = slot.resolvedNumber(widget.isWarsh);
     final text = _textFor(vNum, skipLeading: slot.skipLeadingWords).trim();
     if (text.isEmpty) return 0;
@@ -924,7 +957,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final vNum = slot.resolvedNumber(widget.isWarsh);
     final effectiveSwatch = slot.category != null ? p.swatch(slot.category!.colorKey) : swatch;
     final rawVerse = _verseMap[vNum];
-    if (slot.clauses.isNotEmpty && rawVerse != null) {
+    if (slot.clausesFor(widget.isWarsh).isNotEmpty && rawVerse != null) {
       return _buildClauseStackBubble(slot, rawVerse, effectiveSwatch, compact: compact);
     }
     final text = _textFor(vNum, skipLeading: slot.skipLeadingWords);
@@ -1154,12 +1187,24 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     };
   }
 
+  Color _connectorAccent(ConnectorKind? kind, ThematicSwatch fallback) {
+    final p = widget.palette;
+    return switch (kind) {
+      ConnectorKind.rule => p.swatch(ThematicColorKey.emeraldEarth).stroke,
+      ConnectorKind.insight => p.swatch(ThematicColorKey.deepGold).stroke,
+      ConnectorKind.link => p.swatch(ThematicColorKey.slateTeal).stroke,
+      ConnectorKind.sign => p.swatch(ThematicColorKey.indigo).stroke,
+      null => fallback.stroke,
+    };
+  }
+
   Widget _buildRelationPill(
     String text,
     Color strokeColor,
     Color fillColor,
     Color textColor, {
     String? tooltip,
+    ConnectorKind? linkKind,
   }) {
     final pill = Container(
       margin: const EdgeInsets.symmetric(vertical: 2),
@@ -1178,16 +1223,36 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 ),
               ],
       ),
-      child: Text(
-        text,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: textColor),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (linkKind != null) ...[
+            Container(
+              width: 5.5,
+              height: 5.5,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: strokeColor),
+            ),
+            const SizedBox(width: 4.5),
+          ],
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: textColor),
+            ),
+          ),
+        ],
       ),
     );
     if (tooltip == null || tooltip.isEmpty) return pill;
-    return Tooltip(message: tooltip, child: pill);
+    return Tooltip(
+      message: linkKind != null ? '${linkKind.labelAr}: $tooltip' : tooltip,
+      triggerMode: TooltipTriggerMode.tap,
+      showDuration: const Duration(seconds: 3),
+      child: pill,
+    );
   }
 
   Widget _buildBranchAnchorStrip(TreeBranch branch, ThematicSwatch swatch) {
@@ -1601,9 +1666,11 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                               children: [
                                                 _buildRelationPill(
                                                   row[i].edgeLabelAr!,
-                                                  swatch.stroke,
+                                                  _connectorAccent(row[i].linkKind, swatch),
                                                   p.bgSurface,
-                                                  swatch.text,
+                                                  _connectorAccent(row[i].linkKind, swatch),
+                                                  tooltip: row[i].linkHintAr,
+                                                  linkKind: row[i].linkKind,
                                                 ),
                                                 Expanded(
                                                   child: Container(
