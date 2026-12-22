@@ -222,15 +222,58 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                               ],
                             ),
                             const SizedBox(height: 10),
-                            Text(
-                              '«كِتَٰبٗا مُّتَشَٰبِهٗا مَّثَانِيَ»',
-                              style: AtlasTypography.body(
-                                p.textSecondary,
-                                size: 15,
-                                weight: FontWeight.w600,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 24),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text.rich(
+                                      TextSpan(
+                                        style: TextStyle(
+                                          fontFamily: 'KFGQPCHafs',
+                                          fontSize: 18.5,
+                                          height: 1.95,
+                                          color: p.textSecondary,
+                                        ),
+                                        children: [
+                                          const TextSpan(
+                                            text: '﴿ٱللَّهُ نَزَّلَ أَحۡسَنَ ٱلۡحَدِيثِ كِتَٰبٗا مُّتَشَٰبِهٗا ',
+                                          ),
+                                          TextSpan(
+                                            text: 'مَّثَانِيَ',
+                                            style: TextStyle(
+                                              color: p.brandAccent,
+                                              fontSize: 21.5,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      maxLines: 1,
+                                      textAlign: TextAlign.center,
+                                      textDirection: TextDirection.rtl,
+                                    ),
+                                  ),
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      'تَقۡشَعِرُّ مِنۡهُ جُلُودُ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُمۡ﴾',
+                                      maxLines: 1,
+                                      textAlign: TextAlign.center,
+                                      textDirection: TextDirection.rtl,
+                                      style: TextStyle(
+                                        fontFamily: 'KFGQPCHafs',
+                                        fontSize: 18.5,
+                                        height: 1.9,
+                                        color: p.textSecondary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 8),
                             Text(
                               'MATHANI',
                               style: TextStyle(

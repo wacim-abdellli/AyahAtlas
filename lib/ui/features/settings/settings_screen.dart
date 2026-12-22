@@ -452,8 +452,9 @@ class _MathaniOriginCard extends StatelessWidget {
   const _MathaniOriginCard({required this.p});
   final AtlasPalette p;
 
-  static const _line1 =
-      '﴿ٱللَّهُ نَزَّلَ أَحۡسَنَ ٱلۡحَدِيثِ كِتَٰبٗا مُّتَشَٰبِهٗا مَّثَانِيَ';
+  static const _line1Prefix =
+      '﴿ٱللَّهُ نَزَّلَ أَحۡسَنَ ٱلۡحَدِيثِ كِتَٰبٗا مُّتَشَٰبِهٗا ';
+  static const _line1Highlight = 'مَّثَانِيَ';
   static const _line2 =
       'تَقۡشَعِرُّ مِنۡهُ جُلُودُ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُمۡ';
   static const _line3 =
@@ -547,7 +548,37 @@ class _MathaniOriginCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   // Three balanced rhythmic lines of canonical KFGQPC Hafs 39:23
-                  for (final line in const [_line1, _line2, _line3])
+                  // with «مَّثَانِيَ» subtly illuminated in antique gold.
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text.rich(
+                        TextSpan(
+                          style: TextStyle(
+                            fontFamily: 'KFGQPCHafs',
+                            fontSize: 20.5,
+                            height: 1.95,
+                            color: verseColor,
+                          ),
+                          children: [
+                            const TextSpan(text: _line1Prefix),
+                            TextSpan(
+                              text: _line1Highlight,
+                              style: TextStyle(
+                                color: labelColor,
+                                fontSize: 23.0,
+                              ),
+                            ),
+                          ],
+                        ),
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                      ),
+                    ),
+                  ),
+                  for (final line in const [_line2, _line3])
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 2),
                       child: FittedBox(
