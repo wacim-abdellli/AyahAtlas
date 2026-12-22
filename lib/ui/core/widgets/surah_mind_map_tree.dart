@@ -9,6 +9,7 @@ import '../design_system/atlas_tokens.dart';
 import '../theme.dart';
 import 'ayah_rosette.dart';
 import 'ayah_visual_cue.dart';
+import 'muqattaat_hub_badge.dart';
 
 /// Compact 3-bar animated audio equalizer indicating the active playing ayah bubble.
 class _AudioWaveBars extends StatefulWidget {
@@ -944,9 +945,19 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           compact ? 10 : 12,
                         ),
                         decoration: BoxDecoration(
-                          color: activeFill,
-                          borderRadius: BorderRadius.circular(compact ? 18 : 24),
-                          border: Border.all(color: activeBorder, width: isPlaying ? 2.4 : 1.4),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Color.alphaBlend(
+                                (p.isDark ? Colors.white : Colors.white).withValues(alpha: p.isDark ? 0.045 : 0.62),
+                                activeFill,
+                              ),
+                              activeFill,
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(compact ? 18 : 22),
+                          border: Border.all(color: activeBorder, width: isPlaying ? 2.4 : 1.35),
                           boxShadow: isPlaying
                               ? [
                                   BoxShadow(
@@ -1693,8 +1704,25 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
   Widget _buildThesisHeader() {
     final p = widget.palette;
+    final hasMuqattaat = isMuqattaatSurah(widget.spec.surahNumber);
     return Column(
       children: [
+        if (hasMuqattaat) ...[
+          MuqattaatHubBadge(
+            surahNumber: widget.spec.surahNumber,
+            verseMap: _verseMap,
+            fontFamily: _fontFamily,
+            palette: p,
+            isWarsh: widget.isWarsh,
+            onTap: () {
+              final v1 = _verseMap[1];
+              if (v1 != null && widget.onInspectVerse != null) {
+                widget.onInspectVerse!(v1, p.swatch(ThematicColorKey.deepGold));
+              }
+            },
+          ),
+          _verticalStem(p.brandAccent.withValues(alpha: 0.72), height: 10),
+        ],
         // Slim central thesis ribbon (NO duplicate Surah title card — tree owns the viewport!)
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 10),
