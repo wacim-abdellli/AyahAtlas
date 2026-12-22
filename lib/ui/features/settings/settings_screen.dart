@@ -140,17 +140,6 @@ class SettingsScreen extends StatelessWidget {
           ),
           _divider(),
           _rowTile(
-            icon: Icons.menu_book_outlined,
-            title: 'التفسير الافتراضي',
-            subtitle: '${vm.defaultTafsir.labelAr} • ${vm.defaultTafsir.sourceAr}',
-            trailing: Text(
-              'اختيار',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.brandPrimary),
-            ),
-            onTap: () => _openTafsirSheet(context),
-          ),
-          _divider(),
-          _rowTile(
             icon: vm.isDark ? Icons.nightlight_round : Icons.wb_sunny_outlined,
             title: 'المظهر',
             subtitle: vm.isDark ? 'داكن • ليل الأرز الدافئ' : 'فاتح • رقّ القيروان',
@@ -191,17 +180,6 @@ class SettingsScreen extends StatelessWidget {
               final passed = await showParentalGateDialog(context: context, palette: p);
               if (passed) vm.toggleParentalLock();
             },
-          ),
-          _divider(),
-          _rowTile(
-            icon: Icons.menu_book_outlined,
-            title: 'التفسير الافتراضي',
-            subtitle: '${vm.defaultTafsir.labelAr} • ${vm.defaultTafsir.sourceAr}',
-            trailing: Text(
-              'اختيار',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.brandPrimary),
-            ),
-            onTap: () => _openTafsirSheet(context),
           ),
           _divider(),
           _rowTile(
@@ -321,50 +299,67 @@ class SettingsScreen extends StatelessWidget {
   void _openTafsirSheet(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: p.bgSurface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(AtlasRadii.lg)),
       ),
       builder: (ctx) => Directionality(
         textDirection: TextDirection.rtl,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('مصدر التفسير الافتراضي', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
-              const SizedBox(height: 4),
-              Text(
-                'مواءم تلقائيًا عبر جميع الروايات (حفص • ورش • قالون)',
-                style: AtlasTypography.caption(p.textMuted),
-              ),
-              const SizedBox(height: 10),
-              for (final s in TafsirSource.values)
-                ListTile(
-                  shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
-                  tileColor: vm.defaultTafsir == s ? p.swatch(ThematicColorKey.deepGold).fill : null,
-                  leading: Icon(
-                    vm.defaultTafsir == s ? Icons.radio_button_checked : Icons.radio_button_off,
-                    color: p.brandPrimary,
+        child: SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(ctx).size.height * 0.78,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('مصدر التفسير الافتراضي', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
+                  const SizedBox(height: 4),
+                  Text(
+                    'مواءم تلقائيًا عبر جميع الروايات (حفص • ورش • قالون)',
+                    style: AtlasTypography.caption(p.textMuted),
                   ),
-                  title: Text(s.labelAr, style: AtlasTypography.body(p.textPrimary, weight: FontWeight.w700)),
-                  subtitle: Text(s.sourceAr, style: AtlasTypography.caption(p.textMuted)),
-                  onTap: () {
-                    vm.setDefaultTafsir(s);
-                    Navigator.pop(ctx);
-                  },
-                ),
-              const Divider(),
-              TextButton.icon(
-                onPressed: () async {
-                  await TafsirService().clearCache();
-                  if (ctx.mounted) Navigator.pop(ctx);
-                },
-                icon: Icon(Icons.cleaning_services_outlined, size: 17, color: p.textMuted),
-                label: Text('مسح ذاكرة التفسير المحلية', style: TextStyle(color: p.textMuted, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 10),
+                  Flexible(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final s in TafsirSource.values)
+                            ListTile(
+                              shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
+                              tileColor: vm.defaultTafsir == s ? p.swatch(ThematicColorKey.deepGold).fill : null,
+                              leading: Icon(
+                                vm.defaultTafsir == s ? Icons.radio_button_checked : Icons.radio_button_off,
+                                color: p.brandPrimary,
+                              ),
+                              title: Text(s.labelAr, style: AtlasTypography.body(p.textPrimary, weight: FontWeight.w700)),
+                              subtitle: Text(s.sourceAr, style: AtlasTypography.caption(p.textMuted)),
+                              onTap: () {
+                                vm.setDefaultTafsir(s);
+                                Navigator.pop(ctx);
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const Divider(),
+                  TextButton.icon(
+                    onPressed: () async {
+                      await TafsirService().clearCache();
+                      if (ctx.mounted) Navigator.pop(ctx);
+                    },
+                    icon: Icon(Icons.cleaning_services_outlined, size: 17, color: p.textMuted),
+                    label: Text('مسح ذاكرة التفسير المحلية', style: TextStyle(color: p.textMuted, fontWeight: FontWeight.w600)),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
