@@ -6,11 +6,11 @@ const String kHafsEditionId = 'kfgqpc-hafs-kufi-v1';
 const String kWarshEditionId = 'kfgqpc-warsh-madani2-v1';
 const String kQalunEditionId = 'kfgqpc-qalun-madani2-v1';
 
-/// 43 live-verified continuous full-Surah reciters from `mp3quran.net/api/v3/ayat_timing/reads`
-/// (20 Hafs Murattal/Mujawwad/Mu'allim + ALL 11 Warsh + ALL 12 Qalun, 114/114 Surahs each).
+/// 73 live-verified continuous full-Surah reciters from `mp3quran.net/api/v3/ayat_timing/reads`
+/// (47 Hafs Murattal/Mujawwad/Mu'allim + ALL 14 Warsh + ALL 12 Qalun, S2 & S79 verified live).
 /// Strict riwaya separation enforces CD-02 (zero silent cross-riwaya substitution).
 const List<ReciterInfo> kReciterCatalog = [
-  // === HAFS 'AN ASIM (20: 15 Murattal + 3 Mujawwad + 2 Mu'allim) ===
+  // === HAFS 'AN ASIM (47: live-verified S2=286, S79=46) ===
   ReciterInfo(readId: 123, riwaya: QuranRiwaya.hafs, nameAr: 'مشاري العفاسي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/'),
   ReciterInfo(readId: 118, riwaya: QuranRiwaya.hafs, nameAr: 'محمود خليل الحصري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/'),
   ReciterInfo(readId: 112, riwaya: QuranRiwaya.hafs, nameAr: 'محمد صديق المنشاوي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/'),
@@ -26,13 +26,40 @@ const List<ReciterInfo> kReciterCatalog = [
   ReciterInfo(readId: 81, riwaya: QuranRiwaya.hafs, nameAr: 'فارس عباد', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/fares-abbad/r1/'),
   ReciterInfo(readId: 4, riwaya: QuranRiwaya.hafs, nameAr: 'أبو بكر الشاطري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abubakr-shatri/r1/'),
   ReciterInfo(readId: 24, riwaya: QuranRiwaya.hafs, nameAr: 'خليفة الطنيجي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/'),
+  ReciterInfo(readId: 1, riwaya: QuranRiwaya.hafs, nameAr: 'إبراهيم الأخضر', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/'),
+  ReciterInfo(readId: 5, riwaya: QuranRiwaya.hafs, nameAr: 'أحمد بن علي العجمي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/'),
+  ReciterInfo(readId: 9, riwaya: QuranRiwaya.hafs, nameAr: 'أحمد نعينع', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ahmad-naina/r1/'),
+  ReciterInfo(readId: 12, riwaya: QuranRiwaya.hafs, nameAr: 'إدريس أبكر', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/idrees-abkar/r1/'),
+  ReciterInfo(readId: 13, riwaya: QuranRiwaya.hafs, nameAr: 'الزين محمد أحمد', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/zain-ahmad/r1/'),
+  ReciterInfo(readId: 17, riwaya: QuranRiwaya.hafs, nameAr: 'توفيق الصايغ', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/'),
+  ReciterInfo(readId: 20, riwaya: QuranRiwaya.hafs, nameAr: 'خالد الجليل', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/khalid-jalil/r1/'),
+  ReciterInfo(readId: 21, riwaya: QuranRiwaya.hafs, nameAr: 'خالد القحطاني', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/khalid-qahtani/r1/'),
+  ReciterInfo(readId: 36, riwaya: QuranRiwaya.hafs, nameAr: 'سيد رمضان', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/sayed-ramadan/r1/'),
+  ReciterInfo(readId: 43, riwaya: QuranRiwaya.hafs, nameAr: 'صلاح البدير', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/salah-budair/r1/'),
+  ReciterInfo(readId: 46, riwaya: QuranRiwaya.hafs, nameAr: 'صلاح بو خاطر', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/salah-bukhatir/r1/'),
+  ReciterInfo(readId: 60, riwaya: QuranRiwaya.hafs, nameAr: 'عبدالله بصفر', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdullah-basfar/r1/'),
+  ReciterInfo(readId: 62, riwaya: QuranRiwaya.hafs, nameAr: 'عبدالله عواد الجهني', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdullah-juhani/r1/'),
+  ReciterInfo(readId: 72, riwaya: QuranRiwaya.hafs, nameAr: 'عبدالولي الأركاني', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/'),
+  ReciterInfo(readId: 89, riwaya: QuranRiwaya.hafs, nameAr: 'هاني الرفاعي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/hani-rifai/r1/'),
+  ReciterInfo(readId: 107, riwaya: QuranRiwaya.hafs, nameAr: 'محمد اللحيدان', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/'),
+  ReciterInfo(readId: 111, riwaya: QuranRiwaya.hafs, nameAr: 'محمد جبريل', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/'),
+  ReciterInfo(readId: 115, riwaya: QuranRiwaya.hafs, nameAr: 'محمد عبدالكريم', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r1/'),
+  ReciterInfo(readId: 125, riwaya: QuranRiwaya.hafs, nameAr: 'مصطفى إسماعيل', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mustafa-ismail/r1/'),
+  ReciterInfo(readId: 139, riwaya: QuranRiwaya.hafs, nameAr: 'ماجد الزامل', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/majed-zamil/r1/'),
+  ReciterInfo(readId: 152, riwaya: QuranRiwaya.hafs, nameAr: 'ياسر سلامة', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/yasser-salama/r1/'),
+  ReciterInfo(readId: 219, riwaya: QuranRiwaya.hafs, nameAr: 'وديع اليمني', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/wadee-yamani/r1/'),
+  ReciterInfo(readId: 221, riwaya: QuranRiwaya.hafs, nameAr: 'رعد محمد الكردي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/raad-kurdi/r1/'),
+  ReciterInfo(readId: 225, riwaya: QuranRiwaya.hafs, nameAr: 'عبدالرحمن العوسي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/'),
+  ReciterInfo(readId: 245, riwaya: QuranRiwaya.hafs, nameAr: 'منصور السالمي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mansour-salimi/r1/'),
+  ReciterInfo(readId: 253, riwaya: QuranRiwaya.hafs, nameAr: 'إسلام صبحي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/islam-sobhi/r1/'),
   ReciterInfo(readId: 51, riwaya: QuranRiwaya.hafs, nameAr: 'عبدالباسط عبدالصمد', styleAr: 'مجود', serverUrl: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/'),
   ReciterInfo(readId: 113, riwaya: QuranRiwaya.hafs, nameAr: 'محمد صديق المنشاوي', styleAr: 'مجود', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/'),
   ReciterInfo(readId: 119, riwaya: QuranRiwaya.hafs, nameAr: 'محمود خليل الحصري', styleAr: 'مجود', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r2/'),
+  ReciterInfo(readId: 288, riwaya: QuranRiwaya.hafs, nameAr: 'مصطفى إسماعيل', styleAr: 'مجود', serverUrl: 'https://cdn.mp3quran.net/audio/mustafa-ismail/r2/'),
   ReciterInfo(readId: 114, riwaya: QuranRiwaya.hafs, nameAr: 'محمد صديق المنشاوي', styleAr: 'معلم', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/'),
   ReciterInfo(readId: 332, riwaya: QuranRiwaya.hafs, nameAr: 'محمود خليل الحصري', styleAr: 'معلم', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r6/'),
 
-  // === WARSH 'AN NAFI' (ALL 11 live-verified timed reciters) ===
+  // === WARSH 'AN NAFI' (ALL 14 live-verified timed reciters: S2=285, S79=45) ===
   ReciterInfo(readId: 14, riwaya: QuranRiwaya.warsh, nameAr: 'القارئ ياسين الجزائري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/yassen-jazairi/r1/'),
   ReciterInfo(readId: 120, riwaya: QuranRiwaya.warsh, nameAr: 'محمود خليل الحصري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r3/'),
   ReciterInfo(readId: 52, riwaya: QuranRiwaya.warsh, nameAr: 'عبدالباسط عبدالصمد', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/'),
@@ -42,10 +69,13 @@ const List<ReciterInfo> kReciterCatalog = [
   ReciterInfo(readId: 178, riwaya: QuranRiwaya.warsh, nameAr: 'إبراهيم الدوسري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/'),
   ReciterInfo(readId: 134, riwaya: QuranRiwaya.warsh, nameAr: 'محمد سايد', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-saayed/r1/'),
   ReciterInfo(readId: 301, riwaya: QuranRiwaya.warsh, nameAr: 'أحمد ديبان (الأزرق)', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ahmad-deeban/r7/'),
+  ReciterInfo(readId: 264, riwaya: QuranRiwaya.warsh, nameAr: 'يونس اسويلص', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/younes-souilass/r1/'),
+  ReciterInfo(readId: 317, riwaya: QuranRiwaya.warsh, nameAr: 'هشام الهراز', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/hicham-lharraz/r1/'),
+  ReciterInfo(readId: 104, riwaya: QuranRiwaya.warsh, nameAr: 'محمد الأيراوي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-iraoui/r1/'),
   ReciterInfo(readId: 10920, riwaya: QuranRiwaya.warsh, nameAr: 'عبد المجيب بنكيران', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/'),
   ReciterInfo(readId: 10926, riwaya: QuranRiwaya.warsh, nameAr: 'مصطفى غربي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mustapha-gharbi/r1/'),
 
-  // === QALUN 'AN NAFI' (ALL 12 live-verified timed reciters) ===
+  // === QALUN 'AN NAFI' (ALL 12 live-verified timed reciters: S2=285, S79=45) ===
   ReciterInfo(readId: 270, riwaya: QuranRiwaya.qalun, nameAr: 'محمود خليل الحصري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r5/'),
   ReciterInfo(readId: 75, riwaya: QuranRiwaya.qalun, nameAr: 'علي بن عبدالرحمن الحذيفي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ali-hudhaifi/r2/'),
   ReciterInfo(readId: 199, riwaya: QuranRiwaya.qalun, nameAr: 'أحمد الطرابلسي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r1/'),

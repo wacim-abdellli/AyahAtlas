@@ -590,10 +590,11 @@ void main() {
     expect(vm2.isBookmarked(2, 255), isFalse);
   });
 
-  test('M-V2.5 Qalun riwaya, 43 reciters, Basmalah ayah==0 timing & scrub binary search', () {
-    expect(recitersForRiwaya(QuranRiwaya.hafs).length, 20);
-    expect(recitersForRiwaya(QuranRiwaya.warsh).length, 11);
+  test('M-V2.5 Qalun riwaya, 73 live-verified reciters, Basmalah ayah==0 timing & scrub binary search', () {
+    expect(recitersForRiwaya(QuranRiwaya.hafs).length, 47);
+    expect(recitersForRiwaya(QuranRiwaya.warsh).length, 14);
     expect(recitersForRiwaya(QuranRiwaya.qalun).length, 12);
+    expect(kReciterCatalog.map((r) => r.readId).toSet().length, kReciterCatalog.length);
     expect(QuranRiwaya.qalun.fontFamily, 'KFGQPCQaloon');
     expect(QuranRiwaya.qalun.usesMadani2, isTrue);
 
