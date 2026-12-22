@@ -230,15 +230,25 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          OutlinedButton(
+                          OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
                               foregroundColor: p.textPrimary,
-                              side: BorderSide(color: p.borderStrong),
+                              side: BorderSide(color: p.brandAccent.withValues(alpha: 0.7)),
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                               shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
                             ),
-                            onPressed: () => vm.openSurah(lastSu, mode: MapViewMode.linear),
-                            child: const Text('قراءة', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                            onPressed: () {
+                              if (vm.playingVerse == null) {
+                                vm.playSurah(
+                                  fromVerse: savedPos != null && savedPos.verseNumber > 1
+                                      ? savedPos.verseNumber
+                                      : 1,
+                                );
+                              }
+                              showImmersiveQuranPlayer(context: context, vm: vm, palette: p);
+                            },
+                            icon: Icon(Icons.headphones_rounded, size: 17, color: p.brandAccent),
+                            label: const Text('استمع', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                           ),
                         ],
                       ),
