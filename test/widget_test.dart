@@ -417,8 +417,22 @@ void main() {
 
   testWidgets('Milestone 4 renders all 84 multi-color Quranic motifs cleanly in Light & Dark', (tester) async {
     expect(AyahCueKind.values.length, 84);
-    expect(kFluentSpriteMotifs.length, 53);
-    for (final removed in const ['lanternLight', 'cupPure', 'camelDesert', 'heartPulse', 'gateParadise']) {
+    expect(kFluentSpriteMotifs.length, 45);
+    for (final removed in const [
+      'lanternLight',
+      'cupPure',
+      'camelDesert',
+      'heartPulse',
+      'gateParadise',
+      'mirageWaves',
+      'earthPath',
+      'oliveFig',
+      'skyGates',
+      'waterSpring',
+      'crescentMonth',
+      'dayDawn',
+      'dawnLight',
+    ]) {
       expect(kFluentSpriteMotifs.contains(removed), isFalse);
       expect(File('assets/motifs/$removed.webp').existsSync(), isFalse);
     }
@@ -713,7 +727,10 @@ void main() {
         final slots = bm['type'] == 'single' ? [bm['slot']] : (bm['slots'] as List<dynamic>);
         for (final s in slots) {
           final sm = s as Map<String, dynamic>;
-          expect(validMotifs.contains(sm['cueKind']), isTrue, reason: 'Missing/invalid motif on 22:${sm['verse']}');
+          final ck = sm['cueKind'];
+          if (ck != null) {
+            expect(validMotifs.contains(ck), isTrue, reason: 'Invalid motif on 22:${sm['verse']}');
+          }
           slotMap[sm['verse'] as int] = sm;
         }
       }
@@ -721,14 +738,14 @@ void main() {
     expect(slotMap[1]!['category'], 'nidaCall');
     expect(slotMap[5]!['category'], 'nidaCall');
     expect(slotMap[3]!['category'], isNot('nidaCall'));
-    expect(slotMap[12]!['cueKind'], 'mirageWaves');
     expect(slotMap[25]!['cueKind'], 'kaabaHouse');
   });
 
-  test('V4 audit regression: 0 Warsh/Qalun slot drift, 0 traps, 57 refrains & clean Qalun subtitles', () {
+  test('V4 audit regression: 0 Warsh/Qalun slot drift, valid motifs/nulls, 57 refrains & clean Qalun subtitles', () {
     final index = jsonDecode(File('assets/trees/index.json').readAsStringSync()) as Map<String, dynamic>;
     final alignDoc = jsonDecode(File('assets/trees/riwaya_alignment.json').readAsStringSync()) as Map<String, dynamic>;
     final m2h = alignDoc['madani2ToHafs'] as Map<String, dynamic>;
+    final validMotifs = AyahCueKind.values.map((e) => e.name).toSet();
 
     for (final p in index['packs'] as List<dynamic>) {
       final doc = jsonDecode(File(p as String).readAsStringSync()) as Map<String, dynamic>;
@@ -749,8 +766,14 @@ void main() {
           final slots = blkm['type'] == 'single' ? [blkm['slot']] : (blkm['slots'] as List<dynamic>);
           for (final s in slots) {
             final sm = s as Map<String, dynamic>;
-            expect(sm['cueKind'], isNotNull);
-            expect((sm['cueLabelAr'] as String?)?.isNotEmpty, isTrue, reason: 'Unlabeled slot S$sn:${sm['verse']}');
+            final ck = sm['cueKind'] as String?;
+            final lbl = sm['cueLabelAr'] as String?;
+            if (ck != null) {
+              expect(validMotifs.contains(ck), isTrue, reason: 'Invalid cueKind $ck on S$sn:${sm['verse']}');
+              expect(lbl?.trim().isNotEmpty, isTrue, reason: 'Unlabeled slot S$sn:${sm['verse']}');
+            } else {
+              expect(lbl?.trim().isEmpty ?? true, isTrue, reason: 'Iconless slot S$sn:${sm['verse']} has stray label "$lbl"');
+            }
             if (amap != null && sm['editionOnly'] == null) {
               final hv = sm['verse'] as int;
               final wv = (sm['warshVerse'] as int?) ?? hv;

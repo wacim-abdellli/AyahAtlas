@@ -22,30 +22,24 @@ TARGET_SIZE = 128
 # Strictly inanimate nature / weather / plants / sky / architecture / vessels / symbols.
 # Abstract/sacred/human-adjacent concepts intentionally stay as our dignified custom vector scenes.
 FLUENT_MAP = {
-    # Original 25
+    # Original 25 (strictly vetted frameless inanimate sprites only)
     "question": "Red question mark",
     "emphasisCheck": "Check mark button",
-    "earthPath": "Motorway",
     "mountains": "Snow-capped mountain",
     "sleepRest": "Zzz",
     "nightMoon": "Crescent moon",
-    "dayDawn": "Sunrise",
     "sunLamp": "Sun",
     "rainCloud": "Cloud with rain",
     "grainSprout": "Sheaf of rice",
     "gardenTree": "Deciduous tree",
-    "skyGates": "Sun behind cloud",
-    "mirageWaves": "Desert",
     "warningFlame": "Fire",
     "scalesJustice": "Balance scale",
     "clockHour": "Mantelpiece clock",
     "waterPasture": "Droplet",
     # Extended 35
     "starNight": "Glowing star",
-    "dawnLight": "Sunrise over mountains",
     "seaWaves": "Water wave",
     "shipArk": "Sailboat",
-    "oliveFig": "Olive",
     "palmDate": "Palm tree",
     "penScroll": "Fountain pen",
     "bookKitab": "Open book",
@@ -58,8 +52,6 @@ FLUENT_MAP = {
     "honeyBee": "Honey pot",
     "spiderWeb": "Spider web",
     "mountainCave": "Mountain",
-    "crescentMonth": "Waxing crescent moon",
-    "waterSpring": "Fountain",
     "rockSplit": "Rock",
     "crownKingdom": "Crown",
     "keyOpening": "Old key",

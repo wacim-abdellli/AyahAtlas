@@ -752,6 +752,89 @@ bool _paintStorybookScene(
       canvas.drawPath(arch, st(const Color(0xFFB58430), w * 0.055));
       return true;
 
+    case AyahCueKind.oliveFig:
+      // Natural Mediterranean olive & fig on warm olive twig (no pimento cocktail olive!)
+      final twig = Path()
+        ..moveTo(w * 0.14, h * 0.24)
+        ..quadraticBezierTo(cx, h * 0.36, w * 0.86, h * 0.22);
+      canvas.drawPath(twig, st(const Color(0xFF6B4423), w * 0.055));
+      // Deep purple fig (التين) on left
+      final fig = Path()
+        ..moveTo(w * 0.34, h * 0.32)
+        ..cubicTo(w * 0.16, h * 0.50, w * 0.14, h * 0.84, w * 0.34, h * 0.84)
+        ..cubicTo(w * 0.54, h * 0.84, w * 0.52, h * 0.50, w * 0.34, h * 0.32);
+      canvas.drawPath(fig, fl(const Color(0xFF7E22CE)));
+      canvas.drawPath(fig, st(const Color(0xFF581C87), w * 0.03));
+      // Natural green olive (الزيتون) on right
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(w * 0.68, h * 0.60), width: w * 0.30, height: h * 0.42),
+        fl(const Color(0xFF4D7C0F)),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(w * 0.68, h * 0.60), width: w * 0.30, height: h * 0.42),
+        st(const Color(0xFF365314), w * 0.03),
+      );
+      canvas.drawCircle(Offset(w * 0.62, h * 0.50), w * 0.045, fl(const Color(0xFFD9F99D), 0.7));
+      return true;
+
+    case AyahCueKind.waterSpring:
+      // Natural turquoise spring gushing between warm desert rocks (العين / الكوثر)
+      final rockL = Path()
+        ..moveTo(w * 0.06, h * 0.86)
+        ..lineTo(w * 0.24, h * 0.52)
+        ..lineTo(w * 0.44, h * 0.86)
+        ..close();
+      final rockR = Path()
+        ..moveTo(w * 0.56, h * 0.86)
+        ..lineTo(w * 0.76, h * 0.54)
+        ..lineTo(w * 0.94, h * 0.86)
+        ..close();
+      canvas.drawPath(rockL, fl(const Color(0xFF8C6240)));
+      canvas.drawPath(rockR, fl(const Color(0xFF755238)));
+      for (final (dx, col) in [(-0.26, const Color(0xFF0284C7)), (0.26, const Color(0xFF0EA5E9)), (0.0, const Color(0xFF38BDF8))]) {
+        final jet = Path()
+          ..moveTo(cx, h * 0.78)
+          ..quadraticBezierTo(cx + w * dx * 0.35, h * 0.14, cx + w * dx, h * 0.58);
+        canvas.drawPath(jet, st(col, w * 0.07));
+      }
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(cx, h * 0.84), width: w * 0.72, height: h * 0.16),
+        fl(const Color(0xFF38BDF8), 0.85),
+      );
+      return true;
+
+    case AyahCueKind.crescentMonth:
+      // Luminous golden hilal crescent with twin stars (الأهلة / الشهر الحرام)
+      final outer = Path()..addOval(Rect.fromCircle(center: Offset(w * 0.44, cy), radius: w * 0.36));
+      final cut = Path()..addOval(Rect.fromCircle(center: Offset(w * 0.59, h * 0.43), radius: w * 0.30));
+      canvas.drawPath(
+        Path.combine(PathOperation.difference, outer, cut),
+        fl(const Color(0xFFF59E0B)),
+      );
+      canvas.drawCircle(Offset(w * 0.74, h * 0.30), w * 0.065, fl(const Color(0xFFFEF08A)));
+      canvas.drawCircle(Offset(w * 0.66, h * 0.52), w * 0.04, fl(const Color(0xFFFDE047)));
+      return true;
+
+    case AyahCueKind.dawnLight:
+      // Serene rose-gold dawn rays over calm horizon (والفجر / الضحى)
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset(cx, h * 0.74), radius: w * 0.40),
+        math.pi,
+        math.pi,
+        true,
+        fl(const Color(0xFFFDE68A), 0.65),
+      );
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset(cx, h * 0.74), radius: w * 0.24),
+        math.pi,
+        math.pi,
+        true,
+        fl(const Color(0xFFF97316)),
+      );
+      canvas.drawLine(Offset(w * 0.06, h * 0.74), Offset(w * 0.94, h * 0.74), st(const Color(0xFF9A3412), w * 0.055));
+      canvas.drawLine(Offset(w * 0.22, h * 0.86), Offset(w * 0.78, h * 0.86), st(const Color(0xFFF59E0B), w * 0.04));
+      return true;
+
     default:
       return false;
   }

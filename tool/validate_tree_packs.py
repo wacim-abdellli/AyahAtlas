@@ -191,14 +191,27 @@ def main():
         for b in surah["branches"]:
             for blk in b["blocks"]:
                 if blk["type"] == "single":
+                    sl = blk["slot"]
                     total_slots += 1
-                    if blk["slot"].get("cueKind"):
+                    ck = sl.get("cueKind")
+                    lbl = (sl.get("cueLabelAr") or "").strip()
+                    if ck:
                         slots_with_cue += 1
+                        if strict_v3 and not lbl:
+                            errors.append(f"Surah {s_no:03d} {b['branchId']}: slot H{sl['verse']} has cueKind '{ck}' without cueLabelAr")
+                    elif strict_v3 and lbl:
+                        errors.append(f"Surah {s_no:03d} {b['branchId']}: slot H{sl['verse']} has cueKind=null but stray cueLabelAr '{lbl}'")
                 elif blk["type"] == "fork":
                     for sl in blk["slots"]:
                         total_slots += 1
-                        if sl.get("cueKind"):
+                        ck = sl.get("cueKind")
+                        lbl = (sl.get("cueLabelAr") or "").strip()
+                        if ck:
                             slots_with_cue += 1
+                            if strict_v3 and not lbl:
+                                errors.append(f"Surah {s_no:03d} {b['branchId']}: slot H{sl['verse']} has cueKind '{ck}' without cueLabelAr")
+                        elif strict_v3 and lbl:
+                            errors.append(f"Surah {s_no:03d} {b['branchId']}: slot H{sl['verse']} has cueKind=null but stray cueLabelAr '{lbl}'")
 
         if strict_v3:
             sub = surah.get("subtitleAr", "")
@@ -259,11 +272,14 @@ def main():
         sys.exit(1)
 
     pct = (slots_with_cue * 100.0 / total_slots) if total_slots else 0.0
-    if strict_v3 and slots_with_cue < total_slots:
-        print(f"VALIDATION FAILED: only {slots_with_cue}/{total_slots} ({pct:.1f}%) slots have cueKind motifs.")
+    # Intentional cueKind=null is allowed when no motif truly reflects the ayah's Tafsir meaning;
+    # enforce >= 60% meaningful motif coverage so icons can never accidentally vanish globally.
+    if strict_v3 and pct < 60.0:
+        print(f"VALIDATION FAILED: only {slots_with_cue}/{total_slots} ({pct:.1f}%) slots have cueKind motifs (min 60.0%).")
         sys.exit(1)
 
-    print(f"PASS: All {len(packs)} modular Surah tree packs passed 100% Hafs+Warsh+Qalun coverage, stemHub/clauses byte reassembly, provenance, {slots_with_cue}/{total_slots} ({pct:.1f}%) ayah motif icons & {len(motifs)}-motif checks{' (strict-v3)' if strict_v3 else ''}!")
+    null_slots = total_slots - slots_with_cue
+    print(f"PASS: All {len(packs)} modular Surah tree packs passed 100% Hafs+Warsh+Qalun coverage, stemHub/clauses byte reassembly, provenance, {slots_with_cue}/{total_slots} ({pct:.1f}%) meaningful motif icons ({null_slots} intentionally iconless) & {len(motifs)}-motif checks{' (strict-v3)' if strict_v3 else ''}!")
 
 if __name__ == "__main__":
     main()

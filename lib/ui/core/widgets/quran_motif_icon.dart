@@ -281,24 +281,23 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
         MotifCategory.mercyRefuge,
     };
 
-/// 53 strictly vetted, MIT-licensed inanimate Microsoft Fluent UI Emoji 3D
-/// illustrations bundled offline inside `assets/motifs/<name>.webp` (~215 KB).
-/// Culturally/religiously sensitive sprites (`Diya lamp`, `Amphora`, cartoon
-/// `Camel` with eye, Valentine `Beating heart`, generic pine `Evergreen tree`)
-/// are explicitly excluded and rendered via our dignified Islamic vector art.
+/// 45 strictly vetted, MIT-licensed inanimate Microsoft Fluent UI Emoji 3D
+/// illustrations bundled offline inside `assets/motifs/<name>.webp` (~178 KB).
+/// Culturally/religiously sensitive or visually jarring sprites (`Diya lamp`,
+/// `Amphora`, cartoon `Camel`, Valentine `Beating heart`, pine `Evergreen tree`,
+/// saguaro cactus `Desert`, US `Motorway`, pimento cocktail `Olive`, concrete
+/// `Fountain`, weather `Sun behind cloud`, purple `Waxing crescent`, boxed
+/// `Sunrise`) are explicitly excluded and rendered via our dignified Islamic
+/// vector storybook art.
 const Set<String> kFluentSpriteMotifs = {
   'birdFlock',
   'bookKitab',
   'clockHour',
   'compassQibla',
   'contractScroll',
-  'crescentMonth',
   'crownHonor',
   'crownKingdom',
-  'dawnLight',
   'dawnStar',
-  'dayDawn',
-  'earthPath',
   'eclipseShadow',
   'emphasisCheck',
   'familyHome',
@@ -310,13 +309,11 @@ const Set<String> kFluentSpriteMotifs = {
   'keyOpening',
   'lighthouseGuide',
   'mercyDrop',
-  'mirageWaves',
   'mosqueDome',
   'mountainCave',
   'mountains',
   'nightMoon',
   'oliveBranch',
-  'oliveFig',
   'palmDate',
   'pathStraight',
   'penScroll',
@@ -329,7 +326,6 @@ const Set<String> kFluentSpriteMotifs = {
   'seedGrowth',
   'shieldRefuge',
   'shipArk',
-  'skyGates',
   'sleepRest',
   'spiderWeb',
   'starNight',
@@ -339,7 +335,6 @@ const Set<String> kFluentSpriteMotifs = {
   'thunderSign',
   'warningFlame',
   'waterPasture',
-  'waterSpring',
 };
 
 /// Multi-color layered vector medallion or frameless 3D storybook illustration for every Quranic motif.
