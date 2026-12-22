@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
@@ -249,10 +250,14 @@ class _ImmersivePlayerSheet extends StatefulWidget {
 }
 
 class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _orbCtrl = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 16),
+    duration: const Duration(seconds: 18),
+  );
+  late final AnimationController _pulseCtrl = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2200),
   );
   bool _isScrubbing = false;
   double _scrubMs = 0;
@@ -263,12 +268,16 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
   @override
   void initState() {
     super.initState();
-    if (!vm.isAudioPaused && vm.playingVerse != null) _orbCtrl.repeat();
+    if (!vm.isAudioPaused && vm.playingVerse != null) {
+      _orbCtrl.repeat();
+      _pulseCtrl.repeat(reverse: true);
+    }
   }
 
   @override
   void dispose() {
     _orbCtrl.dispose();
+    _pulseCtrl.dispose();
     super.dispose();
   }
 
@@ -276,9 +285,19 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     if (reduce || paused) {
       if (_orbCtrl.isAnimating) _orbCtrl.stop();
-    } else if (!_orbCtrl.isAnimating) {
-      _orbCtrl.repeat();
+      if (_pulseCtrl.isAnimating) _pulseCtrl.stop();
+    } else {
+      if (!_orbCtrl.isAnimating) _orbCtrl.repeat();
+      if (!_pulseCtrl.isAnimating) _pulseCtrl.repeat(reverse: true);
     }
+  }
+
+  String? _branchTitleForVerse(int vNum) {
+    for (final b in vm.activeSurah.branches) {
+      final r = vm.isWarsh ? b.warshRange : b.hafsRange;
+      if (vNum >= r.$1 && vNum <= r.$2) return b.titleAr;
+    }
+    return null;
   }
 
   void _openAbLoopDialog() {
@@ -412,15 +431,28 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
         final verseObj = vm.verses.where((v) => v.verseNumber == liveVerseNum).firstOrNull;
         final prevObj = vm.verses.where((v) => v.verseNumber == liveVerseNum - 1).firstOrNull;
         final nextObj = vm.verses.where((v) => v.verseNumber == liveVerseNum + 1).firstOrNull;
+        final branchTitle = _branchTitleForVerse(liveVerseNum);
+        final progressFrac = maxMs > 0 ? (curMs / maxMs).clamp(0.0, 1.0) : 0.0;
+        final isActive = playing && !vm.isAudioPaused;
 
         return Directionality(
           textDirection: TextDirection.rtl,
           child: Container(
-            height: MediaQuery.of(context).size.height * 0.90,
+            height: MediaQuery.of(context).size.height * 0.91,
             decoration: BoxDecoration(
-              color: p.bgCanvas,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-              border: Border.all(color: p.borderStrong.withValues(alpha: 0.6)),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: p.isDark
+                    ? const [Color(0xFF0E0E10), Color(0xFF050506), Color(0xFF000000)]
+                    : [
+                        Color.alphaBlend(p.brandAccent.withValues(alpha: 0.06), p.bgCanvas),
+                        p.bgCanvas,
+                        p.bgSurface,
+                      ],
+              ),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+              border: Border.all(color: p.borderStrong.withValues(alpha: 0.55)),
             ),
             child: Column(
               children: [
@@ -428,23 +460,29 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                 Container(
                   width: 44,
                   height: 4.5,
-                  decoration: BoxDecoration(color: p.borderStrong, borderRadius: AtlasRadii.pillBorder),
+                  decoration: BoxDecoration(
+                    color: p.borderStrong.withValues(alpha: 0.8),
+                    borderRadius: AtlasRadii.pillBorder,
+                  ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 2),
                   child: Row(
                     children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: Icon(Icons.keyboard_arrow_down_rounded, color: p.textPrimary, size: 28),
+                      _circleHeaderBtn(
+                        icon: Icons.keyboard_arrow_down_rounded,
+                        size: 26,
+                        tooltip: 'إغلاق',
+                        onTap: () => Navigator.pop(context),
                       ),
                       Expanded(
                         child: Column(
                           children: [
                             Text(
                               vm.playingSurahNameAr ?? vm.activeSurah.nameAr,
-                              style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 18),
+                              style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 19),
                             ),
+                            const SizedBox(height: 1),
                             Text(
                               '${vm.riwaya.fullLabelAr} • ${vm.riwaya.countingSystemAr}',
                               style: AtlasTypography.caption(p.brandAccent, weight: FontWeight.w700),
@@ -452,19 +490,46 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                           ],
                         ),
                       ),
-                      IconButton(
+                      _circleHeaderBtn(
+                        icon: Icons.record_voice_over_outlined,
+                        size: 21,
                         tooltip: 'تبديل القارئ',
-                        onPressed: () => showReciterPickerSheet(
+                        onTap: () => showReciterPickerSheet(
                           context: context,
                           vm: vm,
                           palette: p,
                           switchAndReplay: true,
                         ),
-                        icon: Icon(Icons.record_voice_over_outlined, color: p.brandPrimary),
                       ),
                     ],
                   ),
                 ),
+                if (branchTitle != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 280),
+                      child: Container(
+                        key: ValueKey('br-$branchTitle'),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: p.bgSurface.withValues(alpha: p.isDark ? 0.78 : 0.85),
+                          borderRadius: AtlasRadii.pillBorder,
+                          border: Border.all(color: p.borderSubtle),
+                        ),
+                        child: Text(
+                          branchTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: p.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
 
                 // 60 FPS Organic Kairouan Geometric Visualizer + Synced Ayah Stage
                 Expanded(
@@ -473,91 +538,131 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                     children: [
                       RepaintBoundary(
                         child: AnimatedBuilder(
-                          animation: _orbCtrl,
+                          animation: Listenable.merge([_orbCtrl, _pulseCtrl]),
                           builder: (_, _) => CustomPaint(
-                            size: const Size(290, 290),
+                            size: const Size(310, 310),
                             painter: _KairouanOrbPainter(
                               t: _orbCtrl.value,
+                              pulsePhase: _pulseCtrl.value,
+                              progress: progressFrac,
                               accent: p.brandAccent,
                               primary: p.brandPrimary,
-                              active: playing && !vm.isAudioPaused,
+                              active: isActive,
+                              isDark: p.isDark,
                             ),
                           ),
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        padding: const EdgeInsets.symmetric(horizontal: 22),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             if (prevObj != null)
-                              Text(
-                                stripTrailingMarkerForDisplay(prevObj.textUthmani),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontFamily: vm.riwaya.fontFamily,
-                                  fontSize: 15,
-                                  color: p.textMuted.withValues(alpha: 0.45),
-                                ),
-                              ),
-                            const SizedBox(height: 16),
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 340),
-                              transitionBuilder: (child, anim) => FadeTransition(
-                                opacity: anim,
-                                child: SlideTransition(
-                                  position: Tween<Offset>(
-                                    begin: const Offset(0, 0.14),
-                                    end: Offset.zero,
-                                  ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
-                                  child: child,
-                                ),
-                              ),
-                              child: Column(
-                                key: ValueKey('stage-$liveVerseNum'),
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  AyahRosette(
-                                    label: formatNum(liveVerseNum),
-                                    strokeColor: p.brandAccent,
-                                    fillColor: p.bgSurface,
-                                    textColor: p.brandAccent,
-                                    size: 38,
+                              AnimatedOpacity(
+                                duration: const Duration(milliseconds: 260),
+                                opacity: isActive ? 0.42 : 0.34,
+                                child: Text(
+                                  stripTrailingMarkerForDisplay(prevObj.textUthmani),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontFamily: vm.riwaya.fontFamily,
+                                    fontSize: 14.5,
+                                    color: p.textMuted,
                                   ),
-                                  const SizedBox(height: 14),
-                                  ConstrainedBox(
-                                    constraints: const BoxConstraints(maxHeight: 220),
-                                    child: SingleChildScrollView(
-                                      child: Text(
-                                        verseObj != null
-                                            ? stripTrailingMarkerForDisplay(verseObj.textUthmani)
-                                            : 'آية ${formatNum(liveVerseNum)}',
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          fontFamily: vm.riwaya.fontFamily,
-                                          fontSize: 25,
-                                          height: 2.0,
-                                          color: p.textPrimary,
+                                ),
+                              ),
+                            const SizedBox(height: 14),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 380),
+                              transitionBuilder: (child, anim) {
+                                final curved = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
+                                return FadeTransition(
+                                  opacity: curved,
+                                  child: ScaleTransition(
+                                    scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
+                                    child: SlideTransition(
+                                      position: Tween<Offset>(
+                                        begin: const Offset(0, 0.10),
+                                        end: Offset.zero,
+                                      ).animate(curved),
+                                      child: child,
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                key: ValueKey('stage-$liveVerseNum'),
+                                width: double.infinity,
+                                padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                                decoration: BoxDecoration(
+                                  color: p.bgSurface.withValues(alpha: p.isDark ? 0.72 : 0.76),
+                                  borderRadius: BorderRadius.circular(24),
+                                  border: Border.all(
+                                    color: isActive
+                                        ? p.brandAccent.withValues(alpha: p.isDark ? 0.32 : 0.42)
+                                        : p.borderSubtle.withValues(alpha: 0.8),
+                                    width: 1.1,
+                                  ),
+                                  boxShadow: p.isDark
+                                      ? null
+                                      : [
+                                          BoxShadow(
+                                            color: p.brandAccent.withValues(alpha: isActive ? 0.10 : 0.04),
+                                            blurRadius: 18,
+                                            offset: const Offset(0, 6),
+                                          ),
+                                        ],
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    AyahRosette(
+                                      label: formatNum(liveVerseNum),
+                                      strokeColor: p.brandAccent,
+                                      fillColor: p.bgCanvas,
+                                      textColor: p.brandAccent,
+                                      size: 36,
+                                    ),
+                                    const SizedBox(height: 12),
+                                    ConstrainedBox(
+                                      constraints: const BoxConstraints(maxHeight: 210),
+                                      child: SingleChildScrollView(
+                                        child: Text(
+                                          verseObj != null
+                                              ? stripTrailingMarkerForDisplay(verseObj.textUthmani)
+                                              : 'آية ${formatNum(liveVerseNum)}',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            fontFamily: vm.riwaya.fontFamily,
+                                            fontSize: 24.5,
+                                            height: 2.0,
+                                            color: p.textPrimary,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 14),
                             if (nextObj != null)
-                              Text(
-                                stripTrailingMarkerForDisplay(nextObj.textUthmani),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontFamily: vm.riwaya.fontFamily,
-                                  fontSize: 15,
-                                  color: p.textMuted.withValues(alpha: 0.45),
+                              AnimatedOpacity(
+                                duration: const Duration(milliseconds: 260),
+                                opacity: isActive ? 0.42 : 0.34,
+                                child: Text(
+                                  stripTrailingMarkerForDisplay(nextObj.textUthmani),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontFamily: vm.riwaya.fontFamily,
+                                    fontSize: 14.5,
+                                    color: p.textMuted,
+                                  ),
                                 ),
                               ),
                           ],
@@ -567,29 +672,34 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                   ),
                 ),
 
-                // Reciter pill (tap to switch among 43 verified timed reciters!)
+                // Reciter pill (tap to switch among verified timed reciters!)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: InkWell(
                     borderRadius: AtlasRadii.pillBorder,
-                    onTap: () => showReciterPickerSheet(
-                      context: context,
-                      vm: vm,
-                      palette: p,
-                      switchAndReplay: true,
-                    ),
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      showReciterPickerSheet(
+                        context: context,
+                        vm: vm,
+                        palette: p,
+                        switchAndReplay: true,
+                      );
+                    },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
                         color: p.bgSurface,
                         borderRadius: AtlasRadii.pillBorder,
-                        border: Border.all(color: p.borderSubtle),
+                        border: Border.all(
+                          color: isActive ? p.brandAccent.withValues(alpha: 0.45) : p.borderSubtle,
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          HarmonicWaveBars(color: p.brandAccent, paused: !playing || vm.isAudioPaused, width: 16, height: 12),
-                          const SizedBox(width: 8),
+                          HarmonicWaveBars(color: p.brandAccent, paused: !isActive, width: 18, height: 13),
+                          const SizedBox(width: 9),
                           Flexible(
                             child: Text(
                               '${vm.activeReciter.nameAr} (${vm.activeReciter.styleAr})',
@@ -604,15 +714,17 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
 
-                // Floating Scrub Callout + Precision Seconds Slider
+                // Floating Scrub Callout + Precision LTR Seconds Slider
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     children: [
-                      if (_isScrubbing)
-                        Container(
+                      AnimatedOpacity(
+                        duration: const Duration(milliseconds: 160),
+                        opacity: _isScrubbing ? 1.0 : 0.0,
+                        child: Container(
                           margin: const EdgeInsets.only(bottom: 4),
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                           decoration: BoxDecoration(
@@ -624,80 +736,138 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                             style: TextStyle(color: p.brandPrimaryText, fontSize: 11.5, fontWeight: FontWeight.w800),
                           ),
                         ),
-                      SliderTheme(
-                        data: SliderTheme.of(context).copyWith(
-                          trackHeight: 4,
-                          thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7.5),
-                          activeTrackColor: p.brandPrimary,
-                          inactiveTrackColor: p.bgElevated,
-                          thumbColor: p.brandAccent,
-                        ),
-                        child: Slider(
-                          value: maxMs > 0 ? curMs : 0,
-                          min: 0,
-                          max: maxMs > 0 ? maxMs : 1,
-                          onChangeStart: (v) => setState(() {
-                            _isScrubbing = true;
-                            _scrubMs = v;
-                          }),
-                          onChanged: (v) => setState(() => _scrubMs = v),
-                          onChangeEnd: (v) {
-                            setState(() => _isScrubbing = false);
-                            vm.seekAudio(Duration(milliseconds: v.round()));
-                          },
-                        ),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(formatDurationMmSs(Duration(milliseconds: curMs.round())), style: AtlasTypography.caption(p.textMuted)),
-                          Text(formatDurationMmSs(vm.audioDuration), style: AtlasTypography.caption(p.textMuted)),
-                        ],
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Column(
+                          children: [
+                            SliderTheme(
+                              data: SliderTheme.of(context).copyWith(
+                                trackHeight: 4.5,
+                                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
+                                overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
+                                activeTrackColor: p.brandPrimary,
+                                inactiveTrackColor: p.bgElevated,
+                                thumbColor: p.brandAccent,
+                                overlayColor: p.brandAccent.withValues(alpha: 0.16),
+                              ),
+                              child: Slider(
+                                value: maxMs > 0 ? curMs : 0,
+                                min: 0,
+                                max: maxMs > 0 ? maxMs : 1,
+                                onChangeStart: (v) {
+                                  HapticFeedback.selectionClick();
+                                  setState(() {
+                                    _isScrubbing = true;
+                                    _scrubMs = v;
+                                  });
+                                },
+                                onChanged: (v) => setState(() => _scrubMs = v),
+                                onChangeEnd: (v) {
+                                  setState(() => _isScrubbing = false);
+                                  vm.seekAudio(Duration(milliseconds: v.round()));
+                                },
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 4),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    formatDurationMmSs(Duration(milliseconds: curMs.round())),
+                                    style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w700),
+                                  ),
+                                  Text(
+                                    formatDurationMmSs(vm.audioDuration),
+                                    style: AtlasTypography.caption(p.textMuted),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
                 ),
 
-                // Main Transport Row (LTR media convention)
+                // Main Transport Row (LTR media convention + breathing halo play button)
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Directionality(
                     textDirection: TextDirection.ltr,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconButton(
-                          onPressed: vm.skipPrevVerse,
-                          icon: Icon(Icons.skip_previous_rounded, size: 34, color: p.textPrimary),
+                          onPressed: () {
+                            HapticFeedback.selectionClick();
+                            vm.skipPrevVerse();
+                          },
+                          icon: Icon(Icons.skip_previous_rounded, size: 36, color: p.textPrimary),
                         ),
-                        const SizedBox(width: 14),
-                        GestureDetector(
-                          onTap: () => playing ? vm.togglePlayPause() : vm.playSurah(),
-                          child: AnimatedContainer(
-                            duration: AtlasMotion.fast,
-                            width: 68,
-                            height: 68,
-                            decoration: BoxDecoration(
-                              color: p.brandPrimary,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: p.brandPrimary.withValues(alpha: 0.35),
-                                  blurRadius: playing && !vm.isAudioPaused ? 22 : 10,
+                        const SizedBox(width: 18),
+                        AnimatedBuilder(
+                          animation: _pulseCtrl,
+                          builder: (_, child) {
+                            final glow = isActive ? (0.28 + 0.16 * _pulseCtrl.value) : 0.14;
+                            final scale = isActive ? (1.0 + 0.03 * _pulseCtrl.value) : 1.0;
+                            return Transform.scale(
+                              scale: scale,
+                              child: Container(
+                                width: 72,
+                                height: 72,
+                                decoration: BoxDecoration(
+                                  color: p.brandPrimary,
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: (p.isDark ? p.brandAccent : p.brandPrimary).withValues(alpha: glow),
+                                      blurRadius: isActive ? 26 : 12,
+                                      spreadRadius: isActive ? 2 : 0,
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                            child: Icon(
-                              !playing || vm.isAudioPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
-                              color: p.brandPrimaryText,
-                              size: 38,
+                                child: child,
+                              ),
+                            );
+                          },
+                          child: Material(
+                            color: Colors.transparent,
+                            shape: const CircleBorder(),
+                            child: InkWell(
+                              customBorder: const CircleBorder(),
+                              onTap: () {
+                                HapticFeedback.lightImpact();
+                                if (playing) {
+                                  vm.togglePlayPause();
+                                } else {
+                                  vm.playSurah();
+                                }
+                              },
+                              child: Center(
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 220),
+                                  transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+                                  child: Icon(
+                                    !isActive ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                                    key: ValueKey('pp-$isActive'),
+                                    color: p.brandPrimaryText,
+                                    size: 40,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 18),
                         IconButton(
-                          onPressed: vm.skipNextVerse,
-                          icon: Icon(Icons.skip_next_rounded, size: 34, color: p.textPrimary),
+                          onPressed: () {
+                            HapticFeedback.selectionClick();
+                            vm.skipNextVerse();
+                          },
+                          icon: Icon(Icons.skip_next_rounded, size: 36, color: p.textPrimary),
                         ),
                       ],
                     ),
@@ -710,18 +880,28 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _ctrlPill(Icons.speed_rounded, '${formatNum(vm.playbackRate)}×', vm.cyclePlaybackRate),
-                      _ctrlPill(Icons.repeat_rounded, '×${formatNum(vm.repeatCount)}', vm.cycleRepeat),
+                      _ctrlPill(Icons.speed_rounded, '${formatNum(vm.playbackRate)}×', () {
+                        HapticFeedback.selectionClick();
+                        vm.cyclePlaybackRate();
+                      }),
+                      _ctrlPill(Icons.repeat_rounded, '×${formatNum(vm.repeatCount)}', () {
+                        HapticFeedback.selectionClick();
+                        vm.cycleRepeat();
+                      }),
                       _ctrlPill(
                         Icons.loop_rounded,
                         vm.abStartVerse != null ? '${formatNum(vm.abStartVerse!)}–${formatNum(vm.abEndVerse!)}' : 'أ–ب',
-                        _openAbLoopDialog,
+                        () {
+                          HapticFeedback.selectionClick();
+                          _openAbLoopDialog();
+                        },
                         active: vm.abStartVerse != null,
                       ),
                       _ctrlPill(
                         Icons.bedtime_outlined,
                         vm.sleepMinutesRemaining != null ? '${formatNum(vm.sleepMinutesRemaining!)}د' : 'نوم',
                         () {
+                          HapticFeedback.selectionClick();
                           const opts = <int?>[null, 10, 20, 30];
                           final i = opts.indexOf(vm.sleepMinutesRemaining);
                           vm.setSleepTimerMinutes(opts[(i + 1) % opts.length]);
@@ -739,11 +919,35 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
     );
   }
 
+  Widget _circleHeaderBtn({
+    required IconData icon,
+    required double size,
+    required String tooltip,
+    required VoidCallback onTap,
+  }) =>
+      Tooltip(
+        message: tooltip,
+        child: Material(
+          color: p.bgSurface.withValues(alpha: p.isDark ? 0.9 : 0.85),
+          shape: CircleBorder(side: BorderSide(color: p.borderSubtle)),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: SizedBox(
+              width: 40,
+              height: 40,
+              child: Icon(icon, size: size, color: p.textPrimary),
+            ),
+          ),
+        ),
+      );
+
   Widget _ctrlPill(IconData icon, String label, VoidCallback onTap, {bool active = false}) => InkWell(
         borderRadius: AtlasRadii.pillBorder,
         onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7.5),
           decoration: BoxDecoration(
             color: active ? p.swatch(ThematicColorKey.deepGold).fill : p.bgSurface,
             borderRadius: AtlasRadii.pillBorder,
@@ -771,15 +975,21 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
 class _KairouanOrbPainter extends CustomPainter {
   _KairouanOrbPainter({
     required this.t,
+    required this.pulsePhase,
+    required this.progress,
     required this.accent,
     required this.primary,
     required this.active,
+    required this.isDark,
   });
 
   final double t;
+  final double pulsePhase;
+  final double progress;
   final Color accent;
   final Color primary;
   final bool active;
+  final bool isDark;
 
   Path _octagram(Offset c, double r, double rot) {
     final p1 = Path();
@@ -805,33 +1015,85 @@ class _KairouanOrbPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final c = Offset(size.width / 2, size.height / 2);
-    final pulse = active ? (1.0 + 0.045 * math.sin(t * 2 * math.pi * 4)) : 1.0;
+    final breathe = active ? (1.0 + 0.04 * math.sin(pulsePhase * math.pi)) : 1.0;
+    final outerR = size.width * 0.46;
 
-    // Soft radial aura
+    // 1. Soft multi-stop radial breathing aura
+    final auraPaint = Paint()
+      ..shader = RadialGradient(
+        colors: [
+          accent.withValues(alpha: active ? (isDark ? 0.14 : 0.16) : 0.06),
+          accent.withValues(alpha: active ? 0.04 : 0.015),
+          accent.withValues(alpha: 0.0),
+        ],
+      ).createShader(Rect.fromCircle(center: c, radius: outerR * 1.15 * breathe));
+    canvas.drawCircle(c, outerR * 1.15 * breathe, auraPaint);
+
+    // 2. Subtle outer track ring + live Surah progress arc
     canvas.drawCircle(
       c,
-      size.width * 0.46 * pulse,
-      Paint()..color = accent.withValues(alpha: active ? 0.07 : 0.03),
-    );
-    // Outer rotating geometric star
-    canvas.drawPath(
-      _octagram(c, size.width * 0.44 * pulse, t * 2 * math.pi * 0.5),
+      outerR,
       Paint()
-        ..color = accent.withValues(alpha: active ? 0.16 : 0.08)
+        ..color = accent.withValues(alpha: isDark ? 0.14 : 0.18)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2,
+        ..strokeWidth = 1.1,
     );
-    // Counter-rotating inner star
+    if (progress > 0.005) {
+      canvas.drawArc(
+        Rect.fromCircle(center: c, radius: outerR),
+        -math.pi / 2,
+        2 * math.pi * progress,
+        false,
+        Paint()
+          ..color = accent.withValues(alpha: active ? 0.58 : 0.36)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.0
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+
+    // 3. Outer rotating octagram star
     canvas.drawPath(
-      _octagram(c, size.width * 0.34 * (2 - pulse), -t * 2 * math.pi * 0.5),
+      _octagram(c, outerR * 0.90 * breathe, t * 2 * math.pi * 0.4),
       Paint()
-        ..color = primary.withValues(alpha: active ? 0.13 : 0.06)
+        ..color = accent.withValues(alpha: active ? 0.22 : 0.11)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.25,
+    );
+
+    // 4. Counter-rotating inner octagram star + inscribed circle
+    canvas.drawPath(
+      _octagram(c, outerR * 0.70 * (2 - breathe), -t * 2 * math.pi * 0.5),
+      Paint()
+        ..color = primary.withValues(alpha: active ? 0.16 : 0.08)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.0,
     );
+    canvas.drawCircle(
+      c,
+      outerR * 0.52 * breathe,
+      Paint()
+        ..color = accent.withValues(alpha: active ? 0.13 : 0.06)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.9,
+    );
+
+    // 5. Eight orbital accent dots drifting smoothly along the star ring
+    final dotPaint = Paint()..color = accent.withValues(alpha: active ? 0.42 : 0.18);
+    final dotRot = t * 2 * math.pi * 0.35;
+    for (var i = 0; i < 8; i++) {
+      final a = dotRot + i * (math.pi / 4);
+      final pt = Offset(c.dx + math.cos(a) * outerR * 0.90 * breathe, c.dy + math.sin(a) * outerR * 0.90 * breathe);
+      canvas.drawCircle(pt, active ? 2.1 : 1.5, dotPaint);
+    }
   }
 
   @override
   bool shouldRepaint(covariant _KairouanOrbPainter old) =>
-      old.t != t || old.active != active || old.accent != accent;
+      old.t != t ||
+      old.pulsePhase != pulsePhase ||
+      old.progress != progress ||
+      old.active != active ||
+      old.accent != accent ||
+      old.isDark != isDark;
 }
