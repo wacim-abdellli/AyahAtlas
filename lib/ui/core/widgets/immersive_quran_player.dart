@@ -182,13 +182,14 @@ class QuranMiniPlayerDock extends StatelessWidget {
                       ),
                     ),
                     Directionality(
-                      textDirection: TextDirection.ltr,
+                      textDirection: TextDirection.rtl,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
                             onPressed: vm.skipPrevVerse,
-                            icon: Icon(Icons.skip_previous_rounded, color: fg, size: 22),
+                            tooltip: 'الآية السابقة',
+                            icon: Icon(Icons.skip_next_rounded, color: fg, size: 22),
                             visualDensity: VisualDensity.compact,
                           ),
                           IconButton(
@@ -202,7 +203,8 @@ class QuranMiniPlayerDock extends StatelessWidget {
                           ),
                           IconButton(
                             onPressed: vm.skipNextVerse,
-                            icon: Icon(Icons.skip_next_rounded, color: fg, size: 22),
+                            tooltip: 'الآية التالية',
+                            icon: Icon(Icons.skip_previous_rounded, color: fg, size: 22),
                             visualDensity: VisualDensity.compact,
                           ),
                         ],
@@ -879,11 +881,11 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                   ),
                 ),
 
-                // Main Transport Row (LTR media convention + breathing halo play button)
+                // Main Transport Row (RTL: right = previous, left = next + breathing halo play button)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Directionality(
-                    textDirection: TextDirection.ltr,
+                    textDirection: TextDirection.rtl,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -892,7 +894,8 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                             HapticFeedback.selectionClick();
                             vm.skipPrevVerse();
                           },
-                          icon: Icon(Icons.skip_previous_rounded, size: 36, color: p.textPrimary),
+                          tooltip: 'الآية السابقة',
+                          icon: Icon(Icons.skip_next_rounded, size: 36, color: p.textPrimary),
                         ),
                         const SizedBox(width: 18),
                         AnimatedBuilder(
@@ -954,7 +957,8 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                             HapticFeedback.selectionClick();
                             vm.skipNextVerse();
                           },
-                          icon: Icon(Icons.skip_next_rounded, size: 36, color: p.textPrimary),
+                          tooltip: 'الآية التالية',
+                          icon: Icon(Icons.skip_previous_rounded, size: 36, color: p.textPrimary),
                         ),
                       ],
                     ),
