@@ -11,6 +11,7 @@ import '../../core/widgets/immersive_quran_player.dart';
 import '../../core/widgets/pure_mushaf_view.dart';
 import '../../core/widgets/surah_mind_map_tree.dart';
 import '../../core/widgets/verse_study_sheet.dart';
+import '../../core/widgets/wide_branch_canvas.dart';
 import '../app_shell/view_models/app_view_model.dart';
 import '../memorization/guided_branch_sheet.dart';
 import 'study_sheets.dart';
@@ -425,7 +426,57 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                             child: Text(vm.loadError!, textAlign: TextAlign.center, style: TextStyle(color: p.error)),
                           ),
                         )
-                      : (vm.viewMode == MapViewMode.tree || vm.viewMode == MapViewMode.canvas)
+                      : vm.viewMode == MapViewMode.canvas
+                          ? WideBranchCanvas(
+                              spec: vm.activeSurah,
+                              verses: vm.verses,
+                              palette: p,
+                              isWarsh: vm.isWarsh,
+                              riwaya: vm.riwaya,
+                              hideMode: vm.hideMode,
+                              fontScale: vm.fontScale,
+                              playingVerse: vm.playingVerse,
+                              highlightedVerse: _highlightedVerse,
+                              revealedVerses: vm.revealedVerses,
+                              showStoryIcons: _showStoryIcons,
+                              initialBranchId: _jumpBranchId ?? vm.focusBranchId,
+                              onPlayVerse: vm.playVerse,
+                              onPlayBranch: vm.playBranch,
+                              onPeekVerse: vm.peekVerse,
+                              onInspectVerse: (verse, sw) => showVerseStudySheet(
+                                context: context,
+                                spec: vm.activeSurah,
+                                verse: verse,
+                                isWarsh: vm.isWarsh,
+                                riwaya: vm.riwaya,
+                                palette: p,
+                                swatch: sw,
+                                isPlaying: vm.playingVerse == verse.verseNumber,
+                                initialTafsir: vm.defaultTafsir,
+                                isHiddenInTree: vm.hideMode != TreeHideMode.full &&
+                                    !vm.revealedVerses.contains(verse.verseNumber),
+                                isBookmarked: vm.isBookmarked(vm.activeSurah.surahNumber, verse.verseNumber),
+                                onToggleBookmark: () => vm.toggleBookmark(
+                                  surahNumber: vm.activeSurah.surahNumber,
+                                  verseNumber: verse.verseNumber,
+                                ),
+                                onPlayToggle: () => vm.playVerse(verse.verseNumber),
+                                onRevealOrFocus: () => vm.peekVerse(verse.verseNumber),
+                                allVerses: vm.verses,
+                              ),
+                              onStartGuidedBranch: (branchIdx) {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => GuidedBranchSessionScreen(
+                                      vm: vm,
+                                      palette: p,
+                                      branchIndex: branchIdx,
+                                    ),
+                                  ),
+                                );
+                              },
+                            )
+                          : vm.viewMode == MapViewMode.tree
                           ? Listener(
                               onPointerDown: _onPointerDown,
                               onPointerMove: _onPointerMove,
