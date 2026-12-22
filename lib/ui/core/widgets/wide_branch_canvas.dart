@@ -679,7 +679,7 @@ class _WideBranchCanvasState extends State<WideBranchCanvas> {
                     right: 12,
                     child: Row(
                       children: [
-                        _canvasCtrlBtn(Icons.arrow_forward_rounded, 'السابق', safeIdx > 0 ? () => _selectBranch(safeIdx - 1) : null),
+                        _canvasCtrlBtn(Icons.chevron_right_rounded, 'السابق', safeIdx > 0 ? () => _selectBranch(safeIdx - 1) : null),
                         const Spacer(),
                         _canvasCtrlBtn(
                           _directScrollMode ? Icons.zoom_in_rounded : Icons.swipe_rounded,
@@ -696,7 +696,7 @@ class _WideBranchCanvasState extends State<WideBranchCanvas> {
                           _canvasCtrlBtn(Icons.fit_screen_rounded, 'ملاءمة', _fitToScreen),
                         ],
                         const Spacer(),
-                        _canvasCtrlBtn(Icons.arrow_back_rounded, 'التالي', safeIdx < branches.length - 1 ? () => _selectBranch(safeIdx + 1) : null),
+                        _canvasCtrlBtn(Icons.chevron_left_rounded, 'التالي', safeIdx < branches.length - 1 ? () => _selectBranch(safeIdx + 1) : null),
                       ],
                     ),
                   ),
