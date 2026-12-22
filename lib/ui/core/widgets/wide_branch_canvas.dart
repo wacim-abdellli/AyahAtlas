@@ -33,6 +33,7 @@ class WideBranchCanvas extends StatefulWidget {
     required this.onPeekVerse,
     this.onInspectVerse,
     this.onStartGuidedBranch,
+    this.onBranchChanged,
   });
 
   final SurahTreeSpec spec;
@@ -52,6 +53,7 @@ class WideBranchCanvas extends StatefulWidget {
   final void Function(int verseNum) onPeekVerse;
   final void Function(CanonicalVerse verse, ThematicSwatch swatch)? onInspectVerse;
   final void Function(int branchIndex)? onStartGuidedBranch;
+  final void Function(TreeBranch branch)? onBranchChanged;
 
   @override
   State<WideBranchCanvas> createState() => _WideBranchCanvasState();
@@ -63,6 +65,7 @@ class _WideBranchCanvasState extends State<WideBranchCanvas> {
   late final TransformationController _tc = TransformationController();
   late int _branchIdx;
   bool _initialFitDone = false;
+  bool _directScrollMode = false;
   Size _lastViewport = Size.zero;
 
   List<CanonicalVerse>? _lastVersesRef;
@@ -131,24 +134,12 @@ class _WideBranchCanvasState extends State<WideBranchCanvas> {
       ..scaleByDouble(fitScale, fitScale, 1.0, 1.0);
   }
 
-  void _zoomBy(double factor) {
-    final curScale = _tc.value.getMaxScaleOnAxis();
-    final target = (curScale * factor).clamp(0.42, 2.2);
-    final ratio = target / curScale;
-    final cx = _lastViewport.width / 2;
-    final cy = _lastViewport.height / 2;
-    final m = Matrix4.identity()
-      ..translateByDouble(cx, cy, 0.0, 1.0)
-      ..scaleByDouble(ratio, ratio, 1.0, 1.0)
-      ..translateByDouble(-cx, -cy, 0.0, 1.0);
-    _tc.value = m.multiplied(_tc.value);
-  }
-
   void _selectBranch(int nextIdx) {
     final clamped = nextIdx.clamp(0, widget.spec.branches.length - 1);
     if (clamped == _branchIdx) return;
     HapticFeedback.selectionClick();
     setState(() => _branchIdx = clamped);
+    widget.onBranchChanged?.call(widget.spec.branches[clamped]);
     WidgetsBinding.instance.addPostFrameCallback((_) => _fitToScreen());
   }
 
@@ -596,94 +587,114 @@ class _WideBranchCanvasState extends State<WideBranchCanvas> {
                   if (mounted) _fitToScreen();
                 });
               }
-              return Stack(
-                children: [
-                  GestureDetector(
-                    onDoubleTap: _fitToScreen,
-                    child: InteractiveViewer(
-                      transformationController: _tc,
-                      constrained: false,
-                      minScale: 0.42,
-                      maxScale: 2.2,
-                      boundaryMargin: const EdgeInsets.all(160),
-                      child: SizedBox(
-                        width: _boardWidth,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(24, 24, 24, 120),
-                          child: Column(
-                            children: [
-                              // Poster header medallion
-                              Container(
-                                width: double.infinity,
-                                padding: const EdgeInsets.fromLTRB(24, 20, 24, 18),
-                                decoration: BoxDecoration(
-                                  gradient: sw.softGradient,
-                                  borderRadius: BorderRadius.circular(28),
-                                  border: Border.all(color: sw.stroke, width: 2.2),
-                                  boxShadow: AtlasShadows.elevated(p.isDark),
+              Widget buildBoard() => SizedBox(
+                    width: _boardWidth,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 24, 24, 120),
+                      child: Column(
+                        children: [
+                          // Poster header medallion
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.fromLTRB(24, 20, 24, 18),
+                            decoration: BoxDecoration(
+                              gradient: sw.softGradient,
+                              borderRadius: BorderRadius.circular(28),
+                              border: Border.all(color: sw.stroke, width: 2.2),
+                              boxShadow: AtlasShadows.elevated(p.isDark),
+                            ),
+                            child: Row(
+                              textDirection: TextDirection.rtl,
+                              children: [
+                                AyahVisualCue(
+                                  kind: branch.headerCue,
+                                  color: sw.stroke,
+                                  backgroundColor: p.bgSurface,
+                                  stickerMode: true,
+                                  size: 62,
                                 ),
-                                child: Row(
-                                  textDirection: TextDirection.rtl,
-                                  children: [
-                                    AyahVisualCue(
-                                      kind: branch.headerCue,
-                                      color: sw.stroke,
-                                      backgroundColor: p.bgSurface,
-                                      stickerMode: true,
-                                      size: 62,
-                                    ),
-                                    const SizedBox(width: 16),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            '${formatNum(safeIdx + 1)}. ${branch.titleAr}',
-                                            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: p.textPrimary),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            '${branch.hintAr}  •  آيات ${formatNum(range.$1)}–${formatNum(range.$2)}',
-                                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.textSecondary),
-                                          ),
-                                        ],
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '${formatNum(safeIdx + 1)}. ${branch.titleAr}',
+                                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: p.textPrimary),
                                       ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    ElevatedButton.icon(
-                                      onPressed: () => widget.onPlayBranch(branch),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: p.brandPrimary,
-                                        foregroundColor: p.brandPrimaryText,
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '${branch.hintAr}  •  آيات ${formatNum(range.$1)}–${formatNum(range.$2)}',
+                                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.textSecondary),
                                       ),
-                                      icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                                      label: const Text('استمع'),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              for (var bi = 0; bi < branch.blocks.length; bi++)
-                                _buildPosterBlock(branch.blocks[bi], branch, bi),
-                            ],
+                                const SizedBox(width: 12),
+                                ElevatedButton.icon(
+                                  onPressed: () => widget.onPlayBranch(branch),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: p.brandPrimary,
+                                    foregroundColor: p.brandPrimaryText,
+                                  ),
+                                  icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                                  label: const Text('استمع'),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                          for (var bi = 0; bi < branch.blocks.length; bi++)
+                            _buildPosterBlock(branch.blocks[bi], branch, bi),
+                        ],
                       ),
                     ),
-                  ),
-                  // Floating zoom & prev/next controls
+                  );
+
+              return Stack(
+                children: [
+                  if (_directScrollMode)
+                    SingleChildScrollView(
+                      scrollDirection: Axis.vertical,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: buildBoard(),
+                      ),
+                    )
+                  else
+                    GestureDetector(
+                      onDoubleTap: _fitToScreen,
+                      child: InteractiveViewer(
+                        transformationController: _tc,
+                        constrained: false,
+                        minScale: 0.42,
+                        maxScale: 2.2,
+                        boundaryMargin: const EdgeInsets.all(160),
+                        child: buildBoard(),
+                      ),
+                    ),
+                  // Floating scroll/zoom & prev/next controls
                   Positioned(
                     bottom: 14,
-                    left: 14,
-                    right: 14,
+                    left: 12,
+                    right: 12,
                     child: Row(
                       children: [
                         _canvasCtrlBtn(Icons.arrow_forward_rounded, 'السابق', safeIdx > 0 ? () => _selectBranch(safeIdx - 1) : null),
                         const Spacer(),
-                        _canvasCtrlBtn(Icons.remove_rounded, null, () => _zoomBy(0.8)),
-                        const SizedBox(width: 6),
-                        _canvasCtrlBtn(Icons.fit_screen_rounded, 'ملاءمة', _fitToScreen),
-                        const SizedBox(width: 6),
-                        _canvasCtrlBtn(Icons.add_rounded, null, () => _zoomBy(1.25)),
+                        _canvasCtrlBtn(
+                          _directScrollMode ? Icons.zoom_in_rounded : Icons.swipe_rounded,
+                          _directScrollMode ? 'تكبير حر' : 'تمرير مباشر',
+                          () {
+                            setState(() => _directScrollMode = !_directScrollMode);
+                            if (!_directScrollMode) {
+                              WidgetsBinding.instance.addPostFrameCallback((_) => _fitToScreen());
+                            }
+                          },
+                        ),
+                        if (!_directScrollMode) ...[
+                          const SizedBox(width: 6),
+                          _canvasCtrlBtn(Icons.fit_screen_rounded, 'ملاءمة', _fitToScreen),
+                        ],
                         const Spacer(),
                         _canvasCtrlBtn(Icons.arrow_back_rounded, 'التالي', safeIdx < branches.length - 1 ? () => _selectBranch(safeIdx + 1) : null),
                       ],
