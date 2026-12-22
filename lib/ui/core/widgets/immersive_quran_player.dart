@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -261,6 +262,11 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
   );
   bool _isScrubbing = false;
   double _scrubMs = 0;
+  double _anchorMs = 0;
+  int _anchorWallMs = 0;
+  int _lastSeenVmPosMs = -1;
+  bool _wasPlayingActive = false;
+  Timer? _smoothTimer;
 
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.palette;
@@ -268,17 +274,56 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
   @override
   void initState() {
     super.initState();
-    if (!vm.isAudioPaused && vm.playingVerse != null) {
+    _anchorMs = vm.audioPosition.inMilliseconds.toDouble();
+    _anchorWallMs = DateTime.now().millisecondsSinceEpoch;
+    _lastSeenVmPosMs = vm.audioPosition.inMilliseconds;
+    _wasPlayingActive = !vm.isAudioPaused && vm.playingVerse != null;
+    if (_wasPlayingActive) {
       _orbCtrl.repeat();
       _pulseCtrl.repeat(reverse: true);
     }
+    _smoothTimer = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      if (!mounted || _isScrubbing) return;
+      final active = vm.playingVerse != null && !vm.isAudioPaused;
+      if (active) setState(() {});
+    });
   }
 
   @override
   void dispose() {
+    _smoothTimer?.cancel();
     _orbCtrl.dispose();
     _pulseCtrl.dispose();
     super.dispose();
+  }
+
+  double _computeSmoothMs(double maxMs, bool isActive) {
+    final vmMs = vm.audioPosition.inMilliseconds.toDouble();
+    final nowWall = DateTime.now().millisecondsSinceEpoch;
+    final projected = _wasPlayingActive
+        ? _anchorMs + (nowWall - _anchorWallMs) * vm.playbackRate
+        : _anchorMs;
+
+    // Resync anchor only when playback state changed, jumped significantly (>650ms),
+    // or a fresh seek occurred — avoids tiny jitter/backward rubber-banding!
+    final vmChanged = vmMs.round() != _lastSeenVmPosMs;
+    if (isActive != _wasPlayingActive ||
+        (vmChanged && (vmMs - projected).abs() > 650) ||
+        (vmMs < 200 && projected > 1000)) {
+      _anchorMs = vmMs;
+      _anchorWallMs = nowWall;
+    } else if (vmChanged && vmMs >= projected) {
+      // Gently nudge forward to stay perfectly locked with the real audio clock.
+      _anchorMs = vmMs;
+      _anchorWallMs = nowWall;
+    }
+    _lastSeenVmPosMs = vmMs.round();
+    _wasPlayingActive = isActive;
+
+    final out = isActive
+        ? _anchorMs + (nowWall - _anchorWallMs) * vm.playbackRate
+        : vmMs;
+    return maxMs > 0 ? out.clamp(0.0, maxMs) : 0.0;
   }
 
   void _syncOrb(bool paused) {
@@ -420,11 +465,12 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
       listenable: vm,
       builder: (context, _) {
         final playing = vm.playingVerse != null;
-        _syncOrb(!playing || vm.isAudioPaused);
+        final isActive = playing && !vm.isAudioPaused;
+        _syncOrb(!isActive);
         final maxMs = vm.audioDuration.inMilliseconds.toDouble();
         final curMs = _isScrubbing
             ? _scrubMs.clamp(0.0, maxMs > 0 ? maxMs : 1.0)
-            : vm.audioPosition.inMilliseconds.toDouble().clamp(0.0, maxMs > 0 ? maxMs : 1.0);
+            : _computeSmoothMs(maxMs, isActive);
         final liveVerseNum = _isScrubbing
             ? (vm.ayahAtPositionMs(curMs.round()) ?? vm.playingVerse ?? 1)
             : (vm.playingVerse ?? 1);
@@ -433,7 +479,6 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
         final nextObj = vm.verses.where((v) => v.verseNumber == liveVerseNum + 1).firstOrNull;
         final branchTitle = _branchTitleForVerse(liveVerseNum);
         final progressFrac = maxMs > 0 ? (curMs / maxMs).clamp(0.0, 1.0) : 0.0;
-        final isActive = playing && !vm.isAudioPaused;
 
         return Directionality(
           textDirection: TextDirection.rtl,
@@ -793,6 +838,9 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                                 },
                                 onChanged: (v) => setState(() => _scrubMs = v),
                                 onChangeEnd: (v) {
+                                  _anchorMs = v;
+                                  _anchorWallMs = DateTime.now().millisecondsSinceEpoch;
+                                  _lastSeenVmPosMs = v.round();
                                   setState(() => _isScrubbing = false);
                                   vm.seekAudio(Duration(milliseconds: v.round()));
                                 },
