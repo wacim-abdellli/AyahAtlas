@@ -231,7 +231,8 @@ class RevisionScreen extends StatelessWidget {
             ),
           )
         else
-          for (final sc in due) _scheduleCard(sc, now),
+          for (final entry in _groupBySurah(due))
+            _surahDueGroupCard(entry.key, entry.value, now),
 
         const SizedBox(height: 22),
 
@@ -250,22 +251,8 @@ class RevisionScreen extends StatelessWidget {
             ),
           )
         else
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(
-              color: p.bgSurface,
-              borderRadius: AtlasRadii.lgBorder,
-              border: Border.all(color: p.borderSubtle),
-            ),
-            child: Column(
-              children: [
-                for (var i = 0; i < thisWeek.length; i++) ...[
-                  _upcomingRow(thisWeek[i]),
-                  if (i < thisWeek.length - 1) Divider(height: 1, color: p.borderSubtle),
-                ],
-              ],
-            ),
-          ),
+          for (final entry in _groupBySurah(thisWeek))
+            _surahUpcomingGroupCard(entry.key, entry.value),
 
         if (later.isNotEmpty) ...[
           const SizedBox(height: 20),
@@ -274,22 +261,8 @@ class RevisionScreen extends StatelessWidget {
             style: AtlasTypography.sectionHeading(p.textMuted),
           ),
           const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(
-              color: p.bgSurface,
-              borderRadius: AtlasRadii.lgBorder,
-              border: Border.all(color: p.borderSubtle),
-            ),
-            child: Column(
-              children: [
-                for (var i = 0; i < later.length; i++) ...[
-                  _upcomingRow(later[i]),
-                  if (i < later.length - 1) Divider(height: 1, color: p.borderSubtle),
-                ],
-              ],
-            ),
-          ),
+          for (final entry in _groupBySurah(later))
+            _surahUpcomingGroupCard(entry.key, entry.value),
         ],
       ],
     );
@@ -415,92 +388,255 @@ class RevisionScreen extends StatelessWidget {
     );
   }
 
-  Widget _scheduleCard(FsrsCardState sc, DateTime now) {
+  /// Groups review cards by Surah number, preserving earliest-due order
+  /// across both Surahs and the parts inside each Surah.
+  List<MapEntry<int, List<FsrsCardState>>> _groupBySurah(List<FsrsCardState> items) {
+    final map = <int, List<FsrsCardState>>{};
+    for (final sc in items) {
+      map.putIfAbsent(sc.surahNumber, () => []).add(sc);
+    }
+    final entries = map.entries.toList();
+    for (final e in entries) {
+      e.value.sort((a, b) => a.dueAt.compareTo(b.dueAt));
+    }
+    entries.sort((a, b) {
+      final dc = a.value.first.dueAt.compareTo(b.value.first.dueAt);
+      return dc != 0 ? dc : a.key.compareTo(b.key);
+    });
+    return entries;
+  }
+
+  /// Strips the redundant `"<Surah Name> • "` prefix when shown inside a Surah group.
+  String _partTitleOnly(FsrsCardState sc) {
+    final idx = sc.titleAr.indexOf('•');
+    if (idx >= 0 && idx + 1 < sc.titleAr.length) {
+      return sc.titleAr.substring(idx + 1).trim();
+    }
+    return sc.titleAr;
+  }
+
+  Widget _surahDueGroupCard(int surahNumber, List<FsrsCardState> parts, DateTime now) {
     final sw = p.swatch(ThematicColorKey.emeraldEarth);
-    final isOverdue = sc.dueAt.isBefore(DateTime(now.year, now.month, now.day));
-    return AtlasSurfaceCard(
-      palette: p,
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
-      borderRadius: AtlasRadii.md,
-      gradient: sw.softGradient,
-      borderColor: sw.stroke.withValues(alpha: 0.6),
-      onTap: () => vm.startDueBranchReview(sc),
-      child: Row(
+    final surahName = vm.surahNameForNumber(surahNumber);
+    final todayStart = DateTime(now.year, now.month, now.day);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: p.bgSurface,
+        borderRadius: AtlasRadii.lgBorder,
+        border: Border.all(color: sw.stroke.withValues(alpha: 0.55), width: 1.15),
+        boxShadow: AtlasShadows.soft(p.isDark),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Surah Group Header
           Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: sw.stroke.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: Icon(Icons.visibility_off_outlined, color: sw.stroke, size: 20),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
+            decoration: BoxDecoration(gradient: sw.softGradient),
+            child: Row(
               children: [
-                Text(sc.titleAr, style: AtlasTypography.body(p.textPrimary, size: 14, weight: FontWeight.w700)),
-                const SizedBox(height: 2),
-                Text(
-                  '${isOverdue ? 'متأخر منذ' : 'موعده'} ${_formatShortDateAr(sc.dueAt)} • ${formatNum(sc.reps)} مراجعات • ثبات ${formatNum(sc.stability)} يوم',
-                  style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w600),
+                Container(
+                  width: 32,
+                  height: 32,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: sw.stroke.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    formatNum(surahNumber),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: sw.stroke),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        surahName,
+                        style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 15),
+                      ),
+                      Text(
+                        parts.length == 1
+                            ? 'مقطع واحد مستحق اليوم'
+                            : '${formatNum(parts.length)} مقاطع مستحقة اليوم',
+                        style: AtlasTypography.caption(sw.stroke, weight: FontWeight.w700)
+                            .copyWith(fontSize: 10.5),
+                      ),
+                    ],
+                  ),
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    foregroundColor: p.brandPrimary,
+                  ),
+                  onPressed: () => vm.openSurahByNumber(surahNumber),
+                  child: const Text('فتح السورة', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800)),
                 ),
               ],
             ),
           ),
-          FilledButton(
-            onPressed: () => vm.startDueBranchReview(sc),
-            style: FilledButton.styleFrom(
-              backgroundColor: p.brandPrimary,
-              foregroundColor: p.brandPrimaryText,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-            ),
-            child: const Text('مراجعة', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
-          ),
+          Divider(height: 1, color: p.borderSubtle),
+          // Completed / due parts inside this Surah
+          for (var i = 0; i < parts.length; i++) ...[
+            Builder(builder: (_) {
+              final sc = parts[i];
+              final isOverdue = sc.dueAt.isBefore(todayStart);
+              return InkWell(
+                onTap: () => vm.startDueBranchReview(sc),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 11, 14, 11),
+                  child: Row(
+                    children: [
+                      Icon(Icons.subdirectory_arrow_left_rounded, size: 17, color: sw.stroke),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _partTitleOnly(sc),
+                              style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '${isOverdue ? 'متأخر منذ' : 'موعده'} ${_formatShortDateAr(sc.dueAt)} • ${formatNum(sc.reps)} مراجعات • ثبات ${formatNum(sc.stability)} يوم',
+                              style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500)
+                                  .copyWith(fontSize: 10.8),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilledButton(
+                        onPressed: () => vm.startDueBranchReview(sc),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: p.brandPrimary,
+                          foregroundColor: p.brandPrimaryText,
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+                        ),
+                        child: const Text('مراجعة', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800)),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+            if (i < parts.length - 1) Divider(height: 1, indent: 38, color: p.borderSubtle),
+          ],
         ],
       ),
     );
   }
 
-  Widget _upcomingRow(FsrsCardState sc) {
-    final days = vm.daysUntilDue(sc);
-    final exactDate = _formatFullDateAr(sc.dueAt);
-    final badgeLabel = days <= 1 ? 'غدًا' : 'بعد ${formatNum(days)} يوم';
-    return InkWell(
-      onTap: () => vm.startDueBranchReview(sc),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        child: Row(
-          children: [
-            Icon(Icons.event_rounded, size: 19, color: p.brandAccent),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _surahUpcomingGroupCard(int surahNumber, List<FsrsCardState> parts) {
+    final surahName = vm.surahNameForNumber(surahNumber);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 11),
+      decoration: BoxDecoration(
+        color: p.bgSurface,
+        borderRadius: AtlasRadii.lgBorder,
+        border: Border.all(color: p.borderSubtle),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Surah Group Header
+          InkWell(
+            onTap: () => vm.openSurahByNumber(surahNumber),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+              color: p.bgElevated.withValues(alpha: 0.55),
+              child: Row(
                 children: [
-                  Text(sc.titleAr, style: AtlasTypography.body(p.textPrimary, size: 14, weight: FontWeight.w700)),
-                  const SizedBox(height: 2),
-                  Text(
-                    exactDate,
-                    style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w600),
+                  Container(
+                    width: 28,
+                    height: 28,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: p.brandAccent.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: Text(
+                      formatNum(surahNumber),
+                      style: TextStyle(fontSize: 11.2, fontWeight: FontWeight.w800, color: p.brandAccent),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      surahName,
+                      style: AtlasTypography.body(p.textPrimary, size: 14, weight: FontWeight.w800),
+                    ),
+                  ),
+                  AtlasPillBadge(
+                    label: parts.length == 1
+                        ? 'مقطع واحد'
+                        : '${formatNum(parts.length)} مقاطع',
+                    backgroundColor: p.bgSurface,
+                    textColor: p.textSecondary,
+                    fontSize: 10,
                   ),
                 ],
               ),
             ),
-            AtlasPillBadge(
-              label: badgeLabel,
-              backgroundColor: p.bgElevated,
-              textColor: p.textSecondary,
-              fontSize: 10.5,
-            ),
+          ),
+          Divider(height: 1, color: p.borderSubtle),
+          // Parts under this Surah
+          for (var i = 0; i < parts.length; i++) ...[
+            Builder(builder: (_) {
+              final sc = parts[i];
+              final days = vm.daysUntilDue(sc);
+              final exactDate = _formatFullDateAr(sc.dueAt);
+              final badgeLabel = days <= 1 ? 'غدًا' : 'بعد ${formatNum(days)} يوم';
+              return InkWell(
+                onTap: () => vm.startDueBranchReview(sc),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 11, 14, 11),
+                  child: Row(
+                    children: [
+                      Icon(Icons.event_rounded, size: 17, color: p.brandAccent),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _partTitleOnly(sc),
+                              style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              exactDate,
+                              style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500)
+                                  .copyWith(fontSize: 10.8),
+                            ),
+                          ],
+                        ),
+                      ),
+                      AtlasPillBadge(
+                        label: badgeLabel,
+                        backgroundColor: p.bgElevated,
+                        textColor: p.textSecondary,
+                        fontSize: 10.2,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+            if (i < parts.length - 1) Divider(height: 1, indent: 40, color: p.borderSubtle),
           ],
-        ),
+        ],
       ),
     );
   }
