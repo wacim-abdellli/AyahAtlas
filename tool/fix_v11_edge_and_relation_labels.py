@@ -50,15 +50,9 @@ SURAH_78_BLOCK_LABELS = {
     ],
 }
 
-# Concise single-phrase fallback trimming so pills stay neat on 2–3 col rows
+# Keep complete grammatical Arabic phrases intact (never slice mid-construct!)
 def compact_label(text: str, max_words: int = 3) -> str:
-    clean = " ".join(text.strip().split())
-    if not clean:
-        return ""
-    words = clean.split(" ")
-    if len(words) <= max_words:
-        return clean
-    return " ".join(words[:max_words])
+    return " ".join(text.strip().split())
 
 
 def main() -> None:
