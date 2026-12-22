@@ -447,13 +447,13 @@ class QuranMotifIcon extends StatelessWidget {
     if (monochromeOverride == null && effectiveStyle == AyahIconStyle.brassLine) {
       final catPalette = MotifPalette.forCategory(category, isDark: dark);
       final brassInk = dark
-          ? Color.lerp(const Color(0xFFE5C98E), catPalette.accent, 0.26)!
+          ? const Color(0xFFE4E4E7)
           : Color.lerp(const Color(0xFF70532A), catPalette.primary, 0.34)!;
       final brassBorder = dark
-          ? Color.lerp(const Color(0xFF555E6F), catPalette.primary, 0.35)!
+          ? const Color(0xFF3F3F46)
           : Color.lerp(const Color(0xFFC2A36F), catPalette.primary, 0.28)!;
       final medallionBg = dark
-          ? Color.alphaBlend(catPalette.primary.withValues(alpha: 0.14), const Color(0xFF1A1E26))
+          ? const Color(0xFF111111)
           : Color.alphaBlend(catPalette.halo.withValues(alpha: 0.56), const Color(0xFFFFFCF4));
       final brassPalette = MotifPalette(
         primary: brassInk,
