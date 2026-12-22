@@ -1108,12 +1108,36 @@ class AppViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> rateBranchRecall(TreeBranch branch, RecallRating rating) async {
+  FsrsCardState fsrsCardForBranch(TreeBranch branch) {
+    final surahNum = activeSurah.surahNumber;
+    final schedId = scheduleKey(surahNum, branch.branchId);
+    final now = _clock();
+    return schedules[schedId] ??
+        FsrsCardState(
+          targetId: schedId,
+          surahNumber: surahNum,
+          branchId: branch.branchId,
+          titleAr: '${activeSurah.nameAr} • ${branch.titleAr}',
+          stability: 0,
+          difficulty: 5.0,
+          reps: 0,
+          lapses: 0,
+          state: 'new',
+          dueAt: now,
+        );
+  }
+
+  Future<void> rateBranchRecall(
+    TreeBranch branch,
+    RecallRating rating, {
+    double? objectiveAccuracy,
+    int? sessionHintsUsed,
+  }) async {
     final now = _clock();
     final surahNum = activeSurah.surahNumber;
     final fullTitle = '${activeSurah.nameAr} • ${branch.titleAr}';
     final pKey = progressKey(activeEditionId, surahNum, branch.branchId);
-    final accuracy = (1.0 - peekCount * 0.1).clamp(0.25, 1.0);
+    final accuracy = (objectiveAccuracy ?? (1.0 - peekCount * 0.1)).clamp(0.25, 1.0);
     final prevProg = progress[pKey];
     final attempts = (prevProg?.attempts ?? 0) + 1;
     final avg = prevProg == null
@@ -1133,23 +1157,11 @@ class AppViewModel extends ChangeNotifier {
     progress[pKey] = nextProg;
 
     final schedId = scheduleKey(surahNum, branch.branchId);
-    final prevCard = schedules[schedId] ??
-        FsrsCardState(
-          targetId: schedId,
-          surahNumber: surahNum,
-          branchId: branch.branchId,
-          titleAr: fullTitle,
-          stability: 0,
-          difficulty: 5.0,
-          reps: 0,
-          lapses: 0,
-          state: 'new',
-          dueAt: now,
-        );
+    final prevCard = fsrsCardForBranch(branch);
     final (nextCard, intervalDays) = scheduleNextFsrs(prevCard, rating, now);
     schedules[schedId] = nextCard;
     _recordLastPosition(surahNum, branch.branchId);
-    final recordedPeeks = peekCount;
+    final recordedPeeks = sessionHintsUsed ?? peekCount;
     peekCount = 0;
     revealedClozeWords.clear();
 
