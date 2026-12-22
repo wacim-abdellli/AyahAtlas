@@ -8,7 +8,6 @@ import '../../core/theme.dart';
 import '../../core/widgets/ayah_visual_cue.dart';
 import '../../core/widgets/go_to_ayah_sheet.dart';
 import '../../core/widgets/icon_style_picker_sheet.dart';
-import '../../core/widgets/pure_mushaf_view.dart';
 import '../../core/widgets/surah_mind_map_tree.dart';
 import '../../core/widgets/verse_study_sheet.dart';
 import '../../core/widgets/wide_branch_canvas.dart';
@@ -82,7 +81,6 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
       (MapViewMode.tree, Icons.account_tree_rounded, 'شجرة تفاعلية', 'آيات متفرعة مع مقابلات وروابط المعاني'),
       (MapViewMode.canvas, Icons.hub_outlined, 'لوحة شجرية', 'عرض واسع للمقطع مع تكبير أو تمرير مباشر'),
       (MapViewMode.overview, Icons.table_rows_rounded, 'جدول المقاطع', 'فهرس تفصيلي مع التقدّم والانتقال السريع'),
-      (MapViewMode.linear, Icons.menu_book_rounded, 'مصحف متسلسل', 'قراءة قرآنية نقية بالرسم العثماني'),
     ];
     showModalBottomSheet<void>(
       context: context,
@@ -384,16 +382,14 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                       children: [
                         _toolPill(
                           icon: switch (vm.viewMode) {
-                            MapViewMode.tree => Icons.account_tree_rounded,
                             MapViewMode.canvas => Icons.hub_outlined,
                             MapViewMode.overview => Icons.table_rows_rounded,
-                            MapViewMode.linear => Icons.menu_book_rounded,
+                            _ => Icons.account_tree_rounded,
                           },
                           label: switch (vm.viewMode) {
-                            MapViewMode.tree => 'شجرة ▾',
                             MapViewMode.canvas => 'لوحة ▾',
                             MapViewMode.overview => 'جدول ▾',
-                            MapViewMode.linear => 'مصحف ▾',
+                            _ => 'شجرة ▾',
                           },
                           active: true,
                           onTap: _openModePickerSheet,
@@ -685,45 +681,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                 onRateBranch: vm.rateBranchRecall,
                               ),
                             )
-                          : vm.viewMode == MapViewMode.linear
-                              ? PureMushafView(
-                                  spec: vm.activeSurah,
-                                  verses: vm.verses,
-                                  riwaya: vm.riwaya,
-                                  isWarsh: vm.isWarsh,
-                                  palette: p,
-                                  fontScale: vm.fontScale,
-                                  playingVerse: vm.playingVerse,
-                                  highlightedVerse: _highlightedVerse,
-                                  onTapVerse: (verse) {
-                                    vm.recordReadingPosition(
-                                      surahNumber: vm.activeSurah.surahNumber,
-                                      verseNumber: verse.verseNumber,
-                                    );
-                                    final sw = p.swatch(ThematicColorKey.deepGold);
-                                    showVerseStudySheet(
-                                      context: context,
-                                      spec: vm.activeSurah,
-                                      verse: verse,
-                                      isWarsh: vm.isWarsh,
-                                      riwaya: vm.riwaya,
-                                      palette: p,
-                                      swatch: sw,
-                                      isPlaying: vm.playingVerse == verse.verseNumber,
-                                      initialTafsir: vm.defaultTafsir,
-                                      isHiddenInTree: false,
-                                      isBookmarked: vm.isBookmarked(vm.activeSurah.surahNumber, verse.verseNumber),
-                                      onToggleBookmark: () => vm.toggleBookmark(
-                                        surahNumber: vm.activeSurah.surahNumber,
-                                        verseNumber: verse.verseNumber,
-                                      ),
-                                      onPlayToggle: () => vm.playVerse(verse.verseNumber),
-                                      onRevealOrFocus: () {},
-                                      allVerses: vm.verses,
-                                    );
-                                  },
-                                )
-                              : _buildInteractiveOverviewTable(),
+                          : _buildInteractiveOverviewTable(),
               ),
             ),
           ],
