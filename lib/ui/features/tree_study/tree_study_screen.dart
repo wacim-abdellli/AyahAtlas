@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../../core/widgets/ayah_visual_cue.dart';
 import '../../core/widgets/go_to_ayah_sheet.dart';
 import '../../core/widgets/immersive_quran_player.dart';
+import '../../core/widgets/pure_mushaf_view.dart';
 import '../../core/widgets/surah_mind_map_tree.dart';
 import '../../core/widgets/verse_study_sheet.dart';
 import '../app_shell/view_models/app_view_model.dart';
@@ -479,6 +480,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                   ),
                                   onPlayToggle: () => vm.playVerse(verse.verseNumber),
                                   onRevealOrFocus: () => vm.peekVerse(verse.verseNumber),
+                                  allVerses: vm.verses,
                                 ),
                                 onStartGuidedBranch: (branchIdx) {
                                   Navigator.of(context).push(
@@ -494,238 +496,97 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                 onRateBranch: vm.rateBranchRecall,
                               ),
                             )
-                          : ListView.builder(
-                              padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
-                              itemCount: vm.activeSurah.branches.length,
-                              itemBuilder: (context, i) {
-                                final b = vm.activeSurah.branches[i];
-                                final sw = p.swatch(b.colorKey);
-                                final r = vm.isWarsh ? b.warshRange : b.hafsRange;
-                                if (vm.viewMode == MapViewMode.overview) {
-                                  return Container(
-                                    margin: const EdgeInsets.symmetric(vertical: 5),
-                                    padding: const EdgeInsets.all(14),
-                                    decoration: BoxDecoration(
-                                      gradient: sw.softGradient,
-                                      borderRadius: AtlasRadii.mdBorder,
-                                      border: Border.all(color: sw.stroke, width: 1.5),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        AyahVisualCue(
-                                          kind: b.headerCue,
-                                          color: sw.stroke,
-                                          backgroundColor: p.bgSurface,
-                                          size: 36,
-                                        ),
-                                        const SizedBox(width: AtlasSpacing.sm),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  Flexible(
-                                                    child: Text(
-                                                      '${formatNum(i + 1)}. ${b.titleAr}',
-                                                      style: AtlasTypography.body(sw.text, size: 14.5, weight: FontWeight.w700),
-                                                    ),
-                                                  ),
-                                                  const SizedBox(width: 6),
-                                                  Directionality(
-                                                    textDirection: TextDirection.ltr,
-                                                    child: Text(
-                                                      '(${formatNum(r.$1)}–${formatNum(r.$2)})',
-                                                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: sw.stroke),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 3),
-                                              Text(b.hintAr, style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500)),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                }
-
-                                final list = vm.verses
-                                    .where((v) => v.verseNumber >= r.$1 && v.verseNumber <= r.$2)
-                                    .toList();
-                                // Build exact per-ayah slot lookup so EVERY ayah displays its own 3D scene icon!
-                                final slotByVerse = <int, TreeVerseSlot>{};
-                                for (final blk in b.blocks) {
-                                  switch (blk) {
-                                    case SingleBlock(:final slot):
-                                      slotByVerse[slot.resolvedNumber(vm.isWarsh)] = slot;
-                                    case ForkRowBlock(:final slots):
-                                      for (final s in slots) {
-                                        slotByVerse[s.resolvedNumber(vm.isWarsh)] = s;
-                                      }
-                                    case ContrastColumnsBlock():
-                                      break;
-                                  }
-                                }
-                                AyahCueKind? fallbackCueForLinear(int vNum) {
-                                  if (vm.activeSurah.surahNumber == 78) {
-                                    return switch (vNum) {
-                                      21 || 22 || 25 || 30 => AyahCueKind.warningFlame,
-                                      23 => AyahCueKind.hourglassTime,
-                                      24 || 34 => AyahCueKind.cupPure,
-                                      26 || 36 => AyahCueKind.scalesJustice,
-                                      27 => AyahCueKind.clockHour,
-                                      28 => AyahCueKind.bookKitab,
-                                      29 => AyahCueKind.penScroll,
-                                      31 => AyahCueKind.gateParadise,
-                                      32 => AyahCueKind.grainSprout,
-                                      33 => AyahCueKind.gardenTree,
-                                      35 => AyahCueKind.mercyDrop,
-                                      _ => b.headerCue,
-                                    };
-                                  }
-                                  return b.headerCue;
-                                }
-                                return Container(
-                                  margin: const EdgeInsets.symmetric(vertical: 6),
-                                  decoration: BoxDecoration(
-                                    color: p.bgSurface,
-                                    borderRadius: AtlasRadii.mdBorder,
-                                    border: Border.all(color: p.borderSubtle),
-                                  ),
-                                  child: ClipRRect(
-                                    borderRadius: AtlasRadii.mdBorder,
-                                    child: IntrinsicHeight(
+                          : vm.viewMode == MapViewMode.linear
+                              ? PureMushafView(
+                                  spec: vm.activeSurah,
+                                  verses: vm.verses,
+                                  riwaya: vm.riwaya,
+                                  isWarsh: vm.isWarsh,
+                                  palette: p,
+                                  fontScale: vm.fontScale,
+                                  playingVerse: vm.playingVerse,
+                                  highlightedVerse: _highlightedVerse,
+                                  onTapVerse: (verse) {
+                                    final sw = p.swatch(ThematicColorKey.deepGold);
+                                    showVerseStudySheet(
+                                      context: context,
+                                      spec: vm.activeSurah,
+                                      verse: verse,
+                                      isWarsh: vm.isWarsh,
+                                      riwaya: vm.riwaya,
+                                      palette: p,
+                                      swatch: sw,
+                                      isPlaying: vm.playingVerse == verse.verseNumber,
+                                      initialTafsir: vm.defaultTafsir,
+                                      isHiddenInTree: false,
+                                      isBookmarked: vm.isBookmarked(vm.activeSurah.surahNumber, verse.verseNumber),
+                                      onToggleBookmark: () => vm.toggleBookmark(
+                                        surahNumber: vm.activeSurah.surahNumber,
+                                        verseNumber: verse.verseNumber,
+                                      ),
+                                      onPlayToggle: () => vm.playVerse(verse.verseNumber),
+                                      onRevealOrFocus: () {},
+                                      allVerses: vm.verses,
+                                    );
+                                  },
+                                )
+                              : ListView.builder(
+                                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+                                  itemCount: vm.activeSurah.branches.length,
+                                  itemBuilder: (context, i) {
+                                    final b = vm.activeSurah.branches[i];
+                                    final sw = p.swatch(b.colorKey);
+                                    final r = vm.isWarsh ? b.warshRange : b.hafsRange;
+                                    return Container(
+                                      margin: const EdgeInsets.symmetric(vertical: 5),
+                                      padding: const EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        gradient: sw.softGradient,
+                                        borderRadius: AtlasRadii.mdBorder,
+                                        border: Border.all(color: sw.stroke, width: 1.5),
+                                      ),
                                       child: Row(
-                                        crossAxisAlignment: CrossAxisAlignment.stretch,
                                         children: [
-                                          Container(width: 4, color: sw.stroke),
+                                          AyahVisualCue(
+                                            kind: b.headerCue,
+                                            color: sw.stroke,
+                                            backgroundColor: p.bgSurface,
+                                            stickerMode: true,
+                                            size: 40,
+                                          ),
+                                          const SizedBox(width: AtlasSpacing.sm),
                                           Expanded(
-                                            child: Padding(
-                                              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      AyahVisualCue(
-                                                        kind: b.headerCue,
-                                                        color: sw.stroke,
-                                                        backgroundColor: sw.fill,
-                                                        stickerMode: true,
-                                                        size: 32,
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  children: [
+                                                    Flexible(
+                                                      child: Text(
+                                                        '${formatNum(i + 1)}. ${b.titleAr}',
+                                                        style: AtlasTypography.body(sw.text, size: 15, weight: FontWeight.w700),
                                                       ),
-                                                      const SizedBox(width: 8),
-                                                      Flexible(
-                                                        child: Text(
-                                                          b.titleAr,
-                                                          style: AtlasTypography.caption(sw.text, weight: FontWeight.w800).copyWith(fontSize: 14),
-                                                          overflow: TextOverflow.ellipsis,
-                                                        ),
+                                                    ),
+                                                    const SizedBox(width: 6),
+                                                    Directionality(
+                                                      textDirection: TextDirection.ltr,
+                                                      child: Text(
+                                                        '(${formatNum(r.$1)}–${formatNum(r.$2)})',
+                                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: sw.stroke),
                                                       ),
-                                                      const SizedBox(width: 6),
-                                                      Directionality(
-                                                        textDirection: TextDirection.ltr,
-                                                        child: Text(
-                                                          '(${formatNum(r.$1)}–${formatNum(r.$2)})',
-                                                          style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: sw.stroke),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  const SizedBox(height: AtlasSpacing.xs),
-                                                  for (var vi = 0; vi < list.length; vi++) ...[
-                                                    if (vi > 0)
-                                                      Divider(height: 12, thickness: 0.7, color: p.borderSubtle),
-                                                    Builder(
-                                                      builder: (_) {
-                                                        final v = list[vi];
-                                                        final slot = slotByVerse[v.verseNumber];
-                                                        final cue = slot?.cueKind ?? fallbackCueForLinear(v.verseNumber)!;
-                                                        final cueLabel = slot?.cueLabelAr;
-                                                        final isPlaying = vm.playingVerse == v.verseNumber;
-                                                        return InkWell(
-                                                          borderRadius: BorderRadius.circular(10),
-                                                          onTap: () => vm.playVerse(v.verseNumber),
-                                                          onLongPress: () => showVerseStudySheet(
-                                                            context: context,
-                                                            spec: vm.activeSurah,
-                                                            verse: v,
-                                                            isWarsh: vm.isWarsh,
-                                                            riwaya: vm.riwaya,
-                                                            palette: p,
-                                                            swatch: sw,
-                                                            isPlaying: isPlaying,
-                                                            initialTafsir: vm.defaultTafsir,
-                                                            isHiddenInTree: false,
-                                                            isBookmarked: vm.isBookmarked(vm.activeSurah.surahNumber, v.verseNumber),
-                                                            onToggleBookmark: () => vm.toggleBookmark(
-                                                              surahNumber: vm.activeSurah.surahNumber,
-                                                              verseNumber: v.verseNumber,
-                                                            ),
-                                                            onPlayToggle: () => vm.playVerse(v.verseNumber),
-                                                            onRevealOrFocus: () {},
-                                                          ),
-                                                          child: AnimatedContainer(
-                                                            duration: AtlasMotion.fast,
-                                                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                                                            decoration: BoxDecoration(
-                                                              color: isPlaying ? p.swatch(ThematicColorKey.slateTeal).fill : Colors.transparent,
-                                                              borderRadius: BorderRadius.circular(10),
-                                                            ),
-                                                            child: Row(
-                                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                                              textDirection: TextDirection.rtl,
-                                                              children: [
-                                                                if (vm.complexity != ComplexityLevel.advanced) ...[
-                                                                  Padding(
-                                                                    padding: const EdgeInsets.only(top: 4),
-                                                                    child: Tooltip(
-                                                                      message: cueLabel ?? '',
-                                                                      child: AyahVisualCue(
-                                                                        kind: cue,
-                                                                        color: sw.stroke,
-                                                                        backgroundColor: p.bgSurface,
-                                                                        stickerMode: true,
-                                                                        size: 38,
-                                                                        caption: vm.complexity == ComplexityLevel.simple ? cueLabel : null,
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                  const SizedBox(width: 10),
-                                                                ],
-                                                                Expanded(
-                                                                  child: Text(
-                                                                    '${stripTrailingMarkerForDisplay(v.textUthmani)} ﴿${formatNum(v.verseNumber)}﴾',
-                                                                    textAlign: TextAlign.right,
-                                                                    textDirection: TextDirection.rtl,
-                                                                    style: AtlasTypography.quranLinear(
-                                                                      isWarsh: vm.isWarsh,
-                                                                      riwaya: vm.riwaya,
-                                                                      color: p.textPrimary,
-                                                                      size: 20.5 * vm.fontScale,
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        );
-                                                      },
                                                     ),
                                                   ],
-                                                ],
-                                              ),
+                                                ),
+                                                const SizedBox(height: 3),
+                                                Text(b.hintAr, style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500)),
+                                              ],
                                             ),
                                           ),
                                         ],
                                       ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
+                                    );
+                                  },
+                                ),
             ),
           ],
         ),
