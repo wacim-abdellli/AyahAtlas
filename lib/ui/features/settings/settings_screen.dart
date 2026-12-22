@@ -7,7 +7,6 @@ import '../../core/design_system/atlas_tokens.dart';
 import '../../core/design_system/atlas_typography.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/icon_style_picker_sheet.dart';
-import '../../core/widgets/parental_gate_dialog.dart';
 import '../../core/widgets/quran_motif_icon.dart';
 import '../../core/widgets/reciter_picker_sheet.dart';
 import '../app_shell/view_models/app_view_model.dart';
@@ -190,46 +189,25 @@ class SettingsScreen extends StatelessWidget {
         ]),
         const SizedBox(height: 20),
 
-        // Group 3: Privacy & Safety
-        _groupLabel('الخصوصية والأمان'),
+        // Group 3: Data & Reset
+        _groupLabel('البيانات'),
         _groupBox([
-          _rowTile(
-            icon: vm.parentalUnlocked ? Icons.lock_open_rounded : Icons.shield_outlined,
-            title: 'بوابة ولي الأمر',
-            subtitle: vm.parentalUnlocked
-                ? 'مفتوحة الآن — اضغط لإعادة القفل'
-                : 'سؤال حسابي لحماية الإعدادات والبيانات',
-            onTap: () async {
-              if (vm.parentalUnlocked) {
-                vm.toggleParentalLock();
-                return;
-              }
-              final passed = await showParentalGateDialog(context: context, palette: p);
-              if (passed) vm.toggleParentalLock();
-            },
-          ),
-          _divider(),
           _rowTile(
             icon: Icons.restart_alt_rounded,
             iconColor: p.error,
             title: 'إعادة ضبط التقدم المحلي',
             subtitle: 'يمسح سجل الحفظ والإشارات ومواعيد المراجعة فقط',
             onTap: () async {
-              if (!vm.parentalUnlocked) {
-                final passed = await showParentalGateDialog(context: context, palette: p);
-                if (!passed) return;
-                vm.toggleParentalLock();
-              }
-              if (!context.mounted) return;
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (ctx) => Directionality(
                   textDirection: TextDirection.rtl,
                   child: AlertDialog(
                     backgroundColor: p.bgSurface,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                     title: Text('إعادة ضبط التقدم؟', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
                     content: Text(
-                      'سيتم حذف بيانات التقدم المحلي ومواعيد المراجعة والإشارات نهائيًا من هذا الجهاز.',
+                      'سيتم حذف بيانات التقدم المحلي ومواعيد المراجعة والإشارات المرجعية نهائيًا من هذا الجهاز.',
                       style: AtlasTypography.body(p.textSecondary, size: 13),
                     ),
                     actions: [
