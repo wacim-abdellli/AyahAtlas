@@ -49,7 +49,8 @@
                 "refrainTotal": 3,
                 "cueLabelAr": "إنكار مخالفة القول للعمل"
               }
-            ]
+            ],
+            "relation": "commandReward"
           },
           {
             "type": "fork",
@@ -66,7 +67,8 @@
                 "cueKind": "ranksMajesty",
                 "cueLabelAr": "القتال في صف كالبنيان"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -85,7 +87,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "بشارة عيسى بأحمد والتوراة"
               }
-            ]
+            ],
+            "relation": "commandReward"
           },
           {
             "type": "fork",
@@ -163,7 +166,8 @@
               "refrainIndex": 3,
               "refrainTotal": 3,
               "cueLabelAr": "نصرة دين الله كالحواريين"
-            }
+            },
+            "relation": "refrainAnchor"
           }
         ],
         "category": "prophetsStory"

@@ -46,7 +46,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "الكتاب والقرآن"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -182,7 +183,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "خوف القتل بذنب القبطي"
               }
-            ]
+            ],
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -231,7 +233,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "تعيير فرعون بقتل القبطي"
               }
-            ]
+            ],
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -280,7 +283,8 @@
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "رب السماوات والأرض"
               }
-            ]
+            ],
+            "relation": "dialogue"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى مناظرة موسى"
@@ -347,7 +351,8 @@
               "category": "prophetsStory",
               "cueKind": "prisonGate",
               "cueLabelAr": "تهديد فرعون بالسجن"
-            }
+            },
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -444,7 +449,8 @@
               "category": "prophetsStory",
               "cueKind": "echoVoice",
               "cueLabelAr": "استجلاب أمهر السحرة"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -493,7 +499,8 @@
                 "cueKind": "crownKingdom",
                 "cueLabelAr": "وعد فرعون بالتقريب"
               }
-            ]
+            ],
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -591,7 +598,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "تهديد فرعون للسحرة"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -614,7 +622,8 @@
                 "cueKind": "nightMoon",
                 "cueLabelAr": "السرى ببني إسرائيل ليلا"
               }
-            ]
+            ],
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -684,7 +693,8 @@
               "category": "prophetsStory",
               "cueKind": "dayDawn",
               "cueLabelAr": "ملاحقتهم وقت الشروق"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "contrast",
@@ -744,7 +754,8 @@
                 "cueKind": "seaWaves",
                 "cueLabelAr": "إدناء آل فرعون للبحر"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "contrast",
@@ -786,7 +797,8 @@
                 "verse": 68,
                 "category": "prophetsStory"
               }
-            ]
+            ],
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى انفلاق البحر"
@@ -822,7 +834,8 @@
                 "cueKind": "question",
                 "cueLabelAr": "سؤال إبراهيم عن معبودهم"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -872,7 +885,8 @@
                 "cueKind": "familyHome",
                 "cueLabelAr": "عبادة الآباء الأقدمين"
               }
-            ]
+            ],
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -923,7 +937,8 @@
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "رجاء المغفرة يوم الدين"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -940,7 +955,8 @@
                 "cueKind": "echoVoice",
                 "cueLabelAr": "لسان صدق في الآخرين"
               }
-            ]
+            ],
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
@@ -976,7 +992,8 @@
                 "cueKind": "duaHands",
                 "cueLabelAr": "استغفار إبراهيم لأبيه"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1044,7 +1061,8 @@
                 "cueKind": "brokenIdol",
                 "cueLabelAr": "عجز الأصنام عن النصرة"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1100,7 +1118,7 @@
               "category": "warningHell",
               "cueLabelAr": "اعترافهم بالضلال المبين"
             },
-            "relation": "causeEffect",
+            "relation": "oathResponse",
             "relationLabelAr": "اعترافهم بالضلال",
             "slots": [
               {
@@ -1168,7 +1186,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "تكذيب قوم نوح للرسل"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1231,7 +1250,8 @@
                 "cueKind": "pathStraight",
                 "cueLabelAr": "الأمر بالتقوى والطاعة"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1274,7 +1294,8 @@
               "category": "prophetsStory",
               "cueKind": "lighthouseGuide",
               "cueLabelAr": "نذير واضح النذارة"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1368,7 +1389,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "تكذيب عاد للرسل"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1446,7 +1468,8 @@
                 "cueKind": "giftChest",
                 "cueLabelAr": "التذكير بنعم الله"
               }
-            ]
+            ],
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
@@ -1488,7 +1511,8 @@
                 "cueKind": "clockHour",
                 "cueLabelAr": "التحذير من يوم عظيم"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1539,7 +1563,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "تكذيب ثمود للرسل"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1594,7 +1619,8 @@
               "category": "prophetsStory",
               "cueKind": "coinWealth",
               "cueLabelAr": "التعفف عن الأجر"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1664,7 +1690,8 @@
               "category": "prophetsStory",
               "cueKind": "echoVoice",
               "cueLabelAr": "رميهم صالحًا بالسحر"
-            }
+            },
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -1730,7 +1757,8 @@
                 "refrainIndex": 6,
                 "refrainTotal": 8
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1745,7 +1773,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "تكذيب قوم لوط للرسل"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1820,7 +1849,8 @@
                 "cueKind": "echoVoice",
                 "cueLabelAr": "بغض لوط لفاحشتهم"
               }
-            ]
+            ],
+            "relation": "dialogue"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى عقر الناقة"
@@ -1848,7 +1878,8 @@
               "cueKind": "duaHands",
               "category": "prophetsStory",
               "cueLabelAr": "دعاء لوط بالنجاة وأهله"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "contrast",
@@ -1902,7 +1933,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "تكذيب أصحاب الأيكة"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1991,7 +2023,8 @@
               "category": "prophetsStory",
               "cueKind": "communityCircle",
               "cueLabelAr": "خالقكم والأمم الأولى"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -2035,7 +2068,8 @@
                 "cueKind": "warningFlame",
                 "cueLabelAr": "عذاب يوم الظلة"
               }
-            ]
+            ],
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -2059,7 +2093,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "تنزيل رب العالمين"
               }
-            ]
+            ],
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى وفاء الكيل"
@@ -2122,7 +2157,8 @@
                 "cueKind": "question",
                 "cueLabelAr": "علم علماء بني إسرائيل"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -2139,7 +2175,8 @@
                 "cueKind": "soundWaveBlock",
                 "cueLabelAr": "امتناعهم لو قرئ أعجميًا"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -2253,7 +2290,8 @@
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "تذكير وعدم ظلم"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -2302,7 +2340,8 @@
                 "cueKind": "familyHome",
                 "cueLabelAr": "إنذار العشيرة الأقربين"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "contrast",
@@ -2422,7 +2461,7 @@
               "cueKind": "echoVoice",
               "cueLabelAr": "أتباع الشعراء الغاوين"
             },
-            "relation": "expansion",
+            "relation": "questionAnswer",
             "relationLabelAr": "صفات الشعراء الغاوين",
             "slots": [
               {

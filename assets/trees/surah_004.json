@@ -77,7 +77,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "حفظ أموال السفهاء"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -100,7 +101,8 @@
                 "cueKind": "handsCharity",
                 "cueLabelAr": "إعطاء المساكين عند القسمة"
               }
-            ]
+            ],
+            "relation": "causeEffect"
           },
           {
             "type": "contrast",
@@ -141,7 +143,8 @@
                 "cueKind": "contractScroll",
                 "cueLabelAr": "ميراث الأزواج والكلالة"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ]
       },
@@ -200,7 +203,8 @@
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "أذى الفاحشة ثم التوبة"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "contrast",
@@ -310,7 +314,8 @@
               "cueKind": "familyHome",
               "category": "legislationEthics",
               "cueLabelAr": "نكاح الفتيات المؤمنات"
-            }
+            },
+            "relation": "causeEffect"
           },
           {
             "type": "fork",
@@ -385,7 +390,8 @@
                 "cueKind": "covenantSeal",
                 "cueLabelAr": "أصحاب الميراث وعقد الأيمان"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
@@ -421,7 +427,8 @@
                 "cueKind": "oliveBranch",
                 "cueLabelAr": "التحكيم والإصلاح الزوجي"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -457,7 +464,8 @@
               "category": "legislationEthics",
               "cueKind": "handsCharity",
               "cueLabelAr": "الإيمان والإنفاق مما رزق الله"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -497,7 +505,8 @@
               "refrainIndex": 3,
               "refrainTotal": 9,
               "cueLabelAr": "أحكام الصلاة والطهارة"
-            }
+            },
+            "relation": "refrainAnchor"
           },
           {
             "type": "fork",
@@ -507,7 +516,7 @@
               "cueKind": "bookKitab",
               "cueLabelAr": "استبدال أهل الكتاب الضلالة"
             },
-            "relation": "expansion",
+            "relation": "questionAnswer",
             "relationLabelAr": "عداوة أهل الكتاب",
             "slots": [
               {
@@ -537,7 +546,8 @@
               "category": "prophetsStory",
               "cueKind": "nidaCallBanner",
               "cueLabelAr": "نداء أهل الكتاب للإيمان"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "contrast",
@@ -601,7 +611,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "افتراء الكذب على الله"
               }
-            ]
+            ],
+            "relation": "questionAnswer"
           },
           {
             "type": "fork",
@@ -650,7 +661,8 @@
                 "cueKind": "warningFlame",
                 "cueLabelAr": "جهنم جزاء الصادين"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -669,7 +681,8 @@
                 "cueKind": "waterSpring",
                 "cueLabelAr": "جنات الأنهار والظل الظليل"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -680,7 +693,7 @@
               "cueKind": "scalesJustice",
               "cueLabelAr": "أداء الأمانات والحكم بالعدل"
             },
-            "relation": "expansion",
+            "relation": "questionAnswer",
             "relationLabelAr": "منظومة الحكم والتحاكم",
             "slots": [
               {
@@ -771,7 +784,8 @@
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "التحاكم للرسول والتسليم لحكمه"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -820,7 +834,8 @@
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "الفضل من الله وعلمه"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -843,7 +858,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "تبطئة المنافقين عن الجهاد"
               }
-            ]
+            ],
+            "relation": "commandReward"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى التحكيم إلى الشرع"
@@ -881,7 +897,8 @@
                 "cueKind": "ironForge",
                 "cueLabelAr": "القتال في سبيل الله"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -900,7 +917,8 @@
                 "cueKind": "truthMirror",
                 "cueLabelAr": "قتال المؤمنين وقتال الطاغوت"
               }
-            ]
+            ],
+            "relation": "questionAnswer"
           },
           {
             "type": "fork",
@@ -940,7 +958,8 @@
               "category": "legislationEthics",
               "cueKind": "emphasisCheck",
               "cueLabelAr": "طاعة الرسول طاعة لله"
-            }
+            },
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -951,7 +970,7 @@
               "cueKind": "shieldRefuge",
               "cueLabelAr": "كيد المنافقين والتوكل على الله"
             },
-            "relation": "expansion",
+            "relation": "questionAnswer",
             "relationLabelAr": "مسالك المنافقين وتكذيبهم",
             "slots": [
               {
@@ -980,7 +999,8 @@
               "category": "legislationEthics",
               "cueKind": "ironForge",
               "cueLabelAr": "التحريض على القتال وبأس الله"
-            }
+            },
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
@@ -1044,7 +1064,8 @@
                 "cueKind": "trumpetHour",
                 "cueLabelAr": "توحيد الله والجمع يوم القيامة"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1137,7 +1158,8 @@
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "الرحمة والمغفرة"
               }
-            ]
+            ],
+            "relation": "commandReward"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى الشفاعة الحسنة"
@@ -1196,7 +1218,8 @@
               "category": "legislationEthics",
               "cueKind": "earthPath",
               "cueLabelAr": "سعة الأرض للمهاجرين"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1236,7 +1259,8 @@
               "category": "legislationEthics",
               "cueKind": "ironForge",
               "cueLabelAr": "الصبر على ألم القتال"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1303,7 +1327,8 @@
               "category": "hereafterUnseen",
               "cueKind": "trumpetHour",
               "cueLabelAr": "من يجادل عنهم يوم القيامة"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1352,7 +1377,8 @@
                 "cueKind": "handsCharity",
                 "cueLabelAr": "الخير في الصدقة والإصلاح"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1371,7 +1397,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "حرمة الشرك وضلال المشرك"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1447,7 +1474,8 @@
                 "cueKind": "waterSpring",
                 "cueLabelAr": "العيون والأنهار"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1487,7 +1515,8 @@
               "category": "tawhidCreation",
               "cueKind": "heavensLayers",
               "cueLabelAr": "ملك السماوات وإحاطة الله"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1544,7 +1573,8 @@
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "كفاية الله وولايته"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
@@ -1582,7 +1612,8 @@
                 "cueKind": "truthMirror",
                 "cueLabelAr": "ثواب الدنيا والآخرة"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1609,7 +1640,8 @@
                 "refrainTotal": 9,
                 "cueLabelAr": "الإيمان بالله وكتبه"
               }
-            ]
+            ],
+            "relation": "refrainAnchor"
           },
           {
             "type": "fork",
@@ -1649,7 +1681,8 @@
               "category": "legislationEthics",
               "cueKind": "warningStop",
               "cueLabelAr": "ترك مجالس الاستهزاء"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1693,7 +1726,8 @@
               "refrainIndex": 9,
               "refrainTotal": 9,
               "cueLabelAr": "النهي عن موالاة الكفار"
-            }
+            },
+            "relation": "refrainAnchor"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى استخلاف الله"
@@ -1731,7 +1765,8 @@
                 "cueKind": "ropeHold",
                 "cueLabelAr": "توبة المخلصين واعتصامهم"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1750,7 +1785,8 @@
                 "cueKind": "echoVoice",
                 "cueLabelAr": "النهي عن الجهر بالسوء"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1769,7 +1805,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "التفريق بين الله ورسله"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1788,7 +1825,8 @@
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "ثواب المؤمنين بجميع الرسل"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1901,7 +1939,8 @@
                 "cueKind": "prayerMat",
                 "cueLabelAr": "ثواب الراسخين والمؤمنين"
               }
-            ]
+            ],
+            "relation": "expansion"
           },
           {
             "type": "fork",
@@ -1959,7 +1998,8 @@
               "category": "tawhidCreation",
               "cueKind": "emphasisCheck",
               "cueLabelAr": "شهادة الله والملائكة بالصدق"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -2003,7 +2043,8 @@
               "refrainIndex": 2,
               "refrainTotal": 3,
               "cueLabelAr": "تصديق الرسول والإيمان به"
-            }
+            },
+            "relation": "refrainAnchor"
           },
           {
             "type": "fork",
@@ -2064,7 +2105,8 @@
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "أحكام ميراث الكلالة"
               }
-            ]
+            ],
+            "relation": "commandReward"
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

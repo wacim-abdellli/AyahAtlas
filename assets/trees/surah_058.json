@@ -37,7 +37,8 @@
               "cueKind": "echoVoice",
               "category": "legislationEthics",
               "cueLabelAr": "سماع الله شكوى المجادلة"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -112,7 +113,8 @@
                 "refrainTotal": 3,
                 "cueLabelAr": "التناجي بالبر والتقوى"
               }
-            ]
+            ],
+            "relation": "questionAnswer"
           },
           {
             "type": "fork",
@@ -133,7 +135,8 @@
                 "refrainTotal": 3,
                 "cueLabelAr": "آداب التفسح في المجالس"
               }
-            ]
+            ],
+            "relation": "commandReward"
           }
         ],
         "category": "legislationEthics"
@@ -172,7 +175,8 @@
                 "cueKind": "prayerMat",
                 "cueLabelAr": "إقامة الصلاة وإيتاء الزكاة"
               }
-            ]
+            ],
+            "relation": "commandReward"
           },
           {
             "type": "fork",
@@ -182,7 +186,7 @@
               "cueKind": "lockedSeal",
               "cueLabelAr": "نفاق وموالاة وحلف كاذب"
             },
-            "relation": "causeEffect",
+            "relation": "questionAnswer",
             "relationLabelAr": "عاقبة النفاق والحلف",
             "slots": [
               {
@@ -223,7 +227,8 @@
                 "cueKind": "shadowDark",
                 "cueLabelAr": "استحواذ الشيطان وخسران حزبه"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -249,7 +254,8 @@
                 "cueKind": "communityCircle",
                 "cueLabelAr": "براءة المؤمنين من أعداء الله"
               }
-            ]
+            ],
+            "relation": "expansion"
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

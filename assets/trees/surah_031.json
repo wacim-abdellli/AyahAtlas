@@ -47,7 +47,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "آيات الكتاب الحكيم"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -134,7 +135,8 @@
                 "cueKind": "crownHonor",
                 "cueLabelAr": "إيتاء لقمان الحكمة والشكر"
               }
-            ]
+            ],
+            "relation": "dialogue"
           }
         ],
         "category": "paradiseMercy"
@@ -200,7 +202,8 @@
               "refrainIndex": 2,
               "refrainTotal": 3,
               "cueLabelAr": "علم الله بمثقال الخردل"
-            }
+            },
+            "relation": "refrainAnchor"
           },
           {
             "type": "fork",
@@ -253,7 +256,8 @@
                 "cueKind": "warningFlame",
                 "cueLabelAr": "تقليد الآباء وعذاب السعير"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "contrast",
@@ -341,7 +345,7 @@
               "cueKind": "emphasisCheck",
               "cueLabelAr": "يسر الخلق والبعث عند الله"
             },
-            "relation": "proof",
+            "relation": "questionAnswer",
             "relationLabelAr": "دلائل الحق والقدرة",
             "slots": [
               {
@@ -370,7 +374,8 @@
               "category": "tawhidCreation",
               "cueKind": "shipArk",
               "cueLabelAr": "جري الفلك في البحر"
-            }
+            },
+            "relation": "proof"
           },
           {
             "type": "contrast",
@@ -416,7 +421,8 @@
                 "cueKind": "keyOpening",
                 "cueLabelAr": "اختصاص الله بمفاتيح الغيب"
               }
-            ]
+            ],
+            "relation": "commandReward"
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

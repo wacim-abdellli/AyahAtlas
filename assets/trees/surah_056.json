@@ -51,7 +51,8 @@
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "خافضة للفجار رافعة للمتقين"
               }
-            ]
+            ],
+            "relation": "expansion"
           },
           {
             "type": "fork",
@@ -205,7 +206,8 @@
                 "cueKind": "throneCouch",
                 "cueLabelAr": "متكئين عليها متقابلين"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -262,7 +264,8 @@
                 "cueKind": "tableBounty",
                 "cueLabelAr": "طعام ولحم طير"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -312,7 +315,8 @@
                 "cueKind": "angelStream",
                 "cueLabelAr": "سلام الملائكة وأهلها"
               }
-            ]
+            ],
+            "relation": "causeEffect"
           }
         ],
         "transitionFromPrevAr": "الدرجة العليا",
@@ -388,7 +392,8 @@
                 "cueKind": "fruitHarvest",
                 "cueLabelAr": "فاكهة الجنة الكثيرة"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -407,7 +412,8 @@
                 "cueKind": "gateParadise",
                 "cueLabelAr": "فرش الجنة المرفوعة"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -464,7 +470,8 @@
                 "cueKind": "ranksMajesty",
                 "cueLabelAr": "وثلة من الآخرين"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "أهل السعادة",
@@ -586,7 +593,8 @@
                 "cueKind": "clockHour",
                 "cueLabelAr": "جمع الخلق يوم القيامة"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -643,7 +651,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "نُزُل المكذبين يوم الدين"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "عاقبة التكذيب",
@@ -681,7 +690,8 @@
                 "cueKind": "heartPulse",
                 "cueLabelAr": "أفرأيتم خلق النطفة؟"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -700,7 +710,8 @@
                 "cueKind": "clockHour",
                 "cueLabelAr": "تقدير الموت والأجل"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -719,7 +730,8 @@
                 "cueKind": "question",
                 "cueLabelAr": "الاعتبار بالنشأة الأولى"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -768,7 +780,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "حسرة الحرمان من الرزق"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -838,7 +851,8 @@
               "category": "tawhidCreation",
               "cueKind": "heartPulse",
               "cueLabelAr": "تسبيح الرب العظيم"
-            }
+            },
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "حجج التوحيد",
@@ -877,7 +891,8 @@
                 "cueKind": "emphasisCheck",
                 "cueLabelAr": "عظمة القسم بالنجوم"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -888,7 +903,7 @@
               "cueLabelAr": "القرآن كتاب كريم",
               "category": "tawhidCreation"
             },
-            "relation": "expansion",
+            "relation": "oathResponse",
             "relationLabelAr": "شرف القرآن وحفظه",
             "slots": [
               {
@@ -934,7 +949,8 @@
                 "cueKind": "rainCloud",
                 "cueLabelAr": "جحد نعمة المطر"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -974,7 +990,8 @@
               "category": "hereafterUnseen",
               "cueKind": "scalesJustice",
               "cueLabelAr": "تحدي المنكرين للحساب"
-            }
+            },
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "عظمة القرآن والختام"
@@ -1003,7 +1020,8 @@
               "category": "hereafterUnseen",
               "cueKind": "question",
               "cueLabelAr": "عجزهم عن رد الروح"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "contrast",
@@ -1064,7 +1082,8 @@
                 "cueKind": "heartPulse",
                 "cueLabelAr": "تسبيح اسم الرب العظيم"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى حالة الاحتضار"

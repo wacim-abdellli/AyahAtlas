@@ -46,7 +46,8 @@
                 "cueKind": "angelStream",
                 "cueLabelAr": "نزول الوحي بالتوحيد"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -63,7 +64,8 @@
                 "cueKind": "waterPasture",
                 "cueLabelAr": "خلق الإنسان من نطفة"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -243,7 +245,8 @@
                 "verse": 19,
                 "category": "tawhidCreation"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -260,7 +263,8 @@
                 "cueKind": "trumpetHour",
                 "cueLabelAr": "لا يشعرون أيان يبعثون"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -350,7 +354,8 @@
                 "cueKind": "warningFlame",
                 "cueLabelAr": "دخول أبواب جهنم"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -373,7 +378,8 @@
                 "cueKind": "angelStream",
                 "cueLabelAr": "بشرى الملائكة بالجنة"
               }
-            ]
+            ],
+            "relation": "expansion"
           },
           {
             "type": "fork",
@@ -383,7 +389,7 @@
               "cueKind": "clockHour",
               "cueLabelAr": "انتظار الساعة أو الموت"
             },
-            "relation": "causeEffect",
+            "relation": "questionAnswer",
             "relationLabelAr": "سنة المكذبين وشبهتهم",
             "slots": [
               {
@@ -409,7 +415,8 @@
               "category": "tawhidCreation",
               "cueKind": "earthPath",
               "cueLabelAr": "بعثة الرسل والسير للعبرة"
-            }
+            },
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
@@ -437,7 +444,8 @@
               "category": "warningHell",
               "cueKind": "lighthouseGuide",
               "cueLabelAr": "الهداية بيد الله وحده"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -481,7 +489,8 @@
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "الصبر والتوكل على الله"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -498,7 +507,8 @@
                 "cueKind": "penScroll",
                 "cueLabelAr": "الكتب المنزلة وتبيين القرآن"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -534,7 +544,8 @@
               "category": "tawhidCreation",
               "cueKind": "prayerMat",
               "cueLabelAr": "سجود المخلوقات وظلالها"
-            }
+            },
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى إصرار المعاندين"
@@ -589,7 +600,8 @@
               "category": "tawhidCreation",
               "cueKind": "heavensLayers",
               "cueLabelAr": "ملك السماوات والأرض"
-            }
+            },
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -625,7 +637,8 @@
               "category": "warningHell",
               "cueKind": "scalesJustice",
               "cueLabelAr": "السؤال عن الافتراء"
-            }
+            },
+            "relation": "proof"
           },
           {
             "type": "contrast",
@@ -668,7 +681,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "قبح وأد البنات"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "contrast",
@@ -722,7 +736,8 @@
               "category": "tawhidCreation",
               "cueKind": "hourglassTime",
               "cueLabelAr": "إمهال الناس إلى أجل"
-            }
+            },
+            "relation": "proof"
           },
           {
             "type": "contrast",
@@ -765,7 +780,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "القرآن تبيان وهدى ورحمة"
               }
-            ]
+            ],
+            "relation": "oathResponse"
           },
           {
             "type": "fork",
@@ -809,7 +825,8 @@
                 "cueKind": "cupPure",
                 "cueLabelAr": "شراب النحل والشفاء"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -864,7 +881,8 @@
               "cueKind": "brokenIdol",
               "category": "tawhidCreation",
               "cueLabelAr": "عجز الأصنام عن الرزق"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -874,7 +892,7 @@
               "cueKind": "warningStop",
               "cueLabelAr": "النهي عن تشبيه الله"
             },
-            "relation": "proof",
+            "relation": "parableLesson",
             "relationLabelAr": "ضرب الأمثال للتوحيد",
             "slots": [
               {
@@ -900,7 +918,8 @@
               "category": "hereafterUnseen",
               "cueKind": "clockHour",
               "cueLabelAr": "غيب الله وأمر الساعة"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -943,7 +962,8 @@
               "category": "legislationEthics",
               "cueKind": "lighthouseGuide",
               "cueLabelAr": "البلاغ المبين على الرسول"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "contrast",
@@ -978,7 +998,8 @@
               "category": "hereafterUnseen",
               "cueKind": "trumpetHour",
               "cueLabelAr": "بعث الشهداء يوم القيامة"
-            }
+            },
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
@@ -1048,7 +1069,8 @@
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "الأمر بالعدل والإحسان"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1092,7 +1114,8 @@
                 "cueKind": "covenantSeal",
                 "cueLabelAr": "عدم بيع عهد الله"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "contrast",
@@ -1154,7 +1177,8 @@
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "الاستعاذة والحفظ"
               }
-            ]
+            ],
+            "relation": "causeEffect"
           },
           {
             "type": "contrast",
@@ -1222,7 +1246,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "افتراء المكذبين بآيات الله"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1285,7 +1310,8 @@
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "مغفرة الله للمهاجرين الصابرين"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1308,7 +1334,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "عذاب المكذبين للرسول"
               }
-            ]
+            ],
+            "relation": "parableLesson"
           },
           {
             "type": "fork",
@@ -1352,7 +1379,8 @@
                 "cueKind": "tableBounty",
                 "cueLabelAr": "المحرمات على اليهود عقوبة"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -1369,7 +1397,8 @@
                 "cueKind": "crownHonor",
                 "cueLabelAr": "فضل إبراهيم وقنوته"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى جزاء الخاسرين"
@@ -1423,7 +1452,8 @@
               "category": "hereafterUnseen",
               "cueKind": "scalesJustice",
               "cueLabelAr": "الحكم في اختلافهم بالسبت"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "contrast",

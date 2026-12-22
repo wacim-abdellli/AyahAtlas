@@ -80,7 +80,8 @@
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "وقوع الحساب يوم القيامة"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -90,7 +91,7 @@
               "cueKind": "heavensLayers",
               "cueLabelAr": "القسم بالسماء ذات الحبك"
             },
-            "relation": "causeEffect",
+            "relation": "oathResponse",
             "relationLabelAr": "جواب القسم والتكذيب",
             "slots": [
               {
@@ -222,7 +223,8 @@
               "category": "tawhidCreation",
               "cueKind": "earthPath",
               "cueLabelAr": "آيات الأرض للموقنين"
-            }
+            },
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى عذاب المكذبين"
@@ -346,7 +348,8 @@
                 "cueKind": "angelStream",
                 "cueLabelAr": "بعث الملائكة لقوم مجرمين"
               }
-            ]
+            ],
+            "relation": "dialogue"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
@@ -404,7 +407,8 @@
               "category": "prophetsStory",
               "cueKind": "warningStop",
               "cueLabelAr": "آية العذاب للمعتبرين"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -467,7 +471,8 @@
                 "cueKind": "dustScatter",
                 "cueLabelAr": "الريح تجعل الأشياء كالرميم"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -503,7 +508,8 @@
               "category": "prophetsStory",
               "cueKind": "floodWave",
               "cueLabelAr": "إهلاك قوم نوح الفاسقين"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -513,7 +519,7 @@
               "cueKind": "heavensLayers",
               "cueLabelAr": "بناء السماء وتوسعتها"
             },
-            "relation": "parallel",
+            "relation": "oathResponse",
             "relationLabelAr": "دلائل الخلق والزوجية",
             "slots": [
               {
@@ -553,7 +559,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "اتهام الأمم السابقة للرسل"
               }
-            ]
+            ],
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "ختام السورة"
@@ -641,7 +648,8 @@
                 "cueKind": "clockHour",
                 "cueLabelAr": "يوم وعيد الكافرين"
               }
-            ]
+            ],
+            "relation": "proof"
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى حكمة خلق الجن"

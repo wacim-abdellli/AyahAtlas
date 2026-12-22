@@ -47,7 +47,8 @@
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "ذكر رحمة الله بزكريا"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -95,7 +96,8 @@
               "category": "prophetsStory",
               "cueKind": "mercyDrop",
               "cueLabelAr": "البشارة بغلام اسمه يحيى"
-            }
+            },
+            "relation": "dialogue"
           },
           {
             "type": "fork",
@@ -135,7 +137,8 @@
               "category": "prophetsStory",
               "cueKind": "prayerMat",
               "cueLabelAr": "أمر قومه بالتسبيح بكرة"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -270,7 +273,8 @@
                 "cueKind": "palmDate",
                 "cueLabelAr": "مخاض مريم عند النخلة"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -319,7 +323,8 @@
                 "cueKind": "familyHome",
                 "cueLabelAr": "شرف بيت مريم وطهارته"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -376,7 +381,8 @@
                 "cueKind": "truthMirror",
                 "cueLabelAr": "قول الحق في عيسى"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -393,7 +399,8 @@
                 "cueKind": "pathStraight",
                 "cueLabelAr": "عبادة الله صراط مستقيم"
               }
-            ]
+            ],
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -431,7 +438,8 @@
                 "cueKind": "shadowDark",
                 "cueLabelAr": "ضلال الظالمين في الدنيا"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -450,7 +458,8 @@
                 "cueKind": "earthPath",
                 "cueLabelAr": "وراثة الله للأرض ومن عليها"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -469,7 +478,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "ذكر إبراهيم في الكتاب"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -483,7 +493,7 @@
               "refrainTotal": 4,
               "cueLabelAr": "استنكار عبادة الأصنام"
             },
-            "relation": "expansion",
+            "relation": "refrainAnchor",
             "relationLabelAr": "خطوات دعوة إبراهيم لأبيه",
             "slots": [
               {
@@ -563,7 +573,8 @@
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "الرحمة والثناء الحسن"
               }
-            ]
+            ],
+            "relation": "causeEffect"
           },
           {
             "type": "fork",
@@ -599,7 +610,8 @@
               "category": "prophetsStory",
               "cueKind": "bookKitab",
               "cueLabelAr": "ذكر إسماعيل صادق الوعد"
-            }
+            },
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -635,7 +647,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "ذكر إدريس الصديق النبي"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -652,7 +665,8 @@
                 "cueKind": "ranksMajesty",
                 "cueLabelAr": "اصطفاء الأنبياء وإنعامه عليهم"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -669,7 +683,8 @@
                 "cueKind": "gateParadise",
                 "cueLabelAr": "التوبة ودخول الجنة"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -686,7 +701,8 @@
                 "cueKind": "tableBounty",
                 "cueLabelAr": "رزق أهل الجنة وسلامهم"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -703,7 +719,8 @@
                 "cueKind": "angelStream",
                 "cueLabelAr": "نزول الملائكة بأمر الله"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -726,7 +743,8 @@
                 "cueKind": "truthMirror",
                 "cueLabelAr": "الاستدلال بالخلق الأول"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -736,7 +754,7 @@
               "cueKind": "warningFlame",
               "cueLabelAr": "حشرهم حول جهنم جثيا"
             },
-            "relation": "chronological",
+            "relation": "oathResponse",
             "relationLabelAr": "مشاهد الحشر والورود",
             "slots": [
               {
@@ -822,7 +840,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "إهلاك الأمم المترفة قبلهم"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -848,7 +867,8 @@
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "زيادة الهدى والباقيات الصالحات"
               }
-            ]
+            ],
+            "relation": "commandReward"
           },
           {
             "type": "fork",
@@ -905,7 +925,8 @@
                 "cueKind": "brokenIdol",
                 "cueLabelAr": "تبرؤ الآلهة من عابديها"
               }
-            ]
+            ],
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -924,7 +945,8 @@
                 "cueKind": "hourglassTime",
                 "cueLabelAr": "إحصاء أعمارهم وإمهالهم"
               }
-            ]
+            ],
+            "relation": "questionAnswer"
           },
           {
             "type": "contrast",
@@ -959,7 +981,8 @@
               "category": "hereafterUnseen",
               "cueKind": "covenantSeal",
               "cueLabelAr": "شفاعة من اتخذ عهدا"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1018,7 +1041,8 @@
               "category": "warningHell",
               "cueKind": "warningStop",
               "cueLabelAr": "افتراء نسبة الولد للرحمن"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "fork",
@@ -1066,7 +1090,8 @@
               "category": "paradiseMercy",
               "cueKind": "mercyDrop",
               "cueLabelAr": "محبة الله للمؤمنين الصالحين"
-            }
+            },
+            "relation": "chronological"
           },
           {
             "type": "contrast",
@@ -1102,7 +1127,8 @@
               "category": "warningHell",
               "cueKind": "question",
               "cueLabelAr": "فناء الأمم المهلكة قبلهم"
-            }
+            },
+            "relation": "chronological"
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

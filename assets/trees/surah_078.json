@@ -38,7 +38,7 @@
               "cueLabelAr": "تساؤل المشركين المستنكر",
               "category": "warningHell"
             },
-            "relation": "expansion",
+            "relation": "questionAnswer",
             "relationLabelAr": "موضوع التساؤل",
             "slots": [
               {
@@ -72,7 +72,8 @@
                 "cueLabelAr": "تأكيد وعيد المكذبين",
                 "category": "warningHell"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ],
         "category": "warningHell"
@@ -118,7 +119,8 @@
             "stemHub": {
               "fromVerse": 6,
               "leadingWords": 1
-            }
+            },
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -141,7 +143,8 @@
                 "cueLabelAr": "جعل النهار للمعاش",
                 "category": "tawhidCreation"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -158,7 +161,8 @@
                 "cueLabelAr": "سراجًا وهاجًا",
                 "category": "tawhidCreation"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "single",
@@ -167,7 +171,8 @@
               "cueKind": "rainCloud",
               "cueLabelAr": "ماءً ثجاجًا",
               "category": "tawhidCreation"
-            }
+            },
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -189,7 +194,8 @@
             "stemHub": {
               "fromVerse": 15,
               "leadingWords": 2
-            }
+            },
+            "relation": "proof"
           }
         ],
         "transitionFromPrevAr": "رد بالبرهان الكوني",
@@ -364,7 +370,8 @@
               "cueKind": "warningStop",
               "cueLabelAr": "الإنذار بعذاب قريب",
               "category": "warningHell"
-            }
+            },
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

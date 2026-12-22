@@ -169,7 +169,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "براءة المعبودين من المشركين"
               }
-            ]
+            ],
+            "relation": "dialogue"
           }
         ],
         "category": "hereafterUnseen"
@@ -210,7 +211,8 @@
                 "cueKind": "shadowDark",
                 "cueLabelAr": "كبرهم وطلبهم رؤية الملائكة"
               }
-            ]
+            ],
+            "relation": "expansion"
           },
           {
             "type": "contrast",
@@ -254,7 +256,8 @@
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "الملك الحق للرحمن"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -338,7 +341,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "إهلاك المكذبين لآيات الله"
               }
-            ]
+            ],
+            "relation": "expansion"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -408,7 +412,8 @@
                 "cueKind": "warningStop",
                 "cueLabelAr": "تهديدهم عند معاينة العذاب"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -425,7 +430,8 @@
                 "cueKind": "soundWaveBlock",
                 "cueLabelAr": "صمم المعرضين كالأنعام"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -435,7 +441,7 @@
               "cueKind": "sunLamp",
               "cueLabelAr": "مد الظل بدلالة الشمس"
             },
-            "relation": "expansion",
+            "relation": "questionAnswer",
             "relationLabelAr": "آيات الظل والليل",
             "slots": [
               {
@@ -496,7 +502,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "جهاد الكفار بالقرآن الكريم"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -513,7 +520,8 @@
                 "cueKind": "waterPasture",
                 "cueLabelAr": "خلق البشر من ماء"
               }
-            ]
+            ],
+            "relation": "proof"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -541,7 +549,8 @@
               "cueKind": "lockedSeal",
               "category": "warningHell",
               "cueLabelAr": "عبادة ما لا ينفع"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -585,7 +594,8 @@
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "النفور عن السجود"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -602,7 +612,8 @@
                 "cueKind": "nightMoon",
                 "cueLabelAr": "تعاقب الليل والنهار"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -645,7 +656,8 @@
               "category": "legislationEthics",
               "cueKind": "handsCharity",
               "cueLabelAr": "الاعتدال في الإنفاق"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "contrast",
@@ -684,7 +696,8 @@
               "category": "legislationEthics",
               "cueKind": "warningStop",
               "cueLabelAr": "ترك الزور واللغو"
-            }
+            },
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -746,7 +759,8 @@
               "category": "warningHell",
               "cueKind": "duaHands",
               "cueLabelAr": "لولا دعاؤكم وجزاء التكذيب"
-            }
+            },
+            "relation": "commandReward"
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

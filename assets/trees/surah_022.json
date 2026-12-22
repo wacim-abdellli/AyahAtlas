@@ -49,7 +49,8 @@
                 "cueKind": "trumpetHour",
                 "cueLabelAr": "أهوال يوم القيامة المفزعة"
               }
-            ]
+            ],
+            "relation": "commandReward"
           },
           {
             "type": "fork",
@@ -66,7 +67,8 @@
                 "cueKind": "warningFlame",
                 "cueLabelAr": "عاقبة اتباع الشيطان للسعير"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -194,7 +196,8 @@
                 "cueKind": "keyOpening",
                 "cueLabelAr": "حتمية نصر الله لنبيه"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -217,7 +220,8 @@
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "سجود الكون كله لله"
               }
-            ]
+            ],
+            "relation": "expansion"
           }
         ],
         "category": "hereafterUnseen"
@@ -254,7 +258,8 @@
                 "cueKind": "fireAsh",
                 "cueLabelAr": "صهر الحميم للأحشاء والجلود"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -274,7 +279,8 @@
                 "cueKind": "prisonGate",
                 "cueLabelAr": "ردّهم للنار ومنع خروجهم"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -300,7 +306,8 @@
                 "cueKind": "kaabaHouse",
                 "cueLabelAr": "صد الكفار عن الحرم"
               }
-            ]
+            ],
+            "relation": "expansion"
           },
           {
             "type": "fork",
@@ -387,7 +394,8 @@
                 "cueKind": "camelDesert",
                 "cueLabelAr": "تشريع المنسك وتوحيد الله"
               }
-            ]
+            ],
+            "relation": "causeEffect"
           },
           {
             "type": "fork",
@@ -406,7 +414,8 @@
                 "cueKind": "handsCharity",
                 "cueLabelAr": "شعائر البدن وإطعام المحتاج"
               }
-            ]
+            ],
+            "relation": "parallel"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -444,7 +453,8 @@
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "دفاع الله عن المؤمنين"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -531,7 +541,8 @@
                 "cueKind": "hourglassTime",
                 "cueLabelAr": "استعجال العذاب واليوم الآخر"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -554,7 +565,8 @@
                 "refrainTotal": 4,
                 "cueLabelAr": "نداء الإنذار الواضح للناس"
               }
-            ]
+            ],
+            "relation": "commandReward"
           },
           {
             "type": "contrast",
@@ -606,7 +618,8 @@
                 "cueKind": "pathStraight",
                 "cueLabelAr": "هداية المؤمنين لصراط مستقيم"
               }
-            ]
+            ],
+            "relation": "expansion"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -635,7 +648,8 @@
               "cueKind": "clockHour",
               "category": "warningHell",
               "cueLabelAr": "مباغتة الساعة للمرتابين"
-            }
+            },
+            "relation": "proof"
           },
           {
             "type": "contrast",
@@ -680,7 +694,8 @@
                 "cueKind": "gateParadise",
                 "cueLabelAr": "إدخال المؤمنين مدخلاً يرضونه"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -691,7 +706,7 @@
               "cueKind": "scalesJustice",
               "cueLabelAr": "الجزاء بالمثل ونصر المظلوم"
             },
-            "relation": "proof",
+            "relation": "questionAnswer",
             "relationLabelAr": "تعليل النصر بقدرة الله وحقه",
             "slots": [
               {
@@ -729,7 +744,8 @@
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "ملك السماوات والأرض والغنى"
               }
-            ]
+            ],
+            "relation": "questionAnswer"
           },
           {
             "type": "fork",
@@ -748,7 +764,8 @@
                 "cueKind": "hourglassTime",
                 "cueLabelAr": "الإحياء والإماتة وجحد الإنسان"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -804,7 +821,8 @@
                 "cueKind": "warningFlame",
                 "cueLabelAr": "إنكار الآيات ووعيد النار"
               }
-            ]
+            ],
+            "relation": "proof"
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -846,7 +864,8 @@
                 "cueKind": "emphasisCheck",
                 "cueLabelAr": "تعظيم قدرة الله وعزته"
               }
-            ]
+            ],
+            "relation": "commandReward"
           },
           {
             "type": "fork",
@@ -865,7 +884,8 @@
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "إحاطة علمه ومرجع الأمور"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -885,7 +905,8 @@
                 "cueKind": "ropeHold",
                 "cueLabelAr": "الجهاد والاعتصام بالله"
               }
-            ]
+            ],
+            "relation": "commandReward"
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

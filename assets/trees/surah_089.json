@@ -38,7 +38,7 @@
               "cueLabelAr": "القسم بوقت الفجر",
               "category": "tawhidCreation"
             },
-            "relation": "parallel",
+            "relation": "oathResponse",
             "relationLabelAr": "أقسام الفجر والليالي",
             "slots": [
               {
@@ -71,7 +71,8 @@
               "cueKind": "question",
               "cueLabelAr": "إقناع ذي العقل",
               "category": "tawhidCreation"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -81,7 +82,7 @@
               "cueLabelAr": "إهلاك عاد قوم هود",
               "category": "prophetsStory"
             },
-            "relation": "expansion",
+            "relation": "questionAnswer",
             "relationLabelAr": "وصف عظمة قبيلة عاد",
             "slots": [
               {
@@ -115,7 +116,8 @@
                 "cueLabelAr": "فرعون ذي الأوتاد",
                 "category": "prophetsStory"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -185,7 +187,8 @@
                 "editionOnly": "warsh",
                 "category": "contrastPair"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -204,7 +207,8 @@
                 "cueKind": "measureScale",
                 "cueLabelAr": "تقدير الرزق وتضييقه ابتلاءً"
               }
-            ]
+            ],
+            "relation": "parallel"
           },
           {
             "type": "fork",
@@ -280,7 +284,8 @@
                 "cueLabelAr": "صفوف الملائكة للحساب",
                 "category": "hereafterUnseen"
               }
-            ]
+            ],
+            "relation": "proof"
           },
           {
             "type": "fork",

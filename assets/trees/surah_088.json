@@ -37,7 +37,8 @@
               "cueKind": "question",
               "cueLabelAr": "حديث أهوال الغاشية",
               "category": "hereafterUnseen"
-            }
+            },
+            "relation": "parallel"
           },
           {
             "type": "contrast",
@@ -128,7 +129,7 @@
               "cueLabelAr": "التأمل في خلق الإبل",
               "category": "tawhidCreation"
             },
-            "relation": "parallel",
+            "relation": "questionAnswer",
             "relationLabelAr": "آيات الخلق للنظر والاعتبار",
             "slots": [
               {
@@ -161,7 +162,8 @@
               "cueKind": "echoVoice",
               "cueLabelAr": "التذكير والوعظ للناس",
               "category": "legislationEthics"
-            }
+            },
+            "relation": "proof"
           },
           {
             "type": "fork",
@@ -205,7 +207,8 @@
                 "cueLabelAr": "حساب الخلق على الله",
                 "category": "hereafterUnseen"
               }
-            ]
+            ],
+            "relation": "proof"
           }
         ],
         "transitionFromPrevAr": "دعوة للتأمل",
