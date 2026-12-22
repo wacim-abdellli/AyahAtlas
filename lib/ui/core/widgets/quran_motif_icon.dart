@@ -6,6 +6,7 @@ import '../../../domain/models/quran_models.dart' show AyahIconStyle;
 
 export '../../../domain/models/quran_models.dart' show AyahIconStyle;
 
+part 'quran_motif_brass_ext.dart';
 part 'quran_motif_brass_painter.dart';
 part 'quran_motif_painters_ext.dart';
 part 'quran_motif_storybook_painter.dart';
@@ -443,8 +444,8 @@ class QuranMotifIcon extends StatelessWidget {
 
     // Style 1: Delicate antique-brass parchment line-art medallion (inspired by founder screenshot!)
     if (monochromeOverride == null && effectiveStyle == AyahIconStyle.brassLine) {
-      final brassInk = dark ? const Color(0xFFD9BE8A) : const Color(0xFF8C7046);
-      final brassBorder = dark ? const Color(0xFF8C734B) : const Color(0xFFC5AC82);
+      final brassInk = dark ? const Color(0xFFE0C694) : const Color(0xFF7D6239);
+      final brassBorder = dark ? const Color(0xFF9C8052) : const Color(0xFFBFA478);
       final medallionBg = dark ? const Color(0xFF211C17) : const Color(0xFFFFFCF5);
       final brassPalette = MotifPalette(
         primary: brassInk,
@@ -458,18 +459,18 @@ class QuranMotifIcon extends StatelessWidget {
         decoration: BoxDecoration(
           color: medallionBg,
           shape: BoxShape.circle,
-          border: Border.all(color: brassBorder, width: size >= 40 ? 1.25 : 1.05),
+          border: Border.all(color: brassBorder, width: size >= 40 ? 1.3 : 1.1),
           boxShadow: dark
               ? null
               : [
                   BoxShadow(
-                    color: const Color(0xFF6B5335).withValues(alpha: 0.10),
+                    color: const Color(0xFF6B5335).withValues(alpha: 0.12),
                     blurRadius: 4,
                     offset: const Offset(0, 1.5),
                   ),
                 ],
         ),
-        padding: EdgeInsets.all(size * 0.18),
+        padding: EdgeInsets.all(size * 0.16),
         child: CustomPaint(
           painter: _QuranMotifPainter(
             kind: kind,

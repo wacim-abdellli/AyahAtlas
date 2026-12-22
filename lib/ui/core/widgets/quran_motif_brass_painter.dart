@@ -293,6 +293,6 @@ bool _paintBrassLineGlyph(
       return true;
 
     default:
-      return false;
+      return _paintBrassLineGlyphExt(canvas, size, kind, ink);
   }
 }

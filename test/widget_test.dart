@@ -430,18 +430,7 @@ void main() {
                   spacing: 4,
                   runSpacing: 4,
                   children: [
-                    for (final kind in const [
-                      AyahCueKind.earthPath,
-                      AyahCueKind.mountains,
-                      AyahCueKind.pairs,
-                      AyahCueKind.sleepRest,
-                      AyahCueKind.nightMoon,
-                      AyahCueKind.dayDawn,
-                      AyahCueKind.heavensLayers,
-                      AyahCueKind.sunLamp,
-                      AyahCueKind.rainCloud,
-                      AyahCueKind.lockedSeal,
-                    ])
+                    for (final kind in AyahCueKind.values)
                       QuranMotifIcon(kind: kind, size: 32, isDark: isDark, stickerMode: true, style: st),
                   ],
                 ),
