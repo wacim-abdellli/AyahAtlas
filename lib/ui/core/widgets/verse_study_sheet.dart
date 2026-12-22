@@ -565,10 +565,25 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                                     '${widget.spec.nameAr} (${formatNum(_verse.verseNumber)})\n$displayText\n\n— ${_source.labelAr} (${_source.sourceAr}):\n${tafsir.textAr}';
                                 await Clipboard.setData(ClipboardData(text: payload));
                                 if (!ctx.mounted) return;
-                                ScaffoldMessenger.of(ctx).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('تم نسخ الآية والتفسير'),
-                                    duration: Duration(seconds: 2),
+                                final messenger = ScaffoldMessenger.of(ctx);
+                                messenger.clearSnackBars();
+                                messenger.showSnackBar(
+                                  SnackBar(
+                                    behavior: SnackBarBehavior.floating,
+                                    duration: const Duration(milliseconds: 1800),
+                                    backgroundColor: palette.isDark ? const Color(0xFFEDEDED) : const Color(0xFF2B1E17),
+                                    margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                    content: Text(
+                                      'تم نسخ الآية والتفسير',
+                                      textAlign: TextAlign.center,
+                                      textDirection: TextDirection.rtl,
+                                      style: TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: palette.isDark ? const Color(0xFF000000) : Colors.white,
+                                      ),
+                                    ),
                                   ),
                                 );
                               },

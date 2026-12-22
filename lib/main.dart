@@ -98,11 +98,26 @@ class _RootShell extends StatelessWidget {
     if (msg != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         vm.clearSnack();
-        ScaffoldMessenger.of(context).showSnackBar(
+        final messenger = ScaffoldMessenger.of(context);
+        messenger.clearSnackBars();
+        messenger.showSnackBar(
           SnackBar(
-            content: Text(msg, textAlign: TextAlign.center),
-            duration: const Duration(seconds: 2),
+            content: Text(
+              msg,
+              textAlign: TextAlign.center,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: palette.isDark ? const Color(0xFF000000) : Colors.white,
+              ),
+            ),
+            backgroundColor: palette.isDark ? const Color(0xFFEDEDED) : const Color(0xFF2B1E17),
+            duration: const Duration(milliseconds: 2200),
             behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            elevation: 4,
           ),
         );
       });

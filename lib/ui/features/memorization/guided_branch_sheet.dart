@@ -63,12 +63,24 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
   void _goToStep(int next) {
     final target = next.clamp(0, 3);
     if (target == 3 && !_step3Completed) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.clearSnackBars();
+      messenger.showSnackBar(
+        SnackBar(
           behavior: SnackBarBehavior.floating,
+          duration: const Duration(milliseconds: 2200),
+          backgroundColor: p.isDark ? const Color(0xFFEDEDED) : const Color(0xFF2B1E17),
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           content: Text(
             'أكمل أسئلة الاسترجاع أولًا للانتقال إلى الاختبار والتقييم.',
             textDirection: TextDirection.rtl,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: p.isDark ? const Color(0xFF000000) : Colors.white,
+            ),
           ),
         ),
       );
@@ -103,16 +115,28 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
     final hasNext = nextIdx < vm.activeSurah.branches.length;
     final days = scheduleNextFsrs(vm.fsrsCardForBranch(branch), rating, DateTime.now()).$2;
 
-    ScaffoldMessenger.of(context).showSnackBar(
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 3),
+        backgroundColor: p.isDark ? const Color(0xFFEDEDED) : const Color(0xFF2B1E17),
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         content: Text(
           'تم حفظ تقييم «${branch.titleAr}» • المراجعة القادمة ${formatIntervalDaysAr(days)}',
           textDirection: TextDirection.rtl,
+          style: TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w700,
+            color: p.isDark ? const Color(0xFF000000) : Colors.white,
+          ),
         ),
         action: hasNext
             ? SnackBarAction(
                 label: 'المقطع التالي',
+                textColor: p.isDark ? const Color(0xFF000000) : const Color(0xFFE0C07A),
                 onPressed: () {
                   final nav = Navigator.of(context);
                   nav.push(
