@@ -377,9 +377,6 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
           }
           list.add(_TreeBlockItem(branchIndex: i, blockIndex: bi, branch: branch, block: blk));
         }
-        if (widget.onRateBranch != null) {
-          list.add(_BranchFooterItem(branchIndex: i, branch: branch));
-        }
       }
     }
 
