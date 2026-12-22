@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/models/quran_models.dart' show CanonicalVerse;
 import '../theme.dart';
+import 'ayah_rosette.dart';
 
 /// All 29 Surahs opening with Al-Huruf Al-Muqatta'ah (الحروف المقطّعة).
 const Set<int> kMuqattaatSurahs = {
@@ -40,15 +41,24 @@ class MuqattaatHubBadge extends StatelessWidget {
   final bool isWarsh;
   final VoidCallback? onTap;
 
+  /// Removes trailing KFGQPC verse-end numeral marker inside the ornate hub
+  /// ONLY (replaced visually by our matching octagonal [AyahRosette]).
+  /// Canonical DB text and linear Mushaf view remain 100% untouched.
+  String _stripTrailingVerseMarker(String raw) =>
+      raw.replaceAll(RegExp(r'[\u06DD\u0660-\u0669\u06F0-\u06F9\s]+$'), '').trim();
+
   String? _canonicalLetters() {
     if (!kMuqattaatSurahs.contains(surahNumber)) return null;
-    final v1 = verseMap[1]?.textUthmani.trim();
-    if (v1 == null || v1.isEmpty) return null;
+    final raw1 = verseMap[1]?.textUthmani.trim();
+    if (raw1 == null || raw1.isEmpty) return null;
+    final v1 = _stripTrailingVerseMarker(raw1);
+    if (v1.isEmpty) return null;
     // In Surah Ash-Shura (42), Hafs splits حم (v1) and عسق (v2),
     // while Warsh/Qalun combine them in v1.
     if (surahNumber == 42 && !isWarsh) {
-      final v2 = verseMap[2]?.textUthmani.trim();
-      if (v2 != null && v2.isNotEmpty) {
+      final raw2 = verseMap[2]?.textUthmani.trim();
+      final v2 = raw2 != null ? _stripTrailingVerseMarker(raw2) : '';
+      if (v2.isNotEmpty) {
         return '$v1  ·  $v2';
       }
     }
@@ -86,53 +96,69 @@ class MuqattaatHubBadge extends StatelessWidget {
                     painter: _ArabesqueFlourishPainter(color: gold, mirror: false),
                   ),
                 ),
-                // Double-bordered manuscript oval cartouche
-                Container(
-                  constraints: const BoxConstraints(minWidth: 108, maxWidth: 260),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        palette.isDark
-                            ? const Color(0xFF212630)
-                            : const Color(0xFFFFFEFA),
-                        bg,
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: gold, width: 1.55),
-                    boxShadow: [
-                      BoxShadow(
-                        color: gold.withValues(alpha: palette.isDark ? 0.22 : 0.20),
-                        blurRadius: 12,
-                        spreadRadius: 0.5,
-                        offset: const Offset(0, 2),
+                // Double-bordered manuscript oval cartouche with corner rosette
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      constraints: const BoxConstraints(minWidth: 104, maxWidth: 256),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            palette.isDark
+                                ? const Color(0xFF212630)
+                                : const Color(0xFFFFFEFA),
+                            bg,
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: gold, width: 1.55),
+                        boxShadow: [
+                          BoxShadow(
+                            color: gold.withValues(alpha: palette.isDark ? 0.22 : 0.20),
+                            blurRadius: 12,
+                            spreadRadius: 0.5,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: Container(
-                    margin: const EdgeInsets.all(2.8),
-                    padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: innerBorder, width: 0.85),
-                    ),
-                    child: Text(
-                      letters,
-                      textAlign: TextAlign.center,
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(
-                        fontFamily: fontFamily,
-                        fontSize: letters.length > 14 ? 21 : 25,
-                        height: 1.55,
-                        fontWeight: FontWeight.w500,
-                        color: palette.isDark
-                            ? const Color(0xFFF3E2B8)
-                            : const Color(0xFF4B3719),
+                      child: Container(
+                        margin: const EdgeInsets.all(2.8),
+                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: innerBorder, width: 0.85),
+                        ),
+                        child: Text(
+                          letters,
+                          textAlign: TextAlign.center,
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(
+                            fontFamily: fontFamily,
+                            fontSize: letters.length > 14 ? 21 : 25,
+                            height: 1.5,
+                            fontWeight: FontWeight.w500,
+                            color: palette.isDark
+                                ? const Color(0xFFF3E2B8)
+                                : const Color(0xFF4B3719),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    Positioned(
+                      top: -10,
+                      left: 10,
+                      child: AyahRosette(
+                        label: surahNumber == 42 && !isWarsh ? '1-2' : '1',
+                        strokeColor: gold,
+                        fillColor: palette.bgSurface,
+                        textColor: gold,
+                        size: 24,
+                      ),
+                    ),
+                  ],
                 ),
                 // Left arabesque flourish (RTL end side)
                 SizedBox(
@@ -144,26 +170,7 @@ class MuqattaatHubBadge extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 3),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 1.5),
-              decoration: BoxDecoration(
-                color: gold.withValues(alpha: palette.isDark ? 0.14 : 0.12),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(
-                surahNumber == 42 && !isWarsh
-                    ? 'الحروف المقطّعة • آيتا 1–2'
-                    : 'الحروف المقطّعة • فاتحة السورة',
-                style: TextStyle(
-                  fontSize: 9.5,
-                  fontWeight: FontWeight.w700,
-                  color: palette.isDark
-                      ? const Color(0xFFE0C485)
-                      : const Color(0xFF7A5A28),
-                ),
-              ),
-            ),
+            const SizedBox(height: 2),
           ],
         ),
       ),

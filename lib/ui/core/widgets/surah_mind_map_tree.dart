@@ -1264,14 +1264,47 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     );
   }
 
+  Widget _buildMuqattaatBadge() {
+    final p = widget.palette;
+    return MuqattaatHubBadge(
+      surahNumber: widget.spec.surahNumber,
+      verseMap: _verseMap,
+      fontFamily: _fontFamily,
+      palette: p,
+      isWarsh: widget.isWarsh,
+      onTap: () {
+        final v1 = _verseMap[1];
+        if (v1 != null && widget.onInspectVerse != null) {
+          widget.onInspectVerse!(v1, p.swatch(ThematicColorKey.deepGold));
+        }
+      },
+    );
+  }
+
   Widget _buildBlock(TreeBlock block, TreeBranch branch, int index) {
     final p = widget.palette;
     final swatch = p.swatch(branch.colorKey);
+    final isOpeningMuqattaat = isMuqattaatSurah(widget.spec.surahNumber) &&
+        index == 0 &&
+        branch.branchId == widget.spec.branches.first.branchId;
+    final muqattaatVerses = widget.spec.surahNumber == 42 && !widget.isWarsh
+        ? const {1, 2}
+        : const {1};
 
     return switch (block) {
       SingleBlock(:final slot) when !slot.appliesTo(widget.isWarsh) => const SizedBox.shrink(),
       SingleBlock(:final slot, :final relation, :final relationLabelAr) => Builder(
           builder: (_) {
+            if (isOpeningMuqattaat && muqattaatVerses.contains(slot.resolvedNumber(widget.isWarsh))) {
+              return KeyedSubtree(
+                key: _keyForVerse(slot.resolvedNumber(widget.isWarsh)),
+                child: Column(
+                  children: [
+                    _buildMuqattaatBadge(),
+                  ],
+                ),
+              );
+            }
             final relText = relationLabelAr?.trim().isNotEmpty == true
                 ? (relation != null && relation.symbol.isNotEmpty
                     ? '${relation.symbol} $relationLabelAr'
@@ -1320,13 +1353,32 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
         ),
       ForkRowBlock(:final slots, :final stemHub, :final leadSlot, :final relation, :final relationLabelAr) => Builder(
           builder: (_) {
-            final activeLead = leadSlot != null && leadSlot.appliesTo(widget.isWarsh) ? leadSlot : null;
-            final activeSlots = slots.where((s) => s.appliesTo(widget.isWarsh)).toList();
-            if (activeLead == null && activeSlots.isEmpty) return const SizedBox.shrink();
+            final rawLead = leadSlot != null && leadSlot.appliesTo(widget.isWarsh) ? leadSlot : null;
+            final rawSlots = slots.where((s) => s.appliesTo(widget.isWarsh)).toList();
+            final elevateMuqattaat = isOpeningMuqattaat &&
+                ((rawLead != null && muqattaatVerses.contains(rawLead.resolvedNumber(widget.isWarsh))) ||
+                    rawSlots.any((s) => muqattaatVerses.contains(s.resolvedNumber(widget.isWarsh))));
+            final activeLead = elevateMuqattaat && rawLead != null && muqattaatVerses.contains(rawLead.resolvedNumber(widget.isWarsh))
+                ? null
+                : rawLead;
+            final activeSlots = elevateMuqattaat
+                ? rawSlots.where((s) => !muqattaatVerses.contains(s.resolvedNumber(widget.isWarsh))).toList()
+                : rawSlots;
+            if (!elevateMuqattaat && activeLead == null && activeSlots.isEmpty) return const SizedBox.shrink();
+            if (activeLead == null && activeSlots.isEmpty && elevateMuqattaat) {
+              return KeyedSubtree(
+                key: _keyForVerse(1),
+                child: _buildMuqattaatBadge(),
+              );
+            }
             if (activeLead == null && activeSlots.length == 1) {
               return Column(
                 children: [
-                  if (index > 0) _verticalStem(swatch.stroke, height: 10),
+                  if (elevateMuqattaat) ...[
+                    KeyedSubtree(key: _keyForVerse(1), child: _buildMuqattaatBadge()),
+                    _verticalStem(p.brandAccent.withValues(alpha: 0.78), height: 12),
+                  ] else if (index > 0)
+                    _verticalStem(swatch.stroke, height: 10),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: _buildSingleRowWithSideCue(activeSlots.first, swatch),
@@ -1359,7 +1411,11 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 : relColor;
             return Column(
               children: [
-                if (index > 0) _verticalStem(swatch.stroke, height: 10),
+                if (elevateMuqattaat) ...[
+                  KeyedSubtree(key: _keyForVerse(1), child: _buildMuqattaatBadge()),
+                  _verticalStem(p.brandAccent.withValues(alpha: 0.78), height: 10),
+                ] else if (index > 0)
+                  _verticalStem(swatch.stroke, height: 10),
                 if (activeLead != null) ...[
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -1781,25 +1837,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
   Widget _buildThesisHeader() {
     final p = widget.palette;
-    final hasMuqattaat = isMuqattaatSurah(widget.spec.surahNumber);
     return Column(
       children: [
-        if (hasMuqattaat) ...[
-          MuqattaatHubBadge(
-            surahNumber: widget.spec.surahNumber,
-            verseMap: _verseMap,
-            fontFamily: _fontFamily,
-            palette: p,
-            isWarsh: widget.isWarsh,
-            onTap: () {
-              final v1 = _verseMap[1];
-              if (v1 != null && widget.onInspectVerse != null) {
-                widget.onInspectVerse!(v1, p.swatch(ThematicColorKey.deepGold));
-              }
-            },
-          ),
-          _verticalStem(p.brandAccent.withValues(alpha: 0.72), height: 10),
-        ],
         // Slim central thesis ribbon (NO duplicate Surah title card — tree owns the viewport!)
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 10),
