@@ -36,6 +36,8 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
   int _step = 0; // 0..3
   int _oralReps = 0;
   SessionRecallMetrics _recallMetrics = const SessionRecallMetrics();
+  String? _step3AdvanceLabel;
+  VoidCallback? _step3AdvanceAction;
   final ScrollController _scrollCtrl = ScrollController();
 
   AppViewModel get vm => widget.vm;
@@ -59,7 +61,13 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
 
   void _goToStep(int next) {
     if (_step == next) return;
-    setState(() => _step = next.clamp(0, 3));
+    setState(() {
+      _step = next.clamp(0, 3);
+      if (_step != 2) {
+        _step3AdvanceLabel = null;
+        _step3AdvanceAction = null;
+      }
+    });
     if (_scrollCtrl.hasClients) {
       _scrollCtrl.jumpTo(0);
     }
@@ -294,6 +302,16 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                             swatch: swatch,
                             onMetricsChanged: (m) => _recallMetrics = m,
                             onCompleteToExam: () => _goToStep(3),
+                            onCardAdvanceStateChanged: (label, action) {
+                              if (!mounted) return;
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                if (!mounted) return;
+                                setState(() {
+                                  _step3AdvanceLabel = label;
+                                  _step3AdvanceAction = action;
+                                });
+                              });
+                            },
                           ),
                         _ => ExamAndRateBranchStep(
                             vm: vm,
@@ -335,14 +353,20 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                           Expanded(
                             child: FilledButton(
                               style: FilledButton.styleFrom(
-                                backgroundColor: swatch.stroke,
+                                backgroundColor: (_step == 2 && _step3AdvanceAction != null)
+                                    ? p.swatch(ThematicColorKey.sageGarden).stroke
+                                    : swatch.stroke,
                                 foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(vertical: 13),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                               ),
-                              onPressed: () => _goToStep(_step + 1),
+                              onPressed: (_step == 2 && _step3AdvanceAction != null)
+                                  ? _step3AdvanceAction
+                                  : () => _goToStep(_step + 1),
                               child: Text(
-                                'التالي: ${steps[_step + 1]}',
+                                (_step == 2 && _step3AdvanceLabel != null)
+                                    ? _step3AdvanceLabel!
+                                    : 'التالي: ${steps[_step + 1]}',
                                 style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
                               ),
                             ),

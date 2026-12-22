@@ -22,6 +22,7 @@ class RecallBranchStep extends StatefulWidget {
     required this.swatch,
     required this.onMetricsChanged,
     required this.onCompleteToExam,
+    this.onCardAdvanceStateChanged,
   });
 
   final AppViewModel vm;
@@ -31,6 +32,9 @@ class RecallBranchStep extends StatefulWidget {
   final ThematicSwatch swatch;
   final ValueChanged<SessionRecallMetrics> onMetricsChanged;
   final VoidCallback onCompleteToExam;
+  /// Notifies parent bottom bar whenever the active card is answered so the
+  /// Next-Card button stays pinned even on very long ayahs.
+  final void Function(String? label, VoidCallback? onTap)? onCardAdvanceStateChanged;
 
   @override
   State<RecallBranchStep> createState() => _RecallBranchStepState();
@@ -103,6 +107,15 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
     _choiceLocked = false;
     _missedCurrent = false;
     _freeHintLevel = 0;
+    widget.onCardAdvanceStateChanged?.call(null, null);
+  }
+
+  void _notifyAdvanceReady() {
+    final isLast = _cursor + 1 >= _activeVerseOrder.length;
+    final label = isLast
+        ? 'إظهار نتيجة الاسترجاع'
+        : 'الآية التالية (${formatNum(_cursor + 2)}/${formatNum(_activeVerseOrder.length)})';
+    widget.onCardAdvanceStateChanged?.call(label, _advanceCard);
   }
 
   void _switchMode(RecallPracticeMode mode) {
@@ -125,6 +138,7 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
         _resetCardState();
       } else {
         _deckDone = true;
+        widget.onCardAdvanceStateChanged?.call(null, null);
       }
     });
   }
@@ -157,6 +171,7 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
           _firstTryCorrect += 1;
         }
         _emitMetrics();
+        _notifyAdvanceReady();
       } else {
         _missedCurrent = true;
         _missedVerses.add(verseNum);
