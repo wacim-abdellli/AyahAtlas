@@ -259,55 +259,6 @@ class _SourcesAndLicensesSheet extends StatelessWidget {
                       url: 'https://github.com/Waqar144/Quran_Mutashabihat_Data',
                       copyLabel: 'بيانات المتشابهات',
                     ),
-                    const SizedBox(height: 18),
-
-                    _sectionHeader('الخطوط والمكتبات المفتوحة المصدر'),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: p.bgElevated.withValues(alpha: p.isDark ? 0.55 : 0.65),
-                        borderRadius: AtlasRadii.lgBorder,
-                        border: Border.all(color: p.borderSubtle),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '• خط الواجهة العربية: IBM Plex Sans Arabic (رخصة SIL OFL 1.1).\n'
-                            '• جدولة المراجعة المتباعدة: خوارزمية حديثة للتنبؤ بموعد التذكر قبل النسيان محليًا على الجهاز.\n'
-                            '• الإشعارات والتخزين المحلي: تعمل بالكامل دون إرسال بياناتك لأي خادم.',
-                            style: AtlasTypography.body(p.textSecondary, size: 12.5)
-                                .copyWith(height: 1.6),
-                          ),
-                          const SizedBox(height: 12),
-                          SizedBox(
-                            width: double.infinity,
-                            child: OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: p.brandPrimary,
-                                side: BorderSide(color: p.borderStrong),
-                                padding: const EdgeInsets.symmetric(vertical: 11),
-                                shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
-                              ),
-                              onPressed: () {
-                                showLicensePage(
-                                  context: ctx,
-                                  applicationName: 'مَثاني (Mathani)',
-                                  applicationVersion: '0.1.0',
-                                  applicationLegalese:
-                                      'النصوص والخطوط القرآنية الرسمية من مجمع الملك فهد لطباعة المصحف الشريف (KFGQPC) دون أي تعديل.',
-                                );
-                              },
-                              icon: const Icon(Icons.description_outlined, size: 18),
-                              label: const Text(
-                                'عرض تراخيص المكتبات البرمجية الكاملة',
-                                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
               ),
