@@ -1344,6 +1344,29 @@ class AppViewModel extends ChangeNotifier {
         editionId: activeEditionId,
       );
 
+  final Map<String, String> _quizSessionCache = {};
+
+  Future<String?> loadSavedQuizSession(String key) async {
+    if (_quizSessionCache.containsKey(key)) return _quizSessionCache[key];
+    final all = await _storageService.loadAllSettings();
+    final v = all[key];
+    if (v != null && v.isNotEmpty) {
+      _quizSessionCache[key] = v;
+      return v;
+    }
+    return null;
+  }
+
+  Future<void> saveSavedQuizSession(String key, String jsonValue) async {
+    _quizSessionCache[key] = jsonValue;
+    await _storageService.saveSetting(key, jsonValue).catchError((_) {});
+  }
+
+  Future<void> clearSavedQuizSession(String key) async {
+    _quizSessionCache.remove(key);
+    await _storageService.saveSetting(key, '').catchError((_) {});
+  }
+
   /// Preloads the compact CC0 1.0 Mutashabihat ID graph (no-op after first call).
   Future<void> ensureMutashabihatLoaded() => MutashabihatService.instance.ensureLoaded();
 
