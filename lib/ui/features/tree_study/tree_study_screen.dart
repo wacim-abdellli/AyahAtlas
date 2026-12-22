@@ -36,6 +36,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
   int _jumpNonce = 0;
   bool _resumeBannerDismissed = false;
   bool _memorizeMode = false;
+  bool _showStoryIcons = true;
   AyahCategory? _categoryFilter;
   int _lastSurahSeen = -1;
 
@@ -330,6 +331,13 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                         if (vm.viewMode == MapViewMode.tree) ...[
                           const SizedBox(width: 6),
                           _toolPill(
+                            icon: _showStoryIcons ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined,
+                            label: 'رموز القصة',
+                            active: _showStoryIcons,
+                            onTap: () => setState(() => _showStoryIcons = !_showStoryIcons),
+                          ),
+                          const SizedBox(width: 6),
+                          _toolPill(
                             icon: _memorizeMode ? Icons.visibility_off_rounded : Icons.visibility_off_outlined,
                             label: 'وضع الحفظ',
                             active: _memorizeMode,
@@ -441,6 +449,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                 scrollController: _treeScrollController,
                                 activeCategoryFilter: _categoryFilter,
                                 memorizeMode: _memorizeMode,
+                                showStoryIcons: _showStoryIcons,
                                 padding: EdgeInsets.fromLTRB(10, 8, 10, _memorizeMode ? 96 : 28),
                                 onVisibleVerseChanged: (vNum, bId) => vm.recordReadingPosition(
                                   surahNumber: vm.activeSurah.surahNumber,

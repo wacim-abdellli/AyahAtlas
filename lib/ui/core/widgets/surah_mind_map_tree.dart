@@ -262,6 +262,7 @@ class SurahMindMapTree extends StatefulWidget {
     this.onVisibleVerseChanged,
     this.activeCategoryFilter,
     this.memorizeMode = false,
+    this.showStoryIcons = true,
   });
 
   final SurahTreeSpec spec;
@@ -295,6 +296,10 @@ class SurahMindMapTree extends StatefulWidget {
   final void Function(int verseNumber, String branchId)? onVisibleVerseChanged;
   final AyahCategory? activeCategoryFilter;
   final bool memorizeMode;
+
+  /// Displays colorful 3D storybook illustrations beside every ayah across all
+  /// complexity levels (toggleable directly from the study toolbar).
+  final bool showStoryIcons;
 
   @override
   State<SurahMindMapTree> createState() => _SurahMindMapTreeState();
@@ -631,7 +636,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           textDirection: TextDirection.rtl,
                           children: [
-                            if (cl.cueKind != null && widget.complexity != ComplexityLevel.advanced) ...[
+                            if (cl.cueKind != null && widget.showStoryIcons) ...[
                               AyahVisualCue(
                                 kind: cl.cueKind!,
                                 color: swatch.stroke,
@@ -845,7 +850,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
     final bubble = Padding(
       key: _keyForVerse(vNum),
-      padding: EdgeInsets.only(top: includeTopPadding ? (showNidaRibbon ? 6 : (showCueInsideCorner && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced ? 22 : 14)) : 0),
+      padding: EdgeInsets.only(top: includeTopPadding ? (showNidaRibbon ? 6 : (showCueInsideCorner && slot.cueKind != null && widget.showStoryIcons ? 22 : 14)) : 0),
       child: AnimatedOpacity(
         duration: AtlasMotion.fast,
         opacity: dimmed ? 0.25 : 1.0,
@@ -864,7 +869,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (slot.nidaKind != null && widget.complexity != ComplexityLevel.advanced) ...[
+                    if (slot.nidaKind != null && widget.showStoryIcons) ...[
                       AyahVisualCue(
                         kind: AyahCueKind.nidaCallBanner,
                         color: p.brandAccent,
@@ -943,7 +948,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             _buildBubbleText(vNum, text, effectiveSwatch.text, compact: compact),
-                            if (compact && slot.cueLabelAr != null && slot.cueLabelAr!.isNotEmpty && widget.complexity != ComplexityLevel.advanced) ...[
+                            if (compact && slot.cueLabelAr != null && slot.cueLabelAr!.isNotEmpty && widget.showStoryIcons) ...[
                               const SizedBox(height: 4),
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
@@ -990,7 +995,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                       ),
                     ),
                   ),
-                  if (showCueInsideCorner && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
+                  if (showCueInsideCorner && slot.cueKind != null && widget.showStoryIcons)
                     Positioned(
                       top: compact ? -20 : -20,
                       right: compact ? 4 : 10,
@@ -1048,7 +1053,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
   Widget _buildSingleRowWithSideCue(TreeVerseSlot slot, ThematicSwatch swatch) {
     final p = widget.palette;
-    final showSideCue = slot.cueKind != null && widget.complexity != ComplexityLevel.advanced;
+    final showSideCue = slot.cueKind != null && widget.showStoryIcons;
     final showCaption = slot.cueLabelAr != null && slot.cueLabelAr!.isNotEmpty;
 
     if (!showSideCue) {
@@ -1384,7 +1389,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                                 if (!hasRibbon)
                                                   Container(
                                                     width: 2.2,
-                                                    height: (rowSlot.cueKind != null && widget.complexity != ComplexityLevel.advanced) ? 22 : 14,
+                                                    height: (rowSlot.cueKind != null && widget.showStoryIcons) ? 22 : 14,
                                                     color: swatch.stroke.withValues(alpha: 0.72),
                                                   ),
                                                 _buildAyahBubble(
