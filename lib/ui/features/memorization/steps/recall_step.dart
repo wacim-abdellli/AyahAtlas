@@ -326,29 +326,7 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
               correctId: item.correctChoiceId,
             ),
           ),
-        if (_choiceLocked) _nextDeckCardButton(),
       ],
-    );
-  }
-
-  Widget _nextDeckCardButton() {
-    final isLast = _cursor + 1 >= _activeVerseOrder.length;
-    return Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: FilledButton.icon(
-        style: FilledButton.styleFrom(
-          backgroundColor: p.swatch(ThematicColorKey.sageGarden).stroke,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        ),
-        onPressed: _advanceCard,
-        icon: Icon(isLast ? Icons.check_circle_outline_rounded : Icons.arrow_back_rounded, size: 19),
-        label: Text(
-          isLast ? 'إظهار نتيجة الاسترجاع' : 'الآية التالية (${formatNum(_cursor + 2)}/${formatNum(_activeVerseOrder.length)})',
-          style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
-        ),
-      ),
     );
   }
 
@@ -406,7 +384,6 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
               correctId: item.correctChoiceId,
             ),
           ),
-        if (_choiceLocked) _nextDeckCardButton(),
       ],
     );
   }
