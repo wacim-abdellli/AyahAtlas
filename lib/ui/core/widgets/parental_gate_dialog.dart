@@ -106,39 +106,49 @@ Future<bool> showParentalGateDialog({
                 ),
               ),
               const SizedBox(height: 14),
-              GridView.count(
-                shrinkWrap: true,
-                crossAxisCount: 2,
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
-                childAspectRatio: 2.3,
-                physics: const NeverScrollableScrollPhysics(),
+              Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (final opt in challenge.choices)
-                    FilledButton.tonal(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: palette.bgCanvas,
-                        foregroundColor: palette.brandPrimary,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(color: palette.borderSubtle),
-                        ),
-                      ),
-                      onPressed: () {
-                        if (opt == challenge.answer) {
-                          Navigator.pop(ctx, true);
-                        } else {
-                          setState(() {
-                            errorMsg = 'إجابة غير صحيحة — جرّب سؤالًا آخر.';
-                            challenge = ParentalChallenge.generate(rng: rng);
-                          });
-                        }
-                      },
-                      child: Text(
-                        formatNum(opt),
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                      ),
+                  for (var row = 0; row < 2; row++) ...[
+                    if (row > 0) const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        for (var col = 0; col < 2; col++) ...[
+                          if (col > 0) const SizedBox(width: 8),
+                          Expanded(
+                            child: Builder(builder: (_) {
+                              final opt = challenge.choices[row * 2 + col];
+                              return FilledButton.tonal(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: palette.bgCanvas,
+                                  foregroundColor: palette.brandPrimary,
+                                  padding: const EdgeInsets.symmetric(vertical: 14),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    side: BorderSide(color: palette.borderSubtle),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  if (opt == challenge.answer) {
+                                    Navigator.pop(ctx, true);
+                                  } else {
+                                    setState(() {
+                                      errorMsg = 'إجابة غير صحيحة — جرّب سؤالًا آخر.';
+                                      challenge = ParentalChallenge.generate(rng: rng);
+                                    });
+                                  }
+                                },
+                                child: Text(
+                                  formatNum(opt),
+                                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                                ),
+                              );
+                            }),
+                          ),
+                        ],
+                      ],
                     ),
+                  ],
                 ],
               ),
               if (errorMsg != null) ...[
