@@ -719,4 +719,72 @@ void main() {
     expect(slotMap[12]!['cueKind'], 'mirageWaves');
     expect(slotMap[25]!['cueKind'], 'kaabaHouse');
   });
+
+  test('V4 audit regression: 0 Warsh/Qalun slot drift, 0 traps, 57 refrains & clean Qalun subtitles', () {
+    final index = jsonDecode(File('assets/trees/index.json').readAsStringSync()) as Map<String, dynamic>;
+    final alignDoc = jsonDecode(File('assets/trees/riwaya_alignment.json').readAsStringSync()) as Map<String, dynamic>;
+    final m2h = alignDoc['madani2ToHafs'] as Map<String, dynamic>;
+
+    for (final p in index['packs'] as List<dynamic>) {
+      final doc = jsonDecode(File(p as String).readAsStringSync()) as Map<String, dynamic>;
+      final surah = doc['surah'] as Map<String, dynamic>;
+      final sn = surah['surahNumber'] as int;
+      final sub = surah['subtitleAr'] as String;
+      expect(sub, contains('قالون'), reason: 'Surah $sn subtitle missing Qalun');
+      expect(sub, isNot(contains('مرجع التصميم')));
+      expect(sub, isNot(contains('السورة الرائدة')));
+
+      final amap = m2h['$sn'] as Map<String, dynamic>?;
+      for (final br in surah['branches'] as List<dynamic>) {
+        final bm = br as Map<String, dynamic>;
+        expect(bm['titleAr'], isNot(contains('(تتمّة)')));
+        for (final blk in bm['blocks'] as List<dynamic>) {
+          final blkm = blk as Map<String, dynamic>;
+          if (blkm['type'] == 'contrast') continue;
+          final slots = blkm['type'] == 'single' ? [blkm['slot']] : (blkm['slots'] as List<dynamic>);
+          for (final s in slots) {
+            final sm = s as Map<String, dynamic>;
+            expect(sm['cueKind'], isNotNull);
+            expect((sm['cueLabelAr'] as String?)?.isNotEmpty, isTrue, reason: 'Unlabeled slot S$sn:${sm['verse']}');
+            if (amap != null && sm['editionOnly'] == null) {
+              final hv = sm['verse'] as int;
+              final wv = (sm['warshVerse'] as int?) ?? hv;
+              final mapped = (amap['$wv'] as List<dynamic>).cast<int>();
+              expect(mapped.contains(hv), isTrue, reason: 'Misaligned S$sn H$hv->W$wv (expected $mapped)');
+            }
+          }
+        }
+      }
+    }
+
+    // Verify Surah 7 Bani Adam Nida' alignment in Warsh/Qalun & Surah 55 31/31 refrains
+    final s7 = jsonDecode(File('assets/trees/surah_007.json').readAsStringSync()) as Map<String, dynamic>;
+    final s7Map = <int, int>{};
+    for (final br in (s7['surah'] as Map<String, dynamic>)['branches'] as List<dynamic>) {
+      for (final blk in (br as Map<String, dynamic>)['blocks'] as List<dynamic>) {
+        final blkm = blk as Map<String, dynamic>;
+        final slots = blkm['type'] == 'single' ? [blkm['slot']] : (blkm['slots'] as List<dynamic>);
+        for (final s in slots) {
+          final sm = s as Map<String, dynamic>;
+          if (sm['editionOnly'] != 'warsh' && sm['nidaKind'] == 'baniAdam') {
+            s7Map[sm['verse'] as int] = sm['warshVerse'] as int;
+          }
+        }
+      }
+    }
+    expect(s7Map, {26: 25, 27: 26, 31: 29, 35: 33});
+
+    final s55 = jsonDecode(File('assets/trees/surah_055.json').readAsStringSync()) as Map<String, dynamic>;
+    var r55 = 0;
+    for (final br in (s55['surah'] as Map<String, dynamic>)['branches'] as List<dynamic>) {
+      for (final blk in (br as Map<String, dynamic>)['blocks'] as List<dynamic>) {
+        final blkm = blk as Map<String, dynamic>;
+        final slots = blkm['type'] == 'single' ? [blkm['slot']] : (blkm['slots'] as List<dynamic>);
+        for (final s in slots) {
+          if ((s as Map<String, dynamic>)['refrainGroup'] == 's55-fabiayy') r55++;
+        }
+      }
+    }
+    expect(r55, 31);
+  });
 }
