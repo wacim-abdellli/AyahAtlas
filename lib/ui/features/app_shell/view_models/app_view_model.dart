@@ -1295,11 +1295,11 @@ class AppViewModel extends ChangeNotifier {
       }
     }
     for (final pr in progress.values) {
-      if (pr.editionId != activeEditionId || pr.lastPracticedAt == null) continue;
+      if (pr.editionId != activeEditionId) continue;
       final prev = latestBySurah[pr.surahNumber];
-      if (prev == null || pr.lastPracticedAt!.isAfter(prev.ts)) {
+      if (prev == null || pr.lastPracticedAt.isAfter(prev.ts)) {
         latestBySurah[pr.surahNumber] = (
-          ts: pr.lastPracticedAt!,
+          ts: pr.lastPracticedAt,
           verse: prev?.verse ?? 1,
         );
       }
