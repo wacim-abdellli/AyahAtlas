@@ -605,7 +605,7 @@ void main() {
     expect(TafsirSource.values.length, 8);
   });
 
-  testWidgets('V3.5 adaptive ForkRowBlock stacks long ayahs cleanly with zero overflow on 360dp phone', (tester) async {
+  testWidgets('V6 adaptive semantic tree pairs 15-20 word ayahs side-by-side, hides icon captions & renders lead/contrast', (tester) async {
     tester.view.physicalSize = const Size(360, 780);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -613,15 +613,16 @@ void main() {
 
     final longSampleA = List.filled(20, 'كلمة').join(' ');
     final longSampleB = List.filled(16, 'معنى').join(' ');
-    final longSampleC = List.filled(15, 'بيان').join(' ');
+    final giantSampleC = List.filled(28, 'بيان').join(' ');
+    final splitText = 'وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا لَعِبٌ وَلَهْوٌ وَلَلدَّارُ الْآخِرَةُ خَيْرٌ لِّلَّذِينَ يَتَّقُونَ';
 
     final spec = SurahTreeSpec(
       surahNumber: 22,
       nameAr: 'اختبار',
       subtitleAr: 'اختبار تخطيط',
       centralThemeAr: 'عنوان مركزي تجريبي',
-      hafsCount: 6,
-      warshCount: 6,
+      hafsCount: 7,
+      warshCount: 7,
       branches: const [
         TreeBranch(
           branchId: 't-b1',
@@ -629,31 +630,39 @@ void main() {
           hintAr: 'وصف موجز للمحور الاختباري',
           colorKey: ThematicColorKey.deepGold,
           headerCue: AyahCueKind.kaabaHouse,
-          hafsRange: (1, 6),
-          warshRange: (1, 6),
+          hafsRange: (1, 7),
+          warshRange: (1, 7),
           category: AyahCategory.tawhidCreation,
           blocks: [
             ForkRowBlock(
+              leadSlot: TreeVerseSlot(verse: 1, cueKind: AyahCueKind.nidaCallBanner, cueLabelAr: 'تسمية داخل التلميح فقط', nidaKind: NidaKind.mankind, category: AyahCategory.nidaCall),
+              relation: TreeBlockRelation.causeEffect,
+              relationLabelAr: 'أثر وتفصيل',
               slots: [
-                TreeVerseSlot(
-                  verse: 1,
-                  cueKind: AyahCueKind.nidaCallBanner,
-                  nidaKind: NidaKind.mankind,
-                  category: AyahCategory.nidaCall,
-                  refrainGroup: 't-nida',
-                  refrainIndex: 1,
-                  refrainTotal: 2,
-                ),
-                TreeVerseSlot(verse: 2, cueKind: AyahCueKind.bookKitab),
-                TreeVerseSlot(verse: 3, cueKind: AyahCueKind.warningFlame),
+                TreeVerseSlot(verse: 2, cueKind: AyahCueKind.bookKitab, cueLabelAr: 'تسمية مخفية 2', edgeLabelAr: 'دليل'),
+                TreeVerseSlot(verse: 3, cueKind: AyahCueKind.warningFlame, cueLabelAr: 'تسمية مخفية 3', edgeLabelAr: 'وعيد'),
               ],
             ),
             ForkRowBlock(
               slots: [
-                TreeVerseSlot(verse: 4, cueKind: AyahCueKind.kaabaHouse),
-                TreeVerseSlot(verse: 5, cueKind: AyahCueKind.prayerMat),
-                TreeVerseSlot(verse: 6, cueKind: AyahCueKind.pathStraight),
+                TreeVerseSlot(verse: 4, cueKind: AyahCueKind.kaabaHouse, cueLabelAr: 'تسمية 4'),
+                TreeVerseSlot(verse: 5, cueKind: AyahCueKind.prayerMat, cueLabelAr: 'تسمية 5'),
+                TreeVerseSlot(verse: 6, cueKind: AyahCueKind.pathStraight, cueLabelAr: 'تسمية 6'),
               ],
+            ),
+            ContrastColumnsBlock(
+              labelAr: 'الدنيا والآخرة',
+              rightHeaderAr: 'الحياة الدنيا',
+              rightColor: ThematicColorKey.terracotta,
+              rightVerses: [],
+              rightWarshVerses: [],
+              leftHeaderAr: 'الدار الآخرة',
+              leftColor: ThematicColorKey.sageGarden,
+              leftVerses: [],
+              leftWarshVerses: [],
+              splitVerse: 7,
+              rightClause: VerseClauseSegment(startWord: 0, endWord: 6, cueKind: AyahCueKind.hourglassTime, cueLabelAr: 'لهو'),
+              leftClause: VerseClauseSegment(startWord: 6, endWord: 10, cueKind: AyahCueKind.gateParadise, cueLabelAr: 'الآخرة'),
             ),
           ],
         ),
@@ -666,7 +675,8 @@ void main() {
       CanonicalVerse(verseUid: 't:3', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 3, textUthmani: 'عبارة ثانية', searchNormalized: '', sha256VerseHash: ''),
       CanonicalVerse(verseUid: 't:4', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 4, textUthmani: longSampleA, searchNormalized: '', sha256VerseHash: ''),
       CanonicalVerse(verseUid: 't:5', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 5, textUthmani: longSampleB, searchNormalized: '', sha256VerseHash: ''),
-      CanonicalVerse(verseUid: 't:6', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 6, textUthmani: longSampleC, searchNormalized: '', sha256VerseHash: ''),
+      CanonicalVerse(verseUid: 't:6', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 6, textUthmani: giantSampleC, searchNormalized: '', sha256VerseHash: ''),
+      CanonicalVerse(verseUid: 't:7', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 7, textUthmani: splitText, searchNormalized: '', sha256VerseHash: ''),
     ];
 
     await tester.pumpWidget(
@@ -680,7 +690,7 @@ void main() {
                 verses: verses,
                 palette: AtlasPalette.light,
                 complexity: ComplexityLevel.simple,
-                hideMode: TreeHideMode.cloze,
+                hideMode: TreeHideMode.full,
                 fontScale: 1.0,
                 playingVerse: null,
                 revealedVerses: const {},
@@ -698,13 +708,20 @@ void main() {
     final err = tester.takeException();
     expect(err, isNull, reason: err?.toString());
     expect(find.text('1. عنوان فرع واضح وكبير للتخطيط'), findsOneWidget);
-
-    // Long verses 4, 5, 6 should stack vertically (distinct Y positions), not side-by-side!
+    // Semantic relation & edge pills visible
+    expect(find.text('← أثر وتفصيل'), findsOneWidget);
+    expect(find.text('دليل'), findsOneWidget);
+    expect(find.text('⇄ الدنيا والآخرة'), findsOneWidget);
+    // Icon caption text must NOT render beneath icons
+    expect(find.text('تسمية داخل التلميح فقط'), findsNothing);
+    expect(find.text('تسمية مخفية 2'), findsNothing);
+    expect(find.text('تسمية 4'), findsNothing);
+    // Verses 4 (20w) & 5 (16w) pair side-by-side; giant verse 6 (28w) stacks cleanly below!
     final dy4 = tester.getCenter(find.text('4')).dy;
     final dy5 = tester.getCenter(find.text('5')).dy;
     final dy6 = tester.getCenter(find.text('6')).dy;
-    expect(dy5, greaterThan(dy4 + 20));
-    expect(dy6, greaterThan(dy5 + 20));
+    expect((dy4 - dy5).abs(), lessThan(18));
+    expect(dy6, greaterThan(dy4 + 40));
   });
 
   test('V3.5 Surah 22 pack has real titles, accurate Nida tags & 100% motif coverage', () {

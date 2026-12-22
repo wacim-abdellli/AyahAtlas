@@ -291,17 +291,20 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                         _toolPill(
                           icon: switch (vm.viewMode) {
                             MapViewMode.tree => Icons.account_tree_rounded,
+                            MapViewMode.canvas => Icons.hub_outlined,
                             MapViewMode.overview => Icons.view_agenda_outlined,
                             MapViewMode.linear => Icons.menu_book_rounded,
                           },
                           label: switch (vm.viewMode) {
                             MapViewMode.tree => 'شجرة ▾',
+                            MapViewMode.canvas => 'لوحة ▾',
                             MapViewMode.overview => 'مخطط ▾',
                             MapViewMode.linear => 'متسلسل ▾',
                           },
                           onTap: () {
                             final next = switch (vm.viewMode) {
-                              MapViewMode.tree => MapViewMode.overview,
+                              MapViewMode.tree => MapViewMode.canvas,
+                              MapViewMode.canvas => MapViewMode.overview,
                               MapViewMode.overview => MapViewMode.linear,
                               MapViewMode.linear => MapViewMode.tree,
                             };
@@ -329,7 +332,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                             }
                           },
                         ),
-                        if (vm.viewMode == MapViewMode.tree) ...[
+                        if (vm.viewMode == MapViewMode.tree || vm.viewMode == MapViewMode.canvas) ...[
                           const SizedBox(width: 6),
                           _toolPill(
                             icon: _showStoryIcons ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined,
@@ -422,7 +425,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                             child: Text(vm.loadError!, textAlign: TextAlign.center, style: TextStyle(color: p.error)),
                           ),
                         )
-                      : vm.viewMode == MapViewMode.tree
+                      : (vm.viewMode == MapViewMode.tree || vm.viewMode == MapViewMode.canvas)
                           ? Listener(
                               onPointerDown: _onPointerDown,
                               onPointerMove: _onPointerMove,

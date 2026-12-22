@@ -144,17 +144,31 @@ def collect_verses(surah: dict, is_warsh: bool, verses_by_num: dict, motif_names
                         p, t = split_at_leading_words(full, hub["leadingWords"])
                         if p + t != full:
                             errors.append(f"{tag}: stemHub split corrupted verse {hvn}")
-                for sl in blk["slots"]:
+                lead = blk.get("leadSlot")
+                all_fork_slots = ([lead] if lead else []) + list(blk["slots"])
+                for sl in all_fork_slots:
                     if sl.get("cueKind") and sl["cueKind"] not in motif_names:
                         errors.append(f"{tag}: unknown cueKind '{sl['cueKind']}'")
+                    _check_semantic_fields(sl, errors, tag)
                     eo = sl.get("editionOnly")
                     if eo is None or (eo == "warsh" and is_warsh) or (eo == "hafs" and not is_warsh):
                         vn = sl.get("warshVerse", sl["verse"]) if is_warsh else sl["verse"]
                         validate_clauses(sl, vn, verses_by_num, motif_names, errors, tag)
                         seen.append(vn)
             elif btype == "contrast":
-                lst = (blk["rightWarshVerses"] + blk["leftWarshVerses"]) if is_warsh else (blk["rightVerses"] + blk["leftVerses"])
-                seen.extend(lst)
+                if blk.get("splitVerse") is not None:
+                    svn = blk.get("splitWarshVerse", blk["splitVerse"]) if is_warsh else blk["splitVerse"]
+                    rc = blk.get("rightClause")
+                    lc = blk.get("leftClause")
+                    if rc and lc:
+                        validate_clauses({"clauses": [rc, lc]}, svn, verses_by_num, motif_names, errors, tag)
+                    seen.append(svn)
+                else:
+                    lst = (blk["rightWarshVerses"] + blk["leftWarshVerses"]) if is_warsh else (blk["rightVerses"] + blk["leftVerses"])
+                    seen.extend(lst)
+                for _k, _ck in (blk.get("verseCues") or {}).items():
+                    if _ck not in motif_names:
+                        errors.append(f"{tag}: unknown contrast verseCue '{_ck}'")
             else:
                 errors.append(f"{tag}: unknown block type '{btype}'")
     return seen
@@ -202,7 +216,8 @@ def main():
                     elif strict_v3 and lbl:
                         errors.append(f"Surah {s_no:03d} {b['branchId']}: slot H{sl['verse']} has cueKind=null but stray cueLabelAr '{lbl}'")
                 elif blk["type"] == "fork":
-                    for sl in blk["slots"]:
+                    all_f = ([blk["leadSlot"]] if blk.get("leadSlot") else []) + list(blk["slots"])
+                    for sl in all_f:
                         total_slots += 1
                         ck = sl.get("cueKind")
                         lbl = (sl.get("cueLabelAr") or "").strip()
@@ -231,7 +246,7 @@ def main():
                     for blk in b["blocks"]:
                         if blk["type"] == "contrast":
                             continue
-                        for sl in ([blk["slot"]] if blk["type"] == "single" else blk["slots"]):
+                        for sl in ([blk["slot"]] if blk["type"] == "single" else (([blk["leadSlot"]] if blk.get("leadSlot") else []) + list(blk["slots"]))):
                             if sl.get("editionOnly") in ("hafs", "warsh"):
                                 continue
                             hv = sl["verse"]

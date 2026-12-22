@@ -70,7 +70,30 @@ enum RecallRating { again, hard, good, easy }
 
 enum TreeHideMode { full, firstWords, cloze, hidden }
 
-enum MapViewMode { tree, overview, linear }
+enum MapViewMode { tree, canvas, overview, linear }
+
+/// Logical semantic relationship expressed visually by a branching tree fork.
+enum TreeBlockRelation {
+  parallel('', 'متوازية'),
+  contrast('⇄', 'مقابلة'),
+  causeEffect('←', 'نتيجة'),
+  dialogue('↵', 'حوار وردّ'),
+  proof('◈', 'دليل وبرهان'),
+  expansion('↳', 'تفصيل'),
+  chronological('↓', 'تتابع');
+
+  const TreeBlockRelation(this.symbol, this.labelAr);
+  final String symbol;
+  final String labelAr;
+
+  static TreeBlockRelation? tryParse(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    for (final v in TreeBlockRelation.values) {
+      if (v.name == raw) return v;
+    }
+    return null;
+  }
+}
 
 enum MasteryStatus {
   notStarted,
@@ -334,6 +357,7 @@ class TreeVerseSlot {
     this.skipLeadingWords = 0,
     this.cueKind,
     this.cueLabelAr,
+    this.edgeLabelAr,
     this.editionOnly,
     this.clauses = const [],
     this.category,
@@ -348,6 +372,8 @@ class TreeVerseSlot {
   final int skipLeadingWords;
   final AyahCueKind? cueKind;
   final String? cueLabelAr;
+  /// Short semantic connector text shown on the Bezier stem leading into this node (e.g. "نتيجة", "ردّ", "مثال").
+  final String? edgeLabelAr;
   /// When set (`'hafs'` or `'warsh'`), renders this slot only in that edition
   /// to handle exact 1:N / N:1 verse-count divergences without gaps or duplicates.
   final String? editionOnly;
@@ -372,6 +398,7 @@ class TreeVerseSlot {
         if (skipLeadingWords != 0) 'skipLeadingWords': skipLeadingWords,
         if (cueKind != null) 'cueKind': cueKind!.name,
         if (cueLabelAr != null) 'cueLabelAr': cueLabelAr,
+        if (edgeLabelAr != null) 'edgeLabelAr': edgeLabelAr,
         if (editionOnly != null) 'editionOnly': editionOnly,
         if (clauses.isNotEmpty) 'clauses': [for (final c in clauses) c.toJson()],
         if (category != null) 'category': category!.name,
@@ -392,6 +419,7 @@ class TreeVerseSlot {
               )
             : null,
         cueLabelAr: json['cueLabelAr'] as String?,
+        edgeLabelAr: json['edgeLabelAr'] as String?,
         editionOnly: json['editionOnly'] as String?,
         clauses: ((json['clauses'] as List<dynamic>?) ?? const [])
             .map((e) => VerseClauseSegment.fromJson(e as Map<String, dynamic>))
@@ -459,13 +487,23 @@ class ForkRowBlock extends TreeBlock {
   const ForkRowBlock({
     required this.slots,
     this.stemHub,
+    this.leadSlot,
+    this.relation,
+    this.relationLabelAr,
   });
   final List<TreeVerseSlot> slots;
   final StemHubSpec? stemHub;
+  /// Optional parent ayah sitting at the top whose curves branch into [slots] below.
+  final TreeVerseSlot? leadSlot;
+  final TreeBlockRelation? relation;
+  final String? relationLabelAr;
 
   @override
   Map<String, dynamic> toJson() => {
         'type': 'fork',
+        if (leadSlot != null) 'leadSlot': leadSlot!.toJson(),
+        if (relation != null) 'relation': relation!.name,
+        if (relationLabelAr != null) 'relationLabelAr': relationLabelAr,
         'slots': [for (final s in slots) s.toJson()],
         if (stemHub != null) 'stemHub': stemHub!.toJson(),
       };
@@ -477,6 +515,11 @@ class ForkRowBlock extends TreeBlock {
         stemHub: json['stemHub'] != null
             ? StemHubSpec.fromJson(json['stemHub'] as Map<String, dynamic>)
             : null,
+        leadSlot: json['leadSlot'] != null
+            ? TreeVerseSlot.fromJson(json['leadSlot'] as Map<String, dynamic>)
+            : null,
+        relation: TreeBlockRelation.tryParse(json['relation'] as String?),
+        relationLabelAr: json['relationLabelAr'] as String?,
       );
 }
 
@@ -491,6 +534,11 @@ class ContrastColumnsBlock extends TreeBlock {
     required this.leftColor,
     required this.leftVerses,
     required this.leftWarshVerses,
+    this.splitVerse,
+    this.splitWarshVerse,
+    this.rightClause,
+    this.leftClause,
+    this.verseCues = const {},
   });
 
   final String labelAr;
@@ -502,6 +550,15 @@ class ContrastColumnsBlock extends TreeBlock {
   final ThematicColorKey leftColor;
   final List<int> leftVerses;
   final List<int> leftWarshVerses;
+  /// Optional single-ayah internal contrast split (e.g., 6:32 الدنيا ⇄ الآخرة).
+  final int? splitVerse;
+  final int? splitWarshVerse;
+  final VerseClauseSegment? rightClause;
+  final VerseClauseSegment? leftClause;
+  /// Per-Hafs-verse cue motif lookup so every contrast block stays data-driven.
+  final Map<int, AyahCueKind> verseCues;
+
+  bool get isSingleVerseSplit => splitVerse != null && rightClause != null && leftClause != null;
 
   @override
   Map<String, dynamic> toJson() => {
@@ -515,19 +572,52 @@ class ContrastColumnsBlock extends TreeBlock {
         'leftColor': leftColor.name,
         'leftVerses': leftVerses,
         'leftWarshVerses': leftWarshVerses,
+        if (splitVerse != null) 'splitVerse': splitVerse,
+        if (splitWarshVerse != null) 'splitWarshVerse': splitWarshVerse,
+        if (rightClause != null) 'rightClause': rightClause!.toJson(),
+        if (leftClause != null) 'leftClause': leftClause!.toJson(),
+        if (verseCues.isNotEmpty)
+          'verseCues': {for (final e in verseCues.entries) '${e.key}': e.value.name},
       };
 
-  factory ContrastColumnsBlock.fromJson(Map<String, dynamic> json) => ContrastColumnsBlock(
-        labelAr: json['labelAr'] as String,
-        rightHeaderAr: json['rightHeaderAr'] as String,
-        rightColor: ThematicColorKey.values.firstWhere((c) => c.name == json['rightColor']),
-        rightVerses: (json['rightVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
-        rightWarshVerses: (json['rightWarshVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
-        leftHeaderAr: json['leftHeaderAr'] as String,
-        leftColor: ThematicColorKey.values.firstWhere((c) => c.name == json['leftColor']),
-        leftVerses: (json['leftVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
-        leftWarshVerses: (json['leftWarshVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
-      );
+  factory ContrastColumnsBlock.fromJson(Map<String, dynamic> json) {
+    final rawCues = json['verseCues'] as Map<String, dynamic>?;
+    final cues = <int, AyahCueKind>{};
+    if (rawCues != null) {
+      for (final entry in rawCues.entries) {
+        final vn = int.tryParse(entry.key);
+        final name = entry.value as String?;
+        if (vn != null && name != null) {
+          for (final k in AyahCueKind.values) {
+            if (k.name == name) {
+              cues[vn] = k;
+              break;
+            }
+          }
+        }
+      }
+    }
+    return ContrastColumnsBlock(
+      labelAr: json['labelAr'] as String,
+      rightHeaderAr: json['rightHeaderAr'] as String,
+      rightColor: ThematicColorKey.values.firstWhere((c) => c.name == json['rightColor']),
+      rightVerses: (json['rightVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+      rightWarshVerses: (json['rightWarshVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+      leftHeaderAr: json['leftHeaderAr'] as String,
+      leftColor: ThematicColorKey.values.firstWhere((c) => c.name == json['leftColor']),
+      leftVerses: (json['leftVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+      leftWarshVerses: (json['leftWarshVerses'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+      splitVerse: (json['splitVerse'] as num?)?.toInt(),
+      splitWarshVerse: (json['splitWarshVerse'] as num?)?.toInt(),
+      rightClause: json['rightClause'] != null
+          ? VerseClauseSegment.fromJson(json['rightClause'] as Map<String, dynamic>)
+          : null,
+      leftClause: json['leftClause'] != null
+          ? VerseClauseSegment.fromJson(json['leftClause'] as Map<String, dynamic>)
+          : null,
+      verseCues: cues,
+    );
+  }
 }
 
 class TreeBranch {
