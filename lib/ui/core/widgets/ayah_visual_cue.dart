@@ -15,6 +15,7 @@ class AyahVisualCue extends StatelessWidget {
     required this.backgroundColor,
     this.size = 32,
     this.caption,
+    this.stickerMode = false,
   });
 
   final AyahCueKind kind;
@@ -22,6 +23,7 @@ class AyahVisualCue extends StatelessWidget {
   final Color backgroundColor;
   final double size;
   final String? caption;
+  final bool stickerMode;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +33,7 @@ class AyahVisualCue extends StatelessWidget {
       size: size,
       caption: caption,
       backgroundColor: backgroundColor,
+      stickerMode: stickerMode && !isWhiteHeaderIcon,
       monochromeOverride: isWhiteHeaderIcon ? Colors.white : null,
     );
   }

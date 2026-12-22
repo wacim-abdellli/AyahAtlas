@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 part 'quran_motif_painters_ext.dart';
+part 'quran_motif_storybook_painter.dart';
 
 /// 60 dignified, symbolic Quranic memory-anchor motifs covering Juz 'Amma and the full Quran.
 /// Strict Islamic visual integrity: zero depictions of Allah, prophets, or human faces.
@@ -266,6 +267,7 @@ class QuranMotifIcon extends StatelessWidget {
     this.isDark,
     this.monochromeOverride,
     this.backgroundColor,
+    this.stickerMode = false,
   });
 
   final AyahCueKind kind;
@@ -274,6 +276,10 @@ class QuranMotifIcon extends StatelessWidget {
   final bool? isDark;
   final Color? monochromeOverride;
   final Color? backgroundColor;
+
+  /// When true, renders a frameless, full-color storybook scene illustration
+  /// floating directly over the parchment (no rigid circle cage!).
+  final bool stickerMode;
 
   @override
   Widget build(BuildContext context) {
@@ -290,38 +296,61 @@ class QuranMotifIcon extends StatelessWidget {
 
     final bg = backgroundColor ?? (dark ? const Color(0xFF131A26) : Colors.white);
 
-    final badge = Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        gradient: monochromeOverride != null
-            ? null
-            : LinearGradient(
-                begin: Alignment.topRight,
-                end: Alignment.bottomLeft,
+    final badge = stickerMode && monochromeOverride == null
+        ? Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
                 colors: [
-                  bg,
-                  Color.alphaBlend(mp.halo, bg),
+                  mp.halo.withValues(alpha: dark ? 0.36 : 0.42),
+                  mp.halo.withValues(alpha: 0.0),
                 ],
               ),
-        color: monochromeOverride != null ? mp.halo : null,
-        shape: BoxShape.circle,
-        border: Border.all(color: mp.border, width: 1.3),
-        boxShadow: dark || monochromeOverride != null
-            ? null
-            : [
-                BoxShadow(
-                  color: mp.primary.withValues(alpha: 0.18),
-                  blurRadius: 7,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-      ),
-      padding: EdgeInsets.all(size * 0.18),
-      child: CustomPaint(
-        painter: _QuranMotifPainter(kind: kind, palette: mp),
-      ),
-    );
+            ),
+            padding: EdgeInsets.all(size * 0.04),
+            child: CustomPaint(
+              painter: _QuranMotifPainter(
+                kind: kind,
+                palette: mp,
+                stickerMode: true,
+                isDark: dark,
+              ),
+            ),
+          )
+        : Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              gradient: monochromeOverride != null
+                  ? null
+                  : LinearGradient(
+                      begin: Alignment.topRight,
+                      end: Alignment.bottomLeft,
+                      colors: [
+                        bg,
+                        Color.alphaBlend(mp.halo, bg),
+                      ],
+                    ),
+              color: monochromeOverride != null ? mp.halo : null,
+              shape: BoxShape.circle,
+              border: Border.all(color: mp.border, width: 1.3),
+              boxShadow: dark || monochromeOverride != null
+                  ? null
+                  : [
+                      BoxShadow(
+                        color: mp.primary.withValues(alpha: 0.18),
+                        blurRadius: 7,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+            ),
+            padding: EdgeInsets.all(size * 0.18),
+            child: CustomPaint(
+              painter: _QuranMotifPainter(kind: kind, palette: mp, isDark: dark),
+            ),
+          );
 
     if (caption == null || caption!.isEmpty) return badge;
 
@@ -330,13 +359,19 @@ class QuranMotifIcon extends StatelessWidget {
       children: [
         badge,
         const SizedBox(height: 2),
-        Text(
-          caption!,
-          style: TextStyle(
-            fontSize: 9.5,
-            fontWeight: FontWeight.w700,
-            color: mp.primary,
-            height: 1.15,
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: size + 24),
+          child: Text(
+            caption!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 9.5,
+              fontWeight: FontWeight.w700,
+              color: mp.primary,
+              height: 1.15,
+            ),
           ),
         ),
       ],
@@ -345,10 +380,17 @@ class QuranMotifIcon extends StatelessWidget {
 }
 
 class _QuranMotifPainter extends CustomPainter {
-  _QuranMotifPainter({required this.kind, required this.palette});
+  _QuranMotifPainter({
+    required this.kind,
+    required this.palette,
+    this.stickerMode = false,
+    this.isDark = false,
+  });
 
   final AyahCueKind kind;
   final MotifPalette palette;
+  final bool stickerMode;
+  final bool isDark;
 
   Paint _stroke([double w = 1.55, Color? c]) => Paint()
     ..color = c ?? palette.primary
@@ -369,6 +411,10 @@ class _QuranMotifPainter extends CustomPainter {
     final cy = h / 2;
     final p = palette.primary;
     final a = palette.accent;
+
+    if (stickerMode && _paintStorybookScene(canvas, size, kind, palette, isDark)) {
+      return;
+    }
 
     switch (kind) {
       case AyahCueKind.question:
@@ -645,5 +691,8 @@ class _QuranMotifPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _QuranMotifPainter oldDelegate) =>
-      oldDelegate.kind != kind || oldDelegate.palette.primary != palette.primary;
+      oldDelegate.kind != kind ||
+      oldDelegate.palette.primary != palette.primary ||
+      oldDelegate.stickerMode != stickerMode ||
+      oldDelegate.isDark != isDark;
 }
