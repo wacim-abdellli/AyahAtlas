@@ -70,6 +70,19 @@ enum AyahCueKind {
   crownHonor,
   hourglassTime,
   gateParadise,
+  // 12 new V3 semantic motifs (total 72 — zero living-face depictions)
+  nidaCallBanner,
+  duaHands,
+  familyHome,
+  contractScroll,
+  covenantSeal,
+  oliveBranch,
+  lighthouseGuide,
+  thunderSign,
+  dawnStar,
+  mercyDrop,
+  truthMirror,
+  communityCircle,
 }
 
 enum MotifCategory {
@@ -174,6 +187,8 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.dawnLight ||
       AyahCueKind.lanternLight ||
       AyahCueKind.honeyBee ||
+      AyahCueKind.lighthouseGuide ||
+      AyahCueKind.dawnStar ||
       AyahCueKind.echoVoice =>
         MotifCategory.sunLight,
       AyahCueKind.grainSprout ||
@@ -182,6 +197,7 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.palmDate ||
       AyahCueKind.seedGrowth ||
       AyahCueKind.gateParadise ||
+      AyahCueKind.oliveBranch ||
       AyahCueKind.emphasisCheck =>
         MotifCategory.garden,
       AyahCueKind.mountains ||
@@ -213,9 +229,16 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.compassQibla ||
       AyahCueKind.ranksMajesty ||
       AyahCueKind.staffSign ||
+      AyahCueKind.nidaCallBanner ||
+      AyahCueKind.contractScroll ||
+      AyahCueKind.covenantSeal ||
+      AyahCueKind.truthMirror ||
       AyahCueKind.question =>
         MotifCategory.justiceBook,
-      AyahCueKind.warningFlame || AyahCueKind.trumpetHour => MotifCategory.warningFire,
+      AyahCueKind.warningFlame ||
+      AyahCueKind.thunderSign ||
+      AyahCueKind.trumpetHour =>
+        MotifCategory.warningFire,
       AyahCueKind.pairs ||
       AyahCueKind.angelStream ||
       AyahCueKind.heartPulse ||
@@ -224,6 +247,10 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.shieldRefuge ||
       AyahCueKind.handsCharity ||
       AyahCueKind.prayerMat ||
+      AyahCueKind.duaHands ||
+      AyahCueKind.mercyDrop ||
+      AyahCueKind.communityCircle ||
+      AyahCueKind.familyHome ||
       AyahCueKind.ropeHold =>
         MotifCategory.mercyRefuge,
     };

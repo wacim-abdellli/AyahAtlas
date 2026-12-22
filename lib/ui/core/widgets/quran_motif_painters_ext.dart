@@ -410,6 +410,137 @@ void _paintExtendedMotif(Canvas canvas, Size size, AyahCueKind kind, MotifPalett
       canvas.drawCircle(Offset(w * 0.20, h * 0.74), w * 0.10, fl(p, 0.65));
       canvas.drawCircle(Offset(w * 0.80, h * 0.74), w * 0.10, fl(p, 0.65));
 
+    case AyahCueKind.nidaCallBanner:
+      // Brass heraldic banner & radiating call arcs (النداء المباشر)
+      final rect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.18, h * 0.26, w * 0.64, h * 0.48),
+        Radius.circular(w * 0.14),
+      );
+      canvas.drawRRect(rect, fl(a, 0.65));
+      canvas.drawRRect(rect, st(1.6));
+      canvas.drawLine(Offset(w * 0.34, h * 0.50), Offset(w * 0.66, h * 0.50), st(1.6));
+      canvas.drawArc(Rect.fromCircle(center: Offset(cx, h * 0.26), radius: w * 0.16), math.pi, math.pi, false, st(1.2, a));
+
+    case AyahCueKind.duaHands:
+      // Symbolic open cupped cradle crescent with rising light beam (الدعاء)
+      final bowl = Path()
+        ..moveTo(w * 0.16, h * 0.60)
+        ..quadraticBezierTo(cx, h * 0.88, w * 0.84, h * 0.60);
+      canvas.drawPath(bowl, st(1.9));
+      canvas.drawLine(Offset(cx, h * 0.56), Offset(cx, h * 0.18), st(1.4, a));
+      canvas.drawCircle(Offset(cx, h * 0.22), w * 0.08, fl(a, 0.9));
+
+    case AyahCueKind.familyHome:
+      // Calm gabled home arch with doorway (الأسرة والرحم)
+      final roof = Path()
+        ..moveTo(w * 0.14, h * 0.48)
+        ..lineTo(cx, h * 0.16)
+        ..lineTo(w * 0.86, h * 0.48);
+      canvas.drawPath(roof, st(1.75));
+      canvas.drawRect(Rect.fromLTWH(w * 0.24, h * 0.46, w * 0.52, h * 0.38), fl(a, 0.45));
+      canvas.drawRect(Rect.fromLTWH(w * 0.24, h * 0.46, w * 0.52, h * 0.38), st(1.4));
+      canvas.drawRect(Rect.fromLTWH(w * 0.42, h * 0.60, w * 0.16, h * 0.24), st(1.3));
+
+    case AyahCueKind.contractScroll:
+      // Rolled parchment contract scroll with wax dot (العقود والمواثيق)
+      final body = RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.22, h * 0.18, w * 0.56, h * 0.64),
+        Radius.circular(w * 0.08),
+      );
+      canvas.drawRRect(body, fl(a, 0.58));
+      canvas.drawRRect(body, st(1.5));
+      for (final y in [0.34, 0.48, 0.62]) {
+        canvas.drawLine(Offset(w * 0.34, h * y), Offset(w * 0.66, h * y), st(1.15));
+      }
+      canvas.drawCircle(Offset(w * 0.66, h * 0.72), w * 0.075, fl(p, 0.85));
+
+    case AyahCueKind.covenantSeal:
+      // Circular octagram seal emblem (العهد والبيعة)
+      canvas.drawCircle(Offset(cx, cy), w * 0.34, fl(a, 0.55));
+      canvas.drawCircle(Offset(cx, cy), w * 0.34, st(1.6));
+      canvas.drawCircle(Offset(cx, cy), w * 0.18, st(1.3));
+      canvas.drawCircle(Offset(cx, cy), w * 0.06, fl(p, 0.9));
+
+    case AyahCueKind.oliveBranch:
+      // Diagonal olive twig with 4 calm leaves (السلام والبركة)
+      canvas.drawLine(Offset(w * 0.20, h * 0.84), Offset(w * 0.82, h * 0.18), st(1.55));
+      for (final (ox, oy) in [(0.36, 0.60), (0.50, 0.44), (0.64, 0.30)]) {
+        canvas.drawCircle(Offset(w * (ox - 0.10), h * (oy - 0.04)), w * 0.08, fl(p, 0.7));
+        canvas.drawCircle(Offset(w * (ox + 0.08), h * (oy + 0.06)), w * 0.07, fl(a, 0.85));
+      }
+
+    case AyahCueKind.lighthouseGuide:
+      // Geometric beacon tower with two light rays (الهداية والنور)
+      final tower = Path()
+        ..moveTo(w * 0.38, h * 0.86)
+        ..lineTo(w * 0.44, h * 0.34)
+        ..lineTo(w * 0.56, h * 0.34)
+        ..lineTo(w * 0.62, h * 0.86)
+        ..close();
+      canvas.drawPath(tower, fl(a, 0.58));
+      canvas.drawPath(tower, st(1.5));
+      canvas.drawCircle(Offset(cx, h * 0.24), w * 0.09, fl(p, 0.9));
+      canvas.drawLine(Offset(w * 0.14, h * 0.18), Offset(w * 0.36, h * 0.24), st(1.4, a));
+      canvas.drawLine(Offset(w * 0.86, h * 0.18), Offset(w * 0.64, h * 0.24), st(1.4, a));
+
+    case AyahCueKind.thunderSign:
+      // Crisp geometric bolt below minimal cloud line (الصاعقة والإنذار)
+      canvas.drawLine(Offset(w * 0.20, h * 0.24), Offset(w * 0.80, h * 0.24), st(1.8));
+      final bolt = Path()
+        ..moveTo(w * 0.56, h * 0.26)
+        ..lineTo(w * 0.36, h * 0.54)
+        ..lineTo(w * 0.52, h * 0.54)
+        ..lineTo(w * 0.42, h * 0.86);
+      canvas.drawPath(bolt, st(2.0, p));
+
+    case AyahCueKind.dawnStar:
+      // 4-point luminous morning star above horizon (الفجر والبشرى)
+      canvas.drawLine(Offset(w * 0.14, h * 0.78), Offset(w * 0.86, h * 0.78), st(1.4));
+      final star = Path()
+        ..moveTo(cx, h * 0.16)
+        ..lineTo(w * 0.58, h * 0.40)
+        ..lineTo(w * 0.80, h * 0.48)
+        ..lineTo(w * 0.58, h * 0.56)
+        ..lineTo(cx, h * 0.72)
+        ..lineTo(w * 0.42, h * 0.56)
+        ..lineTo(w * 0.20, h * 0.48)
+        ..lineTo(w * 0.42, h * 0.40)
+        ..close();
+      canvas.drawPath(star, fl(a, 0.78));
+      canvas.drawPath(star, st(1.2));
+
+    case AyahCueKind.mercyDrop:
+      // Soft single drop inside concentric calm ripple (الرحمة والمغفرة)
+      final drop = Path()
+        ..moveTo(cx, h * 0.18)
+        ..cubicTo(w * 0.74, h * 0.48, w * 0.68, h * 0.70, cx, h * 0.70)
+        ..cubicTo(w * 0.32, h * 0.70, w * 0.26, h * 0.48, cx, h * 0.18);
+      canvas.drawPath(drop, fl(a, 0.78));
+      canvas.drawPath(drop, st(1.4));
+      canvas.drawArc(Rect.fromCenter(center: Offset(cx, h * 0.78), width: w * 0.64, height: h * 0.20), 0, math.pi * 2, false, st(1.2, a));
+
+    case AyahCueKind.truthMirror:
+      // Symmetrical split diamond illustrating contrast/truth (الموازنة والحق)
+      final leftHalf = Path()
+        ..moveTo(cx, h * 0.14)
+        ..lineTo(w * 0.18, cy)
+        ..lineTo(cx, h * 0.86)
+        ..close();
+      final rightHalf = Path()
+        ..moveTo(cx, h * 0.14)
+        ..lineTo(w * 0.82, cy)
+        ..lineTo(cx, h * 0.86)
+        ..close();
+      canvas.drawPath(leftHalf, fl(p, 0.65));
+      canvas.drawPath(rightHalf, fl(a, 0.55));
+      canvas.drawLine(Offset(cx, h * 0.14), Offset(cx, h * 0.86), st(1.5));
+
+    case AyahCueKind.communityCircle:
+      // Three interlinked geometric rings symbolizing Ummah/brotherhood (الأمة والتآخي)
+      canvas.drawCircle(Offset(w * 0.36, h * 0.56), w * 0.20, st(1.6));
+      canvas.drawCircle(Offset(w * 0.64, h * 0.56), w * 0.20, st(1.6, a));
+      canvas.drawCircle(Offset(cx, h * 0.34), w * 0.20, st(1.6));
+
     default:
       break;
   }
