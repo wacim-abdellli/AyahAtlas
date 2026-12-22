@@ -64,9 +64,13 @@ class AudioPlaybackService {
   SurahTimingTable? _activeTiming;
   void Function(AudioPlaybackSnapshot snapshot)? _onSnapshot;
 
-  // For continuous full-Surah range/repeat playback
+  // For continuous full-Surah range/repeat playback & instant same-Surah seeking
+  int? _activeReadId;
+  int? _activeSurahNumber;
   int? _rangeEndMs;
   int? _rangeStartMs;
+  int? _pendingSeekStartMs;
+  DateTime? _seekGuardUntil;
   int _remainingRepeats = 1;
   double _activeRate = 1.0;
 
@@ -89,6 +93,18 @@ class AudioPlaybackService {
     _position = pos;
 
     if (_isContinuousSurah && _activeTiming != null) {
+      // Prevent Android players from flashing verse 1 while seeking to a later startVerse.
+      final pendingStart = _pendingSeekStartMs;
+      if (pendingStart != null) {
+        final reachedTarget = pos.inMilliseconds >= (pendingStart - 450);
+        final expired = _seekGuardUntil != null && DateTime.now().isAfter(_seekGuardUntil!);
+        if (!reachedTarget && !expired) {
+          return;
+        }
+        _pendingSeekStartMs = null;
+        _seekGuardUntil = null;
+      }
+
       final matched = _activeTiming!.ayahAtPositionMs(pos.inMilliseconds);
       if (matched != null && matched != _playingVerse) {
         _previousVerse = _playingVerse;
@@ -135,12 +151,47 @@ class AudioPlaybackService {
     required void Function(int? verse) onStateChange,
     void Function(AudioPlaybackSnapshot snapshot)? onSnapshot,
   }) async {
+    // FAST PATH: same reciter & same Surah already loaded -> instant seek (zero stop/rebuffer!)
+    if (_isContinuousSurah &&
+        _activeReadId == reciter.readId &&
+        _activeSurahNumber == surahNumber &&
+        _activeTiming != null) {
+      final startSpan = _activeTiming!.spanForAyah(startVerse);
+      final endSpan = (endVerse != null) ? _activeTiming!.spanForAyah(endVerse) : null;
+      if (startSpan != null) {
+        final targetStartMs = startSpan.startMs > 0 ? startSpan.startMs : 0;
+        _onSnapshot = onSnapshot;
+        _previousVerse = _playingVerse;
+        _playingVerse = startVerse;
+        _endVerse = endVerse ?? expectedVerseCount;
+        _rangeStartMs = (startVerse > 1 || endSpan != null) ? targetStartMs : null;
+        _rangeEndMs = endSpan?.endMs;
+        _remainingRepeats = repeatCount;
+        _activeRate = playbackRate;
+        _pendingSeekStartMs = targetStartMs > 0 ? targetStartMs : null;
+        _seekGuardUntil = targetStartMs > 0 ? DateTime.now().add(const Duration(seconds: 2)) : null;
+        _position = Duration(milliseconds: targetStartMs);
+        onStateChange(_playingVerse);
+        _emitSnapshot();
+        await _player.seek(Duration(milliseconds: targetStartMs));
+        if (_isPaused) {
+          _isPaused = false;
+          await _player.setPlaybackRate(playbackRate);
+          await _player.resume();
+          _emitSnapshot();
+        }
+        return _activeTiming;
+      }
+    }
+
     await _completeSub?.cancel();
     _completeSub = null;
     await _player.stop();
 
     _onSnapshot = onSnapshot;
     _isContinuousSurah = true;
+    _activeReadId = reciter.readId;
+    _activeSurahNumber = surahNumber;
     _previousVerse = _playingVerse;
     _playingVerse = startVerse;
     _endVerse = endVerse ?? expectedVerseCount;
@@ -151,6 +202,8 @@ class AudioPlaybackService {
     _activeRate = playbackRate;
     _rangeStartMs = null;
     _rangeEndMs = null;
+    _pendingSeekStartMs = null;
+    _seekGuardUntil = null;
     onStateChange(_playingVerse);
     _emitSnapshot();
 
@@ -181,17 +234,30 @@ class AudioPlaybackService {
       }
     });
 
+    final targetStartMs = (startSpan != null && startSpan.startMs > 0) ? startSpan.startMs : 0;
+    if (targetStartMs > 0) {
+      _pendingSeekStartMs = targetStartMs;
+      _seekGuardUntil = DateTime.now().add(const Duration(seconds: 3));
+      _position = Duration(milliseconds: targetStartMs);
+    }
+
     await _player.setPlaybackRate(playbackRate);
     final cachedSurah = await _cacheService?.getCachedSurahFile(reciter.readId, surahNumber);
     if (cachedSurah != null) {
-      await _player.play(DeviceFileSource(cachedSurah.path));
+      await _player.play(
+        DeviceFileSource(cachedSurah.path),
+        position: targetStartMs > 0 ? Duration(milliseconds: targetStartMs) : null,
+      );
     } else {
-      await _player.play(UrlSource(reciter.surahMp3Url(surahNumber)));
+      await _player.play(
+        UrlSource(reciter.surahMp3Url(surahNumber)),
+        position: targetStartMs > 0 ? Duration(milliseconds: targetStartMs) : null,
+      );
     }
 
-    if (startSpan != null && startSpan.startMs > 0) {
-      await _player.seek(Duration(milliseconds: startSpan.startMs));
-      _position = Duration(milliseconds: startSpan.startMs);
+    if (targetStartMs > 0) {
+      await _player.seek(Duration(milliseconds: targetStartMs));
+      _position = Duration(milliseconds: targetStartMs);
     }
     _emitSnapshot();
     return timing;
@@ -213,9 +279,13 @@ class AudioPlaybackService {
     await _player.stop();
 
     _isContinuousSurah = false;
+    _activeReadId = null;
+    _activeSurahNumber = null;
     _activeTiming = null;
     _rangeStartMs = null;
     _rangeEndMs = null;
+    _pendingSeekStartMs = null;
+    _seekGuardUntil = null;
     _onSnapshot = onSnapshot;
     _previousVerse = _playingVerse;
     _playingVerse = verseNumber;
@@ -316,9 +386,13 @@ class AudioPlaybackService {
     _duration = Duration.zero;
     _isPaused = false;
     _isContinuousSurah = false;
+    _activeReadId = null;
+    _activeSurahNumber = null;
     _activeTiming = null;
     _rangeStartMs = null;
     _rangeEndMs = null;
+    _pendingSeekStartMs = null;
+    _seekGuardUntil = null;
     onStateChange?.call(null);
     _emitSnapshot();
   }

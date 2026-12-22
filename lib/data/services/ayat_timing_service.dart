@@ -79,6 +79,7 @@ class SurahTimingTable {
     required int readId,
     required int surahNumber,
     required List<dynamic> rawList,
+    int? expectedVerseCount,
   }) {
     var hasZero = false;
     final clean = <AyahTimingSpan>[];
@@ -97,6 +98,30 @@ class SurahTimingTable {
       }
     }
     clean.sort((a, b) => a.ayah.compareTo(b.ayah));
+    // Safe trailing-span repair: mp3quran.net omits the final entry `N` on some
+    // reciters (e.g. Al-Hudhaifi Hafs readId=74) while keeping 1..N-1 exact and
+    // contiguous. Append `N` starting strictly at `last.endMs` (zero shift!).
+    if (expectedVerseCount != null &&
+        clean.length == expectedVerseCount - 1 &&
+        clean.isNotEmpty) {
+      var contiguous = true;
+      for (var i = 0; i < clean.length; i++) {
+        if (clean[i].ayah != i + 1) {
+          contiguous = false;
+          break;
+        }
+      }
+      if (contiguous) {
+        final tailStart = clean.last.endMs;
+        clean.add(
+          AyahTimingSpan(
+            ayah: expectedVerseCount,
+            startMs: tailStart,
+            endMs: tailStart + 600000,
+          ),
+        );
+      }
+    }
     return SurahTimingTable(
       readId: readId,
       surahNumber: surahNumber,
@@ -137,6 +162,7 @@ class AyatTimingService {
           readId: readId,
           surahNumber: surahNumber,
           rawList: decoded,
+          expectedVerseCount: expectedVerseCount,
         );
         if (expectedVerseCount == null || table.verses.length == expectedVerseCount) {
           _memCache[key] = table;

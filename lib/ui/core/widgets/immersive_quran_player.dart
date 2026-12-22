@@ -464,7 +464,7 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: vm,
+      listenable: Listenable.merge([vm, vm.audioProgressNotifier]),
       builder: (context, _) {
         final playing = vm.playingVerse != null;
         final isActive = playing && !vm.isAudioPaused;
