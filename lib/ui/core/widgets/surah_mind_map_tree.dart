@@ -627,18 +627,36 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           ),
                           boxShadow: AtlasShadows.soft(p.isDark, tint: swatch.stroke),
                         ),
-                        child: Column(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          textDirection: TextDirection.rtl,
                           children: [
-                            _buildBubbleText(vNum, cleanSlice, swatch.text, compact: compact),
-                            const SizedBox(height: 4),
-                            Text(
-                              cl.cueLabelAr != null
-                                  ? '${cl.cueLabelAr} • جزء ${formatNum(ci + 1)}/${formatNum(slot.clauses.length)}'
-                                  : 'جزء ${formatNum(ci + 1)}/${formatNum(slot.clauses.length)}',
-                              style: TextStyle(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w700,
+                            if (cl.cueKind != null && widget.complexity != ComplexityLevel.advanced) ...[
+                              AyahVisualCue(
+                                kind: cl.cueKind!,
                                 color: swatch.stroke,
+                                backgroundColor: p.bgSurface,
+                                stickerMode: true,
+                                size: 36,
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  _buildBubbleText(vNum, cleanSlice, swatch.text, compact: compact),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    cl.cueLabelAr != null
+                                        ? '${cl.cueLabelAr} • جزء ${formatNum(ci + 1)}/${formatNum(slot.clauses.length)}'
+                                        : 'جزء ${formatNum(ci + 1)}/${formatNum(slot.clauses.length)}',
+                                    style: TextStyle(
+                                      fontSize: 9.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: swatch.stroke,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -836,7 +854,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
           children: [
             if (showNidaRibbon)
               Container(
-                margin: const EdgeInsets.only(bottom: 16),
+                margin: const EdgeInsets.only(bottom: 22),
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
                 decoration: BoxDecoration(
                   color: p.swatch(ThematicColorKey.deepGold).fill,
@@ -903,7 +921,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                             : const BoxConstraints(minWidth: 146, maxWidth: 300),
                         padding: EdgeInsets.fromLTRB(
                           compact ? 8 : 20,
-                          compact ? 16 : 12,
+                          compact ? 20 : 12,
                           compact ? 8 : 20,
                           compact ? 10 : 11,
                         ),
@@ -921,7 +939,32 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                 ]
                               : AtlasShadows.soft(p.isDark, tint: effectiveSwatch.stroke),
                         ),
-                        child: _buildBubbleText(vNum, text, effectiveSwatch.text, compact: compact),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _buildBubbleText(vNum, text, effectiveSwatch.text, compact: compact),
+                            if (compact && slot.cueLabelAr != null && slot.cueLabelAr!.isNotEmpty && widget.complexity != ComplexityLevel.advanced) ...[
+                              const SizedBox(height: 4),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
+                                decoration: BoxDecoration(
+                                  color: p.bgSurface.withValues(alpha: 0.72),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  slot.cueLabelAr!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 8.8,
+                                    fontWeight: FontWeight.w700,
+                                    color: effectiveSwatch.stroke,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -947,9 +990,9 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                       ),
                     ),
                   ),
-                  if (showCueInsideCorner && !showNidaRibbon && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
+                  if (showCueInsideCorner && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
                     Positioned(
-                      top: compact ? -21 : -20,
+                      top: compact ? -20 : -20,
                       right: compact ? 4 : 10,
                       child: Tooltip(
                         message: slot.cueLabelAr ?? '',
@@ -959,8 +1002,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           backgroundColor: p.bgSurface,
                           stickerMode: true,
                           size: compact
-                              ? (widget.complexity == ComplexityLevel.simple ? 38 : 34)
-                              : 40,
+                              ? (widget.complexity == ComplexityLevel.simple ? 40 : 36)
+                              : 42,
                         ),
                       ),
                     ),
@@ -1400,22 +1443,25 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             AyahCueKind? contrastCue(int vNum) {
               if (widget.spec.surahNumber == 78) {
                 return switch (vNum) {
-                  21 => AyahCueKind.warningFlame,
-                  26 => AyahCueKind.scalesJustice,
+                  21 || 22 || 25 || 30 => AyahCueKind.warningFlame,
+                  23 => AyahCueKind.hourglassTime,
+                  24 || 34 => AyahCueKind.cupPure,
+                  26 || 36 => AyahCueKind.scalesJustice,
+                  27 => AyahCueKind.clockHour,
+                  28 => AyahCueKind.bookKitab,
+                  29 => AyahCueKind.penScroll,
                   31 => AyahCueKind.gateParadise,
                   32 => AyahCueKind.grainSprout,
-                  34 => AyahCueKind.cupPure,
-                  36 => AyahCueKind.scalesJustice,
-                  _ => null,
+                  33 => AyahCueKind.gardenTree,
+                  35 => AyahCueKind.mercyDrop,
+                  _ => AyahCueKind.scalesJustice,
                 };
               }
               if (widget.spec.surahNumber == 79) {
-                if (!widget.isWarsh && vNum == 39) return AyahCueKind.warningFlame;
-                if (widget.isWarsh && vNum == 38) return AyahCueKind.warningFlame;
-                if (!widget.isWarsh && vNum == 41) return AyahCueKind.gateParadise;
-                if (widget.isWarsh && vNum == 40) return AyahCueKind.gateParadise;
+                final isFire = (!widget.isWarsh && vNum <= 39) || (widget.isWarsh && vNum <= 38);
+                return isFire ? AyahCueKind.warningFlame : AyahCueKind.gateParadise;
               }
-              return null;
+              return AyahCueKind.scalesJustice;
             }
 
             return Column(
