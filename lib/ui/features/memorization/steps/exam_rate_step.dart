@@ -102,7 +102,35 @@ class _ExamAndRateBranchStepState extends State<ExamAndRateBranchStep> {
         // Multi-Question Canonical Quran Exam
         for (var qi = 0; qi < _questions.length; qi++) _buildQuestionCard(_questions[qi], qi),
 
-        // Evidence-Based Smart Rating Card
+        // Evidence-Based Smart Rating Card (unlocked strictly after ALL exam questions!)
+        if (!allAnswered)
+          Container(
+            margin: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: p.bgSurface,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: p.borderSubtle),
+            ),
+            child: Column(
+              children: [
+                Icon(Icons.lock_outline_rounded, size: 26, color: p.brandAccent),
+                const SizedBox(height: 6),
+                Text(
+                  'أجب على جميع أسئلة الاختبار (${formatNum(_answers.length)}/${formatNum(_questions.length)})',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  'ليظهر لك تقييم قوة الحفظ وموعد المراجعة الذكية الدقيق.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 11.5, color: p.textMuted),
+                ),
+              ],
+            ),
+          )
+        else
         Container(
           margin: const EdgeInsets.only(top: 4),
           padding: const EdgeInsets.all(16),
