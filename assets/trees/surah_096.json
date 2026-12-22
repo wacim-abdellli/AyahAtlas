@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 96,
@@ -34,13 +35,11 @@
               {
                 "verse": 1,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "اقرأ",
-                "category": "warningHell"
+                "cueLabelAr": "اقرأ باسم ربك الخالق",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
-                "cueKind": "seedGrowth",
-                "cueLabelAr": "من علق",
                 "category": "tawhidCreation"
               }
             ]
@@ -50,7 +49,7 @@
             "slot": {
               "verse": 3,
               "cueKind": "crownHonor",
-              "cueLabelAr": "الأكرم",
+              "cueLabelAr": "اقرأ وربك الأكرم",
               "category": "tawhidCreation"
             }
           },
@@ -60,13 +59,13 @@
               {
                 "verse": 4,
                 "cueKind": "penScroll",
-                "cueLabelAr": "بالقلم",
+                "cueLabelAr": "التعليم بالقلم",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 5,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "ما لم يعلم",
+                "cueLabelAr": "تعليم الإنسان العلم",
                 "category": "tawhidCreation"
               }
             ]
@@ -94,21 +93,21 @@
             "slots": [
               {
                 "verse": 6,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "ليطغى",
+                "cueKind": "warningStop",
+                "cueLabelAr": "طغيان الإنسان الجاحد",
                 "category": "warningHell"
               },
               {
                 "verse": 7,
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "استغنى",
+                "cueKind": "coinWealth",
+                "cueLabelAr": "الاغترار بالمال والجاه",
                 "category": "warningHell"
               },
               {
                 "verse": 8,
-                "cueKind": "compassQibla",
-                "cueLabelAr": "الرجعى",
-                "category": "warningHell"
+                "cueKind": "clockHour",
+                "cueLabelAr": "الرجوع إلى الله",
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -118,14 +117,14 @@
               {
                 "verse": 9,
                 "cueKind": "question",
-                "cueLabelAr": "ينهى",
+                "cueLabelAr": "نهي الظالم عن الصلاة",
                 "category": "warningHell"
               },
               {
                 "verse": 10,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "إذا صلّى",
-                "category": "warningHell"
+                "cueLabelAr": "صلاة النبي عند الكعبة",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -135,14 +134,14 @@
               {
                 "verse": 11,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "على الهدى",
-                "category": "warningHell"
+                "cueLabelAr": "على الهدى والبصيرة",
+                "category": "prophetsStory"
               },
               {
                 "verse": 12,
-                "cueKind": "handsCharity",
-                "cueLabelAr": "بالتقوى",
-                "category": "warningHell"
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "الأمر بتقوى الله",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -152,13 +151,13 @@
               {
                 "verse": 13,
                 "cueKind": "question",
-                "cueLabelAr": "كذّب",
+                "cueLabelAr": "تكذيب الناهي وإعراضه",
                 "category": "warningHell"
               },
               {
                 "verse": 14,
-                "cueKind": "lanternLight",
-                "cueLabelAr": "الله يرى",
+                "cueKind": "question",
+                "cueLabelAr": "ألم يعلم أن الله يرى",
                 "category": "warningHell"
               }
             ]
@@ -187,7 +186,7 @@
             "slot": {
               "verse": 15,
               "cueKind": "warningFlame",
-              "cueLabelAr": "لئن لم ينته",
+              "cueLabelAr": "الجر بالناصية إلى النار",
               "category": "warningHell"
             }
           },
@@ -196,7 +195,7 @@
             "slot": {
               "verse": 16,
               "cueKind": "warningFlame",
-              "cueLabelAr": "لنسفعًا",
+              "cueLabelAr": "الجر بالناصية إلى النار",
               "editionOnly": "warsh",
               "category": "warningHell"
             }
@@ -207,22 +206,22 @@
               {
                 "verse": 16,
                 "warshVerse": 17,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "ناصية",
+                "cueKind": "warningStop",
+                "cueLabelAr": "ناصية كاذبة خاطئة",
                 "category": "warningHell"
               },
               {
                 "verse": 17,
                 "warshVerse": 18,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "ناديه",
+                "cueLabelAr": "دعوة عشيرته ومجلسه",
                 "category": "warningHell"
               },
               {
                 "verse": 18,
                 "warshVerse": 19,
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "الزبانية",
+                "cueLabelAr": "استدعاء ملائكة الزبانية",
                 "category": "warningHell"
               }
             ]
@@ -233,8 +232,8 @@
               "verse": 19,
               "warshVerse": 20,
               "cueKind": "prayerMat",
-              "cueLabelAr": "واسجد واقترب",
-              "category": "warningHell"
+              "cueLabelAr": "واسجد واقترب لله",
+              "category": "legislationEthics"
             }
           }
         ],

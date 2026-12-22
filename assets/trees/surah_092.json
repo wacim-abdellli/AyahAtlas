@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 92,
@@ -34,26 +35,26 @@
               {
                 "verse": 1,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل",
-                "category": "hereafterUnseen"
+                "cueLabelAr": "والليل إذا يغشى",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "cueKind": "dayDawn",
-                "cueLabelAr": "والنهار",
-                "category": "hereafterUnseen"
+                "cueLabelAr": "والنهار إذا تجلى",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "pairs",
-                "cueLabelAr": "الذكر والأنثى",
-                "category": "hereafterUnseen"
+                "cueLabelAr": "خلق الذكر والأنثى",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 4,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "لسعيكم لشتى",
-                "category": "hereafterUnseen"
+                "cueLabelAr": "اختلاف سعي الناس",
+                "category": "contrastPair"
               }
             ]
           },
@@ -63,20 +64,20 @@
               {
                 "verse": 5,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "أعطى واتقى",
-                "category": "hereafterUnseen"
+                "cueLabelAr": "من أعطى واتقى",
+                "category": "legislationEthics"
               },
               {
                 "verse": 6,
-                "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "اليوم الآخر"
+                "category": "paradiseMercy",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "التصديق بالوعد الحسن"
               },
               {
                 "verse": 7,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "لليسرى",
-                "category": "hereafterUnseen"
+                "cueKind": "keyOpening",
+                "cueLabelAr": "تيسير العمل الصالح",
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -85,27 +86,27 @@
             "slots": [
               {
                 "verse": 8,
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "بخل واستغنى",
-                "category": "hereafterUnseen"
+                "cueKind": "warningStop",
+                "cueLabelAr": "البخل والاستغناء بالمال",
+                "category": "contrastPair"
               },
               {
                 "verse": 9,
-                "category": "hereafterUnseen",
-                "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "category": "warningHell",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "التكذيب بالثواب والوعد"
               },
               {
                 "verse": 10,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "للعسرى",
-                "category": "hereafterUnseen"
+                "cueKind": "shadowDark",
+                "cueLabelAr": "تسهيل الشر وتعسير الخير",
+                "category": "warningHell"
               },
               {
                 "verse": 11,
-                "category": "hereafterUnseen",
+                "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "لا يغنيه ماله بالنار"
               }
             ]
           }
@@ -133,14 +134,12 @@
               {
                 "verse": 12,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "للهدى",
-                "category": "warningHell"
+                "cueLabelAr": "بيان طريق الهدى",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 13,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "الآخرة والأولى",
-                "category": "warningHell"
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -157,13 +156,13 @@
                 "verse": 15,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "يصلاها الكافر الأشقى"
               },
               {
                 "verse": 16,
                 "category": "warningHell",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "الاستعاذة والحفظ"
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "تكذيب الكافر وإعراضه"
               }
             ]
           },
@@ -173,14 +172,14 @@
               {
                 "verse": 17,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "الأتقى",
-                "category": "warningHell"
+                "cueLabelAr": "وقاية الأتقى من النار",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 18,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "يتزكى",
-                "category": "warningHell"
+                "cueLabelAr": "إنفاق المال للتزكي",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -189,21 +188,21 @@
             "slots": [
               {
                 "verse": 19,
-                "category": "warningHell",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "حفظ ووقاية"
+                "category": "legislationEthics",
+                "cueKind": "handsCharity",
+                "cueLabelAr": "بذل لا لمكافأة أحد"
               },
               {
                 "verse": 20,
-                "cueKind": "crownHonor",
-                "cueLabelAr": "وجه ربه الأعلى",
-                "category": "warningHell"
+                "cueKind": "heartPulse",
+                "cueLabelAr": "ابتغاء وجه ربه الأعلى",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 21,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "يرضى",
-                "category": "warningHell"
+                "cueKind": "mercyDrop",
+                "cueLabelAr": "رضاه بالجزاء الكريم",
+                "category": "paradiseMercy"
               }
             ]
           }

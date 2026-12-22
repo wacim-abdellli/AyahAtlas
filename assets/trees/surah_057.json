@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 57,
@@ -33,21 +34,19 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "heartPulse",
-                "category": "prophetsStory",
-                "cueLabelAr": "القلب والإيمان"
+                "cueKind": "heavensLayers",
+                "category": "tawhidCreation",
+                "cueLabelAr": "تسبيح السماوات والأرض"
               },
               {
                 "verse": 2,
-                "category": "prophetsStory",
+                "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "cueLabelAr": "له ملك السماوات والأرض"
               },
               {
                 "verse": 3,
-                "category": "prophetsStory",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "خبر الرسل"
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -56,21 +55,21 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "prophetsStory",
+                "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "cueLabelAr": "خلق السماوات وعلمه الشامل"
               },
               {
                 "verse": 5,
-                "category": "prophetsStory",
+                "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "cueLabelAr": "له الملك وإليه المرجع"
               },
               {
                 "verse": 6,
-                "category": "prophetsStory",
+                "category": "tawhidCreation",
                 "cueKind": "nightMoon",
-                "cueLabelAr": "الليل والسكون"
+                "cueLabelAr": "تعاقب الليل والنهار"
               }
             ]
           },
@@ -79,21 +78,21 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "prophetsStory",
+                "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "cueLabelAr": "الإيمان والإنفاق المستخلف"
               },
               {
                 "verse": 8,
-                "category": "prophetsStory",
+                "category": "tawhidCreation",
                 "cueKind": "covenantSeal",
-                "cueLabelAr": "العهد والميثاق"
+                "cueLabelAr": "ميثاق الإيمان بالله"
               },
               {
                 "verse": 9,
-                "category": "prophetsStory",
-                "cueKind": "eclipseShadow",
-                "cueLabelAr": "الظل والكسوف"
+                "category": "tawhidCreation",
+                "cueKind": "lanternLight",
+                "cueLabelAr": "من الظلمات إلى النور"
               }
             ]
           },
@@ -102,21 +101,21 @@
             "slots": [
               {
                 "verse": 10,
-                "category": "prophetsStory",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "category": "legislationEthics",
+                "cueKind": "handsCharity",
+                "cueLabelAr": "فضل الإنفاق والجهاد"
               },
               {
                 "verse": 11,
-                "category": "prophetsStory",
+                "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "cueLabelAr": "مضاعفة القرض الحسن"
               },
               {
                 "verse": 12,
                 "category": "paradiseMercy",
-                "cueKind": "waterSpring",
-                "cueLabelAr": "العيون والأنهار"
+                "cueKind": "lanternLight",
+                "cueLabelAr": "نور المؤمنين وجنات النعيم"
               }
             ]
           },
@@ -126,23 +125,23 @@
               {
                 "verse": 13,
                 "category": "hereafterUnseen",
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "موعد الحق"
+                "cueKind": "fortressWall",
+                "cueLabelAr": "ضرب السور بين الفريقين"
               },
               {
                 "verse": 14,
                 "warshVerse": 13,
                 "editionOnly": "hafs",
-                "category": "prophetsStory",
-                "cueKind": "mirageWaves",
-                "cueLabelAr": "السراب والغرور"
+                "category": "hereafterUnseen",
+                "cueKind": "shadowDark",
+                "cueLabelAr": "غرور المنافقين وأمانيهم"
               },
               {
                 "verse": 15,
                 "warshVerse": 14,
-                "category": "prophetsStory",
+                "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "النار مأوى الكافرين"
               }
             ]
           }
@@ -170,23 +169,23 @@
               {
                 "verse": 16,
                 "warshVerse": 15,
-                "cueKind": "compassQibla",
-                "category": "hereafterUnseen",
-                "cueLabelAr": "القبلة والاتجاه"
+                "cueKind": "heartPulse",
+                "category": "legislationEthics",
+                "cueLabelAr": "خشوع القلوب لذكر الله"
               },
               {
                 "verse": 17,
                 "warshVerse": 16,
-                "category": "hereafterUnseen",
-                "cueKind": "earthPath",
-                "cueLabelAr": "الأرض وتمهيدها"
+                "category": "tawhidCreation",
+                "cueKind": "seedGrowth",
+                "cueLabelAr": "إحياء الأرض بعد موتها"
               },
               {
                 "verse": 18,
                 "warshVerse": 17,
-                "category": "hereafterUnseen",
+                "category": "paradiseMercy",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "cueLabelAr": "مضاعفة أجر المتصدقين"
               }
             ]
           },
@@ -196,23 +195,23 @@
               {
                 "verse": 19,
                 "warshVerse": 18,
-                "category": "hereafterUnseen",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب والقرآن"
+                "category": "contrastPair",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "مآل الصديقين والمكذبين"
               },
               {
                 "verse": 20,
                 "warshVerse": 19,
-                "category": "paradiseMercy",
-                "cueKind": "rainCloud",
-                "cueLabelAr": "المطر والسحاب"
+                "category": "hereafterUnseen",
+                "cueKind": "grainSprout",
+                "cueLabelAr": "زوال الدنيا كالنبات اليابس"
               },
               {
                 "verse": 21,
                 "warshVerse": 20,
                 "category": "paradiseMercy",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "cueKind": "gateParadise",
+                "cueLabelAr": "مسابقة لمغفرة وجنة"
               }
             ]
           },
@@ -222,23 +221,23 @@
               {
                 "verse": 22,
                 "warshVerse": 21,
-                "category": "hereafterUnseen",
-                "cueKind": "earthPath",
-                "cueLabelAr": "الأرض وتمهيدها"
+                "category": "tawhidCreation",
+                "cueKind": "penScroll",
+                "cueLabelAr": "تقدير المصائب باللوح المحفوظ"
               },
               {
                 "verse": 23,
                 "warshVerse": 22,
-                "category": "hereafterUnseen",
-                "cueKind": "grainSprout",
-                "cueLabelAr": "الزرع والحصاد"
+                "category": "legislationEthics",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "عدم الأسى والفرح البطر"
               },
               {
                 "verse": 24,
                 "warshVerse": 23,
-                "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "اليوم الآخر"
+                "category": "legislationEthics",
+                "cueKind": "warningStop",
+                "cueLabelAr": "ذم البخل وغنى الله"
               }
             ]
           },
@@ -248,23 +247,23 @@
               {
                 "verse": 25,
                 "warshVerse": 24,
-                "category": "hereafterUnseen",
+                "category": "legislationEthics",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "الميزان والعدل"
+                "cueLabelAr": "إرسال الرسل بالعدل والحديد"
               },
               {
                 "verse": 26,
                 "warshVerse": 25,
                 "category": "prophetsStory",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب والقرآن"
+                "cueLabelAr": "النبوة والكتاب في ذريتهما"
               },
               {
                 "verse": 27,
                 "warshVerse": 26,
-                "category": "hereafterUnseen",
+                "category": "prophetsStory",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب والقرآن"
+                "cueLabelAr": "إرسال عيسى وإيتاء الإنجيل"
               }
             ]
           },
@@ -276,15 +275,15 @@
                 "warshVerse": 27,
                 "nidaKind": "believers",
                 "category": "nidaCall",
-                "cueKind": "nidaCallBanner",
-                "cueLabelAr": "نداء مباشر"
+                "cueKind": "lanternLight",
+                "cueLabelAr": "التقوى ومضاعفة الرحمة والنور"
               },
               {
                 "verse": 29,
                 "warshVerse": 28,
-                "category": "hereafterUnseen",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب والقرآن"
+                "category": "tawhidCreation",
+                "cueKind": "mercyDrop",
+                "cueLabelAr": "الفضل العظيم بيد الله"
               }
             ]
           }

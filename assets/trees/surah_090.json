@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 90,
@@ -40,8 +41,8 @@
               {
                 "verse": 2,
                 "category": "tawhidCreation",
-                "cueKind": "earthPath",
-                "cueLabelAr": "آيات الأرض"
+                "cueKind": "kaabaHouse",
+                "cueLabelAr": "إحلال مكة للرسول"
               },
               {
                 "verse": 3,
@@ -51,8 +52,6 @@
               },
               {
                 "verse": 4,
-                "cueKind": "mountains",
-                "cueLabelAr": "في كبد",
                 "category": "tawhidCreation"
               }
             ]
@@ -64,19 +63,19 @@
                 "verse": 5,
                 "cueKind": "question",
                 "category": "tawhidCreation",
-                "cueLabelAr": "تساؤل وتدبر"
+                "cueLabelAr": "أيحسب ألا يقدر عليه"
               },
               {
                 "verse": 6,
-                "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "قدرة الخالق"
+                "category": "legislationEthics",
+                "cueKind": "coinWealth",
+                "cueLabelAr": "تباهيه بإنفاق المال"
               },
               {
                 "verse": 7,
-                "category": "tawhidCreation",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "برهان التوحيد"
+                "category": "legislationEthics",
+                "cueKind": "question",
+                "cueLabelAr": "أيحسب ألا يراه الله"
               }
             ]
           },
@@ -85,20 +84,20 @@
             "slots": [
               {
                 "verse": 8,
-                "cueKind": "lanternLight",
-                "cueLabelAr": "عينين",
+                "cueKind": "question",
+                "cueLabelAr": "نعمة البصر والعينين",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 9,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "لسانًا",
+                "cueLabelAr": "نعمة اللسان والشفتين",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 10,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "النجدين",
+                "cueLabelAr": "بيان طريقي الخير والشر",
                 "category": "tawhidCreation"
               }
             ]
@@ -127,14 +126,14 @@
               {
                 "verse": 11,
                 "cueKind": "mountains",
-                "cueLabelAr": "العقبة",
+                "cueLabelAr": "اقتحام العقبة للجنة",
                 "category": "paradiseMercy"
               },
               {
                 "verse": 12,
                 "cueKind": "question",
                 "category": "paradiseMercy",
-                "cueLabelAr": "تساؤل وتدبر"
+                "cueLabelAr": "ما هي العقبة؟"
               }
             ]
           },
@@ -144,26 +143,26 @@
               {
                 "verse": 13,
                 "cueKind": "keyOpening",
-                "cueLabelAr": "فك رقبة",
-                "category": "paradiseMercy"
+                "cueLabelAr": "فك رقبة وإعتاقها",
+                "category": "legislationEthics"
               },
               {
                 "verse": 14,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "إطعام",
-                "category": "paradiseMercy"
+                "cueLabelAr": "الإطعام يوم المجاعة",
+                "category": "legislationEthics"
               },
               {
                 "verse": 15,
-                "category": "paradiseMercy",
+                "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "cueLabelAr": "إطعام يتيم ذي قرابة"
               },
               {
                 "verse": 16,
-                "category": "paradiseMercy",
+                "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "cueLabelAr": "إطعام مسكين فقير"
               }
             ]
           },
@@ -172,9 +171,9 @@
             "slots": [
               {
                 "verse": 17,
-                "cueKind": "ropeHold",
-                "cueLabelAr": "بالصبر والمرحمة",
-                "category": "paradiseMercy"
+                "cueKind": "communityCircle",
+                "cueLabelAr": "التواصي بالصبر والمرحمة",
+                "category": "legislationEthics"
               },
               {
                 "verse": 18,
@@ -189,15 +188,15 @@
             "slots": [
               {
                 "verse": 19,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "أصحاب المشأمة",
-                "category": "paradiseMercy"
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "الكافرون أصحاب الشمال",
+                "category": "warningHell"
               },
               {
                 "verse": 20,
-                "cueKind": "skyGates",
-                "cueLabelAr": "نار مؤصدة",
-                "category": "paradiseMercy"
+                "cueKind": "warningFlame",
+                "cueLabelAr": "نار مغلقة عليهم",
+                "category": "warningHell"
               }
             ]
           }

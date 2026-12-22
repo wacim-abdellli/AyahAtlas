@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 73,
@@ -33,24 +34,24 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "nightMoon",
-                "cueLabelAr": "قم الليل",
-                "category": "hereafterUnseen"
+                "cueKind": "nidaCallBanner",
+                "cueLabelAr": "نداء النبي المزمل",
+                "category": "legislationEthics"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
                 "editionOnly": "hafs",
-                "category": "hereafterUnseen",
-                "cueKind": "nightMoon",
-                "cueLabelAr": "الليل والسكون"
+                "category": "legislationEthics",
+                "cueKind": "prayerMat",
+                "cueLabelAr": "قيام الليل للصلاة"
               },
               {
                 "verse": 3,
                 "warshVerse": 2,
-                "category": "hereafterUnseen",
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "الأجل والدهر"
+                "category": "legislationEthics",
+                "cueKind": "nightMoon",
+                "cueLabelAr": "مقدار قيام الليل"
               }
             ]
           },
@@ -61,22 +62,22 @@
                 "verse": 4,
                 "warshVerse": 3,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "رتل القرآن",
-                "category": "hereafterUnseen"
+                "cueLabelAr": "ترتيل القرآن في القيام",
+                "category": "legislationEthics"
               },
               {
                 "verse": 5,
                 "warshVerse": 4,
-                "category": "hereafterUnseen",
+                "category": "legislationEthics",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "وعد ووحي"
+                "cueLabelAr": "القرآن قول ثقيل"
               },
               {
                 "verse": 6,
                 "warshVerse": 5,
-                "category": "hereafterUnseen",
+                "category": "legislationEthics",
                 "cueKind": "nightMoon",
-                "cueLabelAr": "الليل والسكون"
+                "cueLabelAr": "خشوع القيام في الليل"
               }
             ]
           },
@@ -86,23 +87,23 @@
               {
                 "verse": 7,
                 "warshVerse": 6,
-                "category": "hereafterUnseen",
+                "category": "legislationEthics",
                 "cueKind": "dayDawn",
                 "cueLabelAr": "النهار والمعاش"
               },
               {
                 "verse": 8,
                 "warshVerse": 7,
-                "cueKind": "compassQibla",
-                "cueLabelAr": "تبتل إليه",
-                "category": "hereafterUnseen"
+                "cueKind": "heartPulse",
+                "cueLabelAr": "ذكر الله والتبتل إليه",
+                "category": "legislationEthics"
               },
               {
                 "verse": 9,
                 "warshVerse": 8,
-                "category": "hereafterUnseen",
-                "cueKind": "compassQibla",
-                "cueLabelAr": "القبلة والاتجاه"
+                "category": "tawhidCreation",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "اتخاذ الله وكيلًا"
               }
             ]
           },
@@ -112,23 +113,23 @@
               {
                 "verse": 10,
                 "warshVerse": 9,
-                "category": "hereafterUnseen",
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "موعد الحق"
+                "category": "legislationEthics",
+                "cueKind": "oliveBranch",
+                "cueLabelAr": "الصبر والهجر الجميل"
               },
               {
                 "verse": 11,
                 "warshVerse": 10,
-                "category": "hereafterUnseen",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "الاستعاذة والحفظ"
+                "category": "warningHell",
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "إمهال المكذبين قليلًا"
               },
               {
                 "verse": 12,
                 "warshVerse": 11,
-                "category": "hereafterUnseen",
-                "cueKind": "contractScroll",
-                "cueLabelAr": "الأحكام والفرائض"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "الأنكال والجحيم للمكذبين"
               }
             ]
           },
@@ -138,16 +139,16 @@
               {
                 "verse": 13,
                 "warshVerse": 12,
-                "category": "hereafterUnseen",
-                "cueKind": "seaWaves",
-                "cueLabelAr": "البحر والأمواج"
+                "category": "warningHell",
+                "cueKind": "shadowDark",
+                "cueLabelAr": "طعام ذو غصة وعذاب"
               },
               {
                 "verse": 14,
                 "warshVerse": 13,
                 "category": "hereafterUnseen",
                 "cueKind": "mountains",
-                "cueLabelAr": "الجبال الرواسي"
+                "cueLabelAr": "رجف الأرض وتفتت الجبال"
               }
             ]
           }
@@ -176,22 +177,22 @@
                 "verse": 15,
                 "warshVerse": 14,
                 "cueKind": "staffSign",
-                "cueLabelAr": "فرعون",
+                "cueLabelAr": "موسى رسولًا إلى فرعون",
                 "category": "prophetsStory"
               },
               {
                 "verse": 16,
                 "warshVerse": 15,
                 "category": "prophetsStory",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueKind": "floodWave",
+                "cueLabelAr": "عقاب فرعون لعصيانه"
               },
               {
                 "verse": 17,
                 "warshVerse": 16,
-                "category": "prophetsStory",
+                "category": "hereafterUnseen",
                 "cueKind": "question",
-                "cueLabelAr": "التساؤل والتدبر"
+                "cueLabelAr": "هول يوم يشيب الولدان"
               }
             ]
           },
@@ -202,16 +203,16 @@
                 "verse": 18,
                 "warshVerse": 16,
                 "editionOnly": "hafs",
-                "category": "prophetsStory",
+                "category": "hereafterUnseen",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "cueLabelAr": "انفطار السماء لوعد الله"
               },
               {
                 "verse": 19,
                 "warshVerse": 17,
-                "category": "prophetsStory",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "category": "tawhidCreation",
+                "cueKind": "pathStraight",
+                "cueLabelAr": "اتخاذ السبيل إلى الله"
               },
               {
                 "verse": 20,

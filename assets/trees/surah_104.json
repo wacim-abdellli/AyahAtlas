@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 104,
@@ -33,21 +34,21 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "echoVoice",
-                "cueLabelAr": "همزة لمزة",
-                "category": "tawhidCreation"
+                "cueKind": "warningStop",
+                "cueLabelAr": "الوعيد للهمزة اللمزة",
+                "category": "warningHell"
               },
               {
                 "verse": 2,
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "جمع مالًا",
-                "category": "tawhidCreation"
+                "cueKind": "coinWealth",
+                "cueLabelAr": "جمع المال وإحصاؤه",
+                "category": "warningHell"
               },
               {
                 "verse": 3,
-                "cueKind": "clockHour",
-                "cueLabelAr": "أخلده",
-                "category": "tawhidCreation"
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "ظن الخلود بالمال",
+                "category": "warningHell"
               }
             ]
           },
@@ -56,8 +57,8 @@
             "slot": {
               "verse": 4,
               "cueKind": "warningFlame",
-              "cueLabelAr": "الحطمة",
-              "category": "tawhidCreation"
+              "cueLabelAr": "الطرح في نار الحطمة",
+              "category": "warningHell"
             }
           }
         ],
@@ -100,20 +101,20 @@
             "slots": [
               {
                 "verse": 7,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "الأفئدة",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "نار تطلع على الأفئدة",
                 "category": "warningHell"
               },
               {
                 "verse": 8,
-                "cueKind": "skyGates",
-                "cueLabelAr": "مؤصدة",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "نار مغلقة عليهم",
                 "category": "warningHell"
               },
               {
                 "verse": 9,
-                "cueKind": "ranksMajesty",
-                "cueLabelAr": "عمد ممددة",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "توثيقهم بعمد ممددة",
                 "category": "warningHell"
               }
             ]

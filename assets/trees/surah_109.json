@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 109,
@@ -35,7 +36,7 @@
               "cueKind": "nidaCallBanner",
               "cueLabelAr": "يا أيها الكافرون",
               "nidaKind": "disbelievers",
-              "category": "tawhidCreation"
+              "category": "nidaCall"
             }
           },
           {
@@ -44,13 +45,13 @@
               {
                 "verse": 2,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "لا أعبد",
+                "cueLabelAr": "لا أعبد ما تعبدون",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ولا أنتم",
+                "cueLabelAr": "لا تعبدون ما أعبد",
                 "category": "tawhidCreation"
               }
             ]
@@ -61,13 +62,13 @@
               {
                 "verse": 4,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "ما عبدتم",
+                "cueLabelAr": "لا أعبد ما عبدتم",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 5,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ما أعبد",
+                "cueLabelAr": "لا تعبدون الله وحده",
                 "category": "tawhidCreation"
               }
             ]
@@ -76,9 +77,9 @@
             "type": "single",
             "slot": {
               "verse": 6,
-              "cueKind": "emphasisCheck",
-              "cueLabelAr": "لكم دينكم",
-              "category": "tawhidCreation"
+              "cueKind": "truthMirror",
+              "cueLabelAr": "لكم دينكم ولي دين",
+              "category": "contrastPair"
             }
           }
         ],

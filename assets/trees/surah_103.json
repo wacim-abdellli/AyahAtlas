@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 103,
@@ -33,7 +34,7 @@
             "slot": {
               "verse": 1,
               "cueKind": "hourglassTime",
-              "cueLabelAr": "والعصر",
+              "cueLabelAr": "القسم بوقت العصر",
               "category": "tawhidCreation"
             }
           },
@@ -41,9 +42,9 @@
             "type": "single",
             "slot": {
               "verse": 2,
-              "cueKind": "warningFlame",
-              "cueLabelAr": "في خسر",
-              "category": "tawhidCreation",
+              "cueKind": "shadowDark",
+              "cueLabelAr": "خسارة الإنسان وهلاكه",
+              "category": "contrastPair",
               "editionOnly": "hafs",
               "warshVerse": 1
             }
@@ -53,18 +54,18 @@
             "slots": [
               {
                 "verse": 3,
-                "cueKind": "ropeHold",
-                "cueLabelAr": "إلا الذين آمنوا",
-                "category": "prophetsStory",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "الإيمان والتواصي بالحق",
+                "category": "contrastPair",
                 "warshVerse": 2
               },
               {
                 "verse": 3,
                 "warshVerse": 3,
                 "editionOnly": "warsh",
-                "category": "prophetsStory",
-                "cueKind": "ropeHold",
-                "cueLabelAr": "إلا الذين آمنوا"
+                "category": "contrastPair",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "الإيمان والتواصي بالحق"
               }
             ]
           }

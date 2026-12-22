@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 62,
@@ -33,21 +34,21 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "mosqueDome",
+                "cueKind": "heavensLayers",
                 "category": "tawhidCreation",
-                "cueLabelAr": "المسجد والعبادة"
+                "cueLabelAr": "تسبيح الخلائق للملك القدوس"
               },
               {
                 "verse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب والقرآن"
+                "cueLabelAr": "بعثة الرسول وتعليم الكتاب"
               },
               {
                 "verse": 3,
                 "category": "tawhidCreation",
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "الملك والعرش"
+                "cueKind": "communityCircle",
+                "cueLabelAr": "بعثة الرسول للآتين بعدهم"
               }
             ]
           },
@@ -58,19 +59,19 @@
                 "verse": 4,
                 "category": "tawhidCreation",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "التكريم والفضل"
+                "cueLabelAr": "إيتاء الله الفضل لمن يشاء"
               },
               {
                 "verse": 5,
-                "category": "prophetsStory",
-                "cueKind": "lighthouseGuide",
-                "cueLabelAr": "الهدى والرشاد"
+                "category": "warningHell",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "حمل التوراة بلا عمل"
               },
               {
                 "verse": 6,
-                "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "وعد الآخرة"
+                "category": "warningHell",
+                "cueKind": "question",
+                "cueLabelAr": "تحدي اليهود بتمني الموت"
               }
             ]
           },
@@ -79,22 +80,22 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "hereafterUnseen",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "category": "warningHell",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "إحجامهم عن تمني الموت"
               },
               {
                 "verse": 8,
                 "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "cueKind": "clockHour",
+                "cueLabelAr": "ملاقاة الموت والرد للحساب"
               },
               {
                 "verse": 9,
                 "nidaKind": "believers",
                 "category": "nidaCall",
-                "cueKind": "nidaCallBanner",
-                "cueLabelAr": "نداء مباشر"
+                "cueKind": "mosqueDome",
+                "cueLabelAr": "السعي لصلاة الجمعة وترك البيع"
               }
             ]
           },
@@ -104,14 +105,14 @@
               {
                 "verse": 10,
                 "category": "legislationEthics",
-                "cueKind": "crownHonor",
-                "cueLabelAr": "التكريم والفضل"
+                "cueKind": "earthPath",
+                "cueLabelAr": "الانتشار في الأرض لطلب الرزق"
               },
               {
                 "verse": 11,
-                "category": "prophetsStory",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "خبر الرسل"
+                "category": "legislationEthics",
+                "cueKind": "coinWealth",
+                "cueLabelAr": "ثواب الله خير من التجارة"
               }
             ]
           }

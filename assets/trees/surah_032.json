@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 32,
@@ -33,23 +34,21 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "prayerMat",
-                "category": "hereafterUnseen",
-                "cueLabelAr": "الصلاة والخشوع"
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
-                "category": "hereafterUnseen",
+                "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب والقرآن",
+                "cueLabelAr": "تنزيل القرآن لا ريب",
                 "editionOnly": "hafs",
                 "warshVerse": 1
               },
               {
                 "verse": 3,
-                "category": "hereafterUnseen",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "الحق والبرهان",
+                "category": "tawhidCreation",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "القرآن حق للإنذار والهداية",
                 "warshVerse": 2
               }
             ]
@@ -61,21 +60,19 @@
                 "verse": 4,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع",
+                "cueLabelAr": "خلق الكون والاستواء",
                 "warshVerse": 3
               },
               {
                 "verse": 5,
-                "category": "hereafterUnseen",
+                "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع",
+                "cueLabelAr": "تدبير الأمر من السماء",
                 "warshVerse": 4
               },
               {
                 "verse": 6,
-                "category": "hereafterUnseen",
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "الملك والعرش",
+                "category": "tawhidCreation",
                 "warshVerse": 5
               }
             ]
@@ -85,23 +82,21 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "hereafterUnseen",
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "موعد الحق",
+                "category": "tawhidCreation",
                 "warshVerse": 6
               },
               {
                 "verse": 8,
-                "category": "hereafterUnseen",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب",
+                "category": "tawhidCreation",
+                "cueKind": "waterPasture",
+                "cueLabelAr": "خلق النسل من ماء",
                 "warshVerse": 7
               },
               {
                 "verse": 9,
-                "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور",
+                "category": "tawhidCreation",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "نفخ الروح ومنح الحواس",
                 "warshVerse": 8
               }
             ]
@@ -112,8 +107,8 @@
               {
                 "verse": 10,
                 "category": "hereafterUnseen",
-                "cueKind": "earthPath",
-                "cueLabelAr": "الأرض وتمهيدها",
+                "cueKind": "question",
+                "cueLabelAr": "إنكارهم البعث بعد الفناء",
                 "warshVerse": 9
               },
               {
@@ -121,20 +116,20 @@
                 "warshVerse": 10,
                 "editionOnly": "warsh",
                 "category": "hereafterUnseen",
-                "cueKind": "earthPath",
-                "cueLabelAr": "الأرض وتمهيدها"
+                "cueKind": "question",
+                "cueLabelAr": "إنكارهم البعث بعد الفناء"
               },
               {
                 "verse": 11,
                 "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "cueKind": "angelStream",
+                "cueLabelAr": "توفي ملك الموت للنفوس"
               },
               {
                 "verse": 12,
                 "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "cueKind": "shadowDark",
+                "cueLabelAr": "خزي المجرمين وطلب الرجعة"
               }
             ]
           },
@@ -145,19 +140,19 @@
                 "verse": 13,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "ملء جهنم من الكافرين"
               },
               {
                 "verse": 14,
-                "category": "hereafterUnseen",
+                "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "ذوق عذاب الخلد بالنسيان"
               },
               {
                 "verse": 15,
-                "category": "hereafterUnseen",
-                "cueKind": "ranksMajesty",
-                "cueLabelAr": "صفوف الملائكة والتسبيح"
+                "category": "legislationEthics",
+                "cueKind": "prayerMat",
+                "cueLabelAr": "السجود والتسبيح عند الآيات"
               }
             ]
           }
@@ -184,21 +179,21 @@
             "slots": [
               {
                 "verse": 16,
-                "cueKind": "compassQibla",
-                "category": "paradiseMercy",
-                "cueLabelAr": "القبلة والاتجاه"
+                "cueKind": "prayerMat",
+                "category": "legislationEthics",
+                "cueLabelAr": "قيام الليل والدعاء والإنفاق"
               },
               {
                 "verse": 17,
                 "category": "paradiseMercy",
-                "cueKind": "gardenTree",
-                "cueLabelAr": "رياض النعيم"
+                "cueKind": "gateParadise",
+                "cueLabelAr": "نعيم الجنة وقرة الأعين"
               },
               {
                 "verse": 18,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "رحمة وجنة"
+                "category": "contrastPair",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "لا يستوي المؤمن والفاسق"
               }
             ]
           },
@@ -209,19 +204,19 @@
                 "verse": 19,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "cueLabelAr": "جنات المأوى للمؤمنين"
               },
               {
                 "verse": 20,
-                "category": "paradiseMercy",
+                "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "مأوى الفاسقين النار أبداً"
               },
               {
                 "verse": 21,
-                "category": "paradiseMercy",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "category": "warningHell",
+                "cueKind": "warningStop",
+                "cueLabelAr": "بلاء الدنيا لعلهم يرجعون"
               }
             ]
           },
@@ -230,21 +225,21 @@
             "slots": [
               {
                 "verse": 22,
-                "category": "paradiseMercy",
-                "cueKind": "mercyDrop",
-                "cueLabelAr": "الرحمة واللطف"
+                "category": "warningHell",
+                "cueKind": "warningStop",
+                "cueLabelAr": "إعراض المعاندين وانتقام الله"
               },
               {
                 "verse": 23,
-                "category": "paradiseMercy",
-                "cueKind": "staffSign",
-                "cueLabelAr": "الآيات والمعجزات"
+                "category": "prophetsStory",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "إيتاء موسى التوراة هدى"
               },
               {
                 "verse": 24,
-                "category": "paradiseMercy",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب والقرآن"
+                "category": "prophetsStory",
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "أئمة يهدون بالصبر واليقين"
               }
             ]
           },
@@ -253,21 +248,21 @@
             "slots": [
               {
                 "verse": 25,
-                "category": "paradiseMercy",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "category": "hereafterUnseen",
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "فصل الله بين المختلفين"
               },
               {
                 "verse": 26,
-                "category": "paradiseMercy",
-                "cueKind": "compassQibla",
-                "cueLabelAr": "القبلة والاتجاه"
+                "category": "tawhidCreation",
+                "cueKind": "earthPath",
+                "cueLabelAr": "الاعتبار بمساكن الهالكين"
               },
               {
                 "verse": 27,
-                "category": "paradiseMercy",
+                "category": "tawhidCreation",
                 "cueKind": "grainSprout",
-                "cueLabelAr": "الزرع والحصاد"
+                "cueLabelAr": "إنبات الأرض الجرز بالماء"
               }
             ]
           },
@@ -276,21 +271,21 @@
             "slots": [
               {
                 "verse": 28,
-                "category": "paradiseMercy",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "category": "hereafterUnseen",
+                "cueKind": "question",
+                "cueLabelAr": "تساؤل المكذبين عن الفتح"
               },
               {
                 "verse": 29,
-                "category": "paradiseMercy",
-                "cueKind": "keyOpening",
-                "cueLabelAr": "الفتح والنصر"
+                "category": "hereafterUnseen",
+                "cueKind": "clockHour",
+                "cueLabelAr": "يوم الفتح لا يُنظرون"
               },
               {
                 "verse": 30,
-                "category": "paradiseMercy",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "category": "prophetsStory",
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "الإعراض عن المكذبين والانتظار"
               }
             ]
           }

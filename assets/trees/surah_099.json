@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 99,
@@ -34,20 +35,20 @@
               {
                 "verse": 1,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "زلزلت",
+                "cueLabelAr": "زلزلة الأرض الشديدة",
                 "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "earthPath",
-                "cueLabelAr": "أثقالها",
-                "category": "tawhidCreation"
+                "cueLabelAr": "إخراج الأرض أثقالها",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 3,
                 "cueKind": "question",
-                "cueLabelAr": "ما لها",
-                "category": "tawhidCreation"
+                "cueLabelAr": "تساؤل الإنسان عن الزلزلة",
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -57,14 +58,12 @@
               {
                 "verse": 4,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "أخبارها",
-                "category": "tawhidCreation"
+                "cueLabelAr": "تحديث الأرض بأخبارها",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 5,
-                "cueKind": "angelStream",
-                "cueLabelAr": "أوحى لها",
-                "category": "tawhidCreation"
+                "category": "hereafterUnseen"
               }
             ]
           }
@@ -91,7 +90,7 @@
             "slot": {
               "verse": 6,
               "cueKind": "ranksMajesty",
-              "cueLabelAr": "أشتاتًا",
+              "cueLabelAr": "صدور الناس أشتاتًا للحساب",
               "category": "hereafterUnseen"
             }
           },
@@ -99,10 +98,10 @@
             "type": "single",
             "slot": {
               "verse": 7,
-              "cueKind": "scalesJustice",
-              "cueLabelAr": "ليروا أعمالهم",
+              "cueKind": "ranksMajesty",
+              "cueLabelAr": "صدور الناس أشتاتًا للحساب",
               "editionOnly": "warsh",
-              "category": "tawhidCreation"
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -111,16 +110,16 @@
               {
                 "verse": 7,
                 "warshVerse": 8,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "ذرة خيرًا",
-                "category": "tawhidCreation"
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "جزاء مثقال ذرة خيرًا",
+                "category": "contrastPair"
               },
               {
                 "verse": 8,
                 "warshVerse": 9,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "ذرة شرًا",
-                "category": "tawhidCreation"
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "جزاء مثقال ذرة شرًا",
+                "category": "contrastPair"
               }
             ]
           }

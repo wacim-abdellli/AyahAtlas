@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 84,
@@ -34,14 +35,14 @@
               {
                 "verse": 1,
                 "cueKind": "skyGates",
-                "cueLabelAr": "انشقت",
+                "cueLabelAr": "انشقاق السماء للقيامة",
                 "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
-                "category": "tawhidCreation",
-                "cueKind": "earthPath",
-                "cueLabelAr": "آيات الأرض"
+                "category": "hereafterUnseen",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "انقياد السماء لأمر ربها"
               }
             ]
           },
@@ -51,20 +52,20 @@
               {
                 "verse": 3,
                 "cueKind": "earthPath",
-                "cueLabelAr": "مُدّت",
-                "category": "tawhidCreation"
+                "cueLabelAr": "بسط الأرض ومدها",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 4,
-                "category": "tawhidCreation",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "برهان التوحيد"
+                "category": "hereafterUnseen",
+                "cueKind": "earthPath",
+                "cueLabelAr": "إخراج الأرض ما فيها"
               },
               {
                 "verse": 5,
-                "category": "tawhidCreation",
+                "category": "hereafterUnseen",
                 "cueKind": "earthPath",
-                "cueLabelAr": "آيات الأرض"
+                "cueLabelAr": "انقياد الأرض لأمر ربها"
               }
             ]
           },
@@ -73,8 +74,8 @@
             "slot": {
               "verse": 6,
               "cueKind": "pathStraight",
-              "cueLabelAr": "كادح إلى ربك",
-              "category": "tawhidCreation"
+              "cueLabelAr": "السعي إلى لقاء الله",
+              "category": "hereafterUnseen"
             }
           }
         ],
@@ -101,7 +102,7 @@
               {
                 "verse": 7,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "بيمينه",
+                "cueLabelAr": "أخذ الكتاب باليمين",
                 "category": "contrastPair"
               },
               {
@@ -113,8 +114,8 @@
               {
                 "verse": 9,
                 "category": "contrastPair",
-                "cueKind": "pairs",
-                "cueLabelAr": "مقابلة بين فريقين"
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الرجوع إلى أهله مسرورًا"
               }
             ]
           },
@@ -123,27 +124,25 @@
             "slots": [
               {
                 "verse": 10,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "وراء ظهره",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "أخذ الكتاب وراء الظهر",
                 "category": "contrastPair"
               },
               {
                 "verse": 11,
                 "category": "contrastPair",
-                "cueKind": "pairs",
-                "cueLabelAr": "مقابلة بين فريقين"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "النداء بالويل والثبور"
               },
               {
                 "verse": 12,
                 "category": "contrastPair",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "دخول النار السعير"
               },
               {
                 "verse": 13,
-                "category": "contrastPair",
-                "cueKind": "pairs",
-                "cueLabelAr": "مقابلة بين فريقين"
+                "category": "contrastPair"
               }
             ]
           },
@@ -153,13 +152,11 @@
               {
                 "verse": 14,
                 "category": "contrastPair",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "ظن عدم البعث"
               },
               {
                 "verse": 15,
-                "cueKind": "lanternLight",
-                "cueLabelAr": "بصيرًا",
                 "category": "contrastPair"
               }
             ]
@@ -189,26 +186,24 @@
               {
                 "verse": 16,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "بالشفق",
+                "cueLabelAr": "القسم بالشفق الأحمر",
                 "category": "hereafterUnseen"
               },
               {
                 "verse": 17,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل",
+                "cueLabelAr": "القسم بالليل وما جمع",
                 "category": "hereafterUnseen"
               },
               {
                 "verse": 18,
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "والقمر",
+                "cueLabelAr": "القسم باكتمال القمر",
                 "category": "hereafterUnseen"
               },
               {
                 "verse": 19,
-                "category": "hereafterUnseen",
-                "cueKind": "seedGrowth",
-                "cueLabelAr": "الخلق والأطوار"
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -218,13 +213,13 @@
               {
                 "verse": 20,
                 "cueKind": "question",
-                "cueLabelAr": "لا يؤمنون",
+                "cueLabelAr": "فما لهم لا يؤمنون",
                 "category": "hereafterUnseen"
               },
               {
                 "verse": 21,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "لا يسجدون",
+                "cueLabelAr": "ترك السجود للقرآن",
                 "category": "hereafterUnseen"
               }
             ]
@@ -235,20 +230,18 @@
               {
                 "verse": 22,
                 "category": "hereafterUnseen",
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "موعد الحق"
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "تكذيب الكفار بالحق"
               },
               {
                 "verse": 23,
-                "category": "hereafterUnseen",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "وعد ووحي"
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 24,
                 "category": "warningHell",
-                "cueKind": "seaWaves",
-                "cueLabelAr": "البحر والأمواج"
+                "cueKind": "warningStop",
+                "cueLabelAr": "إنذارهم بعذاب أليم"
               },
               {
                 "verse": 25,

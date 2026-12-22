@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 83,
@@ -34,20 +35,20 @@
               {
                 "verse": 1,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "للمطففين",
+                "cueLabelAr": "ويل للمطففين",
                 "category": "warningHell"
               },
               {
                 "verse": 2,
                 "category": "warningHell",
-                "cueKind": "mirageWaves",
-                "cueLabelAr": "بطلان الضلال"
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "استيفاء الكيل لأنفسهم"
               },
               {
                 "verse": 3,
                 "category": "warningHell",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "الميزان والعدل"
+                "cueLabelAr": "بخس الكيل والميزان"
               }
             ]
           },
@@ -57,19 +58,19 @@
               {
                 "verse": 4,
                 "cueKind": "question",
-                "cueLabelAr": "مبعوثون",
+                "cueLabelAr": "ألا يظنون البعث",
                 "category": "warningHell"
               },
               {
                 "verse": 5,
-                "category": "warningHell",
-                "cueKind": "mirageWaves",
-                "cueLabelAr": "بطلان الضلال"
+                "category": "hereafterUnseen",
+                "cueKind": "clockHour",
+                "cueLabelAr": "أهوال يوم عظيم"
               },
               {
                 "verse": 6,
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "رب العالمين",
+                "cueLabelAr": "قيام الناس للحساب",
                 "category": "hereafterUnseen"
               }
             ]
@@ -98,19 +99,19 @@
               {
                 "verse": 7,
                 "cueKind": "penScroll",
-                "cueLabelAr": "سجّين",
+                "cueLabelAr": "كتاب الفجار بسجين",
                 "category": "warningHell"
               },
               {
                 "verse": 8,
                 "category": "warningHell",
-                "cueKind": "nightMoon",
-                "cueLabelAr": "الليل والسكون"
+                "cueKind": "question",
+                "cueLabelAr": "ما شأن سجين"
               },
               {
                 "verse": 9,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "مرقوم",
+                "cueLabelAr": "كتاب مكتوب محفوظ",
                 "category": "warningHell"
               }
             ]
@@ -120,21 +121,21 @@
             "slots": [
               {
                 "verse": 10,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "ويل",
+                "cueKind": "warningStop",
+                "cueLabelAr": "ويل للمكذبين بالحق",
                 "category": "warningHell"
               },
               {
                 "verse": 11,
                 "category": "warningHell",
-                "cueKind": "contractScroll",
-                "cueLabelAr": "الأحكام والفرائض"
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "تكذيب بيوم الدين"
               },
               {
                 "verse": 12,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "وعيد ونذارة"
+                "cueKind": "warningStop",
+                "cueLabelAr": "المعتدي الأثيم المكذب"
               }
             ]
           },
@@ -143,13 +144,13 @@
             "slots": [
               {
                 "verse": 13,
-                "category": "hereafterUnseen",
+                "category": "warningHell",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب والقرآن"
+                "cueLabelAr": "تكذيب آيات القرآن"
               },
               {
                 "verse": 14,
-                "cueKind": "heartPulse",
+                "cueKind": "lockedSeal",
                 "cueLabelAr": "ران على قلوبهم",
                 "category": "warningHell"
               }
@@ -160,21 +161,19 @@
             "slots": [
               {
                 "verse": 15,
-                "category": "warningHell",
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "التثبيت واليقين"
+                "category": "warningHell"
               },
               {
                 "verse": 16,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الجحيم",
+                "cueLabelAr": "دخول نار الجحيم",
                 "category": "warningHell"
               },
               {
                 "verse": 17,
                 "category": "warningHell",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "تقريع المكذبين بالعذاب"
               }
             ]
           }
@@ -204,25 +203,25 @@
               {
                 "verse": 18,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "عليين",
+                "cueLabelAr": "كتاب الأبرار بعليين",
                 "category": "contrastPair"
               },
               {
                 "verse": 19,
                 "category": "contrastPair",
-                "cueKind": "pairs",
-                "cueLabelAr": "مقابلة بين فريقين"
+                "cueKind": "question",
+                "cueLabelAr": "ما شأن عليين"
               },
               {
                 "verse": 20,
                 "category": "contrastPair",
                 "cueKind": "penScroll",
-                "cueLabelAr": "القلم والصحف"
+                "cueLabelAr": "كتاب الأبرار المرقوم"
               },
               {
                 "verse": 21,
                 "cueKind": "angelStream",
-                "cueLabelAr": "المقربون",
+                "cueLabelAr": "شهادة الملائكة المقربين",
                 "category": "contrastPair"
               }
             ]
@@ -233,19 +232,19 @@
               {
                 "verse": 22,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "نعيم",
+                "cueLabelAr": "نعيم الأبرار الدائم",
                 "category": "contrastPair"
               },
               {
                 "verse": 23,
                 "category": "contrastPair",
-                "cueKind": "pairs",
-                "cueLabelAr": "مقابلة بين فريقين"
+                "cueKind": "gateParadise",
+                "cueLabelAr": "نعيم الأرائك والنظر"
               },
               {
                 "verse": 24,
-                "cueKind": "dawnLight",
-                "cueLabelAr": "نضرة النعيم",
+                "cueKind": "mercyDrop",
+                "cueLabelAr": "بهاء نضرة النعيم",
                 "category": "contrastPair"
               }
             ]
@@ -262,20 +261,20 @@
               {
                 "verse": 26,
                 "category": "contrastPair",
-                "cueKind": "communityCircle",
-                "cueLabelAr": "الأمة والأخوة"
+                "cueKind": "gateParadise",
+                "cueLabelAr": "التنافس في النعيم"
               },
               {
                 "verse": 27,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "تسنيم",
+                "cueLabelAr": "مزاج من تسنيم",
                 "category": "contrastPair"
               },
               {
                 "verse": 28,
                 "category": "contrastPair",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "cueKind": "waterSpring",
+                "cueLabelAr": "عين يشربها المقربون"
               }
             ]
           }
@@ -305,25 +304,21 @@
                 "verse": 29,
                 "category": "contrastPair",
                 "cueKind": "pairs",
-                "cueLabelAr": "مقابلة بين فريقين"
+                "cueLabelAr": "استهزاء المجرمين بالمؤمنين"
               },
               {
                 "verse": 30,
-                "category": "contrastPair",
-                "cueKind": "rainCloud",
-                "cueLabelAr": "المطر والسحاب"
+                "category": "contrastPair"
               },
               {
                 "verse": 31,
-                "category": "contrastPair",
-                "cueKind": "pairs",
-                "cueLabelAr": "مقابلة بين فريقين"
+                "category": "contrastPair"
               },
               {
                 "verse": 32,
                 "category": "contrastPair",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "النداء والبلاغ"
+                "cueLabelAr": "اتهام المؤمنين بالضلال"
               }
             ]
           },
@@ -332,26 +327,24 @@
             "slots": [
               {
                 "verse": 33,
-                "category": "contrastPair",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "الاستعاذة والحفظ"
+                "category": "contrastPair"
               },
               {
                 "verse": 34,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "يضحكون",
+                "cueKind": "pairs",
+                "cueLabelAr": "ضحك المؤمنين من الكفار",
                 "category": "contrastPair"
               },
               {
                 "verse": 35,
                 "category": "contrastPair",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "cueLabelAr": "النظر في نعيم الجنة"
               },
               {
                 "verse": 36,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "ثوّب الكفار",
+                "cueLabelAr": "مجازاة الكفار بأعمالهم",
                 "category": "contrastPair"
               }
             ]

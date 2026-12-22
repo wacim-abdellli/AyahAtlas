@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 58,
@@ -35,19 +36,19 @@
                 "verse": 1,
                 "cueKind": "echoVoice",
                 "category": "legislationEthics",
-                "cueLabelAr": "البلاغ والنداء"
+                "cueLabelAr": "سماع الله شكوى المجادلة"
               },
               {
                 "verse": 2,
                 "category": "legislationEthics",
-                "cueKind": "mercyDrop",
-                "cueLabelAr": "الرحمة والمغفرة"
+                "cueKind": "familyHome",
+                "cueLabelAr": "تحريم الظهار في الأسرة"
               },
               {
                 "verse": 3,
                 "category": "legislationEthics",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "cueKind": "familyHome",
+                "cueLabelAr": "كفارة الظهار عتق رقبة"
               }
             ]
           },
@@ -56,21 +57,21 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "warningHell",
+                "category": "legislationEthics",
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "الأهلة والأشهر"
+                "cueLabelAr": "كفارة الصيام أو الإطعام"
               },
               {
                 "verse": 5,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueKind": "warningStop",
+                "cueLabelAr": "إذلال المعادين لله ورسوله"
               },
               {
                 "verse": 6,
                 "category": "hereafterUnseen",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "الحق والبرهان"
+                "cueKind": "penScroll",
+                "cueLabelAr": "إحصاء الأعمال يوم البعث"
               }
             ]
           },
@@ -81,23 +82,23 @@
                 "verse": 7,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "cueLabelAr": "إحاطة علم الله بالنجوى"
               },
               {
                 "verse": 8,
                 "category": "warningHell",
-                "cueKind": "question",
-                "cueLabelAr": "التساؤل والتدبر"
+                "cueKind": "warningStop",
+                "cueLabelAr": "التناجي بالإثم والعدوان"
               },
               {
                 "verse": 9,
                 "nidaKind": "believers",
                 "category": "nidaCall",
-                "cueKind": "nidaCallBanner",
+                "cueKind": "communityCircle",
                 "refrainGroup": "s58-believers",
                 "refrainIndex": 1,
                 "refrainTotal": 3,
-                "cueLabelAr": "نداء مباشر"
+                "cueLabelAr": "التناجي بالبر والتقوى"
               }
             ]
           },
@@ -107,18 +108,18 @@
               {
                 "verse": 10,
                 "category": "legislationEthics",
-                "cueKind": "communityCircle",
-                "cueLabelAr": "الأمة والأخوة"
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "التوكل ودفع كيد الشيطان"
               },
               {
                 "verse": 11,
                 "nidaKind": "believers",
                 "category": "nidaCall",
-                "cueKind": "nidaCallBanner",
+                "cueKind": "communityCircle",
                 "refrainGroup": "s58-believers",
                 "refrainIndex": 2,
                 "refrainTotal": 3,
-                "cueLabelAr": "نداء مباشر"
+                "cueLabelAr": "آداب التفسح في المجالس"
               }
             ]
           }
@@ -145,25 +146,25 @@
             "slots": [
               {
                 "verse": 12,
-                "cueKind": "nidaCallBanner",
+                "cueKind": "handsCharity",
                 "nidaKind": "believers",
                 "category": "nidaCall",
                 "refrainGroup": "s58-believers",
                 "refrainIndex": 3,
                 "refrainTotal": 3,
-                "cueLabelAr": "نداء مباشر"
+                "cueLabelAr": "تقديم الصدقة قبل المناجاة"
               },
               {
                 "verse": 13,
                 "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "cueLabelAr": "إقامة الصلاة وإيتاء الزكاة"
               },
               {
                 "verse": 14,
-                "category": "tawhidCreation",
-                "cueKind": "communityCircle",
-                "cueLabelAr": "الأمة والأخوة"
+                "category": "warningHell",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "نفاق وموالاة وحلف كاذب"
               }
             ]
           },
@@ -172,21 +173,21 @@
             "slots": [
               {
                 "verse": 15,
-                "category": "legislationEthics",
+                "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "عذاب المنافقين في النار"
               },
               {
                 "verse": 16,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "اتخاذ الأيمان الكاذبة جُنّة"
               },
               {
                 "verse": 17,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "خلودهم في النار بلا فداء"
               }
             ]
           },
@@ -197,19 +198,19 @@
                 "verse": 18,
                 "category": "hereafterUnseen",
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "اليوم الآخر"
+                "cueLabelAr": "حلف المنافقين الكاذب بالبعث"
               },
               {
                 "verse": 19,
-                "category": "legislationEthics",
-                "cueKind": "contractScroll",
-                "cueLabelAr": "حكم وأدب"
+                "category": "warningHell",
+                "cueKind": "shadowDark",
+                "cueLabelAr": "استحواذ الشيطان وخسران حزبه"
               },
               {
                 "verse": 20,
-                "category": "legislationEthics",
-                "cueKind": "covenantSeal",
-                "cueLabelAr": "عهد ووفاء"
+                "category": "warningHell",
+                "cueKind": "warningStop",
+                "cueLabelAr": "ذلة المعادين لله ورسوله"
               }
             ]
           },
@@ -220,16 +221,16 @@
                 "verse": 21,
                 "warshVerse": 20,
                 "editionOnly": "hafs",
-                "category": "legislationEthics",
-                "cueKind": "contractScroll",
-                "cueLabelAr": "حكم وأدب"
+                "category": "tawhidCreation",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "قضاء الله بنصر رسله"
               },
               {
                 "verse": 22,
                 "warshVerse": 21,
-                "category": "paradiseMercy",
+                "category": "legislationEthics",
                 "cueKind": "communityCircle",
-                "cueLabelAr": "الأمة والأخوة"
+                "cueLabelAr": "براءة المؤمنين من أعداء الله"
               }
             ]
           }

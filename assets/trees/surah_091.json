@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 91,
@@ -34,25 +35,25 @@
               {
                 "verse": 1,
                 "cueKind": "sunLamp",
-                "cueLabelAr": "والشمس",
+                "cueLabelAr": "القسم بالشمس وضحاها",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "والقمر",
+                "cueLabelAr": "القسم بالقمر وتبعه",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "dayDawn",
-                "cueLabelAr": "والنهار",
+                "cueLabelAr": "القسم بالنهار وضوئه",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 4,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل",
+                "cueLabelAr": "القسم بغشيان الليل",
                 "category": "tawhidCreation"
               }
             ]
@@ -63,13 +64,13 @@
               {
                 "verse": 5,
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "والسماء",
+                "cueLabelAr": "السماء وبناؤها المتقن",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 6,
                 "cueKind": "earthPath",
-                "cueLabelAr": "والأرض",
+                "cueLabelAr": "الأرض وبسطها للناس",
                 "category": "tawhidCreation"
               }
             ]
@@ -80,13 +81,13 @@
               {
                 "verse": 7,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "ونفس",
+                "cueLabelAr": "خلق النفس وتسويتها",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 8,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "فجورها وتقواها",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "إلهام الفجور والتقوى",
                 "category": "tawhidCreation"
               }
             ]
@@ -97,14 +98,14 @@
               {
                 "verse": 9,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "من زكاها",
-                "category": "tawhidCreation"
+                "cueLabelAr": "فلاح من زكى نفسه",
+                "category": "contrastPair"
               },
               {
                 "verse": 10,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "من دساها",
-                "category": "tawhidCreation"
+                "cueKind": "shadowDark",
+                "cueLabelAr": "خسران من دسّ نفسه",
+                "category": "contrastPair"
               }
             ]
           }
@@ -131,21 +132,19 @@
             "slots": [
               {
                 "verse": 11,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "ثمود",
+                "cueKind": "warningStop",
+                "cueLabelAr": "تكذيب ثمود وطغيانهم",
                 "category": "prophetsStory"
               },
               {
                 "verse": 12,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "وعيد ونذارة"
+                "category": "prophetsStory"
               },
               {
                 "verse": 13,
                 "cueKind": "camelDesert",
-                "cueLabelAr": "ناقة الله",
-                "category": "warningHell"
+                "cueLabelAr": "ناقة الله وسقياها",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -154,15 +153,13 @@
             "slots": [
               {
                 "verse": 14,
-                "cueKind": "rockSplit",
-                "cueLabelAr": "فدمدم",
-                "category": "warningHell"
+                "cueKind": "warningStop",
+                "cueLabelAr": "عقر الناقة وهلاكهم",
+                "category": "prophetsStory"
               },
               {
                 "verse": 15,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "عقباها",
-                "category": "warningHell"
+                "category": "prophetsStory"
               }
             ]
           }

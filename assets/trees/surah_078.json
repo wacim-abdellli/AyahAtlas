@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 78,
@@ -33,7 +34,7 @@
             "slot": {
               "verse": 1,
               "cueKind": "question",
-              "cueLabelAr": "تساؤل",
+              "cueLabelAr": "تساؤل المشركين المستنكر",
               "category": "warningHell"
             }
           },
@@ -42,8 +43,8 @@
             "slot": {
               "verse": 2,
               "cueKind": "bookKitab",
-              "cueLabelAr": "النبأ",
-              "category": "warningHell"
+              "cueLabelAr": "النبأ العظيم والبعث",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -51,8 +52,8 @@
             "slot": {
               "verse": 3,
               "category": "warningHell",
-              "cueKind": "warningFlame",
-              "cueLabelAr": "وعيد ونذارة"
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "اختلاف المكذبين في القرآن"
             }
           },
           {
@@ -61,13 +62,13 @@
               {
                 "verse": 4,
                 "category": "warningHell",
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "التثبيت واليقين"
+                "cueKind": "warningStop",
+                "cueLabelAr": "وعيد المكذبين بالقرآن"
               },
               {
                 "verse": 5,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "تأكيد",
+                "cueKind": "warningStop",
+                "cueLabelAr": "تأكيد وعيد المكذبين",
                 "category": "warningHell"
               }
             ]
@@ -97,19 +98,19 @@
                 "verse": 6,
                 "skipLeadingWords": 1,
                 "cueKind": "earthPath",
-                "cueLabelAr": "مهادًا",
+                "cueLabelAr": "تمهيد الأرض للاستقرار",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 7,
                 "cueKind": "mountains",
-                "cueLabelAr": "أوتادًا",
+                "cueLabelAr": "تثبيت الأرض بالجبال",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 8,
                 "cueKind": "pairs",
-                "cueLabelAr": "أزواجًا",
+                "cueLabelAr": "خلق الناس أزواجًا",
                 "category": "tawhidCreation"
               }
             ],
@@ -124,19 +125,19 @@
               {
                 "verse": 9,
                 "cueKind": "sleepRest",
-                "cueLabelAr": "سباتًا",
+                "cueLabelAr": "جعل النوم راحة",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 10,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "لباسًا",
+                "cueLabelAr": "جعل الليل لباسًا",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 11,
                 "cueKind": "dayDawn",
-                "cueLabelAr": "معاشًا",
+                "cueLabelAr": "جعل النهار للمعاش",
                 "category": "tawhidCreation"
               }
             ]
@@ -212,9 +213,9 @@
             "type": "single",
             "slot": {
               "verse": 17,
-              "cueKind": "scalesJustice",
-              "cueLabelAr": "ميقاتًا",
-              "category": "tawhidCreation"
+              "cueKind": "clockHour",
+              "cueLabelAr": "ميقات يوم الفصل",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -222,7 +223,7 @@
             "slot": {
               "verse": 18,
               "cueKind": "trumpetHour",
-              "cueLabelAr": "الصور",
+              "cueLabelAr": "النفخ في الصور",
               "category": "hereafterUnseen"
             }
           },
@@ -232,14 +233,14 @@
               {
                 "verse": 19,
                 "cueKind": "skyGates",
-                "cueLabelAr": "أبوابًا",
-                "category": "tawhidCreation"
+                "cueLabelAr": "فتح أبواب السماء",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 20,
                 "cueKind": "mirageWaves",
-                "cueLabelAr": "سرابًا",
-                "category": "tawhidCreation"
+                "cueLabelAr": "تسيير الجبال كالسراب",
+                "category": "hereafterUnseen"
               }
             ]
           }
@@ -343,7 +344,7 @@
             "slot": {
               "verse": 38,
               "cueKind": "ranksMajesty",
-              "cueLabelAr": "صفًا",
+              "cueLabelAr": "اصطفاف جبريل والملائكة",
               "category": "hereafterUnseen"
             }
           },
@@ -352,16 +353,16 @@
             "slot": {
               "verse": 39,
               "cueKind": "pathStraight",
-              "cueLabelAr": "مآبًا",
-              "category": "warningHell"
+              "cueLabelAr": "اتخاذ سبيل النجاة",
+              "category": "hereafterUnseen"
             }
           },
           {
             "type": "single",
             "slot": {
               "verse": 40,
-              "cueKind": "hourglassTime",
-              "cueLabelAr": "قريبًا",
+              "cueKind": "warningStop",
+              "cueLabelAr": "الإنذار بعذاب قريب",
               "category": "warningHell"
             }
           }

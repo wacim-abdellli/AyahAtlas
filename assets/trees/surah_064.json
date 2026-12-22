@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 64,
@@ -33,21 +34,21 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "hourglassTime",
+                "cueKind": "heavensLayers",
                 "category": "tawhidCreation",
-                "cueLabelAr": "الدهر والأجل"
+                "cueLabelAr": "تسبيح السماوات والأرض لله"
               },
               {
                 "verse": 2,
-                "category": "tawhidCreation",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "الحق والبرهان"
+                "category": "contrastPair",
+                "cueKind": "pairs",
+                "cueLabelAr": "كافر ومؤمن"
               },
               {
                 "verse": 3,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "cueLabelAr": "خلق السماوات والتصوير"
               }
             ]
           },
@@ -56,21 +57,19 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
+                "category": "tawhidCreation"
               },
               {
                 "verse": 5,
                 "category": "warningHell",
-                "cueKind": "seaWaves",
-                "cueLabelAr": "البحر والأمواج"
+                "cueKind": "warningStop",
+                "cueLabelAr": "عاقبة الأمم المكذبة"
               },
               {
                 "verse": 6,
-                "category": "tawhidCreation",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "الحق والبرهان"
+                "category": "warningHell",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "كفرهم وتوليهم عن الرسل"
               }
             ]
           },
@@ -79,21 +78,21 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "tawhidCreation",
+                "category": "hereafterUnseen",
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "cueLabelAr": "البعث حق لا ريب"
               },
               {
                 "verse": 8,
                 "category": "tawhidCreation",
                 "cueKind": "lanternLight",
-                "cueLabelAr": "النور والمصباح"
+                "cueLabelAr": "الإيمان بالله والنور"
               },
               {
                 "verse": 9,
                 "category": "paradiseMercy",
-                "cueKind": "waterSpring",
-                "cueLabelAr": "العيون والأنهار"
+                "cueKind": "gateParadise",
+                "cueLabelAr": "يوم التغابن والجنات"
               }
             ]
           }
@@ -120,21 +119,21 @@
             "slots": [
               {
                 "verse": 10,
-                "cueKind": "compassQibla",
+                "cueKind": "warningFlame",
                 "category": "warningHell",
-                "cueLabelAr": "القبلة والاتجاه"
+                "cueLabelAr": "أصحاب النار وبئس المصير"
               },
               {
                 "verse": 11,
-                "category": "hereafterUnseen",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "وعد ووحي"
+                "category": "tawhidCreation",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "هداية القلب بالتسليم"
               },
               {
                 "verse": 12,
-                "category": "hereafterUnseen",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "الاستعاذة والحفظ"
+                "category": "legislationEthics",
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "طاعة الله والبلاغ المبين"
               }
             ]
           },
@@ -143,22 +142,22 @@
             "slots": [
               {
                 "verse": 13,
-                "category": "hereafterUnseen",
-                "cueKind": "communityCircle",
-                "cueLabelAr": "الأمة والأخوة"
+                "category": "tawhidCreation",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "التوحيد والتوكل على الله"
               },
               {
                 "verse": 14,
                 "nidaKind": "believers",
                 "category": "nidaCall",
-                "cueKind": "nidaCallBanner",
-                "cueLabelAr": "نداء مباشر"
+                "cueKind": "familyHome",
+                "cueLabelAr": "الحذر والعفو عن الأهل"
               },
               {
                 "verse": 15,
-                "category": "hereafterUnseen",
+                "category": "legislationEthics",
                 "cueKind": "familyHome",
-                "cueLabelAr": "الأسرة والأرحام"
+                "cueLabelAr": "الأموال والأولاد فتنة"
               }
             ]
           },
@@ -167,21 +166,19 @@
             "slots": [
               {
                 "verse": 16,
-                "category": "hereafterUnseen",
+                "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "cueLabelAr": "التقوى والإنفاق والفلاح"
               },
               {
                 "verse": 17,
-                "category": "hereafterUnseen",
+                "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الصدقة والإنفاق"
+                "cueLabelAr": "مضاعفة القرض الحسن"
               },
               {
                 "verse": 18,
-                "category": "hereafterUnseen",
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "الملك والعرش"
+                "category": "tawhidCreation"
               }
             ]
           }

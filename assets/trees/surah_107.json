@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 107,
@@ -42,14 +43,14 @@
             "slots": [
               {
                 "verse": 2,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "اليتيم",
+                "cueKind": "warningStop",
+                "cueLabelAr": "دفع اليتيم بغلظة",
                 "category": "warningHell"
               },
               {
                 "verse": 3,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "المسكين",
+                "cueLabelAr": "ترك إطعام المسكين",
                 "category": "warningHell"
               }
             ]
@@ -77,15 +78,15 @@
             "slots": [
               {
                 "verse": 4,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "للمصلين",
-                "category": "tawhidCreation"
+                "cueKind": "warningStop",
+                "cueLabelAr": "الويل للساهين عن صلاتهم",
+                "category": "warningHell"
               },
               {
                 "verse": 5,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ساهون",
-                "category": "tawhidCreation"
+                "cueLabelAr": "الساهون عن صلاتهم",
+                "category": "warningHell"
               }
             ]
           },
@@ -93,19 +94,19 @@
             "type": "single",
             "slot": {
               "verse": 6,
-              "cueKind": "lanternLight",
-              "cueLabelAr": "يراؤون",
-              "category": "tawhidCreation"
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "المراءاة في الأعمال",
+              "category": "warningHell"
             }
           },
           {
             "type": "single",
             "slot": {
               "verse": 7,
-              "cueKind": "cupPure",
-              "cueLabelAr": "الماعون",
+              "cueKind": "handsCharity",
+              "cueLabelAr": "منع الماعون والإعانة",
               "editionOnly": "hafs",
-              "category": "tawhidCreation"
+              "category": "warningHell"
             }
           }
         ],

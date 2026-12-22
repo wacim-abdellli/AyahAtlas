@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 102,
@@ -33,15 +34,15 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "التكاثر",
-                "category": "tawhidCreation"
+                "cueKind": "coinWealth",
+                "cueLabelAr": "الإلهاء بالتكاثر والمال",
+                "category": "warningHell"
               },
               {
                 "verse": 2,
-                "cueKind": "earthPath",
-                "cueLabelAr": "المقابر",
-                "category": "tawhidCreation"
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "الموت وزيارة المقابر",
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -50,15 +51,15 @@
             "slots": [
               {
                 "verse": 3,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "ستعلمون",
-                "category": "tawhidCreation"
+                "cueKind": "warningStop",
+                "cueLabelAr": "وعيد: كلا سوف تعلمون",
+                "category": "warningHell"
               },
               {
                 "verse": 4,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "ثم كلا",
-                "category": "tawhidCreation"
+                "cueKind": "warningStop",
+                "cueLabelAr": "تأكيد الوعيد والتحذير",
+                "category": "warningHell"
               }
             ]
           },
@@ -67,8 +68,8 @@
             "slot": {
               "verse": 5,
               "cueKind": "lanternLight",
-              "cueLabelAr": "علم اليقين",
-              "category": "tawhidCreation"
+              "cueLabelAr": "علم اليقين بالبعث",
+              "category": "hereafterUnseen"
             }
           }
         ],
@@ -95,14 +96,14 @@
               {
                 "verse": 6,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الجحيم",
-                "category": "paradiseMercy"
+                "cueLabelAr": "رؤية الجحيم يقينًا",
+                "category": "warningHell"
               },
               {
                 "verse": 7,
-                "cueKind": "lanternLight",
-                "cueLabelAr": "عين اليقين",
-                "category": "paradiseMercy"
+                "cueKind": "warningFlame",
+                "cueLabelAr": "رؤية النار عين اليقين",
+                "category": "warningHell"
               }
             ]
           },
@@ -111,8 +112,8 @@
             "slot": {
               "verse": 8,
               "cueKind": "scalesJustice",
-              "cueLabelAr": "عن النعيم",
-              "category": "paradiseMercy"
+              "cueLabelAr": "السؤال عن النعيم",
+              "category": "hereafterUnseen"
             }
           }
         ],

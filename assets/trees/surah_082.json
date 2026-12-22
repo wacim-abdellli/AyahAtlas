@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 82,
@@ -34,26 +35,24 @@
               {
                 "verse": 1,
                 "cueKind": "skyGates",
-                "cueLabelAr": "انفطرت",
+                "cueLabelAr": "انفطار السماء لنزول الملائكة",
                 "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "starNight",
-                "cueLabelAr": "انتثرت",
-                "category": "tawhidCreation"
+                "cueLabelAr": "تساقط الكواكب وتناثرها",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 3,
                 "cueKind": "seaWaves",
-                "cueLabelAr": "فُجّرت",
-                "category": "tawhidCreation"
+                "cueLabelAr": "تفجير البحار واختلاطها",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 4,
-                "cueKind": "rockSplit",
-                "cueLabelAr": "بُعثرت",
-                "category": "tawhidCreation"
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -62,8 +61,8 @@
             "slot": {
               "verse": 5,
               "cueKind": "scalesJustice",
-              "cueLabelAr": "ما قدّمت وأخّرت",
-              "category": "tawhidCreation"
+              "cueLabelAr": "علم النفس بعملها",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -77,15 +76,11 @@
               },
               {
                 "verse": 7,
-                "category": "tawhidCreation",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "برهان التوحيد"
+                "category": "tawhidCreation"
               },
               {
                 "verse": 8,
-                "category": "tawhidCreation",
-                "cueKind": "earthPath",
-                "cueLabelAr": "آيات الأرض"
+                "category": "tawhidCreation"
               }
             ]
           }
@@ -112,27 +107,27 @@
             "slots": [
               {
                 "verse": 9,
-                "category": "legislationEthics",
-                "cueKind": "contractScroll",
-                "cueLabelAr": "الأحكام والفرائض"
+                "category": "warningHell",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "التكذيب بيوم الجزاء"
               },
               {
                 "verse": 10,
                 "cueKind": "angelStream",
-                "cueLabelAr": "حافظين",
-                "category": "legislationEthics"
+                "cueLabelAr": "الملائكة الحافظون للأعمال",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 11,
                 "cueKind": "penScroll",
-                "cueLabelAr": "كرامًا كاتبين",
-                "category": "legislationEthics"
+                "cueLabelAr": "ملائكة كرام كاتبون",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 12,
-                "category": "legislationEthics",
-                "cueKind": "contractScroll",
-                "cueLabelAr": "حكم وأدب"
+                "category": "hereafterUnseen",
+                "cueKind": "penScroll",
+                "cueLabelAr": "علم الكاتبين بأعمالكم"
               }
             ]
           },
@@ -142,14 +137,14 @@
               {
                 "verse": 13,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الأبرار",
-                "category": "legislationEthics"
+                "cueLabelAr": "نعيم الأبرار الدائم",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 14,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الفجار",
-                "category": "legislationEthics"
+                "cueLabelAr": "عذاب الفجار في الجحيم",
+                "category": "warningHell"
               }
             ]
           },
@@ -158,15 +153,15 @@
             "slots": [
               {
                 "verse": 15,
-                "category": "legislationEthics",
-                "cueKind": "contractScroll",
-                "cueLabelAr": "الأحكام والفرائض"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "دخول الفجار النار"
               },
               {
                 "verse": 16,
-                "category": "legislationEthics",
-                "cueKind": "pathStraight",
-                "cueLabelAr": "هداية واستقامة"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "خلود الفجار في الجحيم"
               }
             ]
           },
@@ -176,19 +171,19 @@
               {
                 "verse": 17,
                 "cueKind": "question",
-                "cueLabelAr": "يوم الدين",
-                "category": "legislationEthics"
+                "cueLabelAr": "ما يوم الدين",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 18,
-                "category": "legislationEthics",
-                "cueKind": "contractScroll",
-                "cueLabelAr": "الأحكام والفرائض"
+                "category": "hereafterUnseen",
+                "cueKind": "question",
+                "cueLabelAr": "تهويل يوم الدين"
               },
               {
                 "verse": 19,
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "الأمر لله",
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "الأمر يومئذ لله",
                 "category": "hereafterUnseen"
               }
             ]

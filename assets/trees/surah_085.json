@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_grounded_v3",
+  "reviewStatus": "tafsir_audited_v5",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
-    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
   ],
   "surah": {
     "surahNumber": 85,
@@ -34,20 +35,18 @@
               {
                 "verse": 1,
                 "cueKind": "starNight",
-                "cueLabelAr": "ذات البروج",
-                "category": "warningHell"
+                "cueLabelAr": "السماء ذات البروج",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
-                "category": "warningHell",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الساعة والنفخ في الصور"
+                "category": "hereafterUnseen",
+                "cueKind": "clockHour",
+                "cueLabelAr": "القسم باليوم الموعود"
               },
               {
                 "verse": 3,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "وعيد ونذارة"
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -56,27 +55,27 @@
             "slots": [
               {
                 "verse": 4,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "الأخدود",
+                "cueKind": "warningStop",
+                "cueLabelAr": "لعن أصحاب الأخدود",
                 "category": "warningHell"
               },
               {
                 "verse": 5,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "cueLabelAr": "النار ذات الوقود"
               },
               {
                 "verse": 6,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "وعيد ونذارة"
+                "cueLabelAr": "جلوسهم حول النار"
               },
               {
                 "verse": 7,
                 "category": "warningHell",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "حفظ ووقاية"
+                "cueKind": "warningStop",
+                "cueLabelAr": "شهودهم تعذيب المؤمنين"
               }
             ]
           },
@@ -85,15 +84,15 @@
             "slots": [
               {
                 "verse": 8,
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "العزيز الحميد",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "إيمانهم بالله العزيز",
                 "category": "warningHell"
               },
               {
                 "verse": 9,
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "ملك السماوات",
-                "category": "warningHell"
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "ملك السماوات والأرض",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -103,7 +102,7 @@
               {
                 "verse": 10,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "جهنم",
+                "cueLabelAr": "عذاب جهنم والحريق",
                 "category": "warningHell"
               },
               {
@@ -137,20 +136,16 @@
             "slots": [
               {
                 "verse": 12,
-                "cueKind": "rockSplit",
-                "cueLabelAr": "بطش ربك",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 13,
-                "category": "tawhidCreation",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "النار والعذاب"
+                "category": "tawhidCreation"
               },
               {
                 "verse": 14,
-                "cueKind": "handsCharity",
-                "cueLabelAr": "الغفور الودود",
+                "cueKind": "openDoorMercy",
+                "cueLabelAr": "مغفرة التائبين ومحبتهم",
                 "category": "tawhidCreation"
               }
             ]
@@ -160,15 +155,11 @@
             "slots": [
               {
                 "verse": 15,
-                "cueKind": "crownHonor",
-                "cueLabelAr": "العرش المجيد",
                 "category": "tawhidCreation"
               },
               {
                 "verse": 16,
-                "category": "tawhidCreation",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "برهان التوحيد"
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -178,26 +169,24 @@
               {
                 "verse": 17,
                 "cueKind": "question",
-                "cueLabelAr": "الجنود",
-                "category": "tawhidCreation"
+                "cueLabelAr": "خبر جنود الباطل",
+                "category": "prophetsStory"
               },
               {
                 "verse": 18,
-                "category": "tawhidCreation",
+                "category": "prophetsStory",
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "الملك والعرش"
+                "cueLabelAr": "طغيان فرعون وثمود"
               },
               {
                 "verse": 19,
-                "category": "tawhidCreation",
-                "cueKind": "truthMirror",
-                "cueLabelAr": "برهان التوحيد"
+                "category": "warningHell",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "عناد الكفار وتكذيبهم"
               },
               {
                 "verse": 20,
-                "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "آيات الخلق"
+                "category": "tawhidCreation"
               }
             ]
           },
