@@ -35,6 +35,7 @@ class GuidedBranchSessionScreen extends StatefulWidget {
 class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
   int _step = 0; // 0..3
   int _oralReps = 0;
+  bool _step3Completed = false;
   SessionRecallMetrics _recallMetrics = const SessionRecallMetrics();
   String? _step3AdvanceLabel;
   VoidCallback? _step3AdvanceAction;
@@ -60,9 +61,22 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
   }
 
   void _goToStep(int next) {
-    if (_step == next) return;
+    final target = next.clamp(0, 3);
+    if (target == 3 && !_step3Completed) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text(
+            'أكمل أسئلة الاسترجاع أولًا للانتقال إلى الاختبار والتقييم.',
+            textDirection: TextDirection.rtl,
+          ),
+        ),
+      );
+      return;
+    }
+    if (_step == target) return;
     setState(() {
-      _step = next.clamp(0, 3);
+      _step = target;
       if (_step != 2) {
         _step3AdvanceLabel = null;
         _step3AdvanceAction = null;
@@ -301,7 +315,19 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                             branchVerses: verses,
                             swatch: swatch,
                             onMetricsChanged: (m) => _recallMetrics = m,
-                            onCompleteToExam: () => _goToStep(3),
+                            onDeckCompleted: () {
+                              if (!mounted) return;
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                if (!mounted) return;
+                                setState(() => _step3Completed = true);
+                              });
+                            },
+                            onCompleteToExam: () {
+                              if (!_step3Completed) {
+                                setState(() => _step3Completed = true);
+                              }
+                              _goToStep(3);
+                            },
                             onCardAdvanceStateChanged: (label, action) {
                               if (!mounted) return;
                               WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -357,17 +383,23 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                                     ? p.swatch(ThematicColorKey.sageGarden).stroke
                                     : swatch.stroke,
                                 foregroundColor: Colors.white,
+                                disabledBackgroundColor: p.bgElevated,
+                                disabledForegroundColor: p.textMuted,
                                 padding: const EdgeInsets.symmetric(vertical: 13),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                               ),
                               onPressed: (_step == 2 && _step3AdvanceAction != null)
                                   ? _step3AdvanceAction
-                                  : () => _goToStep(_step + 1),
+                                  : (_step == 2 && !_step3Completed
+                                      ? null
+                                      : () => _goToStep(_step + 1)),
                               child: Text(
                                 (_step == 2 && _step3AdvanceLabel != null)
                                     ? _step3AdvanceLabel!
-                                    : 'التالي: ${steps[_step + 1]}',
-                                style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+                                    : (_step == 2 && !_step3Completed
+                                        ? 'أجب على سؤال الآية للمتابعة'
+                                        : 'التالي: ${steps[_step + 1]}'),
+                                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                               ),
                             ),
                           )

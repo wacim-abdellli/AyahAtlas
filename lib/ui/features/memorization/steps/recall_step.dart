@@ -22,6 +22,7 @@ class RecallBranchStep extends StatefulWidget {
     required this.swatch,
     required this.onMetricsChanged,
     required this.onCompleteToExam,
+    this.onDeckCompleted,
     this.onCardAdvanceStateChanged,
   });
 
@@ -32,6 +33,8 @@ class RecallBranchStep extends StatefulWidget {
   final ThematicSwatch swatch;
   final ValueChanged<SessionRecallMetrics> onMetricsChanged;
   final VoidCallback onCompleteToExam;
+  /// Fired once the learner finishes EVERY card in the Step 3 deck so Step 4 unlocks.
+  final VoidCallback? onDeckCompleted;
   /// Notifies parent bottom bar whenever the active card is answered so the
   /// Next-Card button stays pinned even on very long ayahs.
   final void Function(String? label, VoidCallback? onTap)? onCardAdvanceStateChanged;
@@ -49,7 +52,6 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
   // Per-card interaction state
   String? _selectedChoiceId;
   bool _choiceLocked = false;
-  bool _missedCurrent = false;
   int _freeHintLevel = 0; // 0 = hidden, 1 = first 2 words, 2 = full verse
 
   // Objective session metrics
@@ -105,7 +107,6 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
   void _resetCardState() {
     _selectedChoiceId = null;
     _choiceLocked = false;
-    _missedCurrent = false;
     _freeHintLevel = 0;
     widget.onCardAdvanceStateChanged?.call(null, null);
   }
@@ -139,6 +140,7 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
       } else {
         _deckDone = true;
         widget.onCardAdvanceStateChanged?.call(null, null);
+        widget.onDeckCompleted?.call();
       }
     });
   }
@@ -164,19 +166,16 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
     HapticFeedback.selectionClick();
     setState(() {
       _selectedChoiceId = choiceId;
+      // Lock IMMEDIATELY on first answer (no guessing/changing!) so recall is honest.
+      _choiceLocked = true;
+      _totalAttempted += 1;
       if (isRight) {
-        _choiceLocked = true;
-        _totalAttempted += 1;
-        if (!_missedCurrent) {
-          _firstTryCorrect += 1;
-        }
-        _emitMetrics();
-        _notifyAdvanceReady();
+        _firstTryCorrect += 1;
       } else {
-        _missedCurrent = true;
         _missedVerses.add(verseNum);
-        _emitMetrics();
       }
+      _emitMetrics();
+      _notifyAdvanceReady();
     });
   }
 
@@ -533,11 +532,11 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
     Color bg = p.bgSurface;
     Color border = p.borderSubtle;
     Color txt = p.textPrimary;
-    if (isSelected && isCorrect) {
+    if (_choiceLocked && isCorrect) {
       bg = p.swatch(ThematicColorKey.sageGarden).fill;
       border = p.swatch(ThematicColorKey.sageGarden).stroke;
       txt = p.swatch(ThematicColorKey.sageGarden).text;
-    } else if (isSelected && !isCorrect) {
+    } else if (_choiceLocked && isSelected && !isCorrect) {
       bg = p.swatch(ThematicColorKey.terracotta).fill;
       border = p.swatch(ThematicColorKey.terracotta).stroke;
       txt = p.swatch(ThematicColorKey.terracotta).text;
@@ -549,13 +548,16 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
+          onTap: _choiceLocked ? null : onTap,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: border, width: isSelected ? 2 : 1.1),
+              border: Border.all(
+                color: border,
+                width: _choiceLocked && (isSelected || isCorrect) ? 2 : 1.1,
+              ),
             ),
             child: Row(
               children: [
@@ -571,7 +573,7 @@ class _RecallBranchStepState extends State<RecallBranchStep> {
                     ),
                   ),
                 ),
-                if (isSelected)
+                if (_choiceLocked && (isSelected || isCorrect))
                   Icon(
                     isCorrect ? Icons.check_circle_rounded : Icons.error_outline_rounded,
                     color: border,
