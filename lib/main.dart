@@ -112,7 +112,17 @@ class _RootShell extends StatelessWidget {
       return OnboardingScreen(vm: vm, p: palette);
     }
 
-    return Scaffold(
+    return PopScope(
+      canPop: !vm.inMap && vm.tabIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (vm.inMap) {
+          vm.closeMap();
+        } else if (vm.tabIndex != 0) {
+          vm.setTab(0);
+        }
+      },
+      child: Scaffold(
       backgroundColor: palette.bgCanvas,
       body: SafeArea(
         child: Column(
@@ -151,6 +161,7 @@ class _RootShell extends StatelessWidget {
         selectedIndex: vm.inMap ? 1 : vm.tabIndex,
         onSelected: vm.setTab,
       ),
+    ),
     );
   }
 }
@@ -171,12 +182,12 @@ class _ManuscriptBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final barBg = palette.isDark ? const Color(0xFF1A1612) : const Color(0xFFFBF7F0);
-    final hairline = palette.isDark ? const Color(0xFF332B23) : const Color(0xFFE0D5C2);
-    final activePill = palette.isDark ? const Color(0xFFC9A96E) : const Color(0xFF3E281C);
-    final activeIcon = palette.isDark ? const Color(0xFF1A140F) : Colors.white;
-    final activeLabel = palette.isDark ? const Color(0xFFEBD8B2) : const Color(0xFF2B1C14);
-    final inactiveColor = palette.isDark ? const Color(0xFFA29382) : const Color(0xFF736557);
+    final barBg = palette.isDark ? const Color(0xFF13161C) : const Color(0xFFFBF7F0);
+    final hairline = palette.isDark ? const Color(0xFF262B35) : const Color(0xFFE0D5C2);
+    final activePill = palette.isDark ? const Color(0xFFD4AF6A) : const Color(0xFF3E281C);
+    final activeIcon = palette.isDark ? const Color(0xFF111318) : Colors.white;
+    final activeLabel = palette.isDark ? const Color(0xFFF0E4C8) : const Color(0xFF2B1C14);
+    final inactiveColor = palette.isDark ? const Color(0xFF8B93A3) : const Color(0xFF736557);
 
     const items = [
       (Icons.home_outlined, Icons.home_rounded, 'الرئيسية'),
