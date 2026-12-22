@@ -99,6 +99,12 @@ VALID_NIDA = {
     "prophet", "messenger", "myPeople", "myServants", "myFatherOrSon", "disbelievers",
 }
 GENERIC_TITLE_RE = re.compile(r"^(المقطع|المحور|الجزء|القسم|الفرع)\s*[\d٠-٩]")
+GENERIC_PHRASES = (
+    "الاستفتاح والمحور الأول",
+    "الختام وتثبيت الرسالة",
+    "بداية السورة —",
+    "مقطع الختام وربط الخاتمة",
+)
 
 def _check_semantic_fields(sl: dict, errors: list[str], tag: str):
     cat = sl.get("category")
@@ -166,6 +172,8 @@ def main():
     db_file = "assets/data/quran_canonical_v3.db"
     conn = sqlite3.connect(db_file)
     errors = []
+    total_slots = 0
+    slots_with_cue = 0
 
     for path in packs:
         with open(path, "r", encoding="utf-8") as f:
@@ -177,11 +185,24 @@ def main():
         surah = doc["surah"]
         s_no = surah["surahNumber"]
 
+        for b in surah["branches"]:
+            for blk in b["blocks"]:
+                if blk["type"] == "single":
+                    total_slots += 1
+                    if blk["slot"].get("cueKind"):
+                        slots_with_cue += 1
+                elif blk["type"] == "fork":
+                    for sl in blk["slots"]:
+                        total_slots += 1
+                        if sl.get("cueKind"):
+                            slots_with_cue += 1
+
         if strict_v3:
             for b in surah["branches"]:
                 t = b["titleAr"].strip()
-                if GENERIC_TITLE_RE.search(t) or "مقطع" in t:
-                    errors.append(f"Surah {s_no:03d}: generic title '{t}' in {b['branchId']}")
+                h = b.get("hintAr", "").strip()
+                if GENERIC_TITLE_RE.search(t) or "مقطع" in t or any(gp in t or gp in h for gp in GENERIC_PHRASES):
+                    errors.append(f"Surah {s_no:03d}: generic title/hint '{t}' in {b['branchId']}")
                 span = b["hafsRange"][1] - b["hafsRange"][0] + 1
                 if span > 18 and not b.get("narrativeUnit"):
                     errors.append(f"Surah {s_no:03d}: oversized branch ({span} ayahs) '{t}'")
@@ -217,7 +238,12 @@ def main():
             print("  -", e)
         sys.exit(1)
 
-    print(f"PASS: All {len(packs)} modular Surah tree packs passed 100% Hafs+Warsh+Qalun coverage, stemHub/clauses byte reassembly, provenance & {len(motifs)}-motif checks{' (strict-v3)' if strict_v3 else ''}!")
+    pct = (slots_with_cue * 100.0 / total_slots) if total_slots else 0.0
+    if strict_v3 and slots_with_cue < total_slots:
+        print(f"VALIDATION FAILED: only {slots_with_cue}/{total_slots} ({pct:.1f}%) slots have cueKind motifs.")
+        sys.exit(1)
+
+    print(f"PASS: All {len(packs)} modular Surah tree packs passed 100% Hafs+Warsh+Qalun coverage, stemHub/clauses byte reassembly, provenance, {slots_with_cue}/{total_slots} ({pct:.1f}%) ayah motif icons & {len(motifs)}-motif checks{' (strict-v3)' if strict_v3 else ''}!")
 
 if __name__ == "__main__":
     main()

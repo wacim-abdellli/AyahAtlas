@@ -15,8 +15,8 @@
     "branches": [
       {
         "branchId": "s64-b1",
-        "titleAr": "الاستفتاح والمحور الأول",
-        "hintAr": "بداية السورة — يوم التغابن وحقيقة الاختبار بالأموال والأولاد",
+        "titleAr": "الملك والتصوير ويوم التغابن",
+        "hintAr": "تسبيح الكون والتذكير بالأمم السابقة والجمع ليوم الجزاء",
         "colorKey": "amberOchre",
         "headerCue": "hourglassTime",
         "hafsRange": [
@@ -38,11 +38,15 @@
               },
               {
                 "verse": 2,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               },
               {
                 "verse": 3,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماوات السبع"
               }
             ]
           },
@@ -51,15 +55,21 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماوات السبع"
               },
               {
                 "verse": 5,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "seaWaves",
+                "cueLabelAr": "البحر والأمواج"
               },
               {
                 "verse": 6,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               }
             ]
           },
@@ -68,25 +78,31 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "الساعة والنفخ في الصور"
               },
               {
                 "verse": 8,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "lanternLight",
+                "cueLabelAr": "النور والمصباح"
               },
               {
                 "verse": 9,
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "cueKind": "waterSpring",
+                "cueLabelAr": "العيون والأنهار"
               }
             ]
           }
         ],
-        "category": "tawhidCreation"
+        "category": "hereafterUnseen"
       },
       {
         "branchId": "s64-b2",
-        "titleAr": "الختام وتثبيت الرسالة",
-        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "titleAr": "طاعة الله وفتنة الأموال والأولاد",
+        "hintAr": "تحذير العفو والصفح ومضاعفة القرض الحسن وعلم الغيب",
         "colorKey": "indigo",
         "headerCue": "compassQibla",
         "hafsRange": [
@@ -108,11 +124,15 @@
               },
               {
                 "verse": 11,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "وعد ووحي"
               },
               {
                 "verse": 12,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               }
             ]
           },
@@ -121,17 +141,22 @@
             "slots": [
               {
                 "verse": 13,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "الأمة والأخوة"
               },
               {
                 "verse": 14,
                 "nidaKind": "believers",
                 "category": "nidaCall",
-                "cueKind": "nidaCallBanner"
+                "cueKind": "nidaCallBanner",
+                "cueLabelAr": "نداء مباشر"
               },
               {
                 "verse": 15,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "familyHome",
+                "cueLabelAr": "الأسرة والأرحام"
               }
             ]
           },
@@ -140,21 +165,27 @@
             "slots": [
               {
                 "verse": 16,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "handsCharity",
+                "cueLabelAr": "الصدقة والإنفاق"
               },
               {
                 "verse": 17,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "handsCharity",
+                "cueLabelAr": "الصدقة والإنفاق"
               },
               {
                 "verse": 18,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "الملك والعرش"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "ختام السورة",
-        "category": "hereafterUnseen"
+        "category": "legislationEthics"
       }
     ]
   }

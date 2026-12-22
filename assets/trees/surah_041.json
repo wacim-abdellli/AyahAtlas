@@ -15,8 +15,8 @@
     "branches": [
       {
         "branchId": "s41-b1",
-        "titleAr": "الاستفتاح والمحور الأول",
-        "hintAr": "بداية السورة — بشير القرآن ونذيره ودلائل الآفاق والأنفس",
+        "titleAr": "فصلت آياته وخلق الأرض وعاد",
+        "hintAr": "القرآن العربي البشير والنذير وأيام التقدير وعقوبة الاستكبار",
         "colorKey": "deepGold",
         "headerCue": "bookKitab",
         "hafsRange": [
@@ -34,18 +34,22 @@
               {
                 "verse": 1,
                 "cueKind": "bookKitab",
-                "category": "nidaCall"
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
                 "editionOnly": "hafs",
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "seedGrowth",
+                "cueLabelAr": "الخلق والأطوار"
               },
               {
                 "verse": 3,
                 "warshVerse": 2,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "duaHands",
+                "cueLabelAr": "الدعاء والمناجاة"
               }
             ]
           },
@@ -55,17 +59,23 @@
               {
                 "verse": 4,
                 "warshVerse": 3,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "النداء والبلاغ"
               },
               {
                 "verse": 5,
                 "warshVerse": 4,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "النداء والبلاغ"
               },
               {
                 "verse": 6,
                 "warshVerse": 5,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "التثبيت واليقين"
               }
             ]
           },
@@ -75,17 +85,23 @@
               {
                 "verse": 7,
                 "warshVerse": 6,
-                "category": "nidaCall"
+                "category": "hereafterUnseen",
+                "cueKind": "handsCharity",
+                "cueLabelAr": "الصدقة والإنفاق"
               },
               {
                 "verse": 8,
                 "warshVerse": 7,
-                "category": "nidaCall"
+                "category": "prophetsStory",
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الجنة والنعيم"
               },
               {
                 "verse": 9,
                 "warshVerse": 8,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "earthPath",
+                "cueLabelAr": "الأرض وتمهيدها"
               }
             ]
           },
@@ -95,17 +111,23 @@
               {
                 "verse": 10,
                 "warshVerse": 9,
-                "category": "nidaCall"
+                "category": "paradiseMercy",
+                "cueKind": "mountains",
+                "cueLabelAr": "الجبال الرواسي"
               },
               {
                 "verse": 11,
                 "warshVerse": 10,
-                "category": "nidaCall"
+                "category": "hereafterUnseen",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماوات السبع"
               },
               {
                 "verse": 12,
                 "warshVerse": 11,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماوات السبع"
               }
             ]
           },
@@ -115,17 +137,23 @@
               {
                 "verse": 13,
                 "warshVerse": 12,
-                "category": "nidaCall"
+                "category": "prophetsStory",
+                "cueKind": "thunderSign",
+                "cueLabelAr": "الرعد والبرق"
               },
               {
                 "verse": 14,
                 "warshVerse": 13,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "duaHands",
+                "cueLabelAr": "الدعاء والمناجاة"
               },
               {
                 "verse": 15,
                 "warshVerse": 14,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               }
             ]
           },
@@ -135,22 +163,28 @@
               {
                 "verse": 16,
                 "warshVerse": 15,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "stormWind",
+                "cueLabelAr": "الرياح والعواصف"
               },
               {
                 "verse": 17,
                 "warshVerse": 16,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "thunderSign",
+                "cueLabelAr": "الرعد والبرق"
               },
               {
                 "verse": 18,
                 "warshVerse": 17,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               }
             ]
           }
         ],
-        "category": "nidaCall"
+        "category": "tawhidCreation"
       },
       {
         "branchId": "s41-b2",
@@ -179,12 +213,16 @@
               {
                 "verse": 20,
                 "warshVerse": 19,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "dayDawn",
+                "cueLabelAr": "النهار والمعاش"
               },
               {
                 "verse": 21,
                 "warshVerse": 20,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "النداء والبلاغ"
               }
             ]
           },
@@ -194,17 +232,23 @@
               {
                 "verse": 22,
                 "warshVerse": 21,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               },
               {
                 "verse": 23,
                 "warshVerse": 22,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "وعد ووحي"
               },
               {
                 "verse": 24,
                 "warshVerse": 23,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               }
             ]
           },
@@ -214,17 +258,23 @@
               {
                 "verse": 25,
                 "warshVerse": 24,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "compassQibla",
+                "cueLabelAr": "القبلة والاتجاه"
               },
               {
                 "verse": 26,
                 "warshVerse": 25,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               },
               {
                 "verse": 27,
                 "warshVerse": 26,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "starNight",
+                "cueLabelAr": "النجوم والسماء"
               }
             ]
           },
@@ -234,17 +284,23 @@
               {
                 "verse": 28,
                 "warshVerse": 27,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 29,
                 "warshVerse": 28,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 30,
                 "warshVerse": 29,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الجنة والنعيم"
               }
             ]
           },
@@ -254,17 +310,23 @@
               {
                 "verse": 31,
                 "warshVerse": 30,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               },
               {
                 "verse": 32,
                 "warshVerse": 31,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "mercyDrop",
+                "cueLabelAr": "الرحمة والمغفرة"
               },
               {
                 "verse": 33,
                 "warshVerse": 32,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "duaHands",
+                "cueLabelAr": "الدعاء والمناجاة"
               }
             ]
           },
@@ -274,17 +336,23 @@
               {
                 "verse": 34,
                 "warshVerse": 33,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               },
               {
                 "verse": 35,
                 "warshVerse": 34,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "وعد ووحي"
               },
               {
                 "verse": 36,
                 "warshVerse": 35,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               }
             ]
           }
@@ -294,8 +362,8 @@
       },
       {
         "branchId": "s41-b3",
-        "titleAr": "الختام وتثبيت الرسالة",
-        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "titleAr": "آيات الليل والشمس وإحاطة الآفاق",
+        "hintAr": "السجود للخالق لا للمخلوق وبراهين الآفاق والأنفس",
         "colorKey": "amberOchre",
         "headerCue": "compassQibla",
         "hafsRange": [
@@ -319,12 +387,16 @@
               {
                 "verse": 38,
                 "warshVerse": 37,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "ranksMajesty",
+                "cueLabelAr": "صفوف الملائكة والتسبيح"
               },
               {
                 "verse": 39,
                 "warshVerse": 38,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "earthPath",
+                "cueLabelAr": "الأرض وتمهيدها"
               }
             ]
           },
@@ -334,17 +406,23 @@
               {
                 "verse": 40,
                 "warshVerse": 39,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 41,
                 "warshVerse": 40,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "الساعة والنفخ في الصور"
               },
               {
                 "verse": 42,
                 "warshVerse": 41,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               }
             ]
           },
@@ -354,17 +432,23 @@
               {
                 "verse": 43,
                 "warshVerse": 42,
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "cueKind": "seaWaves",
+                "cueLabelAr": "البحر والأمواج"
               },
               {
                 "verse": 44,
                 "warshVerse": 43,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "الهدى والرشاد"
               },
               {
                 "verse": 45,
                 "warshVerse": 44,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               }
             ]
           },
@@ -374,17 +458,23 @@
               {
                 "verse": 46,
                 "warshVerse": 45,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "برهان التوحيد"
               },
               {
                 "verse": 47,
                 "warshVerse": 46,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "النداء والبلاغ"
               },
               {
                 "verse": 48,
                 "warshVerse": 47,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               }
             ]
           },
@@ -394,17 +484,23 @@
               {
                 "verse": 49,
                 "warshVerse": 48,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "duaHands",
+                "cueLabelAr": "الدعاء والمناجاة"
               },
               {
                 "verse": 50,
                 "warshVerse": 49,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "الساعة والنفخ في الصور"
               },
               {
                 "verse": 51,
                 "warshVerse": 50,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "duaHands",
+                "cueLabelAr": "الدعاء والمناجاة"
               }
             ]
           },
@@ -414,17 +510,23 @@
               {
                 "verse": 52,
                 "warshVerse": 51,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "برهان التوحيد"
               },
               {
                 "verse": 53,
                 "warshVerse": 52,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               },
               {
                 "verse": 54,
                 "warshVerse": 53,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "الساعة والنفخ في الصور"
               }
             ]
           }

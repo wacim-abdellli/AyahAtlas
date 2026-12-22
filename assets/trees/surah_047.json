@@ -15,8 +15,8 @@
     "branches": [
       {
         "branchId": "s47-b1",
-        "titleAr": "الاستفتاح والمحور الأول",
-        "hintAr": "بداية السورة — نصرة الحق والتدبر في القرآن",
+        "titleAr": "نصرة الدين وثمرات الصبر والقتال",
+        "hintAr": "إحباط أعمال الكافرين ووعد «إن تنصروا الله ينصركم»",
         "colorKey": "slateTeal",
         "headerCue": "keyOpening",
         "hafsRange": [
@@ -38,11 +38,15 @@
               },
               {
                 "verse": 2,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               },
               {
                 "verse": 3,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               }
             ]
           },
@@ -51,18 +55,24 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "mirageWaves",
+                "cueLabelAr": "السراب والغرور"
               },
               {
                 "verse": 4,
                 "warshVerse": 5,
                 "editionOnly": "warsh",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "mirageWaves",
+                "cueLabelAr": "السراب والغرور"
               },
               {
                 "verse": 5,
                 "warshVerse": 6,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "الهدى والرشاد"
               }
             ]
           },
@@ -72,7 +82,9 @@
               {
                 "verse": 6,
                 "warshVerse": 7,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الجنة والنعيم"
               },
               {
                 "verse": 7,
@@ -82,12 +94,15 @@
                 "cueKind": "nidaCallBanner",
                 "refrainGroup": "s47-believers",
                 "refrainIndex": 1,
-                "refrainTotal": 2
+                "refrainTotal": 2,
+                "cueLabelAr": "نداء مباشر"
               },
               {
                 "verse": 8,
                 "warshVerse": 9,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "compassQibla",
+                "cueLabelAr": "دعوة الحق"
               }
             ]
           },
@@ -97,17 +112,23 @@
               {
                 "verse": 9,
                 "warshVerse": 10,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "grainSprout",
+                "cueLabelAr": "الزرع والحصاد"
               },
               {
                 "verse": 10,
                 "warshVerse": 11,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "earthPath",
+                "cueLabelAr": "الأرض وتمهيدها"
               },
               {
                 "verse": 11,
                 "warshVerse": 12,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               }
             ]
           },
@@ -117,17 +138,21 @@
               {
                 "verse": 12,
                 "warshVerse": 13,
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "cueKind": "waterSpring",
+                "cueLabelAr": "العيون والأنهار"
               },
               {
                 "verse": 13,
                 "warshVerse": 14,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               }
             ]
           }
         ],
-        "category": "prophetsStory"
+        "category": "legislationEthics"
       },
       {
         "branchId": "s47-b2",
@@ -156,12 +181,16 @@
               {
                 "verse": 15,
                 "warshVerse": 16,
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "cueKind": "honeyBee",
+                "cueLabelAr": "النحل والشفاء"
               },
               {
                 "verse": 16,
                 "warshVerse": 17,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "القلب والإيمان"
               }
             ]
           },
@@ -171,17 +200,23 @@
               {
                 "verse": 17,
                 "warshVerse": 18,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "الهدى والرشاد"
               },
               {
                 "verse": 18,
                 "warshVerse": 19,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "الساعة والنفخ في الصور"
               },
               {
                 "verse": 19,
                 "warshVerse": 20,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "pairs",
+                "cueLabelAr": "مقابلة بين فريقين"
               }
             ]
           },
@@ -191,17 +226,23 @@
               {
                 "verse": 20,
                 "warshVerse": 21,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "القلب والإيمان"
               },
               {
                 "verse": 21,
                 "warshVerse": 22,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "pairs",
+                "cueLabelAr": "مقابلة بين فريقين"
               },
               {
                 "verse": 22,
                 "warshVerse": 23,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "earthPath",
+                "cueLabelAr": "الأرض وتمهيدها"
               }
             ]
           },
@@ -211,17 +252,23 @@
               {
                 "verse": 23,
                 "warshVerse": 24,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "dayDawn",
+                "cueLabelAr": "النهار والمعاش"
               },
               {
                 "verse": 24,
                 "warshVerse": 25,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               },
               {
                 "verse": 25,
                 "warshVerse": 26,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               }
             ]
           },
@@ -230,7 +277,9 @@
             "slot": {
               "verse": 26,
               "warshVerse": 27,
-              "category": "contrastPair"
+              "category": "contrastPair",
+              "cueKind": "echoVoice",
+              "cueLabelAr": "النداء والبلاغ"
             }
           }
         ],
@@ -239,8 +288,8 @@
       },
       {
         "branchId": "s47-b3",
-        "titleAr": "الختام وتثبيت الرسالة",
-        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "titleAr": "قبض أرواح الظالمين ودعوة الإنفاق",
+        "hintAr": "تبيان حبط الصدّ والنهي عن الوهن والتنبيه إلى البخل",
         "colorKey": "slateTeal",
         "headerCue": "compassQibla",
         "hafsRange": [
@@ -264,12 +313,16 @@
               {
                 "verse": 28,
                 "warshVerse": 29,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "grainSprout",
+                "cueLabelAr": "الزرع والحصاد"
               },
               {
                 "verse": 29,
                 "warshVerse": 30,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "القلب والإيمان"
               }
             ]
           },
@@ -279,17 +332,23 @@
               {
                 "verse": 30,
                 "warshVerse": 31,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "staffSign",
+                "cueLabelAr": "خبر الرسل"
               },
               {
                 "verse": 31,
                 "warshVerse": 32,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "contractScroll",
+                "cueLabelAr": "الأحكام والفرائض"
               },
               {
                 "verse": 32,
                 "warshVerse": 33,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "grainSprout",
+                "cueLabelAr": "الزرع والحصاد"
               }
             ]
           },
@@ -304,17 +363,22 @@
                 "cueKind": "nidaCallBanner",
                 "refrainGroup": "s47-believers",
                 "refrainIndex": 2,
-                "refrainTotal": 2
+                "refrainTotal": 2,
+                "cueLabelAr": "نداء مباشر"
               },
               {
                 "verse": 34,
                 "warshVerse": 35,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "pathStraight",
+                "cueLabelAr": "الصراط المستقيم"
               },
               {
                 "verse": 35,
                 "warshVerse": 36,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "oliveBranch",
+                "cueLabelAr": "السلام والصفح"
               }
             ]
           },
@@ -324,23 +388,29 @@
               {
                 "verse": 36,
                 "warshVerse": 37,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "التثبيت واليقين"
               },
               {
                 "verse": 37,
                 "warshVerse": 38,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "handsCharity",
+                "cueLabelAr": "الصدقة والإنفاق"
               },
               {
                 "verse": 38,
                 "warshVerse": 39,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "pathStraight",
+                "cueLabelAr": "الصراط المستقيم"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "ختام السورة",
-        "category": "prophetsStory"
+        "category": "warningHell"
       }
     ]
   }

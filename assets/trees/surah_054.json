@@ -15,11 +15,11 @@
     "branches": [
       {
         "branchId": "s54-b1-p1",
-        "titleAr": "الاستفتاح والمحور الأول",
-        "hintAr": "بداية السورة — تيسير القرآن للذكر وعبرة الأمم المكذبة",
+        "titleAr": "انشقاق القمر وتفجير عيون الطوفان",
+        "hintAr": "اقتراب الساعة وعناد المكذبين واستجابة دعوة نوح",
         "colorKey": "terracotta",
         "headerCue": "crescentMonth",
-        "category": "warningHell",
+        "category": "prophetsStory",
         "hafsRange": [
           1,
           12
@@ -39,11 +39,15 @@
               },
               {
                 "verse": 2,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "staffSign",
+                "cueLabelAr": "الآيات والمعجزات"
               },
               {
                 "verse": 3,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "الساعة والنفخ في الصور"
               }
             ]
           },
@@ -52,15 +56,21 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "حفظ ووقاية"
               },
               {
                 "verse": 5,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "kaabaHouse",
+                "cueLabelAr": "البيت الحرام"
               },
               {
                 "verse": 6,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "الساعة والنفخ في الصور"
               }
             ]
           },
@@ -69,15 +79,21 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "dayDawn",
+                "cueLabelAr": "النهار والمعاش"
               },
               {
                 "verse": 8,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "mirageWaves",
+                "cueLabelAr": "بطلان الضلال"
               },
               {
                 "verse": 9,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "compassQibla",
+                "cueLabelAr": "القبلة والاتجاه"
               }
             ]
           },
@@ -86,15 +102,21 @@
             "slots": [
               {
                 "verse": 10,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "duaHands",
+                "cueLabelAr": "الدعاء والمناجاة"
               },
               {
                 "verse": 11,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "skyGates",
+                "cueLabelAr": "أبواب السماء"
               },
               {
                 "verse": 12,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "waterSpring",
+                "cueLabelAr": "العيون والأنهار"
               }
             ]
           }
@@ -102,11 +124,11 @@
       },
       {
         "branchId": "s54-b1-p2",
-        "titleAr": "الاستفتاح والمحور الأول (تتمّة)",
-        "hintAr": "بداية السورة — تيسير القرآن للذكر وعبرة الأمم المكذبة",
+        "titleAr": "سفينة نوح وريح عاد الصرصر",
+        "hintAr": "الحمل على ذات الألواح وتيسير القرآن للذكر وبداية عاد",
         "colorKey": "terracotta",
         "headerCue": "crescentMonth",
-        "category": "warningHell",
+        "category": "prophetsStory",
         "hafsRange": [
           13,
           19
@@ -121,15 +143,21 @@
             "slots": [
               {
                 "verse": 13,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "shipArk",
+                "cueLabelAr": "الفلك والسفينة"
               },
               {
                 "verse": 14,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "shipArk",
+                "cueLabelAr": "الفلك والسفينة"
               },
               {
                 "verse": 15,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "staffSign",
+                "cueLabelAr": "الآيات والمعجزات"
               }
             ]
           },
@@ -138,15 +166,21 @@
             "slots": [
               {
                 "verse": 16,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر"
               },
               {
                 "verse": 17,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               },
               {
                 "verse": 18,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر"
               }
             ]
           },
@@ -154,7 +188,9 @@
             "type": "single",
             "slot": {
               "verse": 19,
-              "category": "warningHell"
+              "category": "warningHell",
+              "cueKind": "stormWind",
+              "cueLabelAr": "الرياح والعواصف"
             }
           }
         ]
@@ -185,11 +221,15 @@
               },
               {
                 "verse": 21,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر"
               },
               {
                 "verse": 22,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               }
             ]
           },
@@ -198,15 +238,21 @@
             "slots": [
               {
                 "verse": 23,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "covenantSeal",
+                "cueLabelAr": "العهد والميثاق"
               },
               {
                 "verse": 24,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "النداء والبلاغ"
               },
               {
                 "verse": 25,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "قصص الكتاب"
               }
             ]
           },
@@ -215,15 +261,21 @@
             "slots": [
               {
                 "verse": 26,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "الساعة والنفخ في الصور"
               },
               {
                 "verse": 27,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "camelDesert",
+                "cueLabelAr": "الإبل والأنعام"
               },
               {
                 "verse": 28,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "camelDesert",
+                "cueLabelAr": "الإبل والأنعام"
               }
             ]
           },
@@ -232,15 +284,21 @@
             "slots": [
               {
                 "verse": 29,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "grainSprout",
+                "cueLabelAr": "الزرع والحصاد"
               },
               {
                 "verse": 30,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر"
               },
               {
                 "verse": 31,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "mirageWaves",
+                "cueLabelAr": "السراب والغرور"
               }
             ]
           }
@@ -268,15 +326,21 @@
             "slots": [
               {
                 "verse": 32,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               },
               {
                 "verse": 33,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "covenantSeal",
+                "cueLabelAr": "العهد والميثاق"
               },
               {
                 "verse": 34,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "kaabaHouse",
+                "cueLabelAr": "البيت الحرام"
               }
             ]
           },
@@ -285,15 +349,21 @@
             "slots": [
               {
                 "verse": 35,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "camelDesert",
+                "cueLabelAr": "الإبل والأنعام"
               },
               {
                 "verse": 36,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 37,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               }
             ]
           },
@@ -301,15 +371,17 @@
             "type": "single",
             "slot": {
               "verse": 38,
-              "category": "prophetsStory"
+              "category": "prophetsStory",
+              "cueKind": "dawnLight",
+              "cueLabelAr": "الفجر والصبح"
             }
           }
         ]
       },
       {
         "branchId": "s54-b3",
-        "titleAr": "الختام وتثبيت الرسالة",
-        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "titleAr": "مصير المجرمين ومقعد الصدق",
+        "hintAr": "سنة التقدير الإلهي وخلود المتقين في جنات ونهر",
         "colorKey": "slateTeal",
         "headerCue": "compassQibla",
         "hafsRange": [
@@ -331,11 +403,15 @@
               },
               {
                 "verse": 40,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               },
               {
                 "verse": 41,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "الملك والعرش"
               }
             ]
           },
@@ -344,15 +420,21 @@
             "slots": [
               {
                 "verse": 42,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               },
               {
                 "verse": 43,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 44,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "compassQibla",
+                "cueLabelAr": "دعوة الحق"
               }
             ]
           },
@@ -361,15 +443,21 @@
             "slots": [
               {
                 "verse": 45,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "staffSign",
+                "cueLabelAr": "خبر الرسل"
               },
               {
                 "verse": 46,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "clockHour",
+                "cueLabelAr": "الوقت والموعد"
               },
               {
                 "verse": 47,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               }
             ]
           },
@@ -378,15 +466,21 @@
             "slots": [
               {
                 "verse": 48,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 49,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "penScroll",
+                "cueLabelAr": "القلم والصحف"
               },
               {
                 "verse": 50,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "compassQibla",
+                "cueLabelAr": "دعوة الحق"
               }
             ]
           },
@@ -395,15 +489,21 @@
             "slots": [
               {
                 "verse": 51,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر"
               },
               {
                 "verse": 52,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "penScroll",
+                "cueLabelAr": "القلم والصحف"
               },
               {
                 "verse": 53,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "penScroll",
+                "cueLabelAr": "القلم والصحف"
               }
             ]
           },
@@ -412,17 +512,21 @@
             "slots": [
               {
                 "verse": 54,
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الجنة والنعيم"
               },
               {
                 "verse": 55,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الجنة والنعيم"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "ختام السورة",
-        "category": "prophetsStory"
+        "category": "paradiseMercy"
       }
     ]
   }

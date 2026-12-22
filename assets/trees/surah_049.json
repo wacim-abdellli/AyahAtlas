@@ -15,8 +15,8 @@
     "branches": [
       {
         "branchId": "s49-b1",
-        "titleAr": "الاستفتاح والمحور الأول",
-        "hintAr": "بداية السورة — آداب المجتمع المؤمن والتثبت والأخوة",
+        "titleAr": "أدب الخطاب والتثبت وإصلاح البين",
+        "hintAr": "عدم التقدم بين يدي الرسول وفحص نبأ الفاسق ووأد الفتنة",
         "colorKey": "emeraldEarth",
         "headerCue": "pairs",
         "hafsRange": [
@@ -38,7 +38,8 @@
                 "category": "nidaCall",
                 "refrainGroup": "s49-believers",
                 "refrainIndex": 1,
-                "refrainTotal": 5
+                "refrainTotal": 5,
+                "cueLabelAr": "نداء مباشر"
               },
               {
                 "verse": 2,
@@ -47,11 +48,14 @@
                 "cueKind": "nidaCallBanner",
                 "refrainGroup": "s49-believers",
                 "refrainIndex": 2,
-                "refrainTotal": 5
+                "refrainTotal": 5,
+                "cueLabelAr": "نداء مباشر"
               },
               {
                 "verse": 3,
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "القلب والإيمان"
               }
             ]
           },
@@ -60,11 +64,15 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "rockSplit",
+                "cueLabelAr": "الصخر والآية"
               },
               {
                 "verse": 5,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "mercyDrop",
+                "cueLabelAr": "الرحمة والمغفرة"
               },
               {
                 "verse": 6,
@@ -73,7 +81,8 @@
                 "cueKind": "nidaCallBanner",
                 "refrainGroup": "s49-believers",
                 "refrainIndex": 3,
-                "refrainTotal": 5
+                "refrainTotal": 5,
+                "cueLabelAr": "نداء مباشر"
               }
             ]
           },
@@ -82,15 +91,21 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "grainSprout",
+                "cueLabelAr": "الزرع والحصاد"
               },
               {
                 "verse": 8,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "crownHonor",
+                "cueLabelAr": "التكريم والفضل"
               },
               {
                 "verse": 9,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "oliveBranch",
+                "cueLabelAr": "السلام والصفح"
               }
             ]
           }
@@ -99,8 +114,8 @@
       },
       {
         "branchId": "s49-b2",
-        "titleAr": "الختام وتثبيت الرسالة",
-        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "titleAr": "الأخوة الإيمانية وميزان التقوى",
+        "hintAr": "اجتناب السخرية والغيبة والمنّ بالإيمان وعلم الغيب",
         "colorKey": "amberOchre",
         "headerCue": "compassQibla",
         "hafsRange": [
@@ -127,7 +142,8 @@
                 "cueKind": "nidaCallBanner",
                 "refrainGroup": "s49-believers",
                 "refrainIndex": 4,
-                "refrainTotal": 5
+                "refrainTotal": 5,
+                "cueLabelAr": "نداء مباشر"
               },
               {
                 "verse": 12,
@@ -136,7 +152,8 @@
                 "cueKind": "nidaCallBanner",
                 "refrainGroup": "s49-believers",
                 "refrainIndex": 5,
-                "refrainTotal": 5
+                "refrainTotal": 5,
+                "cueLabelAr": "نداء مباشر"
               }
             ]
           },
@@ -147,15 +164,20 @@
                 "verse": 13,
                 "nidaKind": "mankind",
                 "category": "nidaCall",
-                "cueKind": "nidaCallBanner"
+                "cueKind": "nidaCallBanner",
+                "cueLabelAr": "نداء مباشر"
               },
               {
                 "verse": 14,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "earthPath",
+                "cueLabelAr": "آيات الأرض"
               },
               {
                 "verse": 15,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "pathStraight",
+                "cueLabelAr": "الصراط المستقيم"
               }
             ]
           },
@@ -164,21 +186,27 @@
             "slots": [
               {
                 "verse": 16,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماوات السبع"
               },
               {
                 "verse": 17,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "الهدى والرشاد"
               },
               {
                 "verse": 18,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماوات السبع"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "ختام السورة",
-        "category": "tawhidCreation"
+        "category": "legislationEthics"
       }
     ]
   }

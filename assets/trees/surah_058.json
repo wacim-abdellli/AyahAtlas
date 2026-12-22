@@ -15,8 +15,8 @@
     "branches": [
       {
         "branchId": "s58-b1",
-        "titleAr": "الاستفتاح والمحور الأول",
-        "hintAr": "بداية السورة — سمع الله الواسع وآداب المناجاة والولاء",
+        "titleAr": "المجادلة وإحاطة العلم وآداب المجالس",
+        "hintAr": "سماع الله للشكوى وحكم الظهار والتفسح في المجالس",
         "colorKey": "emeraldEarth",
         "headerCue": "echoVoice",
         "hafsRange": [
@@ -38,11 +38,15 @@
               },
               {
                 "verse": 2,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "mercyDrop",
+                "cueLabelAr": "الرحمة والمغفرة"
               },
               {
                 "verse": 3,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الجنة والنعيم"
               }
             ]
           },
@@ -51,15 +55,21 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "crescentMonth",
+                "cueLabelAr": "الأهلة والأشهر"
               },
               {
                 "verse": 5,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 6,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "الحق والبرهان"
               }
             ]
           },
@@ -68,11 +78,15 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماوات السبع"
               },
               {
                 "verse": 8,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر"
               },
               {
                 "verse": 9,
@@ -81,7 +95,8 @@
                 "cueKind": "nidaCallBanner",
                 "refrainGroup": "s58-believers",
                 "refrainIndex": 1,
-                "refrainTotal": 3
+                "refrainTotal": 3,
+                "cueLabelAr": "نداء مباشر"
               }
             ]
           },
@@ -90,7 +105,9 @@
             "slots": [
               {
                 "verse": 10,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               },
               {
                 "verse": 11,
@@ -99,7 +116,8 @@
                 "cueKind": "nidaCallBanner",
                 "refrainGroup": "s58-believers",
                 "refrainIndex": 2,
-                "refrainTotal": 3
+                "refrainTotal": 3,
+                "cueLabelAr": "نداء مباشر"
               }
             ]
           }
@@ -108,8 +126,8 @@
       },
       {
         "branchId": "s58-b2",
-        "titleAr": "الختام وتثبيت الرسالة",
-        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "titleAr": "أدب المناجاة وولاء حزب الله المفلح",
+        "hintAr": "صدقة النجوى وفضح التولي عن الكافرين ونصر أولياء الله",
         "colorKey": "emeraldEarth",
         "headerCue": "compassQibla",
         "hafsRange": [
@@ -131,15 +149,20 @@
                 "category": "nidaCall",
                 "refrainGroup": "s58-believers",
                 "refrainIndex": 3,
-                "refrainTotal": 3
+                "refrainTotal": 3,
+                "cueLabelAr": "نداء مباشر"
               },
               {
                 "verse": 13,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "handsCharity",
+                "cueLabelAr": "الصدقة والإنفاق"
               },
               {
                 "verse": 14,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "الأمة والأخوة"
               }
             ]
           },
@@ -148,15 +171,21 @@
             "slots": [
               {
                 "verse": 15,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 16,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 17,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               }
             ]
           },
@@ -165,15 +194,21 @@
             "slots": [
               {
                 "verse": 18,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "اليوم الآخر"
               },
               {
                 "verse": 19,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               },
               {
                 "verse": 20,
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "covenantSeal",
+                "cueLabelAr": "عهد ووفاء"
               }
             ]
           },
@@ -184,18 +219,22 @@
                 "verse": 21,
                 "warshVerse": 20,
                 "editionOnly": "hafs",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "cueKind": "kaabaHouse",
+                "cueLabelAr": "البيت الحرام"
               },
               {
                 "verse": 22,
                 "warshVerse": 21,
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "الأمة والأخوة"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "ختام السورة",
-        "category": "legislationEthics"
+        "category": "nidaCall"
       }
     ]
   }

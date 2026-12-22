@@ -15,8 +15,8 @@
     "branches": [
       {
         "branchId": "s59-b1",
-        "titleAr": "الاستفتاح والمحور الأول",
-        "hintAr": "بداية السورة — هيبة الله وأسماؤه الحسنى والإيثار",
+        "titleAr": "إجلاء بني النضير وأحكام الفيء",
+        "hintAr": "عبرة الألباب وإيثار الأنصار وتوزيع الأموال بالعدل",
         "colorKey": "deepGold",
         "headerCue": "shieldRefuge",
         "hafsRange": [
@@ -34,15 +34,19 @@
               {
                 "verse": 1,
                 "cueKind": "shieldRefuge",
-                "category": "nidaCall"
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
-                "category": "nidaCall"
+                "category": "prophetsStory",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "الكتاب والقرآن"
               },
               {
                 "verse": 3,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               }
             ]
           },
@@ -51,15 +55,21 @@
             "slots": [
               {
                 "verse": 4,
-                "category": "nidaCall"
+                "category": "prophetsStory",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "قصص الكتاب"
               },
               {
                 "verse": 5,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "palmDate",
+                "cueLabelAr": "النخيل والرطب"
               },
               {
                 "verse": 6,
-                "category": "nidaCall"
+                "category": "legislationEthics",
+                "cueKind": "contractScroll",
+                "cueLabelAr": "حكم وأدب"
               }
             ]
           },
@@ -68,15 +78,21 @@
             "slots": [
               {
                 "verse": 7,
-                "category": "nidaCall"
+                "category": "legislationEthics",
+                "cueKind": "familyHome",
+                "cueLabelAr": "الأسرة والأرحام"
               },
               {
                 "verse": 8,
-                "category": "nidaCall"
+                "category": "paradiseMercy",
+                "cueKind": "crownHonor",
+                "cueLabelAr": "التكريم والفضل"
               },
               {
                 "verse": 9,
-                "category": "nidaCall"
+                "category": "legislationEthics",
+                "cueKind": "compassQibla",
+                "cueLabelAr": "القبلة والاتجاه"
               }
             ]
           },
@@ -85,25 +101,31 @@
             "slots": [
               {
                 "verse": 10,
-                "category": "nidaCall"
+                "category": "hereafterUnseen",
+                "cueKind": "duaHands",
+                "cueLabelAr": "الدعاء والمناجاة"
               },
               {
                 "verse": 11,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر"
               },
               {
                 "verse": 12,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "keyOpening",
+                "cueLabelAr": "الفتح والنصر"
               }
             ]
           }
         ],
-        "category": "nidaCall"
+        "category": "legislationEthics"
       },
       {
         "branchId": "s59-b2",
-        "titleAr": "الختام وتثبيت الرسالة",
-        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "titleAr": "أثر خشوع القرآن وأسماء الله الحسنى",
+        "hintAr": "النداء بالتقوى ومثل الجبل وخاتمة التوحيد والأسماء العلى",
         "colorKey": "deepGold",
         "headerCue": "compassQibla",
         "hafsRange": [
@@ -121,15 +143,19 @@
               {
                 "verse": 13,
                 "cueKind": "compassQibla",
-                "category": "nidaCall"
+                "category": "prophetsStory"
               },
               {
                 "verse": 14,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "القلب والإيمان"
               },
               {
                 "verse": 15,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "seaWaves",
+                "cueLabelAr": "البحر والأمواج"
               }
             ]
           },
@@ -138,17 +164,22 @@
             "slots": [
               {
                 "verse": 16,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "الاستعاذة والحفظ"
               },
               {
                 "verse": 17,
-                "category": "nidaCall"
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "النار والعذاب"
               },
               {
                 "verse": 18,
                 "nidaKind": "believers",
                 "category": "nidaCall",
-                "cueKind": "nidaCallBanner"
+                "cueKind": "nidaCallBanner",
+                "cueLabelAr": "نداء مباشر"
               }
             ]
           },
@@ -157,15 +188,21 @@
             "slots": [
               {
                 "verse": 19,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "برهان التوحيد"
               },
               {
                 "verse": 20,
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الجنة والنعيم"
               },
               {
                 "verse": 21,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "mountains",
+                "cueLabelAr": "الجبال الرواسي"
               }
             ]
           },
@@ -174,21 +211,27 @@
             "slots": [
               {
                 "verse": 22,
-                "category": "nidaCall"
+                "category": "hereafterUnseen",
+                "cueKind": "seedGrowth",
+                "cueLabelAr": "الخلق والأطوار"
               },
               {
                 "verse": 23,
-                "category": "nidaCall"
+                "category": "hereafterUnseen",
+                "cueKind": "crownKingdom",
+                "cueLabelAr": "الملك والعرش"
               },
               {
                 "verse": 24,
-                "category": "nidaCall"
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "السماوات السبع"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "ختام السورة",
-        "category": "nidaCall"
+        "category": "tawhidCreation"
       }
     ]
   }
