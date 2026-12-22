@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../domain/models/quran_models.dart';
+import '../../../domain/use_cases/branch_quiz_engine.dart'
+    show pickHardVerseDistractors, pickHardWordDistractors;
 import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../../core/design_system/atlas_components.dart';
 import '../../core/design_system/atlas_tokens.dart';
@@ -234,15 +236,16 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
     final out = <_QuizQ>[];
 
     if (widget.mode == QuizMode.ayahOrdering && cleanVerses.length >= 3) {
-      final start = _rng.nextInt(math.max(1, cleanVerses.length - 3));
-      _orderTarget = cleanVerses.skip(start).take(math.min(4, cleanVerses.length - start)).toList();
+      final span = math.min(5, cleanVerses.length);
+      final start = _rng.nextInt(math.max(1, cleanVerses.length - span + 1));
+      _orderTarget = cleanVerses.skip(start).take(span).toList();
       _orderShuffled = List.of(_orderTarget)..shuffle(_rng);
       if (mounted) setState(() => _loading = false);
       return;
     }
 
     final pool = List<CanonicalVerse>.of(cleanVerses)..shuffle(_rng);
-    final limit = math.min(5, cleanVerses.length);
+    final limit = math.min(7, cleanVerses.length);
 
     if (widget.mode == QuizMode.cloze) {
       final allWords = cleanVerses
@@ -254,10 +257,22 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
         if (out.length >= limit) break;
         final words = stripTrailingMarkerForDisplay(v.textUthmani).split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
         if (words.length < 3) continue;
-        final blankI = 1 + _rng.nextInt(words.length - 1);
+        // Favor meaningful anchor words (>= 4 chars) over easy particles.
+        final contentIndices = [
+          for (var i = 1; i < words.length; i++)
+            if (words[i].length >= 4) i,
+        ];
+        final blankI = contentIndices.isNotEmpty
+            ? contentIndices[_rng.nextInt(contentIndices.length)]
+            : 1 + _rng.nextInt(words.length - 1);
         final ans = words[blankI];
         final masked = [...words]..[blankI] = ' ______ ';
-        final dist = (List<String>.of(allWords)..remove(ans)..shuffle(_rng)).take(3).toList();
+        final dist = pickHardWordDistractors(
+          target: ans,
+          poolWords: allWords,
+          count: 3,
+          seed: v.surahNumber * 701 + v.verseNumber * 37 + _rng.nextInt(999),
+        );
         final opts = [ans, ...dist]..shuffle(_rng);
         out.add(_QuizQ(
           verseNum: v.verseNumber,
@@ -272,11 +287,13 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
         if (out.length >= limit) break;
         if (v.verseNumber >= cleanVerses.length) continue;
         final next = cleanVerses.firstWhere((x) => x.verseNumber == v.verseNumber + 1);
-        final dist = (cleanVerses.where((x) => x.verseNumber != next.verseNumber && x.verseNumber != v.verseNumber).toList()
-              ..shuffle(_rng))
-            .take(3)
-            .map((x) => stripTrailingMarkerForDisplay(x.textUthmani))
-            .toList();
+        final dist = pickHardVerseDistractors(
+          target: next,
+          poolVerses: cleanVerses,
+          excludeVerseNumbers: {v.verseNumber},
+          count: 3,
+          seed: v.surahNumber * 613 + v.verseNumber * 41 + _rng.nextInt(999),
+        ).map((x) => stripTrailingMarkerForDisplay(x.textUthmani)).toList();
         final ansText = stripTrailingMarkerForDisplay(next.textUthmani);
         final opts = [ansText, ...dist]..shuffle(_rng);
         out.add(_QuizQ(
