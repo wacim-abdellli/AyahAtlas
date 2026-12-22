@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'data/services/audio_cache_service.dart';
@@ -143,15 +144,40 @@ class _RootShell extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: vm.inMap
-                  ? TreeStudyScreen(vm: vm, p: palette)
-                  : switch (vm.tabIndex) {
-                      0 => HomeScreen(vm: vm, p: palette),
-                      1 => SurahsScreen(vm: vm, p: palette),
-                      2 => MemorizationScreen(vm: vm, p: palette),
-                      3 => RevisionScreen(vm: vm, p: palette),
-                      _ => SettingsScreen(vm: vm, p: palette),
-                    },
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 260),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, anim) {
+                  final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+                  if (reduce) return child;
+                  return FadeTransition(
+                    opacity: anim,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.022),
+                        end: Offset.zero,
+                      ).animate(anim),
+                      child: child,
+                    ),
+                  );
+                },
+                child: vm.inMap
+                    ? KeyedSubtree(
+                        key: ValueKey('surah-${vm.activeSurah.surahNumber}'),
+                        child: TreeStudyScreen(vm: vm, p: palette),
+                      )
+                    : KeyedSubtree(
+                        key: ValueKey('tab-${vm.tabIndex}'),
+                        child: switch (vm.tabIndex) {
+                          0 => HomeScreen(vm: vm, p: palette),
+                          1 => SurahsScreen(vm: vm, p: palette),
+                          2 => MemorizationScreen(vm: vm, p: palette),
+                          3 => RevisionScreen(vm: vm, p: palette),
+                          _ => SettingsScreen(vm: vm, p: palette),
+                        },
+                      ),
+              ),
             ),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 280),
@@ -236,38 +262,52 @@ class _ManuscriptBottomNav extends StatelessWidget {
                 Expanded(
                   child: InkWell(
                     borderRadius: BorderRadius.circular(14),
-                    onTap: () => onSelected(i),
+                    onTap: () {
+                      if (selectedIndex != i) {
+                        HapticFeedback.selectionClick();
+                      }
+                      onSelected(i);
+                    },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 2),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           AnimatedContainer(
-                            duration: const Duration(milliseconds: 220),
+                            duration: const Duration(milliseconds: 240),
                             curve: Curves.easeOutCubic,
-                            width: 54,
+                            width: selectedIndex == i ? 56 : 36,
                             height: 30,
                             decoration: BoxDecoration(
                               color: selectedIndex == i ? activePill : Colors.transparent,
                               borderRadius: BorderRadius.circular(999),
                             ),
                             alignment: Alignment.center,
-                            child: Icon(
-                              selectedIndex == i ? items[i].$2 : items[i].$1,
-                              size: 21,
-                              color: selectedIndex == i ? activeIcon : inactiveColor,
+                            child: AnimatedScale(
+                              scale: selectedIndex == i ? 1.12 : 1.0,
+                              duration: const Duration(milliseconds: 220),
+                              curve: Curves.easeOutBack,
+                              child: Icon(
+                                selectedIndex == i ? items[i].$2 : items[i].$1,
+                                size: 21,
+                                color: selectedIndex == i ? activeIcon : inactiveColor,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 3),
-                          Text(
-                            items[i].$3,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          AnimatedDefaultTextStyle(
+                            duration: const Duration(milliseconds: 200),
                             style: TextStyle(
+                              fontFamily: 'IBMPlexSansArabic',
                               fontSize: 11,
                               fontWeight: selectedIndex == i ? FontWeight.w800 : FontWeight.w600,
                               color: selectedIndex == i ? activeLabel : inactiveColor,
                               height: 1.1,
+                            ),
+                            child: Text(
+                              items[i].$3,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
