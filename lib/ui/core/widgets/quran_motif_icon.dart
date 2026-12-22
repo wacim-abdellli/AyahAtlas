@@ -84,6 +84,19 @@ enum AyahCueKind {
   mercyDrop,
   truthMirror,
   communityCircle,
+  // 12 new V5 Islamic-dignified inanimate motifs (total 84 — zero living eyes/faces)
+  lockedSeal,
+  warningStop,
+  ironForge,
+  coinWealth,
+  pearlTreasure,
+  fruitHarvest,
+  floodWave,
+  fortressWall,
+  tableBounty,
+  desertTents,
+  openDoorMercy,
+  shadowDark,
 }
 
 enum MotifCategory {
@@ -181,6 +194,8 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.shipArk ||
       AyahCueKind.mirageWaves ||
       AyahCueKind.stormWind ||
+      AyahCueKind.floodWave ||
+      AyahCueKind.pearlTreasure ||
       AyahCueKind.cupPure =>
         MotifCategory.skyWater,
       AyahCueKind.sunLamp ||
@@ -199,6 +214,8 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.seedGrowth ||
       AyahCueKind.gateParadise ||
       AyahCueKind.oliveBranch ||
+      AyahCueKind.fruitHarvest ||
+      AyahCueKind.tableBounty ||
       AyahCueKind.emphasisCheck =>
         MotifCategory.garden,
       AyahCueKind.mountains ||
@@ -208,6 +225,9 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.rockSplit ||
       AyahCueKind.stonePebble ||
       AyahCueKind.camelDesert ||
+      AyahCueKind.desertTents ||
+      AyahCueKind.fortressWall ||
+      AyahCueKind.ironForge ||
       AyahCueKind.spiderWeb =>
         MotifCategory.earthMountain,
       AyahCueKind.nightMoon ||
@@ -217,6 +237,7 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.heavensLayers ||
       AyahCueKind.skyGates ||
       AyahCueKind.eclipseShadow ||
+      AyahCueKind.shadowDark ||
       AyahCueKind.birdFlock =>
         MotifCategory.nightCelestial,
       AyahCueKind.scalesJustice ||
@@ -226,6 +247,7 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.hourglassTime ||
       AyahCueKind.crownKingdom ||
       AyahCueKind.crownHonor ||
+      AyahCueKind.coinWealth ||
       AyahCueKind.keyOpening ||
       AyahCueKind.compassQibla ||
       AyahCueKind.ranksMajesty ||
@@ -237,6 +259,8 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.question =>
         MotifCategory.justiceBook,
       AyahCueKind.warningFlame ||
+      AyahCueKind.warningStop ||
+      AyahCueKind.lockedSeal ||
       AyahCueKind.thunderSign ||
       AyahCueKind.trumpetHour =>
         MotifCategory.warningFire,
@@ -250,29 +274,27 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.prayerMat ||
       AyahCueKind.duaHands ||
       AyahCueKind.mercyDrop ||
+      AyahCueKind.openDoorMercy ||
       AyahCueKind.communityCircle ||
       AyahCueKind.familyHome ||
       AyahCueKind.ropeHold =>
         MotifCategory.mercyRefuge,
     };
 
-/// 58 curated, MIT-licensed Microsoft Fluent UI Emoji 3D illustrations bundled
-/// offline inside `assets/motifs/<name>.webp` (~234 KB total).
-/// Remaining 14 abstract/sacred concepts (`heavensLayers`, `prayerMat`, `duaHands`,
-/// `angelStream`, `ranksMajesty`, `nidaCallBanner`, `trumpetHour`, `echoVoice`,
-/// `pairs`, `staffSign`, `covenantSeal`, `truthMirror`, `communityCircle`,
-/// `handsCharity`) render via our custom dignified frameless vector scenes.
+/// 53 strictly vetted, MIT-licensed inanimate Microsoft Fluent UI Emoji 3D
+/// illustrations bundled offline inside `assets/motifs/<name>.webp` (~215 KB).
+/// Culturally/religiously sensitive sprites (`Diya lamp`, `Amphora`, cartoon
+/// `Camel` with eye, Valentine `Beating heart`, generic pine `Evergreen tree`)
+/// are explicitly excluded and rendered via our dignified Islamic vector art.
 const Set<String> kFluentSpriteMotifs = {
   'birdFlock',
   'bookKitab',
-  'camelDesert',
   'clockHour',
   'compassQibla',
   'contractScroll',
   'crescentMonth',
   'crownHonor',
   'crownKingdom',
-  'cupPure',
   'dawnLight',
   'dawnStar',
   'dayDawn',
@@ -281,14 +303,11 @@ const Set<String> kFluentSpriteMotifs = {
   'emphasisCheck',
   'familyHome',
   'gardenTree',
-  'gateParadise',
   'grainSprout',
-  'heartPulse',
   'honeyBee',
   'hourglassTime',
   'kaabaHouse',
   'keyOpening',
-  'lanternLight',
   'lighthouseGuide',
   'mercyDrop',
   'mirageWaves',

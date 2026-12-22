@@ -65,12 +65,18 @@ class _PureMushafViewState extends State<PureMushafView> {
     final ink = p.isDark ? const Color(0xFFF3ECE0) : const Color(0xFF1E1712);
     final basmalahBg = p.isDark ? const Color(0xFF231D18) : const Color(0xFFF7F1E4);
 
-    // Respect exact riwaya counting rules:
-    // - Surah 9 (At-Tawbah) never has a Basmalah.
+    // Respect exact riwaya counting & authentic KFGQPC glyph encoding:
+    // - Surah 9 (At-Tawbah) NEVER has a Basmalah in any Qira'ah.
     // - Surah 1 (Al-Fatiha) in Hafs Kufi already counts Basmalah as ayah 1.
-    // - Surah 1 in Warsh/Qalun Madani II begins ayah 1 with Al-Hamd.
+    // - Surah 1 in Warsh/Qalun Madani II begins ayah 1 at Al-Hamd, with an
+    //   unnumbered Basmalah printed at the top just like authentic Madani II Mushafs.
+    // - Exact KFGQPC glyph encoding taken verbatim from 27:30 per riwaya so
+    //   warsh.10.ttf & qaloon.10.ttf never encounter unsupported Hafs codepoints!
     final showBasmalah = widget.spec.surahNumber != 9 &&
         !(widget.spec.surahNumber == 1 && !widget.isWarsh);
+    final canonicalBasmalah = widget.isWarsh
+        ? 'بِسْمِ اِ۬للَّهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ'
+        : 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 
     final quranSize = (23.0 * widget.fontScale).clamp(16.0, 38.0);
     final spans = <InlineSpan>[];
@@ -83,7 +89,7 @@ class _PureMushafViewState extends State<PureMushafView> {
 
       spans.add(
         TextSpan(
-          text: '${v.textUthmani} ',
+          text: '${v.textUthmani.trimLeft()} ',
           recognizer: rec,
           style: TextStyle(
             fontFamily: widget.riwaya.fontFamily,
@@ -165,10 +171,10 @@ class _PureMushafViewState extends State<PureMushafView> {
                   ),
                 ),
 
-                if (showBasmalah && widget.spec.surahNumber != 1) ...[
+                if (showBasmalah) ...[
                   const SizedBox(height: 14),
                   Text(
-                    'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ',
+                    canonicalBasmalah,
                     textAlign: TextAlign.center,
                     textDirection: TextDirection.rtl,
                     style: TextStyle(

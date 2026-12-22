@@ -616,6 +616,142 @@ bool _paintStorybookScene(
       }
       return true;
 
+    case AyahCueKind.lanternLight:
+      // Dignified Islamic brass Mishkah lantern glowing warmly (آية النور — replaces Diya lamp)
+      canvas.drawCircle(
+        Offset(cx, h * 0.54),
+        w * 0.42,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [const Color(0xFFFDE047).withValues(alpha: 0.48), Colors.transparent],
+          ).createShader(Rect.fromCircle(center: Offset(cx, h * 0.54), radius: w * 0.42)),
+      );
+      canvas.drawLine(Offset(cx, h * 0.08), Offset(cx, h * 0.20), st(const Color(0xFFB45309), w * 0.045));
+      final dome = Path()
+        ..moveTo(w * 0.30, h * 0.34)
+        ..quadraticBezierTo(cx, h * 0.14, w * 0.70, h * 0.34)
+        ..close();
+      canvas.drawPath(dome, fl(const Color(0xFFB45309)));
+      final glass = RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.30, h * 0.34, w * 0.40, h * 0.42),
+        Radius.circular(w * 0.06),
+      );
+      canvas.drawRRect(glass, fl(const Color(0xFFFEF08A)));
+      canvas.drawRRect(glass, st(const Color(0xFF92400E), w * 0.042));
+      canvas.drawCircle(Offset(cx, h * 0.54), w * 0.10, fl(const Color(0xFFF59E0B)));
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.26, h * 0.76, w * 0.48, h * 0.10), Radius.circular(w * 0.04)),
+        fl(const Color(0xFF78350F)),
+      );
+      return true;
+
+    case AyahCueKind.heartPulse:
+      // Dignified emerald/gold calm heart-beat line inside soft serene halo (no Valentine emoji)
+      canvas.drawCircle(Offset(cx, cy), w * 0.42, fl(isDark ? const Color(0xFF10B981) : const Color(0xFF0D9488), 0.18));
+      final pulse = Path()
+        ..moveTo(w * 0.10, cy)
+        ..lineTo(w * 0.28, cy)
+        ..lineTo(w * 0.40, h * 0.22)
+        ..lineTo(w * 0.54, h * 0.78)
+        ..lineTo(w * 0.66, h * 0.38)
+        ..lineTo(w * 0.76, cy)
+        ..lineTo(w * 0.90, cy);
+      canvas.drawPath(pulse, st(isDark ? const Color(0xFF34D399) : const Color(0xFF0F766E), w * 0.075));
+      return true;
+
+    case AyahCueKind.camelDesert:
+      // Minimalist rolling golden desert dunes horizon (zero cartoon animal eyes!)
+      final d1 = Path()
+        ..moveTo(w * 0.04, h * 0.84)
+        ..quadraticBezierTo(w * 0.34, h * 0.34, w * 0.68, h * 0.84)
+        ..close();
+      final d2 = Path()
+        ..moveTo(w * 0.36, h * 0.84)
+        ..quadraticBezierTo(w * 0.72, h * 0.42, w * 0.96, h * 0.84)
+        ..close();
+      canvas.drawPath(d1, fl(const Color(0xFFD97706)));
+      canvas.drawPath(d2, fl(const Color(0xFFB45309)));
+      canvas.drawCircle(Offset(w * 0.76, h * 0.26), w * 0.12, fl(const Color(0xFFFDE047)));
+      return true;
+
+    case AyahCueKind.lockedSeal:
+      // Sealed dark-bronze lock symbolizing sealed hearts / hypocrisy
+      canvas.drawArc(
+        Rect.fromLTWH(w * 0.30, h * 0.12, w * 0.40, h * 0.38),
+        math.pi,
+        math.pi,
+        false,
+        st(isDark ? const Color(0xFFCBD5E1) : const Color(0xFF475569), w * 0.085),
+      );
+      final lockBody = RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.18, h * 0.42, w * 0.64, h * 0.46),
+        Radius.circular(w * 0.10),
+      );
+      canvas.drawRRect(lockBody, fl(const Color(0xFF7F1D1D)));
+      canvas.drawRRect(lockBody, st(const Color(0xFFF59E0B), w * 0.036));
+      canvas.drawCircle(Offset(cx, h * 0.62), w * 0.075, fl(const Color(0xFFFDE68A)));
+      return true;
+
+    case AyahCueKind.warningStop:
+      // Dignified terracotta octagon caution emblem
+      final oct = Path()
+        ..moveTo(w * 0.32, h * 0.10)
+        ..lineTo(w * 0.68, h * 0.10)
+        ..lineTo(w * 0.90, h * 0.32)
+        ..lineTo(w * 0.90, h * 0.68)
+        ..lineTo(w * 0.68, h * 0.90)
+        ..lineTo(w * 0.32, h * 0.90)
+        ..lineTo(w * 0.10, h * 0.68)
+        ..lineTo(w * 0.10, h * 0.32)
+        ..close();
+      canvas.drawPath(oct, fl(const Color(0xFFDC2626)));
+      canvas.drawPath(oct, st(Colors.white, w * 0.04));
+      canvas.drawLine(Offset(cx, h * 0.28), Offset(cx, h * 0.56), st(Colors.white, w * 0.095));
+      canvas.drawCircle(Offset(cx, h * 0.70), w * 0.055, fl(Colors.white));
+      return true;
+
+    case AyahCueKind.coinWealth:
+      // Stacked antique golden dinars
+      for (final (y, col) in [(0.70, const Color(0xFFB45309)), (0.52, const Color(0xFFD97706)), (0.34, const Color(0xFFF59E0B))]) {
+        canvas.drawOval(Rect.fromCenter(center: Offset(cx, h * y), width: w * 0.64, height: h * 0.24), fl(col));
+        canvas.drawOval(Rect.fromCenter(center: Offset(cx, h * y), width: w * 0.64, height: h * 0.24), st(const Color(0xFFFEF08A), w * 0.028));
+      }
+      return true;
+
+    case AyahCueKind.pearlTreasure:
+      // Luminous pearl inside turquoise-lined sea shell
+      canvas.drawArc(Rect.fromLTWH(w * 0.10, h * 0.44, w * 0.80, h * 0.46), 0, math.pi, true, fl(const Color(0xFF0D9488)));
+      canvas.drawCircle(
+        Offset(cx, h * 0.46),
+        w * 0.23,
+        Paint()
+          ..shader = const RadialGradient(
+            center: Alignment(-0.3, -0.3),
+            colors: [Colors.white, Color(0xFFE2E8F0), Color(0xFFCBD5E1)],
+          ).createShader(Rect.fromCircle(center: Offset(cx, h * 0.46), radius: w * 0.23)),
+      );
+      return true;
+
+    case AyahCueKind.openDoorMercy:
+      // Warm sunlit open Islamic arch of repentance & mercy
+      final arch = Path()
+        ..moveTo(w * 0.16, h * 0.88)
+        ..lineTo(w * 0.16, h * 0.44)
+        ..quadraticBezierTo(cx, h * 0.06, w * 0.84, h * 0.44)
+        ..lineTo(w * 0.84, h * 0.88)
+        ..close();
+      canvas.drawPath(
+        arch,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFFEF08A), Color(0xFF99F6E4), Color(0xFF0F766E)],
+          ).createShader(Rect.fromLTWH(w * 0.16, h * 0.10, w * 0.68, h * 0.78)),
+      );
+      canvas.drawPath(arch, st(const Color(0xFFB58430), w * 0.055));
+      return true;
+
     default:
       return false;
   }

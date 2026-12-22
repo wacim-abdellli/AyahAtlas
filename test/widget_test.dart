@@ -415,8 +415,13 @@ void main() {
     expect(vm.playingVerse, isNull);
   });
 
-  testWidgets('Milestone 4 renders all 72 multi-color Quranic motifs cleanly in Light & Dark', (tester) async {
-    expect(AyahCueKind.values.length, 72);
+  testWidgets('Milestone 4 renders all 84 multi-color Quranic motifs cleanly in Light & Dark', (tester) async {
+    expect(AyahCueKind.values.length, 84);
+    expect(kFluentSpriteMotifs.length, 53);
+    for (final removed in const ['lanternLight', 'cupPure', 'camelDesert', 'heartPulse', 'gateParadise']) {
+      expect(kFluentSpriteMotifs.contains(removed), isFalse);
+      expect(File('assets/motifs/$removed.webp').existsSync(), isFalse);
+    }
     for (final isDark in [false, true]) {
       await tester.pumpWidget(
         MaterialApp(

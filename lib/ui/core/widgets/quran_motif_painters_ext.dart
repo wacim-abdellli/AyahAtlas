@@ -541,6 +541,128 @@ void _paintExtendedMotif(Canvas canvas, Size size, AyahCueKind kind, MotifPalett
       canvas.drawCircle(Offset(w * 0.64, h * 0.56), w * 0.20, st(1.6, a));
       canvas.drawCircle(Offset(cx, h * 0.34), w * 0.20, st(1.6));
 
+    case AyahCueKind.lockedSeal:
+      // Sealed heart / closed lock (ختم القلوب / النفاق)
+      canvas.drawArc(Rect.fromLTWH(w * 0.30, h * 0.14, w * 0.40, h * 0.36), math.pi, math.pi, false, st(1.8));
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.20, h * 0.42, w * 0.60, h * 0.44), Radius.circular(w * 0.10)), fl(p, 0.35));
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.20, h * 0.42, w * 0.60, h * 0.44), Radius.circular(w * 0.10)), st(1.6));
+      canvas.drawCircle(Offset(cx, h * 0.62), w * 0.07, fl(p));
+
+    case AyahCueKind.warningStop:
+      // Octagonal caution sign (التحذير / النهي عن الفساد)
+      final oct = Path()
+        ..moveTo(w * 0.32, h * 0.14)
+        ..lineTo(w * 0.68, h * 0.14)
+        ..lineTo(w * 0.86, h * 0.32)
+        ..lineTo(w * 0.86, h * 0.68)
+        ..lineTo(w * 0.68, h * 0.86)
+        ..lineTo(w * 0.32, h * 0.86)
+        ..lineTo(w * 0.14, h * 0.68)
+        ..lineTo(w * 0.14, h * 0.32)
+        ..close();
+      canvas.drawPath(oct, fl(a, 0.55));
+      canvas.drawPath(oct, st(1.6));
+      canvas.drawLine(Offset(cx, h * 0.30), Offset(cx, h * 0.58), st(2.0));
+      canvas.drawCircle(Offset(cx, h * 0.70), w * 0.055, fl(p));
+
+    case AyahCueKind.ironForge:
+      // Forged iron ingot (الحديد والبأس الشديد)
+      final ingot = Path()
+        ..moveTo(w * 0.22, h * 0.38)
+        ..lineTo(w * 0.78, h * 0.38)
+        ..lineTo(w * 0.88, h * 0.74)
+        ..lineTo(w * 0.12, h * 0.74)
+        ..close();
+      canvas.drawPath(ingot, fl(p, 0.50));
+      canvas.drawPath(ingot, st(1.6));
+      canvas.drawLine(Offset(w * 0.30, h * 0.52), Offset(w * 0.70, h * 0.52), st(1.2, a));
+
+    case AyahCueKind.coinWealth:
+      // Stacked golden dinars (الأموال والتجارة والميراث)
+      for (final y in [0.68, 0.52, 0.36]) {
+        canvas.drawOval(Rect.fromCenter(center: Offset(cx, h * y), width: w * 0.58, height: h * 0.22), fl(a, 0.72));
+        canvas.drawOval(Rect.fromCenter(center: Offset(cx, h * y), width: w * 0.58, height: h * 0.22), st(1.3));
+      }
+
+    case AyahCueKind.pearlTreasure:
+      // Luminous pearl inside shell (اللؤلؤ والمرجان)
+      canvas.drawArc(Rect.fromLTWH(w * 0.14, h * 0.42, w * 0.72, h * 0.44), 0, math.pi, true, fl(a, 0.48));
+      canvas.drawArc(Rect.fromLTWH(w * 0.14, h * 0.42, w * 0.72, h * 0.44), 0, math.pi, false, st(1.5));
+      canvas.drawCircle(Offset(cx, h * 0.44), w * 0.19, fl(Colors.white, 0.92));
+      canvas.drawCircle(Offset(cx, h * 0.44), w * 0.19, st(1.4));
+
+    case AyahCueKind.fruitHarvest:
+      // Cluster of fruits / grapes & pomegranate (الفواكه والثمار)
+      for (final (gx, gy) in [(0.38, 0.44), (0.62, 0.44), (0.50, 0.56), (0.34, 0.62), (0.66, 0.62), (0.50, 0.74)]) {
+        canvas.drawCircle(Offset(w * gx, h * gy), w * 0.11, fl(a, 0.78));
+        canvas.drawCircle(Offset(w * gx, h * gy), w * 0.11, st(1.2));
+      }
+      canvas.drawLine(Offset(cx, h * 0.32), Offset(w * 0.62, h * 0.16), st(1.5));
+
+    case AyahCueKind.floodWave:
+      // Towering deluge wave (الطوفان والغرق)
+      final crest = Path()
+        ..moveTo(w * 0.08, h * 0.78)
+        ..cubicTo(w * 0.24, h * 0.16, w * 0.64, h * 0.14, w * 0.76, h * 0.44)
+        ..cubicTo(w * 0.60, h * 0.38, w * 0.56, h * 0.54, w * 0.92, h * 0.78)
+        ..close();
+      canvas.drawPath(crest, fl(p, 0.45));
+      canvas.drawPath(crest, st(1.6));
+
+    case AyahCueKind.fortressWall:
+      // Stone fortress battlements / barrier (السدّ والحصون والأعراف)
+      final wall = Path()
+        ..moveTo(w * 0.14, h * 0.84)
+        ..lineTo(w * 0.14, h * 0.32)
+        ..lineTo(w * 0.30, h * 0.32)
+        ..lineTo(w * 0.30, h * 0.44)
+        ..lineTo(w * 0.44, h * 0.44)
+        ..lineTo(w * 0.44, h * 0.32)
+        ..lineTo(w * 0.56, h * 0.32)
+        ..lineTo(w * 0.56, h * 0.44)
+        ..lineTo(w * 0.70, h * 0.44)
+        ..lineTo(w * 0.70, h * 0.32)
+        ..lineTo(w * 0.86, h * 0.32)
+        ..lineTo(w * 0.86, h * 0.84)
+        ..close();
+      canvas.drawPath(wall, fl(a, 0.58));
+      canvas.drawPath(wall, st(1.5));
+
+    case AyahCueKind.tableBounty:
+      // Gracious sustenance bowl & bread (المائدة والرزق الطيب)
+      canvas.drawArc(Rect.fromLTWH(w * 0.14, h * 0.38, w * 0.72, h * 0.44), 0, math.pi, true, fl(a, 0.72));
+      canvas.drawArc(Rect.fromLTWH(w * 0.14, h * 0.38, w * 0.72, h * 0.44), 0, math.pi, false, st(1.6));
+      canvas.drawLine(Offset(w * 0.12, h * 0.60), Offset(w * 0.88, h * 0.60), st(1.6));
+      canvas.drawArc(Rect.fromLTWH(w * 0.28, h * 0.26, w * 0.44, h * 0.32), math.pi, math.pi, false, st(1.4, a));
+
+    case AyahCueKind.desertTents:
+      // Desert pavilion tent over sand horizon (الخيام والقوافل)
+      final tent = Path()
+        ..moveTo(w * 0.12, h * 0.80)
+        ..lineTo(cx, h * 0.20)
+        ..lineTo(w * 0.88, h * 0.80)
+        ..close();
+      canvas.drawPath(tent, fl(a, 0.60));
+      canvas.drawPath(tent, st(1.55));
+      canvas.drawLine(Offset(cx, h * 0.46), Offset(cx, h * 0.80), st(1.5));
+
+    case AyahCueKind.openDoorMercy:
+      // Open arched doorway of repentance & mercy (التوبة وباب الرحمة)
+      final frame = Path()
+        ..moveTo(w * 0.20, h * 0.86)
+        ..lineTo(w * 0.20, h * 0.42)
+        ..quadraticBezierTo(cx, h * 0.10, w * 0.80, h * 0.42)
+        ..lineTo(w * 0.80, h * 0.86);
+      canvas.drawPath(frame, fl(a, 0.45));
+      canvas.drawPath(frame, st(1.65));
+      canvas.drawCircle(Offset(cx, h * 0.52), w * 0.11, fl(a, 0.92));
+
+    case AyahCueKind.shadowDark:
+      // Layered darkness clouds / trial shadow (الظلمات والفتنة)
+      canvas.drawCircle(Offset(w * 0.40, h * 0.50), w * 0.26, fl(p, 0.68));
+      canvas.drawCircle(Offset(w * 0.62, h * 0.54), w * 0.24, fl(p, 0.42));
+      canvas.drawCircle(Offset(w * 0.62, h * 0.54), w * 0.24, st(1.4));
+
     default:
       break;
   }
