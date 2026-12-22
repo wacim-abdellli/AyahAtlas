@@ -287,7 +287,8 @@
                 "verse": 27,
                 "category": "prophetsStory",
                 "cueKind": "truthMirror",
-                "cueLabelAr": "التثبت من صدق الهدهد"
+                "cueLabelAr": "التثبت من صدق الهدهد",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -350,7 +351,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "ironForge",
-                "cueLabelAr": "القوة والبأس في الحرب"
+                "cueLabelAr": "القوة والبأس في الحرب",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 34,
@@ -437,7 +439,33 @@
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
                 "cueLabelAr": "استجابة الدعاء وشكر الفضل",
-                "edgeLabelAr": "إحضار صاحب العلم"
+                "edgeLabelAr": "إحضار صاحب العلم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 14,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 27,
+                    "cueKind": "duaHands",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 27,
+                    "endWord": 32,
+                    "cueKind": "duaHands",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 32,
+                    "endWord": 39,
+                    "cueKind": "duaHands",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -483,7 +511,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "openDoorMercy",
-                "cueLabelAr": "إسلام ملكة سبأ"
+                "cueLabelAr": "إسلام ملكة سبأ",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ]
           },
@@ -503,14 +532,16 @@
                 "nidaKind": "myPeople",
                 "category": "nidaCall",
                 "cueKind": "openDoorMercy",
-                "cueLabelAr": "دعوة صالح للاستغفار"
+                "cueLabelAr": "دعوة صالح للاستغفار",
+                "edgeLabelAr": "جزاء الأمر"
               },
               {
                 "verse": 47,
                 "warshVerse": 49,
                 "category": "prophetsStory",
                 "cueKind": "birdFlock",
-                "cueLabelAr": "تطير قوم صالح"
+                "cueLabelAr": "تطير قوم صالح",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -624,7 +655,8 @@
                 "warshVerse": 58,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "نداء إخراج آل لوط"
+                "cueLabelAr": "نداء إخراج آل لوط",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -719,7 +751,8 @@
                 "warshVerse": 66,
                 "category": "tawhidCreation",
                 "cueKind": "seedGrowth",
-                "cueLabelAr": "بدء الخلق وإعادته والرزق"
+                "cueLabelAr": "بدء الخلق وإعادته والرزق",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -795,14 +828,16 @@
                 "warshVerse": 73,
                 "category": "hereafterUnseen",
                 "cueKind": "question",
-                "cueLabelAr": "تساؤلهم متى هذا الوعد"
+                "cueLabelAr": "تساؤلهم متى هذا الوعد",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 72,
                 "warshVerse": 74,
                 "category": "warningHell",
                 "cueKind": "clockHour",
-                "cueLabelAr": "اقتراب العذاب المستعجل"
+                "cueLabelAr": "اقتراب العذاب المستعجل",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -842,14 +877,16 @@
                 "warshVerse": 76,
                 "category": "tawhidCreation",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "علم الله بأسرار الصدور"
+                "cueLabelAr": "علم الله بأسرار الصدور",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 75,
                 "warshVerse": 77,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "غيب الكون في اللوح"
+                "cueLabelAr": "غيب الكون في اللوح",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -978,7 +1015,8 @@
                 "warshVerse": 88,
                 "category": "tawhidCreation",
                 "cueKind": "dayDawn",
-                "cueLabelAr": "آية الليل والنهار المضيء"
+                "cueLabelAr": "آية الليل والنهار المضيء",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -998,7 +1036,8 @@
                 "warshVerse": 90,
                 "category": "hereafterUnseen",
                 "cueKind": "mountains",
-                "cueLabelAr": "مرور الجبال كالسحاب"
+                "cueLabelAr": "مرور الجبال كالسحاب",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"

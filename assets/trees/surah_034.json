@@ -53,7 +53,27 @@
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
                 "cueLabelAr": "حتمية الساعة وعلم الغيب",
-                "edgeLabelAr": "علم الساعة ومثقال الذرة"
+                "edgeLabelAr": "علم الساعة ومثقال الذرة",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 6,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 6,
+                    "endWord": 12,
+                    "cueKind": "clockHour",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 12,
+                    "endWord": 33,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "حوار ومقولة"
+                  }
+                ]
               }
             ]
           },
@@ -114,7 +134,27 @@
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "آية السماء والأرض والخسف",
-                "edgeLabelAr": "آية السماء والخسف"
+                "edgeLabelAr": "آية السماء والخسف",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 11,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 11,
+                    "endWord": 22,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 22,
+                    "endWord": 30,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -131,7 +171,8 @@
                 "verse": 11,
                 "category": "prophetsStory",
                 "cueKind": "ironForge",
-                "cueLabelAr": "صنع الدروع السابغات"
+                "cueLabelAr": "صنع الدروع السابغات",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -231,7 +272,8 @@
                 "verse": 20,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "إغواء إبليس للأكثرين"
+                "cueLabelAr": "إغواء إبليس للأكثرين",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -249,13 +291,15 @@
                 "verse": 22,
                 "category": "tawhidCreation",
                 "cueKind": "brokenIdol",
-                "cueLabelAr": "عجز المعبودين من دونه"
+                "cueLabelAr": "عجز المعبودين من دونه",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 23,
                 "category": "hereafterUnseen",
                 "cueKind": "angelStream",
-                "cueLabelAr": "خشوع الملائكة لوحي الله"
+                "cueLabelAr": "خشوع الملائكة لوحي الله",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -330,7 +374,21 @@
               "verse": 31,
               "category": "hereafterUnseen",
               "cueKind": "bookKitab",
-              "cueLabelAr": "جحودهم للقرآن وموقفهم للحساب"
+              "cueLabelAr": "جحودهم للقرآن وموقفهم للحساب",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 11,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 11,
+                  "endWord": 33,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "dialogue",
             "relationLabelAr": "خصام المستكبرين والأتباع",
@@ -347,7 +405,33 @@
                 "category": "warningHell",
                 "cueKind": "prisonGate",
                 "cueLabelAr": "ندامة الأتباع والأغلال بالرقاب",
-                "edgeLabelAr": "احتجاج الأتباع والأغلال"
+                "edgeLabelAr": "احتجاج الأتباع والأغلال",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 17,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 22,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 22,
+                    "endWord": 28,
+                    "cueKind": "prisonGate",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 28,
+                    "endWord": 35,
+                    "cueKind": "prisonGate",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -464,7 +548,21 @@
               "verse": 43,
               "category": "tawhidCreation",
               "cueKind": "bookKitab",
-              "cueLabelAr": "تكذيبهم بآيات القرآن"
+              "cueLabelAr": "تكذيبهم بآيات القرآن",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 23,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 23,
+                  "endWord": 35,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                }
+              ]
             },
             "relation": "proof",
             "relationLabelAr": "إبطال الشبهة والوعظ",

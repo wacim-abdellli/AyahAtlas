@@ -43,7 +43,8 @@
                 "verse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "angelStream",
-                "cueLabelAr": "الوحي إلى الرسول بالإنذار والبشارة"
+                "cueLabelAr": "الوحي إلى الرسول بالإنذار والبشارة",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -95,7 +96,8 @@
                 "verse": 8,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار مأوى الغافلين المكذبين"
+                "cueLabelAr": "النار مأوى الغافلين المكذبين",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -113,7 +115,8 @@
                 "verse": 10,
                 "category": "paradiseMercy",
                 "cueKind": "duaHands",
-                "cueLabelAr": "تسبيح أهل الجنة ودعاؤهم"
+                "cueLabelAr": "تسبيح أهل الجنة ودعاؤهم",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -131,7 +134,8 @@
                 "verse": 12,
                 "category": "contrastPair",
                 "cueKind": "duaHands",
-                "cueLabelAr": "دعاء الضر ونسيانه عند الكشف"
+                "cueLabelAr": "دعاء الضر ونسيانه عند الكشف",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -149,7 +153,8 @@
                 "verse": 14,
                 "category": "tawhidCreation",
                 "cueKind": "earthPath",
-                "cueLabelAr": "استخلاف البشر في الأرض للاختبار"
+                "cueLabelAr": "استخلاف البشر في الأرض للاختبار",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -160,7 +165,33 @@
               "verse": 15,
               "category": "tawhidCreation",
               "cueKind": "bookKitab",
-              "cueLabelAr": "طلب تبديل القرآن والرد عليهم"
+              "cueLabelAr": "طلب تبديل القرآن والرد عليهم",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 16,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 16,
+                  "endWord": 25,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 25,
+                  "endWord": 31,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 31,
+                  "endWord": 40,
+                  "cueKind": "warningFlame",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "dialogue",
             "relationLabelAr": "طلب تبديل القرآن والرد عليه",
@@ -184,7 +215,27 @@
                 "category": "tawhidCreation",
                 "cueKind": "brokenIdol",
                 "cueLabelAr": "بطلان شفاعة الأوثان",
-                "edgeLabelAr": "بطلان عبادة الشفعاء المزعومين"
+                "edgeLabelAr": "بطلان عبادة الشفعاء المزعومين",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 14,
+                    "cueKind": "brokenIdol",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 25,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 30,
+                    "cueKind": "brokenIdol",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           }
@@ -219,13 +270,15 @@
                 "verse": 20,
                 "category": "tawhidCreation",
                 "cueKind": "question",
-                "cueLabelAr": "طلبهم آية وعلم الغيب لله"
+                "cueLabelAr": "طلبهم آية وعلم الغيب لله",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 21,
                 "category": "tawhidCreation",
                 "cueKind": "penScroll",
-                "cueLabelAr": "كتابة الملائكة لمكر المكذبين"
+                "cueLabelAr": "كتابة الملائكة لمكر المكذبين",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -236,7 +289,21 @@
               "verse": 22,
               "category": "tawhidCreation",
               "cueKind": "seaWaves",
-              "cueLabelAr": "هول البحر ودعاء المضطرين"
+              "cueLabelAr": "هول البحر ودعاء المضطرين",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 6,
+                  "cueKind": "seaWaves",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 6,
+                  "endWord": 42,
+                  "cueKind": "seaWaves",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "chronological",
             "relationLabelAr": "الاضطرار والبغي وغرور الدنيا",
@@ -257,7 +324,21 @@
                 "category": "tawhidCreation",
                 "cueKind": "grainSprout",
                 "cueLabelAr": "مثل الدنيا بنبات الأرض وزواله",
-                "edgeLabelAr": "مثل فناء الدنيا بنبات الأرض"
+                "edgeLabelAr": "مثل فناء الدنيا بنبات الأرض",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 38,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 38,
+                    "endWord": 44,
+                    "cueKind": "grainSprout",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -335,13 +416,15 @@
                 "verse": 32,
                 "category": "tawhidCreation",
                 "cueKind": "truthMirror",
-                "cueLabelAr": "الحق من الله وما بعده ضلال"
+                "cueLabelAr": "الحق من الله وما بعده ضلال",
+                "edgeLabelAr": "جزاء الأمر"
               },
               {
                 "verse": 33,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "قضاء الله بعدم إيمان الفاسقين"
+                "cueLabelAr": "قضاء الله بعدم إيمان الفاسقين",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -362,7 +445,27 @@
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "الله يهدي للحق دون الشركاء",
-                "edgeLabelAr": "الله يهدي للحق دون الشركاء"
+                "edgeLabelAr": "الله يهدي للحق دون الشركاء",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 12,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 12,
+                    "endWord": 25,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "استثناء وبيان"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 30,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 36,
@@ -487,7 +590,8 @@
                 "verse": 47,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "القضاء بين الأمم بالعدل"
+                "cueLabelAr": "القضاء بين الأمم بالعدل",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -539,13 +643,15 @@
                 "verse": 53,
                 "category": "hereafterUnseen",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "تأكيد حتمية وقوع العذاب"
+                "cueLabelAr": "تأكيد حتمية وقوع العذاب",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 54,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "حسرة الظالمين والقضاء بالقسط"
+                "cueLabelAr": "حسرة الظالمين والقضاء بالقسط",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -604,7 +710,8 @@
                 "verse": 58,
                 "category": "paradiseMercy",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "الفرح بفضل الله ورحمته"
+                "cueLabelAr": "الفرح بفضل الله ورحمته",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -751,7 +858,8 @@
                 "verse": 72,
                 "category": "prophetsStory",
                 "cueKind": "ropeHold",
-                "cueLabelAr": "البلاغ لوجه الله والإسلام"
+                "cueLabelAr": "البلاغ لوجه الله والإسلام",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -851,7 +959,8 @@
                 "verse": 79,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "استدعاء فرعون لكل ساحر"
+                "cueLabelAr": "استدعاء فرعون لكل ساحر",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -937,7 +1046,21 @@
                 "verse": 88,
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
-                "cueLabelAr": "دعاء موسى على فرعون وملئه"
+                "cueLabelAr": "دعاء موسى على فرعون وملئه",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 16,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 16,
+                    "endWord": 30,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "parallel"
@@ -955,7 +1078,8 @@
                 "verse": 90,
                 "category": "prophetsStory",
                 "cueKind": "seaWaves",
-                "cueLabelAr": "نجاة بني إسرائيل وغرق فرعون"
+                "cueLabelAr": "نجاة بني إسرائيل وغرق فرعون",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -1166,13 +1290,15 @@
                 "refrainGroup": "s10-mankind",
                 "refrainIndex": 4,
                 "refrainTotal": 4,
-                "cueLabelAr": "مجيء القرآن والهدى للناس"
+                "cueLabelAr": "مجيء القرآن والهدى للناس",
+                "edgeLabelAr": "جزاء الأمر"
               },
               {
                 "verse": 109,
                 "category": "tawhidCreation",
                 "cueKind": "ropeHold",
-                "cueLabelAr": "اتباع الوحي والصبر للحكم"
+                "cueLabelAr": "اتباع الوحي والصبر للحكم",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"

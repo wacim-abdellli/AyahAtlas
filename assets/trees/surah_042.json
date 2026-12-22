@@ -45,7 +45,8 @@
                 "editionOnly": "hafs",
                 "category": "tawhidCreation",
                 "cueKind": "penScroll",
-                "cueLabelAr": "أحرف الإعجاز والبيان"
+                "cueLabelAr": "أحرف الإعجاز والبيان",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -66,7 +67,8 @@
                 "warshVerse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "ملك السماوات والأرض لله"
+                "cueLabelAr": "ملك السماوات والأرض لله",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -86,7 +88,8 @@
                 "warshVerse": 4,
                 "category": "tawhidCreation",
                 "cueKind": "warningStop",
-                "cueLabelAr": "اتخاذ الأولياء وحفظ الأعمال"
+                "cueLabelAr": "اتخاذ الأولياء وحفظ الأعمال",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -136,14 +139,16 @@
                 "warshVerse": 9,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "فاطر السماوات وخالق الأزواج"
+                "cueLabelAr": "فاطر السماوات وخالق الأزواج",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 12,
                 "warshVerse": 10,
                 "category": "tawhidCreation",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "مقاليد السماوات وبسط الرزق"
+                "cueLabelAr": "مقاليد السماوات وبسط الرزق",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -155,7 +160,33 @@
               "warshVerse": 11,
               "category": "prophetsStory",
               "cueKind": "ropeHold",
-              "cueLabelAr": "إقامة الدين وترك التفرق"
+              "cueLabelAr": "إقامة الدين وترك التفرق",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 18,
+                  "cueKind": "ropeHold",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 18,
+                  "endWord": 24,
+                  "cueKind": "ropeHold",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 24,
+                  "endWord": 30,
+                  "cueKind": "ropeHold",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 30,
+                  "endWord": 40,
+                  "cueKind": "ropeHold",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "expansion",
             "relationLabelAr": "وحدة الدين والنهي عن التفرق",
@@ -166,7 +197,27 @@
                 "category": "prophetsStory",
                 "cueKind": "bookKitab",
                 "cueLabelAr": "التفرق بغيا والشك بالكتاب",
-                "edgeLabelAr": "تفرق البغي والعلم"
+                "edgeLabelAr": "تفرق البغي والعلم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 10,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "استثناء وبيان"
+                  },
+                  {
+                    "startWord": 10,
+                    "endWord": 20,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 20,
+                    "endWord": 31,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "صفة الفريق"
+                  }
+                ]
               },
               {
                 "verse": 15,
@@ -174,7 +225,21 @@
                 "category": "legislationEthics",
                 "cueKind": "pathStraight",
                 "cueLabelAr": "الدعوة للدين والاستقامة والعدل",
-                "edgeLabelAr": "أمر الدعوة والاستقامة"
+                "edgeLabelAr": "أمر الدعوة والاستقامة",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 8,
+                    "cueKind": "pathStraight",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 8,
+                    "endWord": 35,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 16,
@@ -256,14 +321,16 @@
                 "warshVerse": 18,
                 "category": "contrastPair",
                 "cueKind": "grainSprout",
-                "cueLabelAr": "مضاعفة حرث الآخرة والدنيا"
+                "cueLabelAr": "مضاعفة حرث الآخرة والدنيا",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 21,
                 "warshVerse": 19,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "التشريع بغير إذن الله"
+                "cueLabelAr": "التشريع بغير إذن الله",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -302,7 +369,33 @@
                 "warshVerse": 21,
                 "category": "paradiseMercy",
                 "cueKind": "mercyDrop",
-                "cueLabelAr": "بشرى المؤمنين ومضاعفة الحسنات"
+                "cueLabelAr": "بشرى المؤمنين ومضاعفة الحسنات",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 9,
+                    "cueKind": "mercyDrop",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 9,
+                    "endWord": 18,
+                    "cueKind": "mercyDrop",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 25,
+                    "cueKind": "mercyDrop",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 30,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "ختام بالتعظيم"
+                  }
+                ]
               },
               {
                 "verse": 24,

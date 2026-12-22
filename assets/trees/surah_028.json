@@ -43,7 +43,8 @@
                 "cueKind": "bookKitab",
                 "cueLabelAr": "آيات الكتاب المبين",
                 "editionOnly": "hafs",
-                "warshVerse": 1
+                "warshVerse": 1,
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -63,7 +64,8 @@
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
                 "cueLabelAr": "طغيان فرعون وإفساده",
-                "warshVerse": 3
+                "warshVerse": 3,
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -83,7 +85,8 @@
                 "category": "prophetsStory",
                 "cueKind": "crownKingdom",
                 "cueLabelAr": "التمكين وزوال ملك فرعون",
-                "warshVerse": 5
+                "warshVerse": 5,
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -174,7 +177,33 @@
               "category": "prophetsStory",
               "cueKind": "warningStop",
               "cueLabelAr": "اقتتال رجلين في المدينة",
-              "warshVerse": 14
+              "warshVerse": 14,
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 17,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 17,
+                  "endWord": 29,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 29,
+                  "endWord": 34,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 34,
+                  "endWord": 39,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "causeEffect",
             "relationLabelAr": "توبة موسى وعهده",
@@ -234,14 +263,29 @@
                 "category": "prophetsStory",
                 "warshVerse": 18,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "استغاثة الإسرائيلي واتهام موسى"
+                "cueLabelAr": "استغاثة الإسرائيلي واتهام موسى",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 18,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 33,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "استثناء وبيان"
+                  }
+                ]
               },
               {
                 "verse": 20,
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
                 "cueLabelAr": "تحذير موسى من القتل",
-                "warshVerse": 19
+                "warshVerse": 19,
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -261,7 +305,8 @@
                 "category": "prophetsStory",
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "دعاء الهداية نحو مدين",
-                "warshVerse": 21
+                "warshVerse": 21,
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -284,7 +329,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "waterSpring",
-                "cueLabelAr": "ماء مدين والمستقون"
+                "cueLabelAr": "ماء مدين والمستقون",
+                "edgeLabelAr": "متابعة الحدث"
               },
               {
                 "verse": 24,
@@ -319,7 +365,33 @@
                 "category": "prophetsStory",
                 "cueKind": "contractScroll",
                 "cueLabelAr": "عقد النكاح والإجارة",
-                "edgeLabelAr": "عرض الأب"
+                "edgeLabelAr": "عرض الأب",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 13,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 13,
+                    "endWord": 18,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "شرط وجزاء"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 23,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 30,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 28,
@@ -380,7 +452,8 @@
                 "verse": 34,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "فصاحة هارون وطلب مؤازرته"
+                "cueLabelAr": "فصاحة هارون وطلب مؤازرته",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -398,7 +471,8 @@
                 "verse": 36,
                 "category": "prophetsStory",
                 "cueKind": "staffSign",
-                "cueLabelAr": "تكذيبهم آيات موسى بالسحر"
+                "cueLabelAr": "تكذيبهم آيات موسى بالسحر",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -435,7 +509,8 @@
                 "verse": 38,
                 "category": "prophetsStory",
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "استكبار فرعون وبناء الصرح"
+                "cueLabelAr": "استكبار فرعون وبناء الصرح",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -561,7 +636,8 @@
                 "verse": 52,
                 "category": "contrastPair",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "إيمان أهل الكتاب بالقرآن"
+                "cueLabelAr": "إيمان أهل الكتاب بالقرآن",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -579,7 +655,8 @@
                 "verse": 54,
                 "category": "paradiseMercy",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "مضاعفة الأجر والإنفاق"
+                "cueLabelAr": "مضاعفة الأجر والإنفاق",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -616,7 +693,8 @@
                 "verse": 56,
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "الهداية بيد الله وحده"
+                "cueLabelAr": "الهداية بيد الله وحده",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -749,11 +827,13 @@
                 "verse": 69,
                 "category": "tawhidCreation",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "علم الله بأسرار الصدور"
+                "cueLabelAr": "علم الله بأسرار الصدور",
+                "edgeLabelAr": "متابعة الحدث"
               },
               {
                 "verse": 70,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -814,13 +894,15 @@
                 "verse": 74,
                 "category": "hereafterUnseen",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "نداء المشركين عن شركائهم"
+                "cueLabelAr": "نداء المشركين عن شركائهم",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 75,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "إحضار الشهداء وبطلان الافتراء"
+                "cueLabelAr": "إحضار الشهداء وبطلان الافتراء",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -831,7 +913,27 @@
               "verse": 76,
               "category": "prophetsStory",
               "cueKind": "coinWealth",
-              "cueLabelAr": "كنوز قارون وبغيه"
+              "cueLabelAr": "كنوز قارون وبغيه",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 9,
+                  "cueKind": "coinWealth",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 9,
+                  "endWord": 25,
+                  "cueKind": "coinWealth",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 25,
+                  "endWord": 31,
+                  "cueKind": "coinWealth",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "dialogue",
             "relationLabelAr": "نصيحة لقارون وجحوده",
@@ -865,7 +967,8 @@
                 "verse": 80,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "ثواب الله للصابرين"
+                "cueLabelAr": "ثواب الله للصابرين",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"

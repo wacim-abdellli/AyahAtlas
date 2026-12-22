@@ -129,13 +129,15 @@
                 "verse": 11,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "فتنة الإفك وعذاب متوليها"
+                "cueLabelAr": "فتنة الإفك وعذاب متوليها",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 12,
                 "category": "legislationEthics",
                 "cueKind": "communityCircle",
-                "cueLabelAr": "حسن الظن بالمؤمنين"
+                "cueLabelAr": "حسن الظن بالمؤمنين",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -238,13 +240,35 @@
                 "refrainGroup": "s24-believers",
                 "refrainIndex": 1,
                 "refrainTotal": 3,
-                "cueLabelAr": "النهي عن خطوات الشيطان"
+                "cueLabelAr": "النهي عن خطوات الشيطان",
+                "edgeLabelAr": "جزاء الأمر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 8,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 8,
+                    "endWord": 16,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 16,
+                    "endWord": 36,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "نهي أو رخصة"
+                  }
+                ]
               },
               {
                 "verse": 22,
                 "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الإنفاق على القرابة والعفو"
+                "cueLabelAr": "الإنفاق على القرابة والعفو",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -355,27 +379,28 @@
                     "startWord": 0,
                     "endWord": 18,
                     "cueKind": "shieldRefuge",
-                    "cueLabelAr": "مقطع وقف 1"
+                    "cueLabelAr": "افتتاح المعنى"
                   },
                   {
                     "startWord": 18,
                     "endWord": 62,
                     "cueKind": "familyHome",
-                    "cueLabelAr": "مقطع وقف 2"
+                    "cueLabelAr": "نهي أو رخصة"
                   },
                   {
                     "startWord": 62,
                     "endWord": 70,
                     "cueKind": "duaHands",
-                    "cueLabelAr": "مقطع وقف 3"
+                    "cueLabelAr": "نهي أو رخصة"
                   },
                   {
                     "startWord": 70,
                     "endWord": 79,
                     "cueKind": "pathStraight",
-                    "cueLabelAr": "مقطع وقف 4"
+                    "cueLabelAr": "خاتمة الآية"
                   }
-                ]
+                ],
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -393,13 +418,47 @@
                 "verse": 33,
                 "category": "legislationEthics",
                 "cueKind": "contractScroll",
-                "cueLabelAr": "الاستعفاف وأحكام المكاتبة"
+                "cueLabelAr": "الاستعفاف وأحكام المكاتبة",
+                "edgeLabelAr": "تفصيل وتوضيح",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 10,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 10,
+                    "endWord": 21,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "صفة الفريق"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 27,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 27,
+                    "endWord": 39,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 39,
+                    "endWord": 49,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 34,
                 "category": "legislationEthics",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "إنزال الآيات البينات والمواعظ"
+                "cueLabelAr": "إنزال الآيات البينات والمواعظ",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -430,7 +489,39 @@
                 "verse": 35,
                 "category": "tawhidCreation",
                 "cueKind": "lanternLight",
-                "cueLabelAr": "الله نور السماوات والأرض"
+                "cueLabelAr": "الله نور السماوات والأرض",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 5,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 5,
+                    "endWord": 13,
+                    "cueKind": "lanternLight",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 13,
+                    "endWord": 36,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 36,
+                    "endWord": 45,
+                    "cueKind": "lanternLight",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 45,
+                    "endWord": 50,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "ختام بالتعظيم"
+                  }
+                ]
               },
               {
                 "verse": 36,
@@ -477,7 +568,28 @@
                 "warshVerse": 39,
                 "category": "warningHell",
                 "cueKind": "seaWaves",
-                "cueLabelAr": "ظلمات الكفر كالبحر اللجي"
+                "cueLabelAr": "ظلمات الكفر كالبحر اللجي",
+                "edgeLabelAr": "بيان السؤال",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 13,
+                    "cueKind": "seaWaves",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 13,
+                    "endWord": 23,
+                    "cueKind": "seaWaves",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 34,
+                    "cueKind": "seaWaves",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "questionAnswer"
@@ -548,14 +660,35 @@
                 "warshVerse": 43,
                 "cueKind": "waterPasture",
                 "category": "tawhidCreation",
-                "cueLabelAr": "خلق الدواب من ماء"
+                "cueLabelAr": "خلق الدواب من ماء",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 6,
+                    "cueKind": "rainCloud",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 6,
+                    "endWord": 25,
+                    "cueKind": "waterPasture",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 32,
+                    "cueKind": "waterPasture",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 46,
                 "warshVerse": 44,
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "الهداية بآيات مبينات"
+                "cueLabelAr": "الهداية بآيات مبينات",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -627,7 +760,27 @@
                 "category": "paradiseMercy",
                 "cueKind": "earthPath",
                 "cueLabelAr": "وعد الاستخلاف والتمكين",
-                "edgeLabelAr": "وعد الاستخلاف"
+                "edgeLabelAr": "وعد الاستخلاف",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 26,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 31,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 31,
+                    "endWord": 39,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 56,
@@ -680,7 +833,39 @@
               "refrainGroup": "s24-believers",
               "refrainIndex": 3,
               "refrainTotal": 3,
-              "cueLabelAr": "استئذان الخدم والصغار بالعورات"
+              "cueLabelAr": "استئذان الخدم والصغار بالعورات",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 14,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 14,
+                  "endWord": 30,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 30,
+                  "endWord": 36,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "نهي أو رخصة"
+                },
+                {
+                  "startWord": 36,
+                  "endWord": 41,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "متابعة المعنى (4)"
+                },
+                {
+                  "startWord": 41,
+                  "endWord": 50,
+                  "cueKind": "lighthouseGuide",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "expansion",
             "relationLabelAr": "آداب البيوت والرخص",
@@ -712,25 +897,25 @@
                     "startWord": 0,
                     "endWord": 49,
                     "cueKind": "familyHome",
-                    "cueLabelAr": "مقطع وقف 1"
+                    "cueLabelAr": "افتتاح المعنى"
                   },
                   {
                     "startWord": 49,
                     "endWord": 57,
                     "cueKind": "oliveBranch",
-                    "cueLabelAr": "مقطع وقف 2"
+                    "cueLabelAr": "متابعة المعنى (2)"
                   },
                   {
                     "startWord": 57,
                     "endWord": 69,
                     "cueKind": "mercyDrop",
-                    "cueLabelAr": "مقطع وقف 3"
+                    "cueLabelAr": "متابعة المعنى (3)"
                   },
                   {
                     "startWord": 69,
                     "endWord": 77,
                     "cueKind": "heartPulse",
-                    "cueLabelAr": "مقطع وقف 4"
+                    "cueLabelAr": "خاتمة الآية"
                   }
                 ],
                 "edgeLabelAr": "الأكل من البيوت"
@@ -744,7 +929,33 @@
               "warshVerse": 60,
               "category": "legislationEthics",
               "cueKind": "communityCircle",
-              "cueLabelAr": "الاستئذان في الأمر الجامع"
+              "cueLabelAr": "الاستئذان في الأمر الجامع",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 16,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 16,
+                  "endWord": 24,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "صفة الفريق"
+                },
+                {
+                  "startWord": 24,
+                  "endWord": 35,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 35,
+                  "endWord": 40,
+                  "cueKind": "lighthouseGuide",
+                  "cueLabelAr": "ختام بالتعظيم"
+                }
+              ]
             },
             "relation": "causeEffect",
             "relationLabelAr": "أدب الجماعة والحذر",

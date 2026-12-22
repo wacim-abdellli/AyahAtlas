@@ -88,7 +88,21 @@
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "خلق السماوات والأرض للاختبار",
-                "edgeLabelAr": "خلق السماوات للاختبار"
+                "edgeLabelAr": "خلق السماوات للاختبار",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 16,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 16,
+                    "endWord": 32,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -170,7 +184,8 @@
                 "verse": 14,
                 "category": "tawhidCreation",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "إثبات نزول القرآن والتوحيد"
+                "cueLabelAr": "إثبات نزول القرآن والتوحيد",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -188,13 +203,41 @@
                 "verse": 16,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "إحباط العمل ودخول النار"
+                "cueLabelAr": "إحباط العمل ودخول النار",
+                "edgeLabelAr": "متابعة الحدث"
               },
               {
                 "verse": 17,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "البينة وشهادة التوراة"
+                "cueLabelAr": "البينة وشهادة التوراة",
+                "edgeLabelAr": "متابعة الحدث",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 18,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "شرط وجزاء"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 25,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 30,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 30,
+                    "endWord": 40,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "chronological"
@@ -359,7 +402,21 @@
                 "category": "prophetsStory",
                 "cueKind": "truthMirror",
                 "cueLabelAr": "تواضع نوح ونفي الخزائن والغيب",
-                "edgeLabelAr": "نفي الخزائن والغيب"
+                "edgeLabelAr": "نفي الخزائن والغيب",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 22,
+                    "cueKind": "truthMirror",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 22,
+                    "endWord": 32,
+                    "cueKind": "truthMirror",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -785,7 +842,8 @@
                 "warshVerse": 64,
                 "category": "prophetsStory",
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "إمهال ثمود ثلاثة أيام"
+                "cueLabelAr": "إمهال ثمود ثلاثة أيام",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -890,7 +948,8 @@
                 "warshVerse": 73,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "مجادلة إبراهيم في قوم لوط"
+                "cueLabelAr": "مجادلة إبراهيم في قوم لوط",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -910,14 +969,16 @@
                 "warshVerse": 75,
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
-                "cueLabelAr": "الأمر بالإعراض ونفوذ العذاب"
+                "cueLabelAr": "الأمر بالإعراض ونفوذ العذاب",
+                "edgeLabelAr": "متابعة الحدث"
               },
               {
                 "verse": 77,
                 "warshVerse": 76,
                 "category": "prophetsStory",
                 "cueKind": "angelStream",
-                "cueLabelAr": "مجيء الملائكة وخوف لوط"
+                "cueLabelAr": "مجيء الملائكة وخوف لوط",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -963,7 +1024,21 @@
               "warshVerse": 80,
               "category": "prophetsStory",
               "cueKind": "clockHour",
-              "cueLabelAr": "خروج لوط وموعد الصبح"
+              "cueLabelAr": "خروج لوط وموعد الصبح",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 8,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 8,
+                  "endWord": 30,
+                  "cueKind": "clockHour",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "chronological",
             "relationLabelAr": "الخروج ليلا ثم العذاب",
@@ -1023,7 +1098,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "بقية الحلال المبارك للمؤمنين"
+                "cueLabelAr": "بقية الحلال المبارك للمؤمنين",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ]
           }
@@ -1066,7 +1142,33 @@
                 "refrainIndex": 8,
                 "refrainTotal": 9,
                 "cueLabelAr": "إرادة شعيب الإصلاح بالبينة",
-                "edgeLabelAr": "بينة شعيب وإرادة الإصلاح"
+                "edgeLabelAr": "بينة شعيب وإرادة الإصلاح",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 13,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 13,
+                    "endWord": 21,
+                    "cueKind": "nidaCallBanner",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 31,
+                    "cueKind": "nidaCallBanner",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 31,
+                    "endWord": 36,
+                    "cueKind": "nidaCallBanner",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 89,
@@ -1154,7 +1256,8 @@
                 "verse": 96,
                 "category": "prophetsStory",
                 "cueKind": "staffSign",
-                "cueLabelAr": "بعثة موسى بالآيات والبرهان"
+                "cueLabelAr": "بعثة موسى بالآيات والبرهان",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1405,14 +1508,16 @@
                 "editionOnly": "hafs",
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "أهل الرحمة وامتلاء جهنم"
+                "cueLabelAr": "أهل الرحمة وامتلاء جهنم",
+                "edgeLabelAr": "نتيجة مترتّبة"
               },
               {
                 "verse": 120,
                 "warshVerse": 119,
                 "category": "tawhidCreation",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "تثبيت فؤاد النبي بالقصص"
+                "cueLabelAr": "تثبيت فؤاد النبي بالقصص",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"

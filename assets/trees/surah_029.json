@@ -43,7 +43,8 @@
                 "cueKind": "question",
                 "cueLabelAr": "اختبار صدق الإيمان",
                 "editionOnly": "hafs",
-                "warshVerse": 1
+                "warshVerse": 1,
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -113,7 +114,8 @@
                 "category": "paradiseMercy",
                 "cueKind": "communityCircle",
                 "cueLabelAr": "إدخالهم في الصالحين",
-                "warshVerse": 8
+                "warshVerse": 8,
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -126,14 +128,35 @@
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "نفاق المترددين عند الفتنة",
-                "warshVerse": 9
+                "warshVerse": 9,
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 15,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 15,
+                    "endWord": 24,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 24,
+                    "endWord": 32,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 11,
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
                 "cueLabelAr": "تمييز المؤمنين والمنافقين",
-                "warshVerse": 10
+                "warshVerse": 10,
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -279,7 +302,8 @@
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "نجاة إبراهيم من النار",
-                "warshVerse": 23
+                "warshVerse": 23,
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -299,14 +323,16 @@
                 "category": "prophetsStory",
                 "cueKind": "desertTents",
                 "cueLabelAr": "إيمان لوط وهجرة إبراهيم",
-                "warshVerse": 25
+                "warshVerse": 25,
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 27,
                 "category": "prophetsStory",
                 "cueKind": "bookKitab",
                 "cueLabelAr": "ذرية إبراهيم والنبوة",
-                "warshVerse": 26
+                "warshVerse": 26,
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -337,7 +363,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "تحدي قوم لوط بالعذاب"
+                "cueLabelAr": "تحدي قوم لوط بالعذاب",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 30,
@@ -396,7 +423,8 @@
                 "nidaKind": "myPeople",
                 "category": "nidaCall",
                 "cueKind": "nidaCallBanner",
-                "cueLabelAr": "دعوة شعيب قومه"
+                "cueLabelAr": "دعوة شعيب قومه",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -494,13 +522,15 @@
                 "verse": 45,
                 "category": "legislationEthics",
                 "cueKind": "prayerMat",
-                "cueLabelAr": "الصلاة تنهى عن الفحشاء"
+                "cueLabelAr": "الصلاة تنهى عن الفحشاء",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 46,
                 "category": "legislationEthics",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "مجادلة أهل الكتاب بالحسنى"
+                "cueLabelAr": "مجادلة أهل الكتاب بالحسنى",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"

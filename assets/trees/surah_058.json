@@ -90,7 +90,33 @@
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "إحاطة علم الله بالنجوى",
-                "edgeLabelAr": "علم النجوى"
+                "edgeLabelAr": "علم النجوى",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 11,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 11,
+                    "endWord": 36,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 36,
+                    "endWord": 42,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 42,
+                    "endWord": 48,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -111,7 +137,8 @@
                 "refrainGroup": "s58-believers",
                 "refrainIndex": 1,
                 "refrainTotal": 3,
-                "cueLabelAr": "التناجي بالبر والتقوى"
+                "cueLabelAr": "التناجي بالبر والتقوى",
+                "edgeLabelAr": "بيان السؤال"
               }
             ],
             "relation": "questionAnswer"
@@ -133,7 +160,28 @@
                 "refrainGroup": "s58-believers",
                 "refrainIndex": 2,
                 "refrainTotal": 3,
-                "cueLabelAr": "آداب التفسح في المجالس"
+                "cueLabelAr": "آداب التفسح في المجالس",
+                "edgeLabelAr": "جزاء الأمر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 13,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 13,
+                    "endWord": 26,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 31,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "ختام بالرقابة"
+                  }
+                ]
               }
             ],
             "relation": "commandReward"
@@ -173,7 +221,8 @@
                 "verse": 13,
                 "category": "legislationEthics",
                 "cueKind": "prayerMat",
-                "cueLabelAr": "إقامة الصلاة وإيتاء الزكاة"
+                "cueLabelAr": "إقامة الصلاة وإيتاء الزكاة",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -245,14 +294,48 @@
                 "editionOnly": "hafs",
                 "category": "tawhidCreation",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "قضاء الله بنصر رسله"
+                "cueLabelAr": "قضاء الله بنصر رسله",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 22,
                 "warshVerse": 21,
                 "category": "legislationEthics",
                 "cueKind": "communityCircle",
-                "cueLabelAr": "براءة المؤمنين من أعداء الله"
+                "cueLabelAr": "براءة المؤمنين من أعداء الله",
+                "edgeLabelAr": "تفصيل وتوضيح",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 21,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 29,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "توثيق وكتابة"
+                  },
+                  {
+                    "startWord": 29,
+                    "endWord": 37,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 37,
+                    "endWord": 45,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 45,
+                    "endWord": 52,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "استثناء وبيان"
+                  }
+                ]
               }
             ],
             "relation": "expansion"

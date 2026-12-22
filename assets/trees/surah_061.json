@@ -47,7 +47,8 @@
                 "refrainGroup": "s61-believers",
                 "refrainIndex": 1,
                 "refrainTotal": 3,
-                "cueLabelAr": "إنكار مخالفة القول للعمل"
+                "cueLabelAr": "إنكار مخالفة القول للعمل",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -85,7 +86,22 @@
                 "nidaKind": "baniIsrael",
                 "category": "nidaCall",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "بشارة عيسى بأحمد والتوراة"
+                "cueLabelAr": "بشارة عيسى بأحمد والتوراة",
+                "edgeLabelAr": "جزاء الأمر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 24,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "مشهد وتذكير"
+                  },
+                  {
+                    "startWord": 24,
+                    "endWord": 32,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "حوار ومقولة"
+                  }
+                ]
               }
             ],
             "relation": "commandReward"
@@ -165,7 +181,33 @@
               "refrainGroup": "s61-believers",
               "refrainIndex": 3,
               "refrainTotal": 3,
-              "cueLabelAr": "نصرة دين الله كالحواريين"
+              "cueLabelAr": "نصرة دين الله كالحواريين",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 16,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 16,
+                  "endWord": 21,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 21,
+                  "endWord": 28,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 28,
+                  "endWord": 36,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "refrainAnchor"
           }

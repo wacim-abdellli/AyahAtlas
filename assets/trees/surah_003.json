@@ -44,7 +44,8 @@
                 "verse": 2,
                 "category": "tawhidCreation",
                 "editionOnly": "hafs",
-                "warshVerse": 1
+                "warshVerse": 1,
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -75,7 +76,8 @@
                 "editionOnly": "warsh",
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "إنزال الفرقان وعذاب المكذبين"
+                "cueLabelAr": "إنزال الفرقان وعذاب المكذبين",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 5,
@@ -102,7 +104,39 @@
               "verse": 7,
               "category": "tawhidCreation",
               "cueKind": "bookKitab",
-              "cueLabelAr": "المحكم والمتشابه في الكتاب"
+              "cueLabelAr": "المحكم والمتشابه في الكتاب",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 13,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 13,
+                  "endWord": 26,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 26,
+                  "endWord": 31,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 31,
+                  "endWord": 41,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "متابعة المعنى (4)"
+                },
+                {
+                  "startWord": 41,
+                  "endWord": 47,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "expansion",
             "relationLabelAr": "دعاء الراسخين في العلم",
@@ -174,7 +208,33 @@
               "verse": 13,
               "category": "prophetsStory",
               "cueKind": "ironForge",
-              "cueLabelAr": "عبرة التقاء الفئتين ببدر"
+              "cueLabelAr": "عبرة التقاء الفئتين ببدر",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 7,
+                  "cueKind": "ironForge",
+                  "cueLabelAr": "تحقيق وبيان"
+                },
+                {
+                  "startWord": 7,
+                  "endWord": 18,
+                  "cueKind": "ironForge",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 18,
+                  "endWord": 23,
+                  "cueKind": "ironForge",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 23,
+                  "endWord": 30,
+                  "cueKind": "ironForge",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "parallel"
           },
@@ -311,13 +371,15 @@
               },
               {
                 "verse": 26,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 27,
                 "category": "tawhidCreation",
                 "cueKind": "nightMoon",
-                "cueLabelAr": "تعاقب الليل والنهار والإحياء"
+                "cueLabelAr": "تعاقب الليل والنهار والإحياء",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -362,7 +424,8 @@
                 "verse": 32,
                 "category": "legislationEthics",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "طاعة الله والرسول"
+                "cueLabelAr": "طاعة الله والرسول",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -427,7 +490,39 @@
                 "verse": 37,
                 "category": "prophetsStory",
                 "cueKind": "tableBounty",
-                "cueLabelAr": "كفالة مريم ورزقها بالمحراب"
+                "cueLabelAr": "كفالة مريم ورزقها بالمحراب",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 9,
+                    "cueKind": "tableBounty",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 9,
+                    "endWord": 17,
+                    "cueKind": "tableBounty",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 22,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 22,
+                    "endWord": 27,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 27,
+                    "endWord": 35,
+                    "cueKind": "tableBounty",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 38,
@@ -478,13 +573,15 @@
                 "verse": 43,
                 "category": "prophetsStory",
                 "cueKind": "prayerMat",
-                "cueLabelAr": "أمر مريم بالقنوت والسجود"
+                "cueLabelAr": "أمر مريم بالقنوت والسجود",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 44,
                 "category": "prophetsStory",
                 "cueKind": "penScroll",
-                "cueLabelAr": "قرعة الأقلام لكفالة مريم"
+                "cueLabelAr": "قرعة الأقلام لكفالة مريم",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -551,7 +648,33 @@
                 "category": "prophetsStory",
                 "editionOnly": "hafs",
                 "warshVerse": 48,
-                "cueLabelAr": "معجزة الطير وإحياء الموتى"
+                "cueLabelAr": "معجزة الطير وإحياء الموتى",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 23,
+                    "cueKind": "birdFlock",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 30,
+                    "cueKind": "birdFlock",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 30,
+                    "endWord": 37,
+                    "cueKind": "birdFlock",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 37,
+                    "endWord": 46,
+                    "cueKind": "birdFlock",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 50,
@@ -578,7 +701,8 @@
                 "category": "prophetsStory",
                 "cueKind": "emphasisCheck",
                 "cueLabelAr": "إيمان الحواريين ونصرتهم",
-                "warshVerse": 51
+                "warshVerse": 51,
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -598,14 +722,30 @@
                 "category": "prophetsStory",
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "تدبير الله على الماكرين",
-                "warshVerse": 53
+                "warshVerse": 53,
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 55,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "رفع عيسى وتطهيره",
-                "warshVerse": 54
+                "warshVerse": 54,
+                "edgeLabelAr": "تفصيل وتوضيح",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 21,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 31,
+                    "cueKind": "shieldRefuge",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "expansion"
@@ -847,14 +987,29 @@
                 "cueKind": "lanternLight",
                 "category": "tawhidCreation",
                 "warshVerse": 72,
-                "cueLabelAr": "الهدى والفضل بيد الله"
+                "cueLabelAr": "الهدى والفضل بيد الله",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 21,
+                    "cueKind": "lanternLight",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 33,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 74,
                 "category": "paradiseMercy",
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "اختصاص الله برحمته وفضله",
-                "warshVerse": 73
+                "warshVerse": 73,
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -912,7 +1067,21 @@
               "category": "warningHell",
               "cueKind": "bookKitab",
               "cueLabelAr": "تحريف ألسنتهم للكتاب",
-              "warshVerse": 77
+              "warshVerse": 77,
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 23,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 23,
+                  "endWord": 30,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "contrast",
             "relationLabelAr": "تحريفهم وبراءة الرسل",
@@ -1321,7 +1490,27 @@
                 "category": "warningHell",
                 "cueKind": "warningStop",
                 "cueLabelAr": "ذلة المكذبين وغضب الله",
-                "edgeLabelAr": "الذلة والمسكنة عليهم"
+                "edgeLabelAr": "الذلة والمسكنة عليهم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 20,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 20,
+                    "endWord": 30,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "حكمة وتعليل"
+                  },
+                  {
+                    "startWord": 30,
+                    "endWord": 36,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -1365,7 +1554,8 @@
                 "verse": 117,
                 "category": "warningHell",
                 "cueKind": "stormWind",
-                "cueLabelAr": "هلاك زرع الظالمين بالريح"
+                "cueLabelAr": "هلاك زرع الظالمين بالريح",
+                "edgeLabelAr": "العبرة من المثل"
               }
             ],
             "relation": "parableLesson"
@@ -1433,13 +1623,15 @@
                 "verse": 122,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "ثبات الطائفتين والتوكل"
+                "cueLabelAr": "ثبات الطائفتين والتوكل",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 123,
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "نصر الله للمؤمنين ببدر"
+                "cueLabelAr": "نصر الله للمؤمنين ببدر",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -1638,13 +1830,15 @@
                 "verse": 143,
                 "category": "prophetsStory",
                 "cueKind": "ironForge",
-                "cueLabelAr": "معاينة القتال بأحد"
+                "cueLabelAr": "معاينة القتال بأحد",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 144,
                 "category": "prophetsStory",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "الثبات على الدين"
+                "cueLabelAr": "الثبات على الدين",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -1722,13 +1916,15 @@
                 "verse": 150,
                 "category": "tawhidCreation",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "الله ولي المؤمنين وناصرهم"
+                "cueLabelAr": "الله ولي المؤمنين وناصرهم",
+                "edgeLabelAr": "جزاء الأمر"
               },
               {
                 "verse": 151,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "رعب المشركين ومأواهم النار"
+                "cueLabelAr": "رعب المشركين ومأواهم النار",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -1739,7 +1935,33 @@
               "verse": 152,
               "category": "prophetsStory",
               "cueKind": "soundWaveBlock",
-              "cueLabelAr": "التنازع وعصيان الأمر"
+              "cueLabelAr": "التنازع وعصيان الأمر",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 7,
+                  "cueKind": "soundWaveBlock",
+                  "cueLabelAr": "مشهد وتذكير"
+                },
+                {
+                  "startWord": 7,
+                  "endWord": 20,
+                  "cueKind": "soundWaveBlock",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 20,
+                  "endWord": 35,
+                  "cueKind": "soundWaveBlock",
+                  "cueLabelAr": "مشهد وتذكير"
+                },
+                {
+                  "startWord": 35,
+                  "endWord": 41,
+                  "cueKind": "soundWaveBlock",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "chronological",
             "relationLabelAr": "وقائع يوم أحد وعاقبتها",
@@ -1761,31 +1983,31 @@
                     "startWord": 0,
                     "endWord": 11,
                     "cueKind": "sleepRest",
-                    "cueLabelAr": "مقطع وقف 1"
+                    "cueLabelAr": "افتتاح المعنى"
                   },
                   {
                     "startWord": 11,
                     "endWord": 28,
                     "cueKind": "heartPulse",
-                    "cueLabelAr": "مقطع وقف 2"
+                    "cueLabelAr": "متابعة المعنى (2)"
                   },
                   {
                     "startWord": 28,
                     "endWord": 50,
                     "cueKind": "shieldRefuge",
-                    "cueLabelAr": "مقطع وقف 3"
+                    "cueLabelAr": "متابعة المعنى (3)"
                   },
                   {
                     "startWord": 50,
                     "endWord": 62,
                     "cueKind": "scalesJustice",
-                    "cueLabelAr": "مقطع وقف 4"
+                    "cueLabelAr": "متابعة المعنى (4)"
                   },
                   {
                     "startWord": 62,
                     "endWord": 76,
                     "cueKind": "truthMirror",
-                    "cueLabelAr": "مقطع وقف 5"
+                    "cueLabelAr": "خاتمة الآية"
                   }
                 ],
                 "edgeLabelAr": "نزول الأمنة والنعاس"
@@ -1809,7 +2031,21 @@
               "refrainGroup": "s3-believers",
               "refrainIndex": 6,
               "refrainTotal": 7,
-              "cueLabelAr": "النهي عن قول المنافقين"
+              "cueLabelAr": "النهي عن قول المنافقين",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 32,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 32,
+                  "endWord": 37,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "ختام بالرقابة"
+                }
+              ]
             },
             "relation": "refrainAnchor"
           }
@@ -1857,19 +2093,53 @@
                 "verse": 159,
                 "category": "legislationEthics",
                 "cueKind": "mercyDrop",
-                "cueLabelAr": "رحمة النبي والشورى"
+                "cueLabelAr": "رحمة النبي والشورى",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 6,
+                    "cueKind": "mercyDrop",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 6,
+                    "endWord": 14,
+                    "cueKind": "mercyDrop",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 21,
+                    "cueKind": "mercyDrop",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 26,
+                    "cueKind": "mercyDrop",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 31,
+                    "cueKind": "mercyDrop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 160,
                 "category": "tawhidCreation",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "النصر والتوكل على الله"
+                "cueLabelAr": "النصر والتوكل على الله",
+                "edgeLabelAr": "نتيجة مترتّبة"
               },
               {
                 "verse": 161,
                 "category": "legislationEthics",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "تحريم الغلول والجزاء العادل"
+                "cueLabelAr": "تحريم الغلول والجزاء العادل",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -1941,7 +2211,39 @@
                 "category": "prophetsStory",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "فضح المنافقين وتخاذلهم",
-                "edgeLabelAr": "فضح المنافقين وتخاذلهم"
+                "edgeLabelAr": "فضح المنافقين وتخاذلهم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 12,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 12,
+                    "endWord": 17,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 23,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 29,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 29,
+                    "endWord": 34,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 168,
@@ -2075,7 +2377,27 @@
                 "verse": 180,
                 "category": "warningHell",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "عاقبة البخل بالمال"
+                "cueLabelAr": "عاقبة البخل بالمال",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 16,
+                    "cueKind": "coinWealth",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 16,
+                    "endWord": 26,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 31,
+                    "cueKind": "coinWealth",
+                    "cueLabelAr": "ختام بالرقابة"
+                  }
+                ]
               }
             ],
             "relation": "parallel"
@@ -2283,7 +2605,28 @@
                 "verse": 199,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "إيمان خاشعي أهل الكتاب"
+                "cueLabelAr": "إيمان خاشعي أهل الكتاب",
+                "edgeLabelAr": "جزاء الأمر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 21,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 26,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 31,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 200,
@@ -2293,7 +2636,8 @@
                 "refrainGroup": "s3-believers",
                 "refrainIndex": 7,
                 "refrainTotal": 7,
-                "cueLabelAr": "الصبر والمرابطة والتقوى"
+                "cueLabelAr": "الصبر والمرابطة والتقوى",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"

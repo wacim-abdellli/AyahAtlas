@@ -131,7 +131,33 @@
               "verse": 11,
               "category": "prophetsStory",
               "cueKind": "lockedSeal",
-              "cueLabelAr": "نفاق المخلفين واعتذارهم"
+              "cueLabelAr": "نفاق المخلفين واعتذارهم",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 10,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 10,
+                  "endWord": 16,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 16,
+                  "endWord": 31,
+                  "cueKind": "lockedSeal",
+                  "cueLabelAr": "شرط وجزاء"
+                },
+                {
+                  "startWord": 31,
+                  "endWord": 38,
+                  "cueKind": "lockedSeal",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "causeEffect",
             "relationLabelAr": "كشف نفاقهم وعقابه",
@@ -165,7 +191,33 @@
                 "verse": 15,
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
-                "cueLabelAr": "حرمان المخلفين من المغانم"
+                "cueLabelAr": "حرمان المخلفين من المغانم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 9,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 9,
+                    "endWord": 14,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 25,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "حكمة وتعليل"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 32,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "parallel"
@@ -201,7 +253,8 @@
                 "verse": 17,
                 "category": "legislationEthics",
                 "cueKind": "openDoorMercy",
-                "cueLabelAr": "رفع الحرج عن المعذورين"
+                "cueLabelAr": "رفع الحرج عن المعذورين",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -273,7 +326,33 @@
               "verse": 25,
               "category": "prophetsStory",
               "cueKind": "kaabaHouse",
-              "cueLabelAr": "الصد عن المسجد الحرام"
+              "cueLabelAr": "الصد عن المسجد الحرام",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 12,
+                  "cueKind": "kaabaHouse",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 12,
+                  "endWord": 26,
+                  "cueKind": "kaabaHouse",
+                  "cueLabelAr": "نهي أو رخصة"
+                },
+                {
+                  "startWord": 26,
+                  "endWord": 32,
+                  "cueKind": "kaabaHouse",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 32,
+                  "endWord": 41,
+                  "cueKind": "warningFlame",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "parallel"
           },
@@ -307,7 +386,39 @@
                 "category": "paradiseMercy",
                 "cueKind": "prayerMat",
                 "cueLabelAr": "ركعًا سجدًا يبتغون الفضل",
-                "edgeLabelAr": "أوصاف الصحابة"
+                "edgeLabelAr": "أوصاف الصحابة",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 10,
+                    "cueKind": "rainCloud",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 10,
+                    "endWord": 18,
+                    "cueKind": "prayerMat",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 28,
+                    "cueKind": "prayerMat",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 28,
+                    "endWord": 44,
+                    "cueKind": "prayerMat",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 44,
+                    "endWord": 55,
+                    "cueKind": "prayerMat",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           }

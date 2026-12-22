@@ -46,7 +46,8 @@
                 "editionOnly": "hafs",
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "تنزيل القرآن لا للمشقة"
+                "cueLabelAr": "تنزيل القرآن لا للمشقة",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -66,7 +67,8 @@
                 "warshVerse": 3,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "خلق الأرض والسماوات العلى"
+                "cueLabelAr": "خلق الأرض والسماوات العلى",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -84,7 +86,8 @@
                 "warshVerse": 5,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "ملك السماوات والأرض والثرى"
+                "cueLabelAr": "ملك السماوات والأرض والثرى",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -128,7 +131,8 @@
                 "warshVerse": 8,
                 "category": "prophetsStory",
                 "cueKind": "question",
-                "cueLabelAr": "حديث موسى عليه السلام"
+                "cueLabelAr": "حديث موسى عليه السلام",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -234,7 +238,8 @@
                 "warshVerse": 17,
                 "category": "prophetsStory",
                 "cueKind": "staffSign",
-                "cueLabelAr": "عصا موسى ومنافعها"
+                "cueLabelAr": "عصا موسى ومنافعها",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -284,14 +289,16 @@
                 "warshVerse": 22,
                 "category": "prophetsStory",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "الآيات الكبرى الدالة على النبوة"
+                "cueLabelAr": "الآيات الكبرى الدالة على النبوة",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 24,
                 "warshVerse": 23,
                 "category": "prophetsStory",
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "إرسال موسى إلى فرعون"
+                "cueLabelAr": "إرسال موسى إلى فرعون",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -406,7 +413,8 @@
                 "warshVerse": 33,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "كثرة ذكر الله وتسبيحه"
+                "cueLabelAr": "كثرة ذكر الله وتسبيحه",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -426,7 +434,8 @@
                 "warshVerse": 35,
                 "category": "prophetsStory",
                 "cueKind": "mercyDrop",
-                "cueLabelAr": "استجابة دعاء موسى"
+                "cueLabelAr": "استجابة دعاء موسى",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -483,14 +492,41 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "seaWaves",
-                "cueLabelAr": "إلقاء التابوت في اليم"
+                "cueLabelAr": "إلقاء التابوت في اليم",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 40,
                 "category": "prophetsStory",
                 "cueKind": "familyHome",
                 "cueLabelAr": "مشي أخته ورده لأمه",
-                "edgeLabelAr": "رده لأمه ونجاته"
+                "edgeLabelAr": "رده لأمه ونجاته",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 9,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 9,
+                    "endWord": 17,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 24,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 24,
+                    "endWord": 35,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -509,7 +545,8 @@
                 "editionOnly": "hafs",
                 "category": "prophetsStory",
                 "cueKind": "staffSign",
-                "cueLabelAr": "الذهاب بالآيات وذكر الله"
+                "cueLabelAr": "الذهاب بالآيات وذكر الله",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -529,7 +566,8 @@
                 "warshVerse": 43,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "القول اللين في الدعوة"
+                "cueLabelAr": "القول اللين في الدعوة",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -549,7 +587,8 @@
                 "warshVerse": 45,
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "تأييد الله لموسى وهارون"
+                "cueLabelAr": "تأييد الله لموسى وهارون",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -613,14 +652,16 @@
                 "warshVerse": 49,
                 "category": "prophetsStory",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "إعطاء الخلق صورته وهدايته"
+                "cueLabelAr": "إعطاء الخلق صورته وهدايته",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 51,
                 "warshVerse": 50,
                 "category": "prophetsStory",
                 "cueKind": "question",
-                "cueLabelAr": "سؤال فرعون عن القرون"
+                "cueLabelAr": "سؤال فرعون عن القرون",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -678,7 +719,8 @@
                 "warshVerse": 56,
                 "category": "prophetsStory",
                 "cueKind": "question",
-                "cueLabelAr": "اتهام فرعون موسى بالسحر"
+                "cueLabelAr": "اتهام فرعون موسى بالسحر",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -848,7 +890,8 @@
                 "warshVerse": 71,
                 "category": "prophetsStory",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "ثبات السحرة على البينات"
+                "cueLabelAr": "ثبات السحرة على البينات",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -887,7 +930,8 @@
                 "warshVerse": 73,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "خلود المجرمين في جهنم"
+                "cueLabelAr": "خلود المجرمين في جهنم",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -907,7 +951,8 @@
                 "warshVerse": 75,
                 "category": "paradiseMercy",
                 "cueKind": "riverStream",
-                "cueLabelAr": "جنات عدن والأنهار الجارية"
+                "cueLabelAr": "جنات عدن والأنهار الجارية",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -1024,7 +1069,8 @@
                 "refrainGroup": "s20-myPeople",
                 "refrainIndex": 1,
                 "refrainTotal": 2,
-                "cueLabelAr": "عتاب موسى لقومه"
+                "cueLabelAr": "عتاب موسى لقومه",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ]
           }
@@ -1082,7 +1128,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "question",
-                "cueLabelAr": "عجز العجل عن النفع"
+                "cueLabelAr": "عجز العجل عن النفع",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ]
           },
@@ -1105,7 +1152,8 @@
                 "warshVerse": 90,
                 "category": "prophetsStory",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "إصرارهم على عبادة العجل"
+                "cueLabelAr": "إصرارهم على عبادة العجل",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -1156,7 +1204,8 @@
                 "warshVerse": 94,
                 "category": "prophetsStory",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "تسويل نفس السامري وفتنته"
+                "cueLabelAr": "تسويل نفس السامري وفتنته",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -1193,7 +1242,8 @@
               {
                 "verse": 98,
                 "warshVerse": 96,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1332,7 +1382,8 @@
               {
                 "verse": 110,
                 "warshVerse": 107,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1352,7 +1403,8 @@
                 "warshVerse": 109,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "الوفاء بأجر المؤمن الصالح"
+                "cueLabelAr": "الوفاء بأجر المؤمن الصالح",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1372,7 +1424,8 @@
                 "warshVerse": 111,
                 "category": "tawhidCreation",
                 "cueKind": "duaHands",
-                "cueLabelAr": "التأني بالوحي ودعاء العلم"
+                "cueLabelAr": "التأني بالوحي ودعاء العلم",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1392,7 +1445,8 @@
                 "warshVerse": 113,
                 "category": "prophetsStory",
                 "cueKind": "angelStream",
-                "cueLabelAr": "سجود الملائكة وإباء إبليس"
+                "cueLabelAr": "سجود الملائكة وإباء إبليس",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1471,7 +1525,8 @@
                 "warshVerse": 119,
                 "category": "prophetsStory",
                 "cueKind": "openDoorMercy",
-                "cueLabelAr": "قبول توبة آدم وهدايته"
+                "cueLabelAr": "قبول توبة آدم وهدايته",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1492,14 +1547,16 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "الهبوط واتباع هدى الله"
+                "cueLabelAr": "الهبوط واتباع هدى الله",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 124,
                 "warshVerse": 122,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "ضنك المعرض عن الذكر"
+                "cueLabelAr": "ضنك المعرض عن الذكر",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -1549,7 +1606,8 @@
                 "warshVerse": 127,
                 "category": "warningHell",
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "الأجل المسمى وتأخير العذاب"
+                "cueLabelAr": "الأجل المسمى وتأخير العذاب",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -1569,7 +1627,8 @@
                 "warshVerse": 129,
                 "category": "contrastPair",
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "زوال الدنيا وبقاء الرزق"
+                "cueLabelAr": "زوال الدنيا وبقاء الرزق",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1590,7 +1649,8 @@
                 "warshVerse": 131,
                 "category": "legislationEthics",
                 "cueKind": "prayerMat",
-                "cueLabelAr": "أمر الأهل بالصلاة والاصطبار"
+                "cueLabelAr": "أمر الأهل بالصلاة والاصطبار",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"

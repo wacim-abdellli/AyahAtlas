@@ -47,7 +47,8 @@
                 "verse": 2,
                 "category": "hereafterUnseen",
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "أهوال يوم القيامة المفزعة"
+                "cueLabelAr": "أهوال يوم القيامة المفزعة",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -86,25 +87,25 @@
                   "startWord": 0,
                   "endWord": 26,
                   "cueKind": "nidaCallBanner",
-                  "cueLabelAr": "مقطع وقف 1"
+                  "cueLabelAr": "افتتاح المعنى"
                 },
                 {
                   "startWord": 26,
                   "endWord": 40,
                   "cueKind": "seedGrowth",
-                  "cueLabelAr": "مقطع وقف 2"
+                  "cueLabelAr": "متابعة المعنى (2)"
                 },
                 {
                   "startWord": 40,
                   "endWord": 55,
                   "cueKind": "rainCloud",
-                  "cueLabelAr": "مقطع وقف 3"
+                  "cueLabelAr": "متابعة المعنى (3)"
                 },
                 {
                   "startWord": 55,
                   "endWord": 70,
                   "cueKind": "grainSprout",
-                  "cueLabelAr": "مقطع وقف 4"
+                  "cueLabelAr": "خاتمة الآية"
                 }
               ]
             },
@@ -212,13 +213,35 @@
                 "verse": 17,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "فصل الله بين الأديان"
+                "cueLabelAr": "فصل الله بين الأديان",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 18,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "سجود الكون كله لله"
+                "cueLabelAr": "سجود الكون كله لله",
+                "edgeLabelAr": "تفصيل وتوضيح",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 25,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 32,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 32,
+                    "endWord": 38,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "expansion"
@@ -297,14 +320,16 @@
                 "warshVerse": 22,
                 "category": "paradiseMercy",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "الهداية للطيب وصراط الحميد"
+                "cueLabelAr": "الهداية للطيب وصراط الحميد",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 25,
                 "warshVerse": 23,
                 "category": "warningHell",
                 "cueKind": "kaabaHouse",
-                "cueLabelAr": "صد الكفار عن الحرم"
+                "cueLabelAr": "صد الكفار عن الحرم",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -392,7 +417,8 @@
                 "warshVerse": 32,
                 "category": "legislationEthics",
                 "cueKind": "camelDesert",
-                "cueLabelAr": "تشريع المنسك وتوحيد الله"
+                "cueLabelAr": "تشريع المنسك وتوحيد الله",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -474,7 +500,27 @@
                 "category": "legislationEthics",
                 "cueKind": "mosqueDome",
                 "cueLabelAr": "حماية بيوت العبادة والمساجد",
-                "edgeLabelAr": "حماية المساجد ودفع الظلم"
+                "edgeLabelAr": "حماية المساجد ودفع الظلم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 11,
+                    "cueKind": "mosqueDome",
+                    "cueLabelAr": "استثناء وبيان"
+                  },
+                  {
+                    "startWord": 11,
+                    "endWord": 31,
+                    "cueKind": "prayerMat",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 31,
+                    "endWord": 36,
+                    "cueKind": "mosqueDome",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 41,
@@ -563,7 +609,8 @@
                 "refrainGroup": "s22-mankind",
                 "refrainIndex": 3,
                 "refrainTotal": 4,
-                "cueLabelAr": "نداء الإنذار الواضح للناس"
+                "cueLabelAr": "نداء الإنذار الواضح للناس",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -609,14 +656,16 @@
                 "warshVerse": 51,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "فتنة القلوب القاسية والمريضة"
+                "cueLabelAr": "فتنة القلوب القاسية والمريضة",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 54,
                 "warshVerse": 52,
                 "category": "paradiseMercy",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "هداية المؤمنين لصراط مستقيم"
+                "cueLabelAr": "هداية المؤمنين لصراط مستقيم",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -692,7 +741,8 @@
                 "warshVerse": 57,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "إدخال المؤمنين مدخلاً يرضونه"
+                "cueLabelAr": "إدخال المؤمنين مدخلاً يرضونه",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -742,7 +792,8 @@
                 "warshVerse": 62,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "ملك السماوات والأرض والغنى"
+                "cueLabelAr": "ملك السماوات والأرض والغنى",
+                "edgeLabelAr": "بيان السؤال"
               }
             ],
             "relation": "questionAnswer"
@@ -762,7 +813,8 @@
                 "warshVerse": 64,
                 "category": "tawhidCreation",
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "الإحياء والإماتة وجحد الإنسان"
+                "cueLabelAr": "الإحياء والإماتة وجحد الإنسان",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -812,14 +864,16 @@
                 "warshVerse": 69,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "عبادة الأوثان بلا برهان"
+                "cueLabelAr": "عبادة الأوثان بلا برهان",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 72,
                 "warshVerse": 70,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "إنكار الآيات ووعيد النار"
+                "cueLabelAr": "إنكار الآيات ووعيد النار",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -862,7 +916,8 @@
                 "warshVerse": 72,
                 "category": "tawhidCreation",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "تعظيم قدرة الله وعزته"
+                "cueLabelAr": "تعظيم قدرة الله وعزته",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -903,7 +958,40 @@
                 "warshVerse": 76,
                 "category": "legislationEthics",
                 "cueKind": "ropeHold",
-                "cueLabelAr": "الجهاد والاعتصام بالله"
+                "cueLabelAr": "الجهاد والاعتصام بالله",
+                "edgeLabelAr": "جزاء الأمر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 5,
+                    "cueKind": "ropeHold",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 5,
+                    "endWord": 17,
+                    "cueKind": "ropeHold",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 32,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 32,
+                    "endWord": 40,
+                    "cueKind": "ropeHold",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 40,
+                    "endWord": 45,
+                    "cueKind": "ropeHold",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "commandReward"

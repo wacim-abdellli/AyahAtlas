@@ -80,7 +80,8 @@
                 "verse": 6,
                 "category": "prophetsStory",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "حزن النبي ﷺ على إعراضهم"
+                "cueLabelAr": "حزن النبي ﷺ على إعراضهم",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -208,13 +209,34 @@
                 "verse": 17,
                 "category": "prophetsStory",
                 "cueKind": "sunLamp",
-                "cueLabelAr": "الشمس والضياء"
+                "cueLabelAr": "الشمس والضياء",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 23,
+                    "cueKind": "sunLamp",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 28,
+                    "cueKind": "sunLamp",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 28,
+                    "endWord": 36,
+                    "cueKind": "sunLamp",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 18,
                 "category": "prophetsStory",
                 "cueKind": "sleepRest",
-                "cueLabelAr": "رقدتهم وتقليبهم في الكهف"
+                "cueLabelAr": "رقدتهم وتقليبهم في الكهف",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -225,7 +247,27 @@
               "verse": 19,
               "category": "prophetsStory",
               "cueKind": "question",
-              "cueLabelAr": "تساؤلهم عن مدة لبثهم"
+              "cueLabelAr": "تساؤلهم عن مدة لبثهم",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 9,
+                  "cueKind": "question",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 9,
+                  "endWord": 15,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 15,
+                  "endWord": 39,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                }
+              ]
             },
             "relation": "chronological",
             "relationLabelAr": "انكشاف أمرهم وعبرته",
@@ -242,7 +284,21 @@
                 "category": "prophetsStory",
                 "cueKind": "clockHour",
                 "cueLabelAr": "ظهور أمرهم وإثبات الساعة",
-                "edgeLabelAr": "ظهور أمرهم للناس"
+                "edgeLabelAr": "ظهور أمرهم للناس",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 24,
+                    "cueKind": "clockHour",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 24,
+                    "endWord": 33,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  }
+                ]
               }
             ]
           },
@@ -261,7 +317,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "جدلهم في عدة الفتية"
+                "cueLabelAr": "جدلهم في عدة الفتية",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -281,7 +338,8 @@
                 "editionOnly": "hafs",
                 "category": "legislationEthics",
                 "cueKind": "duaHands",
-                "cueLabelAr": "تعليق الفعل بالمشيئة والذكر"
+                "cueLabelAr": "تعليق الفعل بالمشيئة والذكر",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -299,7 +357,8 @@
                 "verse": 26,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "علم الله بغيب السماوات"
+                "cueLabelAr": "علم الله بغيب السماوات",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -337,7 +396,28 @@
                 "verse": 28,
                 "category": "legislationEthics",
                 "cueKind": "duaHands",
-                "cueLabelAr": "صحبة الذاكرين والداعين"
+                "cueLabelAr": "صحبة الذاكرين والداعين",
+                "edgeLabelAr": "متابعة الحدث",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 10,
+                    "cueKind": "duaHands",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 10,
+                    "endWord": 18,
+                    "cueKind": "duaHands",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 31,
+                    "cueKind": "duaHands",
+                    "cueLabelAr": "نهي أو رخصة"
+                  }
+                ]
               }
             ],
             "relation": "chronological"
@@ -355,13 +435,15 @@
                 "verse": 30,
                 "category": "paradiseMercy",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "حفظ أجر المؤمنين المحسنين"
+                "cueLabelAr": "حفظ أجر المؤمنين المحسنين",
+                "edgeLabelAr": "متابعة الحدث"
               },
               {
                 "verse": 31,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "cueLabelAr": "الجنة والنعيم",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -408,7 +490,8 @@
                 "editionOnly": "hafs",
                 "category": "contrastPair",
                 "cueKind": "clockHour",
-                "cueLabelAr": "إنكار الساعة والغرور بالدنيا"
+                "cueLabelAr": "إنكار الساعة والغرور بالدنيا",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -428,7 +511,8 @@
                 "warshVerse": 37,
                 "category": "contrastPair",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "إقرار المؤمن بالتوحيد"
+                "cueLabelAr": "إقرار المؤمن بالتوحيد",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -527,7 +611,8 @@
                 "warshVerse": 45,
                 "cueKind": "crownHonor",
                 "cueLabelAr": "الباقيات الصالحات خير ثوابًا",
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -633,7 +718,8 @@
                 "warshVerse": 54,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "عناد الكفار ومجيء العذاب"
+                "cueLabelAr": "عناد الكفار ومجيء العذاب",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -656,7 +742,27 @@
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "أكنة القلوب والإعراض عنها",
-                "edgeLabelAr": "أكنّة القلوب والوقر"
+                "edgeLabelAr": "أكنّة القلوب والوقر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 12,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 12,
+                    "endWord": 22,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 22,
+                    "endWord": 31,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 58,
@@ -714,7 +820,8 @@
                 "warshVerse": 60,
                 "category": "prophetsStory",
                 "cueKind": "waterSpring",
-                "cueLabelAr": "انسراب الحوت في البحر"
+                "cueLabelAr": "انسراب الحوت في البحر",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -854,7 +961,8 @@
                 "warshVerse": 72,
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
-                "cueLabelAr": "اعتذار موسى بالنسيان"
+                "cueLabelAr": "اعتذار موسى بالنسيان",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -904,14 +1012,16 @@
                 "warshVerse": 77,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "إعلان الفراق وبداية التأويل"
+                "cueLabelAr": "إعلان الفراق وبداية التأويل",
+                "edgeLabelAr": "بيان السؤال"
               },
               {
                 "verse": 79,
                 "warshVerse": 78,
                 "category": "prophetsStory",
                 "cueKind": "shipArk",
-                "cueLabelAr": "تأويل خرق سفينة المساكين"
+                "cueLabelAr": "تأويل خرق سفينة المساكين",
+                "edgeLabelAr": "بيان السؤال"
               }
             ],
             "relation": "questionAnswer"
@@ -948,7 +1058,21 @@
               "warshVerse": 81,
               "category": "prophetsStory",
               "cueKind": "coinWealth",
-              "cueLabelAr": "تأويل الجدار وكنز اليتيمين"
+              "cueLabelAr": "تأويل الجدار وكنز اليتيمين",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 28,
+                  "cueKind": "coinWealth",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 28,
+                  "endWord": 36,
+                  "cueKind": "coinWealth",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "chronological"
           }
@@ -1055,14 +1179,16 @@
                 "editionOnly": "hafs",
                 "category": "prophetsStory",
                 "cueKind": "sunLamp",
-                "cueLabelAr": "بلوغ مطلع الشمس"
+                "cueLabelAr": "بلوغ مطلع الشمس",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 91,
                 "warshVerse": 88,
                 "category": "prophetsStory",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "إحاطة علم الله بذي القرنين"
+                "cueLabelAr": "إحاطة علم الله بذي القرنين",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -1260,7 +1386,8 @@
                 "warshVerse": 102,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "جنات الفردوس نزُلًا للمؤمنين"
+                "cueLabelAr": "جنات الفردوس نزُلًا للمؤمنين",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1280,14 +1407,16 @@
                 "warshVerse": 104,
                 "cueKind": "seaWaves",
                 "cueLabelAr": "البحر مدادًا لكلمات الله",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "متابعة الحدث"
               },
               {
                 "verse": 110,
                 "warshVerse": 105,
                 "cueKind": "pathStraight",
                 "cueLabelAr": "الإخلاص والعمل الصالح والتوحيد",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"

@@ -43,13 +43,15 @@
                 "verse": 2,
                 "category": "contrastPair",
                 "cueKind": "openDoorMercy",
-                "cueLabelAr": "إيمانهم بالحق وتكفير سيئاتهم"
+                "cueLabelAr": "إيمانهم بالحق وتكفير سيئاتهم",
+                "edgeLabelAr": "نتيجة مترتّبة"
               },
               {
                 "verse": 3,
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
-                "cueLabelAr": "اتباع الباطل واتباع الحق"
+                "cueLabelAr": "اتباع الباطل واتباع الحق",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -71,7 +73,8 @@
                 "editionOnly": "warsh",
                 "category": "legislationEthics",
                 "cueKind": "ironForge",
-                "cueLabelAr": "أحكام القتال والأسرى"
+                "cueLabelAr": "أحكام القتال والأسرى",
+                "edgeLabelAr": "نتيجة مترتّبة"
               },
               {
                 "verse": 5,
@@ -248,14 +251,41 @@
                 "warshVerse": 16,
                 "category": "paradiseMercy",
                 "cueKind": "waterSpring",
-                "cueLabelAr": "أنهار الجنة الأربعة للمتقين"
+                "cueLabelAr": "أنهار الجنة الأربعة للمتقين",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 5,
+                    "cueKind": "gateParadise",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 5,
+                    "endWord": 26,
+                    "cueKind": "rainCloud",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 34,
+                    "cueKind": "waterSpring",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 34,
+                    "endWord": 45,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 16,
                 "warshVerse": 17,
                 "category": "contrastPair",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "طبع الله على قلوبهم"
+                "cueLabelAr": "طبع الله على قلوبهم",
+                "edgeLabelAr": "العبرة من المثل"
               }
             ],
             "relation": "parableLesson"
@@ -275,14 +305,16 @@
                 "warshVerse": 19,
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
-                "cueLabelAr": "إتيان الساعة وظهور أشراطها"
+                "cueLabelAr": "إتيان الساعة وظهور أشراطها",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 19,
                 "warshVerse": 20,
                 "category": "tawhidCreation",
                 "cueKind": "duaHands",
-                "cueLabelAr": "العلم بالتوحيد وطلب المغفرة"
+                "cueLabelAr": "العلم بالتوحيد وطلب المغفرة",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -389,7 +421,8 @@
                 "warshVerse": 29,
                 "category": "warningHell",
                 "cueKind": "dustScatter",
-                "cueLabelAr": "إحباط أعمال المسخطين"
+                "cueLabelAr": "إحباط أعمال المسخطين",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -443,7 +476,8 @@
                 "refrainGroup": "s47-believers",
                 "refrainIndex": 2,
                 "refrainTotal": 2,
-                "cueLabelAr": "طاعة الله والرسول"
+                "cueLabelAr": "طاعة الله والرسول",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -494,7 +528,27 @@
                 "category": "legislationEthics",
                 "cueKind": "coinWealth",
                 "cueLabelAr": "اختبار البخل والإنفاق",
-                "edgeLabelAr": "التحذير من البخل"
+                "edgeLabelAr": "التحذير من البخل",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 10,
+                    "cueKind": "coinWealth",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 10,
+                    "endWord": 20,
+                    "cueKind": "coinWealth",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 20,
+                    "endWord": 30,
+                    "cueKind": "coinWealth",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           }

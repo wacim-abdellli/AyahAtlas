@@ -51,7 +51,8 @@
                 "refrainGroup": "s49-believers",
                 "refrainIndex": 2,
                 "refrainTotal": 5,
-                "cueLabelAr": "النهي عن رفع الصوت"
+                "cueLabelAr": "النهي عن رفع الصوت",
+                "edgeLabelAr": "تكرار للتثبيت"
               }
             ],
             "relation": "refrainAnchor"
@@ -69,13 +70,15 @@
                 "verse": 4,
                 "category": "legislationEthics",
                 "cueKind": "familyHome",
-                "cueLabelAr": "آداب الحجرات"
+                "cueLabelAr": "آداب الحجرات",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 5,
                 "category": "legislationEthics",
                 "cueKind": "mercyDrop",
-                "cueLabelAr": "الرحمة والمغفرة"
+                "cueLabelAr": "الرحمة والمغفرة",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -159,7 +162,33 @@
                 "refrainIndex": 4,
                 "refrainTotal": 5,
                 "cueLabelAr": "النهي عن السخرية واللمز",
-                "edgeLabelAr": "النهي عن السخرية واللمز"
+                "edgeLabelAr": "النهي عن السخرية واللمز",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 22,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 22,
+                    "endWord": 28,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 28,
+                    "endWord": 33,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 33,
+                    "endWord": 40,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 12,
@@ -170,7 +199,33 @@
                 "refrainIndex": 5,
                 "refrainTotal": 5,
                 "cueLabelAr": "النهي عن الظن والغيبة",
-                "edgeLabelAr": "اجتناب الظن والغيبة"
+                "edgeLabelAr": "اجتناب الظن والغيبة",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 11,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 11,
+                    "endWord": 17,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 27,
+                    "cueKind": "shieldRefuge",
+                    "cueLabelAr": "أمر بالتقوى"
+                  },
+                  {
+                    "startWord": 27,
+                    "endWord": 32,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -188,13 +243,15 @@
                 "verse": 14,
                 "category": "contrastPair",
                 "cueKind": "desertTents",
-                "cueLabelAr": "إسلام الأعراب وحقيقة الإيمان"
+                "cueLabelAr": "إسلام الأعراب وحقيقة الإيمان",
+                "edgeLabelAr": "جزاء الأمر"
               },
               {
                 "verse": 15,
                 "category": "legislationEthics",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "صدق الإيمان والجهاد"
+                "cueLabelAr": "صدق الإيمان والجهاد",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"

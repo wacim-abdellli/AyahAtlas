@@ -47,7 +47,8 @@
                 "verse": 2,
                 "category": "legislationEthics",
                 "cueKind": "covenantSeal",
-                "cueLabelAr": "تحلة الأيمان بالكفارة"
+                "cueLabelAr": "تحلة الأيمان بالكفارة",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -58,7 +59,27 @@
               "verse": 3,
               "category": "prophetsStory",
               "cueKind": "familyHome",
-              "cueLabelAr": "إفشاء سر النبي"
+              "cueLabelAr": "إفشاء سر النبي",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 18,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "مشهد وتذكير"
+                },
+                {
+                  "startWord": 18,
+                  "endWord": 25,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 25,
+                  "endWord": 30,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                }
+              ]
             },
             "relation": "dialogue",
             "relationLabelAr": "العتاب والدعوة للتوبة",
@@ -97,7 +118,8 @@
                 "nidaKind": "disbelievers",
                 "category": "nidaCall",
                 "cueKind": "warningStop",
-                "cueLabelAr": "لا عذر للكافرين اليوم"
+                "cueLabelAr": "لا عذر للكافرين اليوم",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -123,7 +145,8 @@
                 "refrainGroup": "s66-prophet",
                 "refrainIndex": 2,
                 "refrainTotal": 2,
-                "cueLabelAr": "جهاد الكفار والمنافقين"
+                "cueLabelAr": "جهاد الكفار والمنافقين",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -141,13 +164,15 @@
                 "verse": 11,
                 "category": "prophetsStory",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "دعاء امرأة فرعون بالجنة"
+                "cueLabelAr": "دعاء امرأة فرعون بالجنة",
+                "edgeLabelAr": "العبرة من المثل"
               },
               {
                 "verse": 12,
                 "category": "prophetsStory",
                 "cueKind": "angelStream",
-                "cueLabelAr": "عفة مريم ونفخ الروح"
+                "cueLabelAr": "عفة مريم ونفخ الروح",
+                "edgeLabelAr": "العبرة من المثل"
               }
             ],
             "relation": "parableLesson"

@@ -93,13 +93,15 @@
                 "verse": 7,
                 "category": "legislationEthics",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "قسمة الميراث بالعدل"
+                "cueLabelAr": "قسمة الميراث بالعدل",
+                "edgeLabelAr": "نتيجة مترتّبة"
               },
               {
                 "verse": 8,
                 "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "إعطاء المساكين عند القسمة"
+                "cueLabelAr": "إعطاء المساكين عند القسمة",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -277,14 +279,60 @@
                 "category": "legislationEthics",
                 "cueKind": "familyHome",
                 "cueLabelAr": "المحرمات من النساء",
-                "edgeLabelAr": "المحرمات بالنسب والرضاع"
+                "edgeLabelAr": "المحرمات بالنسب والرضاع",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 49,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "حالة واستثناء"
+                  },
+                  {
+                    "startWord": 49,
+                    "endWord": 55,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 24,
                 "category": "legislationEthics",
                 "cueKind": "contractScroll",
                 "cueLabelAr": "أحكام المحصنات والأجور",
-                "edgeLabelAr": "المحصنات والأجور"
+                "edgeLabelAr": "المحصنات والأجور",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 11,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 11,
+                    "endWord": 22,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "حكمة وتعليل"
+                  },
+                  {
+                    "startWord": 22,
+                    "endWord": 29,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 29,
+                    "endWord": 38,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 38,
+                    "endWord": 44,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           }
@@ -313,7 +361,33 @@
               "verse": 25,
               "cueKind": "familyHome",
               "category": "legislationEthics",
-              "cueLabelAr": "نكاح الفتيات المؤمنات"
+              "cueLabelAr": "نكاح الفتيات المؤمنات",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 22,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "شرط وجزاء"
+                },
+                {
+                  "startWord": 22,
+                  "endWord": 34,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 34,
+                  "endWord": 46,
+                  "cueKind": "warningFlame",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 46,
+                  "endWord": 59,
+                  "cueKind": "lighthouseGuide",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "causeEffect"
           },
@@ -419,7 +493,39 @@
                 "verse": 34,
                 "category": "legislationEthics",
                 "cueKind": "familyHome",
-                "cueLabelAr": "قوامة الرجال وحقوق الزوجية"
+                "cueLabelAr": "قوامة الرجال وحقوق الزوجية",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 14,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 21,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 29,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 29,
+                    "endWord": 35,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 35,
+                    "endWord": 41,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 35,
@@ -436,7 +542,27 @@
               "verse": 36,
               "category": "legislationEthics",
               "cueKind": "communityCircle",
-              "cueLabelAr": "حقوق الله والمجتمع"
+              "cueLabelAr": "حقوق الله والمجتمع",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 7,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 7,
+                  "endWord": 25,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 25,
+                  "endWord": 34,
+                  "cueKind": "communityCircle",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "expansion",
             "relationLabelAr": "ما يبغضه الله",
@@ -504,7 +630,27 @@
               "refrainGroup": "s4-believers",
               "refrainIndex": 3,
               "refrainTotal": 9,
-              "cueLabelAr": "أحكام الصلاة والطهارة"
+              "cueLabelAr": "أحكام الصلاة والطهارة",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 19,
+                  "cueKind": "prayerMat",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 19,
+                  "endWord": 43,
+                  "cueKind": "camelDesert",
+                  "cueLabelAr": "حالة واستثناء"
+                },
+                {
+                  "startWord": 43,
+                  "endWord": 49,
+                  "cueKind": "lighthouseGuide",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "refrainAnchor"
           },
@@ -609,7 +755,8 @@
                 "warshVerse": 49,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "افتراء الكذب على الله"
+                "cueLabelAr": "افتراء الكذب على الله",
+                "edgeLabelAr": "بيان السؤال"
               }
             ],
             "relation": "questionAnswer"
@@ -714,7 +861,21 @@
                 "category": "legislationEthics",
                 "cueKind": "warningStop",
                 "cueLabelAr": "النهي عن التحاكم للطاغوت",
-                "edgeLabelAr": "فضح التحاكم للطاغوت"
+                "edgeLabelAr": "فضح التحاكم للطاغوت",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 24,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 24,
+                    "endWord": 31,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           }
@@ -856,7 +1017,8 @@
                 "warshVerse": 71,
                 "category": "legislationEthics",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "تبطئة المنافقين عن الجهاد"
+                "cueLabelAr": "تبطئة المنافقين عن الجهاد",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -895,7 +1057,8 @@
                 "warshVerse": 73,
                 "category": "legislationEthics",
                 "cueKind": "ironForge",
-                "cueLabelAr": "القتال في سبيل الله"
+                "cueLabelAr": "القتال في سبيل الله",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -915,7 +1078,8 @@
                 "warshVerse": 75,
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
-                "cueLabelAr": "قتال المؤمنين وقتال الطاغوت"
+                "cueLabelAr": "قتال المؤمنين وقتال الطاغوت",
+                "edgeLabelAr": "بيان السؤال"
               }
             ],
             "relation": "questionAnswer"
@@ -927,7 +1091,27 @@
               "warshVerse": 76,
               "category": "legislationEthics",
               "cueKind": "prayerMat",
-              "cueLabelAr": "فرض القتال وخشية الناس"
+              "cueLabelAr": "فرض القتال وخشية الناس",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 26,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 26,
+                  "endWord": 37,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 37,
+                  "endWord": 49,
+                  "cueKind": "prayerMat",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "dialogue",
             "relationLabelAr": "شبهة الخائفين والرد",
@@ -938,7 +1122,39 @@
                 "category": "legislationEthics",
                 "cueKind": "fortressWall",
                 "cueLabelAr": "الموت ولو في بروج مشيدة",
-                "edgeLabelAr": "حتمية الأجل"
+                "edgeLabelAr": "حتمية الأجل",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 9,
+                    "cueKind": "fortressWall",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 9,
+                    "endWord": 17,
+                    "cueKind": "fortressWall",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 24,
+                    "cueKind": "fortressWall",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 24,
+                    "endWord": 29,
+                    "cueKind": "fortressWall",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 29,
+                    "endWord": 37,
+                    "cueKind": "fortressWall",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 79,
@@ -987,7 +1203,27 @@
                 "category": "legislationEthics",
                 "cueKind": "communityCircle",
                 "cueLabelAr": "رد الأخبار لأولي الأمر",
-                "edgeLabelAr": "إذاعة أخبار الأمن والخوف"
+                "edgeLabelAr": "إذاعة أخبار الأمن والخوف",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 9,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 9,
+                    "endWord": 21,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 31,
+                    "cueKind": "communityCircle",
+                    "cueLabelAr": "نهي أو رخصة"
+                  }
+                ]
               }
             ]
           },
@@ -1093,7 +1329,27 @@
                 "category": "legislationEthics",
                 "cueKind": "covenantSeal",
                 "cueLabelAr": "حفظ الميثاق مع المسالمين",
-                "edgeLabelAr": "استثناء المعاهدين"
+                "edgeLabelAr": "استثناء المعاهدين",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 17,
+                    "cueKind": "covenantSeal",
+                    "cueLabelAr": "استثناء وبيان"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 23,
+                    "cueKind": "covenantSeal",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 37,
+                    "cueKind": "covenantSeal",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 91,
@@ -1101,7 +1357,27 @@
                 "category": "legislationEthics",
                 "cueKind": "warningStop",
                 "cueLabelAr": "قتال المتعرضين من المنافقين",
-                "edgeLabelAr": "قتال الناكثين"
+                "edgeLabelAr": "قتال الناكثين",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 14,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 26,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "حالة واستثناء"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 33,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -1142,21 +1418,63 @@
                 "refrainGroup": "s4-believers",
                 "refrainIndex": 6,
                 "refrainTotal": 9,
-                "cueLabelAr": "التبين وحقن دم المسالم"
+                "cueLabelAr": "التبين وحقن دم المسالم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 25,
+                    "cueKind": "oliveBranch",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 33,
+                    "cueKind": "oliveBranch",
+                    "cueLabelAr": "شرط وجزاء"
+                  },
+                  {
+                    "startWord": 33,
+                    "endWord": 40,
+                    "cueKind": "oliveBranch",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 95,
                 "warshVerse": 94,
                 "category": "legislationEthics",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "تفضيل المجاهدين على القاعدين"
+                "cueLabelAr": "تفضيل المجاهدين على القاعدين",
+                "edgeLabelAr": "جزاء الأمر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 14,
+                    "cueKind": "crownHonor",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 26,
+                    "cueKind": "crownHonor",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 34,
+                    "cueKind": "crownHonor",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 96,
                 "warshVerse": 95,
                 "category": "paradiseMercy",
                 "cueKind": "mercyDrop",
-                "cueLabelAr": "الرحمة والمغفرة"
+                "cueLabelAr": "الرحمة والمغفرة",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -1217,7 +1535,27 @@
               "warshVerse": 99,
               "category": "legislationEthics",
               "cueKind": "earthPath",
-              "cueLabelAr": "سعة الأرض للمهاجرين"
+              "cueLabelAr": "سعة الأرض للمهاجرين",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 12,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 12,
+                  "endWord": 28,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 28,
+                  "endWord": 33,
+                  "cueKind": "lighthouseGuide",
+                  "cueLabelAr": "ختام بالتعظيم"
+                }
+              ]
             },
             "relation": "parallel"
           },
@@ -1239,7 +1577,39 @@
                 "category": "legislationEthics",
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "صلاة الخوف وأخذ السلاح",
-                "edgeLabelAr": "صلاة الطائفتين بالسلاح"
+                "edgeLabelAr": "صلاة الطائفتين بالسلاح",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 12,
+                    "cueKind": "shieldRefuge",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 12,
+                    "endWord": 27,
+                    "cueKind": "shieldRefuge",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 27,
+                    "endWord": 39,
+                    "cueKind": "shieldRefuge",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 39,
+                    "endWord": 56,
+                    "cueKind": "rainCloud",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 56,
+                    "endWord": 63,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 103,
@@ -1368,7 +1738,27 @@
                 "warshVerse": 112,
                 "category": "prophetsStory",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "حفظ النبي وإنزال الكتاب"
+                "cueLabelAr": "حفظ النبي وإنزال الكتاب",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 18,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 28,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 28,
+                    "endWord": 34,
+                    "cueKind": "bookKitab",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 114,
@@ -1525,7 +1915,21 @@
               "warshVerse": 126,
               "category": "legislationEthics",
               "cueKind": "familyHome",
-              "cueLabelAr": "فتوى النساء واليتامى بالعدل"
+              "cueLabelAr": "فتوى النساء واليتامى بالعدل",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 31,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 31,
+                  "endWord": 41,
+                  "cueKind": "lighthouseGuide",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "expansion",
             "relationLabelAr": "أحكام الأسرة والصلح",
@@ -1536,7 +1940,21 @@
                 "category": "legislationEthics",
                 "cueKind": "oliveBranch",
                 "cueLabelAr": "الصلح خير بين الزوجين",
-                "edgeLabelAr": "الصلح عند النشوز"
+                "edgeLabelAr": "الصلح عند النشوز",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 20,
+                    "cueKind": "oliveBranch",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 20,
+                    "endWord": 30,
+                    "cueKind": "oliveBranch",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 129,
@@ -1564,7 +1982,33 @@
                 "warshVerse": 130,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "ملك السماوات والوصية بالتقوى"
+                "cueLabelAr": "ملك السماوات والوصية بالتقوى",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 7,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 7,
+                    "endWord": 18,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "مشهد وتذكير"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 28,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 28,
+                    "endWord": 33,
+                    "cueKind": "heavensLayers",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 132,
@@ -1638,7 +2082,8 @@
                 "refrainGroup": "s4-believers",
                 "refrainIndex": 8,
                 "refrainTotal": 9,
-                "cueLabelAr": "الإيمان بالله وكتبه"
+                "cueLabelAr": "الإيمان بالله وكتبه",
+                "edgeLabelAr": "تكرار للتثبيت"
               }
             ],
             "relation": "refrainAnchor"
@@ -1691,7 +2136,27 @@
               "warshVerse": 140,
               "category": "warningHell",
               "cueKind": "shadowDark",
-              "cueLabelAr": "تربص المنافقين بكم"
+              "cueLabelAr": "تربص المنافقين بكم",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 24,
+                  "cueKind": "shadowDark",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 24,
+                  "endWord": 29,
+                  "cueKind": "shadowDark",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 29,
+                  "endWord": 37,
+                  "cueKind": "shadowDark",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "expansion",
             "relationLabelAr": "أوصاف المنافقين وتذبذبهم",
@@ -1835,7 +2300,33 @@
               "warshVerse": 152,
               "category": "prophetsStory",
               "cueKind": "thunderSign",
-              "cueLabelAr": "أخذ الصاعقة لبني إسرائيل"
+              "cueLabelAr": "أخذ الصاعقة لبني إسرائيل",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 9,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 9,
+                  "endWord": 22,
+                  "cueKind": "thunderSign",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 22,
+                  "endWord": 33,
+                  "cueKind": "thunderSign",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 33,
+                  "endWord": 38,
+                  "cueKind": "thunderSign",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "chronological",
             "relationLabelAr": "سوابق بني إسرائيل ونقضهم",
@@ -1930,14 +2421,16 @@
                 "warshVerse": 160,
                 "category": "prophetsStory",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "أخذهم الربا وأكل الباطل"
+                "cueLabelAr": "أخذهم الربا وأكل الباطل",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 162,
                 "warshVerse": 161,
                 "category": "paradiseMercy",
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ثواب الراسخين والمؤمنين"
+                "cueLabelAr": "ثواب الراسخين والمؤمنين",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -2054,7 +2547,33 @@
               "nidaKind": "peopleOfBook",
               "category": "nidaCall",
               "cueKind": "warningStop",
-              "cueLabelAr": "النهي عن الغلو في الدين"
+              "cueLabelAr": "النهي عن الغلو في الدين",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 12,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "توثيق وكتابة"
+                },
+                {
+                  "startWord": 12,
+                  "endWord": 38,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 38,
+                  "endWord": 43,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 43,
+                  "endWord": 54,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "proof",
             "relationLabelAr": "عبودية المسيح والجزاء",
@@ -2096,14 +2615,60 @@
                 "warshVerse": 174,
                 "category": "paradiseMercy",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "رحمة المعتصمين بالله وهدايتهم"
+                "cueLabelAr": "رحمة المعتصمين بالله وهدايتهم",
+                "edgeLabelAr": "جزاء الأمر"
               },
               {
                 "verse": 176,
                 "warshVerse": 175,
                 "category": "legislationEthics",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "أحكام ميراث الكلالة"
+                "cueLabelAr": "أحكام ميراث الكلالة",
+                "edgeLabelAr": "جزاء الأمر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 6,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 6,
+                    "endWord": 18,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 25,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 32,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 32,
+                    "endWord": 41,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (5)"
+                  },
+                  {
+                    "startWord": 41,
+                    "endWord": 46,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (6)"
+                  },
+                  {
+                    "startWord": 46,
+                    "endWord": 51,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "ختام بالتعظيم"
+                  }
+                ]
               }
             ],
             "relation": "commandReward"

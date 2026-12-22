@@ -45,14 +45,16 @@
                 "editionOnly": "hafs",
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "تنزيل القرآن من العزيز"
+                "cueLabelAr": "تنزيل القرآن من العزيز",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 3,
                 "warshVerse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "خلق السماوات بالحق"
+                "cueLabelAr": "خلق السماوات بالحق",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -64,7 +66,21 @@
               "warshVerse": 3,
               "category": "tawhidCreation",
               "cueKind": "question",
-              "cueLabelAr": "عجز الأصنام عن الخلق"
+              "cueLabelAr": "عجز الأصنام عن الخلق",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 17,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 17,
+                  "endWord": 30,
+                  "cueKind": "contractScroll",
+                  "cueLabelAr": "توثيق وكتابة"
+                }
+              ]
             },
             "relation": "proof",
             "relationLabelAr": "بطلان عبادة الأصنام",
@@ -180,7 +196,8 @@
                 "warshVerse": 13,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "خلود المستقيمين في الجنة"
+                "cueLabelAr": "خلود المستقيمين في الجنة",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -346,7 +363,8 @@
                 "warshVerse": 29,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "إنذار الجن لقومهم"
+                "cueLabelAr": "إنذار الجن لقومهم",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"

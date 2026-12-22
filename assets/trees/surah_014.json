@@ -45,7 +45,8 @@
                 "editionOnly": "warsh",
                 "category": "tawhidCreation",
                 "cueKind": "lanternLight",
-                "cueLabelAr": "القرآن مخرج من الظلمات للنور"
+                "cueLabelAr": "القرآن مخرج من الظلمات للنور",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -65,14 +66,16 @@
                 "warshVerse": 4,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "إيثار الدنيا والصد عن السبيل"
+                "cueLabelAr": "إيثار الدنيا والصد عن السبيل",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 4,
                 "warshVerse": 5,
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "إرسال الرسل بلسان قومهم للبيان"
+                "cueLabelAr": "إرسال الرسل بلسان قومهم للبيان",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -95,7 +98,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "lanternLight",
-                "cueLabelAr": "إخراج قوم موسى من الظلمات للنور"
+                "cueLabelAr": "إخراج قوم موسى من الظلمات للنور",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 6,
@@ -139,7 +143,8 @@
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "تكذيب الأمم السابقة للبينات"
+                "cueLabelAr": "تكذيب الأمم السابقة للبينات",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -151,7 +156,27 @@
               "warshVerse": 13,
               "category": "prophetsStory",
               "cueKind": "question",
-              "cueLabelAr": "أفي الله فاطر السماوات شك؟"
+              "cueLabelAr": "أفي الله فاطر السماوات شك؟",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 9,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 9,
+                  "endWord": 18,
+                  "cueKind": "question",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 18,
+                  "endWord": 35,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                }
+              ]
             },
             "relation": "dialogue",
             "relationLabelAr": "حجاج الرسل",
@@ -162,7 +187,27 @@
                 "category": "prophetsStory",
                 "cueKind": "crownHonor",
                 "cueLabelAr": "اصطفاء الرسل والتوكل على الله",
-                "edgeLabelAr": "منة الاصطفاء"
+                "edgeLabelAr": "منة الاصطفاء",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 16,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 16,
+                    "endWord": 25,
+                    "cueKind": "crownHonor",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 30,
+                    "cueKind": "crownHonor",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 12,
@@ -219,14 +264,16 @@
                 "warshVerse": 20,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "تجرع الصديد والعذاب الغليظ"
+                "cueLabelAr": "تجرع الصديد والعذاب الغليظ",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 18,
                 "warshVerse": 21,
                 "category": "warningHell",
                 "cueKind": "fireAsh",
-                "cueLabelAr": "أعمالهم كرماد في عاصفة"
+                "cueLabelAr": "أعمالهم كرماد في عاصفة",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -278,21 +325,69 @@
                 "warshVerse": 23,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "تخاصم التابعين والمتبوعين في العذاب"
+                "cueLabelAr": "تخاصم التابعين والمتبوعين في العذاب",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 20,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 20,
+                    "endWord": 25,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 35,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 22,
                 "warshVerse": 24,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "خطبة الشيطان وتبرؤه من أتباعه"
+                "cueLabelAr": "خطبة الشيطان وتبرؤه من أتباعه",
+                "edgeLabelAr": "العبرة من المثل",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 12,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 12,
+                    "endWord": 27,
+                    "cueKind": "shadowDark",
+                    "cueLabelAr": "استثناء وبيان"
+                  },
+                  {
+                    "startWord": 27,
+                    "endWord": 39,
+                    "cueKind": "shadowDark",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 39,
+                    "endWord": 45,
+                    "cueKind": "warningFlame",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 23,
                 "warshVerse": 25,
                 "category": "paradiseMercy",
                 "cueKind": "riverStream",
-                "cueLabelAr": "جنات الأنهار وتحية السلام"
+                "cueLabelAr": "جنات الأنهار وتحية السلام",
+                "edgeLabelAr": "العبرة من المثل"
               }
             ],
             "relation": "parableLesson"
@@ -541,14 +636,16 @@
                 "warshVerse": 48,
                 "category": "warningHell",
                 "cueKind": "mountains",
-                "cueLabelAr": "مكرهم الضعيف وعلم الله به"
+                "cueLabelAr": "مكرهم الضعيف وعلم الله به",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 47,
                 "warshVerse": 49,
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "وفاء الله بوعده لرسله"
+                "cueLabelAr": "وفاء الله بوعده لرسله",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"

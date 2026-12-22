@@ -225,7 +225,8 @@
                 "editionOnly": "warsh",
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
-                "cueLabelAr": "الإنذار بيوم الآزفة القريب"
+                "cueLabelAr": "الإنذار بيوم الآزفة القريب",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ]
           }
@@ -288,13 +289,28 @@
                 "verse": 21,
                 "category": "warningHell",
                 "cueKind": "earthPath",
-                "cueLabelAr": "السير والاعتبار بمصير السابقين"
+                "cueLabelAr": "السير والاعتبار بمصير السابقين",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 13,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 13,
+                    "endWord": 32,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 22,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "كفرهم بالبينات وشدة العقاب"
+                "cueLabelAr": "كفرهم بالبينات وشدة العقاب",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -349,7 +365,33 @@
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
                 "cueLabelAr": "دفاع مؤمن آل فرعون",
-                "edgeLabelAr": "دفاع مؤمن آل فرعون"
+                "edgeLabelAr": "دفاع مؤمن آل فرعون",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 19,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 19,
+                    "endWord": 24,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 24,
+                    "endWord": 31,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 31,
+                    "endWord": 40,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -412,19 +454,41 @@
                 "verse": 34,
                 "category": "prophetsStory",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "الشك في دعوة يوسف"
+                "cueLabelAr": "الشك في دعوة يوسف",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 13,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "مشهد وتذكير"
+                  },
+                  {
+                    "startWord": 13,
+                    "endWord": 23,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 31,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 35,
                 "category": "warningHell",
                 "cueKind": "blindVeil",
-                "cueLabelAr": "الطبع على قلوب المتكبرين"
+                "cueLabelAr": "الطبع على قلوب المتكبرين",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 36,
                 "category": "prophetsStory",
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "أمر فرعون ببناء الصرح"
+                "cueLabelAr": "أمر فرعون ببناء الصرح",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -506,13 +570,15 @@
                 "verse": 42,
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
-                "cueLabelAr": "الدعوة للشرك أم للعزيز"
+                "cueLabelAr": "الدعوة للشرك أم للعزيز",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 43,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "أصحاب النار هم المسرفون"
+                "cueLabelAr": "أصحاب النار هم المسرفون",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -656,7 +722,8 @@
                 "warshVerse": 55,
                 "category": "tawhidCreation",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "الاستعاذة بالله من المجادلين"
+                "cueLabelAr": "الاستعاذة بالله من المجادلين",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -676,7 +743,8 @@
                 "warshVerse": 57,
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
-                "cueLabelAr": "لا يستوي الأعمى والبصير"
+                "cueLabelAr": "لا يستوي الأعمى والبصير",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -695,13 +763,15 @@
                 "verse": 59,
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
-                "cueLabelAr": "إتيان الساعة لا ريب"
+                "cueLabelAr": "إتيان الساعة لا ريب",
+                "edgeLabelAr": "شاهد وبرهان"
               },
               {
                 "verse": 60,
                 "category": "warningHell",
                 "cueKind": "duaHands",
-                "cueLabelAr": "الدعاء ووعيد المستكبرين بجهنم"
+                "cueLabelAr": "الدعاء ووعيد المستكبرين بجهنم",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -767,13 +837,34 @@
                 "verse": 67,
                 "category": "tawhidCreation",
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "أطوار الخلق والأجل المسمى"
+                "cueLabelAr": "أطوار الخلق والأجل المسمى",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 20,
+                    "cueKind": "hourglassTime",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 20,
+                    "endWord": 25,
+                    "cueKind": "hourglassTime",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 31,
+                    "cueKind": "hourglassTime",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 68,
                 "category": "tawhidCreation",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "الإحياء والإماتة بأمر كن"
+                "cueLabelAr": "الإحياء والإماتة بأمر كن",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -884,7 +975,28 @@
                 "warshVerse": 77,
                 "category": "prophetsStory",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "قصص الرسل وقضاء الحق"
+                "cueLabelAr": "قصص الرسل وقضاء الحق",
+                "edgeLabelAr": "نتيجة مترتّبة",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 14,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "مشهد وتذكير"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 23,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 33,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "causeEffect"

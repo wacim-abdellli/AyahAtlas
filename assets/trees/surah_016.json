@@ -44,7 +44,8 @@
                 "verse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "angelStream",
-                "cueLabelAr": "نزول الوحي بالتوحيد"
+                "cueLabelAr": "نزول الوحي بالتوحيد",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -62,7 +63,8 @@
                 "verse": 4,
                 "category": "tawhidCreation",
                 "cueKind": "waterPasture",
-                "cueLabelAr": "خلق الإنسان من نطفة"
+                "cueLabelAr": "خلق الإنسان من نطفة",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -243,7 +245,8 @@
               },
               {
                 "verse": 19,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -261,7 +264,8 @@
                 "verse": 21,
                 "category": "tawhidCreation",
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "لا يشعرون أيان يبعثون"
+                "cueLabelAr": "لا يشعرون أيان يبعثون",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -370,13 +374,15 @@
                 "verse": 31,
                 "category": "paradiseMercy",
                 "cueKind": "riverStream",
-                "cueLabelAr": "جنات تجري تحتها الأنهار"
+                "cueLabelAr": "جنات تجري تحتها الأنهار",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 32,
                 "category": "paradiseMercy",
                 "cueKind": "angelStream",
-                "cueLabelAr": "بشرى الملائكة بالجنة"
+                "cueLabelAr": "بشرى الملائكة بالجنة",
+                "edgeLabelAr": "تفصيل وتوضيح"
               }
             ],
             "relation": "expansion"
@@ -404,7 +410,27 @@
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "احتجاج المشركين الباطل",
-                "edgeLabelAr": "احتجاجهم الباطل"
+                "edgeLabelAr": "احتجاجهم الباطل",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 21,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 21,
+                    "endWord": 26,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 33,
+                    "cueKind": "lockedSeal",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -679,7 +705,8 @@
                 "verse": 59,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "قبح وأد البنات"
+                "cueLabelAr": "قبح وأد البنات",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -778,7 +805,8 @@
                 "verse": 64,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "القرآن تبيان وهدى ورحمة"
+                "cueLabelAr": "القرآن تبيان وهدى ورحمة",
+                "edgeLabelAr": "جواب القسم"
               }
             ],
             "relation": "oathResponse"
@@ -823,7 +851,8 @@
                 "verse": 69,
                 "category": "tawhidCreation",
                 "cueKind": "cupPure",
-                "cueLabelAr": "شراب النحل والشفاء"
+                "cueLabelAr": "شراب النحل والشفاء",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -1088,7 +1117,21 @@
                 "category": "legislationEthics",
                 "cueKind": "warningStop",
                 "cueLabelAr": "النهي عن نقض العهد",
-                "edgeLabelAr": "تشبيه نقض الغزل"
+                "edgeLabelAr": "تشبيه نقض الغزل",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 24,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 24,
+                    "endWord": 33,
+                    "cueKind": "warningStop",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 93,
@@ -1175,7 +1218,8 @@
                 "verse": 98,
                 "category": "legislationEthics",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "الاستعاذة والحفظ"
+                "cueLabelAr": "الاستعاذة والحفظ",
+                "edgeLabelAr": "نتيجة مترتّبة"
               }
             ],
             "relation": "causeEffect"
@@ -1326,13 +1370,15 @@
                 "verse": 112,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "عاقبة كفر القرية بالنعم"
+                "cueLabelAr": "عاقبة كفر القرية بالنعم",
+                "edgeLabelAr": "العبرة من المثل"
               },
               {
                 "verse": 113,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "عذاب المكذبين للرسول"
+                "cueLabelAr": "عذاب المكذبين للرسول",
+                "edgeLabelAr": "العبرة من المثل"
               }
             ],
             "relation": "parableLesson"

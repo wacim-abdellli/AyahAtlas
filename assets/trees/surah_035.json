@@ -78,13 +78,15 @@
                 "refrainGroup": "s35-mankind",
                 "refrainIndex": 2,
                 "refrainTotal": 3,
-                "cueLabelAr": "التحذير من غرور الدنيا"
+                "cueLabelAr": "التحذير من غرور الدنيا",
+                "edgeLabelAr": "جزاء الأمر"
               },
               {
                 "verse": 6,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "عداوة الشيطان ودعوته للسعير"
+                "cueLabelAr": "عداوة الشيطان ودعوته للسعير",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -128,7 +130,8 @@
                 "verse": 9,
                 "category": "tawhidCreation",
                 "cueKind": "rainCloud",
-                "cueLabelAr": "إحياء الأرض بالمطر والنشور"
+                "cueLabelAr": "إحياء الأرض بالمطر والنشور",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -146,13 +149,41 @@
                 "verse": 11,
                 "category": "tawhidCreation",
                 "cueKind": "seedGrowth",
-                "cueLabelAr": "أطوار الخلق وعلم الله"
+                "cueLabelAr": "أطوار الخلق وعلم الله",
+                "edgeLabelAr": "شاهد وبرهان",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 10,
+                    "cueKind": "seedGrowth",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 10,
+                    "endWord": 18,
+                    "cueKind": "seedGrowth",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 29,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 29,
+                    "endWord": 35,
+                    "cueKind": "seedGrowth",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 12,
                 "category": "tawhidCreation",
                 "cueKind": "seaWaves",
-                "cueLabelAr": "تسخير البحرين العذب والملح"
+                "cueLabelAr": "تسخير البحرين العذب والملح",
+                "edgeLabelAr": "شاهد وبرهان"
               }
             ],
             "relation": "proof"
@@ -219,13 +250,41 @@
                 "verse": 17,
                 "category": "tawhidCreation",
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "تمام قدرة الله ويسرها"
+                "cueLabelAr": "تمام قدرة الله ويسرها",
+                "edgeLabelAr": "تفصيل وتوضيح"
               },
               {
                 "verse": 18,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "لا تزر وازرة أخرى"
+                "cueLabelAr": "لا تزر وازرة أخرى",
+                "edgeLabelAr": "تفصيل وتوضيح",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 5,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "نهي أو رخصة"
+                  },
+                  {
+                    "startWord": 5,
+                    "endWord": 18,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 26,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "متابعة المعنى (3)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 35,
+                    "cueKind": "scalesJustice",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "expansion"
@@ -311,7 +370,8 @@
                 "verse": 28,
                 "category": "tawhidCreation",
                 "cueKind": "camelDesert",
-                "cueLabelAr": "تنوع الخلق وخشية العلماء"
+                "cueLabelAr": "تنوع الخلق وخشية العلماء",
+                "edgeLabelAr": "بيان السؤال"
               }
             ],
             "relation": "questionAnswer"
@@ -429,13 +489,28 @@
                 "verse": 40,
                 "category": "tawhidCreation",
                 "cueKind": "brokenIdol",
-                "cueLabelAr": "عجز الشركاء في الخلق"
+                "cueLabelAr": "عجز الشركاء في الخلق",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 25,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 25,
+                    "endWord": 34,
+                    "cueKind": "brokenIdol",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 41,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "إمساك السماوات والأرض"
+                "cueLabelAr": "إمساك السماوات والأرض",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -464,7 +539,8 @@
                 "editionOnly": "warsh",
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "المكر السيئ وسنة الأولين"
+                "cueLabelAr": "المكر السيئ وسنة الأولين",
+                "edgeLabelAr": "نتيجة مترتّبة"
               },
               {
                 "verse": 44,
@@ -472,7 +548,27 @@
                 "category": "prophetsStory",
                 "cueKind": "earthPath",
                 "cueLabelAr": "السير في الأرض والاعتبار",
-                "edgeLabelAr": "السير والاعتبار بعاقبة الأمم"
+                "edgeLabelAr": "السير والاعتبار بعاقبة الأمم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 15,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 15,
+                    "endWord": 26,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 31,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },

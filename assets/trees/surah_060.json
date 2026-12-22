@@ -40,7 +40,27 @@
               "refrainGroup": "s60-believers",
               "refrainIndex": 1,
               "refrainTotal": 3,
-              "cueLabelAr": "النهي عن موالاة الأعداء"
+              "cueLabelAr": "النهي عن موالاة الأعداء",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 32,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 32,
+                  "endWord": 41,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 41,
+                  "endWord": 49,
+                  "cueKind": "warningStop",
+                  "cueLabelAr": "شرط وجزاء"
+                }
+              ]
             },
             "relation": "causeEffect",
             "relationLabelAr": "تعليل النهي وعاقبته",
@@ -67,7 +87,21 @@
               "verse": 4,
               "category": "prophetsStory",
               "cueKind": "crownHonor",
-              "cueLabelAr": "أسوة حسنة في إبراهيم"
+              "cueLabelAr": "أسوة حسنة في إبراهيم",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 45,
+                  "cueKind": "crownHonor",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 45,
+                  "endWord": 53,
+                  "cueKind": "crownHonor",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "expansion",
             "relationLabelAr": "تفصيل الأسوة بإبراهيم",
@@ -132,7 +166,45 @@
               "refrainGroup": "s60-believers",
               "refrainIndex": 2,
               "refrainTotal": 3,
-              "cueLabelAr": "أحكام المهاجرات المؤمنات"
+              "cueLabelAr": "أحكام المهاجرات المؤمنات",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 11,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 11,
+                  "endWord": 18,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 18,
+                  "endWord": 29,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "متابعة المعنى (3)"
+                },
+                {
+                  "startWord": 29,
+                  "endWord": 37,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "نهي أو رخصة"
+                },
+                {
+                  "startWord": 37,
+                  "endWord": 47,
+                  "cueKind": "familyHome",
+                  "cueLabelAr": "نهي أو رخصة"
+                },
+                {
+                  "startWord": 47,
+                  "endWord": 56,
+                  "cueKind": "lighthouseGuide",
+                  "cueLabelAr": "حكمة وتعليل"
+                }
+              ]
             },
             "relation": "expansion",
             "relationLabelAr": "أحكام النساء المؤمنات",
@@ -150,7 +222,21 @@
                 "category": "nidaCall",
                 "cueKind": "covenantSeal",
                 "cueLabelAr": "بيعة النساء المؤمنات للنبي",
-                "edgeLabelAr": "بيعة المؤمنات"
+                "edgeLabelAr": "بيعة المؤمنات",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 34,
+                    "cueKind": "covenantSeal",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 34,
+                    "endWord": 39,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "ختام بالتعظيم"
+                  }
+                ]
               }
             ]
           },

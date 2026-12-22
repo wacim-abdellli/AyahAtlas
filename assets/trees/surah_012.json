@@ -43,13 +43,15 @@
                 "verse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "إنزال القرآن بلسان عربي مبين"
+                "cueLabelAr": "إنزال القرآن بلسان عربي مبين",
+                "edgeLabelAr": "متابعة الحدث"
               },
               {
                 "verse": 3,
                 "category": "tawhidCreation",
                 "cueKind": "penScroll",
-                "cueLabelAr": "أحسن القصص بالوحي الكريم"
+                "cueLabelAr": "أحسن القصص بالوحي الكريم",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -173,13 +175,15 @@
                 "verse": 16,
                 "category": "prophetsStory",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "تباكي الإخوة ترويجًا لمكرهم"
+                "cueLabelAr": "تباكي الإخوة ترويجًا لمكرهم",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 17,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "اختلاق الإخوة قصة الذئب"
+                "cueLabelAr": "اختلاق الإخوة قصة الذئب",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -251,7 +255,27 @@
                 "category": "prophetsStory",
                 "cueKind": "familyHome",
                 "cueLabelAr": "إكرام مثوى يوسف وتمكينه",
-                "edgeLabelAr": "إكرام مثواه في مصر وتمكينه"
+                "edgeLabelAr": "إكرام مثواه في مصر وتمكينه",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 14,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 14,
+                    "endWord": 23,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 23,
+                    "endWord": 33,
+                    "cueKind": "familyHome",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -268,13 +292,15 @@
                 "verse": 23,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "استعاذة يوسف من الفاحشة"
+                "cueLabelAr": "استعاذة يوسف من الفاحشة",
+                "edgeLabelAr": "متابعة الحدث"
               },
               {
                 "verse": 24,
                 "category": "prophetsStory",
                 "cueKind": "lanternLight",
-                "cueLabelAr": "برهان الله وعصمة يوسف"
+                "cueLabelAr": "برهان الله وعصمة يوسف",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -326,13 +352,29 @@
                 "verse": 30,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "إشاعة نسوة المدينة ومكرهن"
+                "cueLabelAr": "إشاعة نسوة المدينة ومكرهن",
+                "edgeLabelAr": "نتيجة مترتّبة"
               },
               {
                 "verse": 31,
                 "category": "prophetsStory",
                 "cueKind": "throneCouch",
-                "cueLabelAr": "مكيدة المتكأ ودهشة النسوة"
+                "cueLabelAr": "مكيدة المتكأ ودهشة النسوة",
+                "edgeLabelAr": "نتيجة مترتّبة",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 16,
+                    "cueKind": "throneCouch",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 16,
+                    "endWord": 33,
+                    "cueKind": "throneCouch",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ],
             "relation": "causeEffect"
@@ -377,7 +419,8 @@
                 "verse": 36,
                 "category": "prophetsStory",
                 "cueKind": "birdFlock",
-                "cueLabelAr": "رؤيا السجينين وطلب التأويل"
+                "cueLabelAr": "رؤيا السجينين وطلب التأويل",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -414,7 +457,8 @@
                 "verse": 38,
                 "category": "prophetsStory",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "اتباع ملة التوحيد والفضل"
+                "cueLabelAr": "اتباع ملة التوحيد والفضل",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -449,7 +493,27 @@
             "type": "single",
             "slot": {
               "verse": 40,
-              "category": "prophetsStory"
+              "category": "prophetsStory",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 15,
+                  "cueKind": "heavensLayers",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 15,
+                  "endWord": 24,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 24,
+                  "endWord": 33,
+                  "cueKind": "bookKitab",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "chronological"
           },
@@ -566,7 +630,27 @@
                 "category": "prophetsStory",
                 "cueKind": "emphasisCheck",
                 "cueLabelAr": "حصحصة الحق وإقرارها بصدقه",
-                "edgeLabelAr": "اعترافهن"
+                "edgeLabelAr": "اعترافهن",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 8,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 8,
+                    "endWord": 16,
+                    "cueKind": "emphasisCheck",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 16,
+                    "endWord": 30,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 52,
@@ -761,13 +845,29 @@
                 "verse": 68,
                 "category": "prophetsStory",
                 "cueKind": "fortressWall",
-                "cueLabelAr": "دخولهم من أبواب متفرقة"
+                "cueLabelAr": "دخولهم من أبواب متفرقة",
+                "edgeLabelAr": "جزاء الأمر",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 20,
+                    "cueKind": "fortressWall",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 20,
+                    "endWord": 31,
+                    "cueKind": "fortressWall",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 69,
                 "category": "prophetsStory",
                 "cueKind": "familyHome",
-                "cueLabelAr": "لقاء يوسف بأخيه ومواساته"
+                "cueLabelAr": "لقاء يوسف بأخيه ومواساته",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -852,13 +952,34 @@
                 "verse": 76,
                 "category": "prophetsStory",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "تدبير الله ورفعة الدرجات"
+                "cueLabelAr": "تدبير الله ورفعة الدرجات",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 13,
+                    "cueKind": "crownHonor",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 13,
+                    "endWord": 28,
+                    "cueKind": "crownHonor",
+                    "cueLabelAr": "استثناء وبيان"
+                  },
+                  {
+                    "startWord": 28,
+                    "endWord": 34,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 77,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "اتهامهم ليوسف وكتمه"
+                "cueLabelAr": "اتهامهم ليوسف وكتمه",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -876,7 +997,8 @@
                 "verse": 79,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "معاذ الله من ظلم البريء"
+                "cueLabelAr": "معاذ الله من ظلم البريء",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -887,7 +1009,27 @@
               "verse": 80,
               "category": "prophetsStory",
               "cueKind": "covenantSeal",
-              "cueLabelAr": "التذكير بموثق الله للأب"
+              "cueLabelAr": "التذكير بموثق الله للأب",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 5,
+                  "cueKind": "covenantSeal",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 5,
+                  "endWord": 23,
+                  "cueKind": "echoVoice",
+                  "cueLabelAr": "حوار ومقولة"
+                },
+                {
+                  "startWord": 23,
+                  "endWord": 38,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "dialogue",
             "relationLabelAr": "تدبير العودة",
@@ -921,7 +1063,8 @@
                 "verse": 84,
                 "category": "prophetsStory",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "حزن يعقوب وكظم الأسى"
+                "cueLabelAr": "حزن يعقوب وكظم الأسى",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -939,7 +1082,8 @@
                 "verse": 86,
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
-                "cueLabelAr": "شكوى الحزن إلى الله وحده"
+                "cueLabelAr": "شكوى الحزن إلى الله وحده",
+                "edgeLabelAr": "جزاء الأمر"
               },
               {
                 "verse": 87,
@@ -949,7 +1093,8 @@
                 "refrainGroup": "s12-myFatherOrSon",
                 "refrainIndex": 4,
                 "refrainTotal": 5,
-                "cueLabelAr": "رجاء فرج الله وعدم اليأس"
+                "cueLabelAr": "رجاء فرج الله وعدم اليأس",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
@@ -1068,7 +1213,8 @@
                 "verse": 98,
                 "category": "prophetsStory",
                 "cueKind": "openDoorMercy",
-                "cueLabelAr": "وعد الاستغفار ورحمة الله"
+                "cueLabelAr": "وعد الاستغفار ورحمة الله",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -1093,7 +1239,39 @@
                 "refrainIndex": 5,
                 "refrainTotal": 5,
                 "cueLabelAr": "تأويل الرؤيا ورفع الأبوين",
-                "edgeLabelAr": "تأويل الرؤيا"
+                "edgeLabelAr": "تأويل الرؤيا",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 7,
+                    "cueKind": "dreamStars",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 7,
+                    "endWord": 18,
+                    "cueKind": "echoVoice",
+                    "cueLabelAr": "حوار ومقولة"
+                  },
+                  {
+                    "startWord": 18,
+                    "endWord": 37,
+                    "cueKind": "dreamStars",
+                    "cueLabelAr": "تحقيق وبيان"
+                  },
+                  {
+                    "startWord": 37,
+                    "endWord": 42,
+                    "cueKind": "dreamStars",
+                    "cueLabelAr": "متابعة المعنى (4)"
+                  },
+                  {
+                    "startWord": 42,
+                    "endWord": 47,
+                    "cueKind": "lighthouseGuide",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 101,
@@ -1146,7 +1324,8 @@
                 "verse": 104,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "القرآن ذكر للعالمين بلا أجر"
+                "cueLabelAr": "القرآن ذكر للعالمين بلا أجر",
+                "edgeLabelAr": "متابعة الحدث"
               }
             ],
             "relation": "chronological"
@@ -1194,7 +1373,27 @@
               "verse": 109,
               "category": "prophetsStory",
               "cueKind": "earthPath",
-              "cueLabelAr": "السير والاعتبار بعاقبة الأمم"
+              "cueLabelAr": "السير والاعتبار بعاقبة الأمم",
+              "clauses": [
+                {
+                  "startWord": 0,
+                  "endWord": 11,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "افتتاح المعنى"
+                },
+                {
+                  "startWord": 11,
+                  "endWord": 22,
+                  "cueKind": "earthPath",
+                  "cueLabelAr": "متابعة المعنى (2)"
+                },
+                {
+                  "startWord": 22,
+                  "endWord": 30,
+                  "cueKind": "shieldRefuge",
+                  "cueLabelAr": "خاتمة الآية"
+                }
+              ]
             },
             "relation": "causeEffect",
             "relationLabelAr": "سنة وعبرة",

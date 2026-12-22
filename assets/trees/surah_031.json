@@ -126,14 +126,16 @@
                 "warshVerse": 10,
                 "category": "tawhidCreation",
                 "cueKind": "question",
-                "cueLabelAr": "تحدي المشركين بخلق الله"
+                "cueLabelAr": "تحدي المشركين بخلق الله",
+                "edgeLabelAr": "ردّ ومحاورة"
               },
               {
                 "verse": 12,
                 "warshVerse": 11,
                 "category": "prophetsStory",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "إيتاء لقمان الحكمة والشكر"
+                "cueLabelAr": "إيتاء لقمان الحكمة والشكر",
+                "edgeLabelAr": "ردّ ومحاورة"
               }
             ],
             "relation": "dialogue"
@@ -186,7 +188,27 @@
                 "category": "legislationEthics",
                 "cueKind": "pathStraight",
                 "cueLabelAr": "صحبة الوالدين واتباع المنيبين",
-                "edgeLabelAr": "تقديم التوحيد على الطاعة"
+                "edgeLabelAr": "تقديم التوحيد على الطاعة",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 17,
+                    "cueKind": "pathStraight",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 22,
+                    "cueKind": "pathStraight",
+                    "cueLabelAr": "متابعة المعنى (2)"
+                  },
+                  {
+                    "startWord": 22,
+                    "endWord": 30,
+                    "cueKind": "pathStraight",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               }
             ]
           },
@@ -247,7 +269,21 @@
                 "warshVerse": 19,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "تسخير الكون وإسباغ النعم"
+                "cueLabelAr": "تسخير الكون وإسباغ النعم",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 17,
+                    "cueKind": "earthPath",
+                    "cueLabelAr": "افتتاح المعنى"
+                  },
+                  {
+                    "startWord": 17,
+                    "endWord": 31,
+                    "cueKind": "contractScroll",
+                    "cueLabelAr": "خاتمة الآية"
+                  }
+                ]
               },
               {
                 "verse": 21,
@@ -419,7 +455,8 @@
                 "warshVerse": 33,
                 "category": "tawhidCreation",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "اختصاص الله بمفاتيح الغيب"
+                "cueLabelAr": "اختصاص الله بمفاتيح الغيب",
+                "edgeLabelAr": "جزاء الأمر"
               }
             ],
             "relation": "commandReward"
