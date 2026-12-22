@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -323,52 +324,137 @@ class _QuizCenterScreenState extends State<QuizCenterScreen> {
                 ),
                 const SizedBox(height: 12),
 
-                // 2. Any-of-114 Surah Selector Card
-                InkWell(
-                  borderRadius: AtlasRadii.lgBorder,
-                  onTap: _openSurahPicker,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                    decoration: BoxDecoration(
-                      color: p.swatch(ThematicColorKey.deepGold).fill,
-                      borderRadius: AtlasRadii.lgBorder,
-                      border: Border.all(color: p.brandAccent.withValues(alpha: 0.6)),
-                    ),
-                    child: Row(
-                      children: [
-                        AyahRosette(
-                          label: formatNum(_selectedSurahNumber),
-                          strokeColor: p.brandAccent,
-                          fillColor: p.bgSurface,
-                          textColor: p.brandAccent,
-                          size: 34,
+                // 2. Prominent Hero Current Surah Card
+                Builder(builder: (_) {
+                  var passedModes = 0;
+                  for (final m in QuizMode.values) {
+                    if (vm.quizStarsFor(_selectedSurahNumber, m) > 0) passedModes++;
+                  }
+                  return InkWell(
+                    borderRadius: AtlasRadii.xlBorder,
+                    onTap: _openSurahPicker,
+                    child: Container(
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topRight,
+                          end: Alignment.bottomLeft,
+                          colors: [
+                            Color.alphaBlend(
+                              p.brandAccent.withValues(alpha: p.isDark ? 0.16 : 0.14),
+                              p.bgSurface,
+                            ),
+                            p.bgSurface,
+                          ],
                         ),
-                        const SizedBox(width: 11),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'السورة المختارة: ${_surahName(_selectedSurahNumber)}',
-                                style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14.5),
+                        borderRadius: AtlasRadii.xlBorder,
+                        border: Border.all(color: p.brandAccent.withValues(alpha: 0.72), width: 1.4),
+                        boxShadow: AtlasShadows.soft(p.isDark, tint: p.brandAccent),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Container(
+                            height: 3.5,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  p.brandAccent.withValues(alpha: 0.2),
+                                  p.brandAccent,
+                                  p.brandAccent.withValues(alpha: 0.2),
+                                ],
                               ),
-                              Text(
-                                '${vm.riwaya.shortLabelAr} • ${formatNum(_surahVerseCount(_selectedSurahNumber))} آية'
-                                '${mutCount > 0 ? ' • ${formatNum(mutCount)} آية ذات متشابهات' : ''}',
-                                style: AtlasTypography.caption(p.textSecondary),
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
-                        AtlasPillBadge(
-                          label: 'تغيير السورة',
-                          backgroundColor: p.bgSurface,
-                          textColor: p.brandPrimary,
-                        ),
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(15, 13, 15, 13),
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    AyahRosette(
+                                      label: formatNum(_selectedSurahNumber),
+                                      strokeColor: p.brandAccent,
+                                      fillColor: p.bgCanvas,
+                                      textColor: p.brandAccent,
+                                      size: 46,
+                                    ),
+                                    const SizedBox(width: 13),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'السورة الحالية للاختبار',
+                                            style: TextStyle(
+                                              fontSize: 10.5,
+                                              fontWeight: FontWeight.w800,
+                                              color: p.brandAccent,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 1),
+                                          Text(
+                                            _surahName(_selectedSurahNumber),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AtlasTypography.displayTitle(p.textPrimary).copyWith(fontSize: 21),
+                                          ),
+                                          Text(
+                                            '${vm.riwaya.shortLabelAr} • ${formatNum(_surahVerseCount(_selectedSurahNumber))} آية'
+                                            '${mutCount > 0 ? ' • ${formatNum(mutCount)} متشابهة' : ''}',
+                                            style: AtlasTypography.caption(p.textSecondary),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    FilledButton.tonal(
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: p.brandPrimary,
+                                        foregroundColor: p.brandPrimaryText,
+                                        visualDensity: VisualDensity.compact,
+                                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                      ),
+                                      onPressed: _openSurahPicker,
+                                      child: const Text(
+                                        'تغيير',
+                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 10),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: ClipRRect(
+                                        borderRadius: AtlasRadii.pillBorder,
+                                        child: LinearProgressIndicator(
+                                          value: passedModes / QuizMode.values.length,
+                                          minHeight: 5,
+                                          backgroundColor: p.bgElevated,
+                                          valueColor: AlwaysStoppedAnimation<Color>(p.brandAccent),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Text(
+                                      '${formatNum(passedModes)} / ${formatNum(QuizMode.values.length)} أوضاع مجتازة',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: p.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                }),
 
                 if (missedForSelected.isNotEmpty) ...[
                   const SizedBox(height: 10),
@@ -578,6 +664,28 @@ class _QuizQ {
   final String explanationAr;
   final bool isQuranPrompt;
   final String? tagAr;
+
+  Map<String, dynamic> toJson() => {
+        'v': verseNum,
+        't': promptTitle,
+        'b': promptBody,
+        'o': options,
+        'c': correctIndex,
+        'e': explanationAr,
+        'q': isQuranPrompt,
+        'g': tagAr,
+      };
+
+  factory _QuizQ.fromJson(Map<String, dynamic> m) => _QuizQ(
+        verseNum: m['v'] as int,
+        promptTitle: m['t'] as String,
+        promptBody: m['b'] as String,
+        options: (m['o'] as List<dynamic>).cast<String>(),
+        correctIndex: m['c'] as int,
+        explanationAr: m['e'] as String,
+        isQuranPrompt: m['q'] as bool? ?? true,
+        tagAr: m['g'] as String?,
+      );
 }
 
 class _ActiveQuizScreen extends StatefulWidget {
@@ -636,7 +744,62 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
     _buildSession();
   }
 
+  String get _sessionKey =>
+      'quiz_resume_${vm.activeEditionId}_${widget.surahNumber}_${widget.mode.name}_${widget.difficulty.level}';
+
+  bool _resumedFromSaved = false;
+
+  Future<void> _persistSession() async {
+    if (widget.onlyVerses != null || widget.mode == QuizMode.ayahOrdering) return;
+    if (_questions.isEmpty || _idx >= _questions.length) {
+      await vm.clearSavedQuizSession(_sessionKey);
+      return;
+    }
+    final payload = jsonEncode({
+      'idx': _idx,
+      'correct': _correct,
+      'streak': _streak,
+      'bestStreak': _bestStreak,
+      'picked': _picked,
+      'missed': _missed.toList(),
+      'questions': [for (final q in _questions) q.toJson()],
+    });
+    await vm.saveSavedQuizSession(_sessionKey, payload);
+  }
+
   Future<void> _buildSession() async {
+    // Restore saved mid-quiz progress when reopening the same Surah/Mode/Level!
+    if (widget.onlyVerses == null && widget.mode != QuizMode.ayahOrdering) {
+      final raw = await vm.loadSavedQuizSession(_sessionKey);
+      if (raw != null && raw.isNotEmpty) {
+        try {
+          final m = jsonDecode(raw) as Map<String, dynamic>;
+          final qs = (m['questions'] as List<dynamic>)
+              .map((e) => _QuizQ.fromJson(e as Map<String, dynamic>))
+              .toList();
+          final savedIdx = (m['idx'] as int? ?? 0).clamp(0, math.max(0, qs.length - 1)).toInt();
+          if (qs.isNotEmpty && savedIdx < qs.length && mounted) {
+            setState(() {
+              _questions = qs;
+              _idx = savedIdx;
+              _correct = m['correct'] as int? ?? 0;
+              _streak = m['streak'] as int? ?? 0;
+              _bestStreak = m['bestStreak'] as int? ?? 0;
+              _picked = m['picked'] as int?;
+              _missed
+                ..clear()
+                ..addAll((m['missed'] as List<dynamic>? ?? const []).cast<int>());
+              _resumedFromSaved = true;
+              _loading = false;
+            });
+            return;
+          }
+        } catch (_) {
+          await vm.clearSavedQuizSession(_sessionKey);
+        }
+      }
+    }
+
     await vm.ensureMutashabihatLoaded();
     final verses = await vm.loadCanonicalSurahReadOnly(widget.surahNumber);
     await vm.ensureTreeLoaded(widget.surahNumber);
@@ -722,6 +885,58 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
             : 1 + _rng.nextInt(words.length - 1);
         final ans = words[blankI];
         usedAnswers.add(ans);
+
+        // Hard Level 2/3 cloze: blank 2 content words on verses with >= 7 words!
+        final canDoubleBlank =
+            widget.difficulty != QuizDifficulty.beginner && words.length >= 7 && contentIdx.length >= 2;
+        if (canDoubleBlank) {
+          final secondCandidates = contentIdx.where((i) => (i - blankI).abs() >= 2).toList();
+          if (secondCandidates.isNotEmpty) {
+            final idx1 = math.min(blankI, secondCandidates.first);
+            final idx2 = math.max(blankI, secondCandidates.first);
+            final w1 = words[idx1];
+            final w2 = words[idx2];
+            final d1 = pickHardWordDistractors(
+              target: w1,
+              poolWords: allWords,
+              count: 3,
+              seed: v.surahNumber * 701 + v.verseNumber * 37 + _rng.nextInt(999),
+            );
+            final d2 = pickHardWordDistractors(
+              target: w2,
+              poolWords: allWords,
+              count: 3,
+              seed: v.surahNumber * 733 + v.verseNumber * 43 + _rng.nextInt(999),
+            );
+            final ansPair = '$w1 … $w2';
+            final opts = <String>{ansPair};
+            for (var k = 0; k < 3 && opts.length < 4; k++) {
+              final cand1 = k < d1.length ? d1[k] : w1;
+              final cand2 = k < d2.length ? d2[k] : w2;
+              opts.add('$cand1 … $cand2');
+            }
+            final optList = opts.toList()..shuffle(_rng);
+            final masked2 = [...words]
+              ..[idx1] = '  (1)  '
+              ..[idx2] = '  (2)  ';
+            final ci = optList.indexOf(ansPair);
+            if (optList.length >= 2 && ci >= 0) {
+              out.add(_QuizQ(
+                verseNum: v.verseNumber,
+                promptTitle: widget.difficulty == QuizDifficulty.hafiz
+                    ? 'اختر الكلمتين المفقودتين بالترتيب:'
+                    : 'اختر الكلمتين المفقودتين في الآية ${formatNum(v.verseNumber)}:',
+                promptBody: masked2.join(' '),
+                options: optList,
+                correctIndex: ci,
+                explanationAr: 'الكلمتان في آية ${formatNum(v.verseNumber)}: «$w1» ثم «$w2».',
+                tagAr: 'تحدٍّ مزدوج',
+              ));
+              continue;
+            }
+          }
+        }
+
         final masked = [...words]..[blankI] = '  ــــــــ  ';
         final dist = pickHardWordDistractors(
           target: ans,
@@ -734,7 +949,9 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
         if (opts.length < 2 || correctI < 0) continue;
         out.add(_QuizQ(
           verseNum: v.verseNumber,
-          promptTitle: 'أكمل الكلمة الناقصة في الآية ${formatNum(v.verseNumber)}:',
+          promptTitle: widget.difficulty == QuizDifficulty.hafiz
+              ? 'أكمل الكلمة الناقصة في الآية:'
+              : 'أكمل الكلمة الناقصة في الآية ${formatNum(v.verseNumber)}:',
           promptBody: masked.join(' '),
           options: opts,
           correctIndex: correctI,
@@ -766,14 +983,23 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
         final opts = [ansText, ...hardDist]..shuffle(_rng);
         final correctI = opts.indexOf(ansText);
         if (opts.length < 2 || correctI < 0) continue;
+        final fullClean = stripTrailingMarkerForDisplay(v.textUthmani);
+        // Hard Level 2/3 nextAyah: show ONLY the trailing 4 words (true Wasl linking!)
+        final promptSnippet = widget.difficulty == QuizDifficulty.beginner
+            ? fullClean
+            : (countCanonicalWords(fullClean) > 4
+                ? '… ${sliceTrailingWords(fullClean, 4)}'
+                : fullClean);
         out.add(_QuizQ(
           verseNum: v.verseNumber,
-          promptTitle: 'ما الآية التالية مباشرةً بعد الآية ${formatNum(v.verseNumber)}؟',
-          promptBody: stripTrailingMarkerForDisplay(v.textUthmani),
+          promptTitle: widget.difficulty == QuizDifficulty.hafiz
+              ? 'بمَ تُوصل هذه الخاتمة مباشرةً؟'
+              : 'ما الآية التالية مباشرةً بعد الآية ${formatNum(v.verseNumber)}؟',
+          promptBody: promptSnippet,
           options: opts,
           correctIndex: correctI,
           explanationAr: 'بعد آية ${formatNum(v.verseNumber)} تأتي آية ${formatNum(next.verseNumber)} في ${widget.surahNameAr}.',
-          tagAr: muts.isNotEmpty ? 'متشابهة موثّقة (${formatNum(muts.length)})' : 'تسلسل الآيات',
+          tagAr: muts.isNotEmpty ? 'متشابهة موثّقة (${formatNum(muts.length)})' : 'وصل الآيات',
         ));
       }
     } else if (widget.mode == QuizMode.thematicLink && treeSpec != null) {
@@ -862,12 +1088,18 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
         ));
       }
     } else if (widget.mode == QuizMode.audioRecall) {
+      final hardNextAudio = widget.difficulty == QuizDifficulty.hafiz && cleanVerses.length >= 2;
       for (final v in targetPool) {
         if (out.length >= limit) break;
-        final ansText = stripTrailingMarkerForDisplay(v.textUthmani);
+        if (hardNextAudio && v.verseNumber >= cleanVerses.length) continue;
+        final targetVerse = hardNextAudio
+            ? (cleanVerses.where((x) => x.verseNumber == v.verseNumber + 1).firstOrNull ?? v)
+            : v;
+        final ansText = stripTrailingMarkerForDisplay(targetVerse.textUthmani);
         final dist = pickHardVerseDistractors(
-          target: v,
+          target: targetVerse,
           poolVerses: cleanVerses,
+          excludeVerseNumbers: hardNextAudio ? {v.verseNumber} : const {},
           count: 3,
           seed: v.surahNumber * 521 + v.verseNumber * 23 + _rng.nextInt(999),
         ).map((x) => stripTrailingMarkerForDisplay(x.textUthmani)).toList();
@@ -876,13 +1108,19 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
         if (opts.length < 2 || correctI < 0) continue;
         out.add(_QuizQ(
           verseNum: v.verseNumber,
-          promptTitle: 'استمع ثم اختر الآية المطابقة:',
-          promptBody: 'اضغط تشغيل للاستماع بوضوح إلى التلاوة',
+          promptTitle: hardNextAudio
+              ? 'استمع للآية ثم اختر الآية التالية لها:'
+              : 'استمع ثم اختر الآية المطابقة:',
+          promptBody: hardNextAudio
+              ? 'تحدّي حافظ: استمع ثم واصل بالآية التالية'
+              : 'اضغط تشغيل للاستماع بوضوح إلى التلاوة',
           options: opts,
           correctIndex: correctI,
           isQuranPrompt: false,
-          explanationAr: 'المقطع المسموع هو الآية ${formatNum(v.verseNumber)} من ${widget.surahNameAr}.',
-          tagAr: 'استرجاع سمعي',
+          explanationAr: hardNextAudio
+              ? 'المسموع آية ${formatNum(v.verseNumber)}، وتليها آية ${formatNum(targetVerse.verseNumber)}.'
+              : 'المقطع المسموع هو الآية ${formatNum(v.verseNumber)} من ${widget.surahNameAr}.',
+          tagAr: hardNextAudio ? 'سمعي • وصل الآية' : 'استرجاع سمعي',
         ));
       }
     }
@@ -897,6 +1135,7 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
 
   Future<void> _finishQuiz(int correct, int total) async {
     _sw.stop();
+    await vm.clearSavedQuizSession(_sessionKey);
     await vm.recordQuizResult(QuizResult(
       id: '${DateTime.now().millisecondsSinceEpoch}-${widget.mode.name}',
       mode: widget.mode,
@@ -1008,6 +1247,9 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
                                           _idx = next;
                                           _picked = null;
                                         });
+                                        if (next < _questions.length) {
+                                          _persistSession();
+                                        }
                                       },
                                       child: Text(
                                         _idx + 1 >= _questions.length ? 'عرض النتيجة النهائية' : 'السؤال التالي',
@@ -1031,6 +1273,41 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
       children: [
         // Live Progress & Score Strip
+        if (_resumedFromSaved)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              children: [
+                Icon(Icons.history_rounded, size: 14, color: p.brandAccent),
+                const SizedBox(width: 5),
+                Text(
+                  'تم استئناف اختبارك من حيث توقفت',
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: p.brandAccent),
+                ),
+                const Spacer(),
+                InkWell(
+                  onTap: () async {
+                    await vm.clearSavedQuizSession(_sessionKey);
+                    setState(() {
+                      _resumedFromSaved = false;
+                      _loading = true;
+                      _idx = 0;
+                      _correct = 0;
+                      _streak = 0;
+                      _bestStreak = 0;
+                      _picked = null;
+                      _missed.clear();
+                    });
+                    await _buildSession();
+                  },
+                  child: Text(
+                    'بدء من جديد',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.textMuted),
+                  ),
+                ),
+              ],
+            ),
+          ),
         Row(
           children: [
             Text(
@@ -1098,7 +1375,9 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
                     Row(
                       children: [
                         AyahRosette(
-                          label: formatNum(q.verseNum),
+                          label: (widget.difficulty == QuizDifficulty.hafiz && !answered)
+                              ? '؟'
+                              : formatNum(q.verseNum),
                           strokeColor: p.brandAccent,
                           fillColor: p.bgCanvas,
                           textColor: p.brandAccent,
@@ -1232,6 +1511,7 @@ class _ActiveQuizScreenState extends State<_ActiveQuizScreen> {
                           _missed.add(q.verseNum);
                         }
                       });
+                      _persistSession();
                     },
               child: Row(
                 children: [
