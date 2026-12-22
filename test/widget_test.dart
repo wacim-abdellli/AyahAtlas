@@ -12,6 +12,7 @@ import 'package:ayah_atlas/data/verse_explanations.dart';
 import 'package:ayah_atlas/domain/models/quran_models.dart';
 import 'package:ayah_atlas/domain/use_cases/fsrs_and_recall.dart';
 import 'package:ayah_atlas/ui/core/theme.dart';
+import 'package:ayah_atlas/ui/core/widgets/muqattaat_hub_badge.dart';
 import 'package:ayah_atlas/ui/core/widgets/parental_gate_dialog.dart';
 import 'package:ayah_atlas/ui/core/widgets/quran_motif_icon.dart';
 import 'package:ayah_atlas/ui/core/widgets/surah_mind_map_tree.dart';
@@ -878,5 +879,41 @@ void main() {
       }
     }
     expect(r55, 31);
+  });
+
+  test('V7 Quran-wide relations: 100% fork/single blocks annotated & 29 Muqattaat Surahs', () {
+    expect(kMuqattaatSurahs.length, 29);
+    expect(TreeBlockRelation.values.length, 12);
+    for (final rel in TreeBlockRelation.values) {
+      expect(rel.labelAr.trim().isNotEmpty, isTrue);
+      expect(rel.hintAr.trim().isNotEmpty, isTrue);
+      expect(TreeBlockRelation.tryParse(rel.name), rel);
+    }
+
+    final counts = <String, int>{};
+    var missing = 0;
+    for (var s = 1; s <= 114; s++) {
+      final padded = s.toString().padLeft(3, '0');
+      final raw = jsonDecode(File('assets/trees/surah_$padded.json').readAsStringSync()) as Map<String, dynamic>;
+      for (final br in (raw['surah'] as Map<String, dynamic>)['branches'] as List<dynamic>) {
+        for (final blk in (br as Map<String, dynamic>)['blocks'] as List<dynamic>) {
+          final blkm = blk as Map<String, dynamic>;
+          final btype = blkm['type'] as String;
+          if (btype == 'contrast') continue;
+          final rel = blkm['relation'] as String?;
+          if (rel == null || TreeBlockRelation.tryParse(rel) == null) {
+            missing++;
+          } else {
+            counts[rel] = (counts[rel] ?? 0) + 1;
+          }
+        }
+      }
+    }
+    expect(missing, 0);
+    expect((counts['oathResponse'] ?? 0), greaterThanOrEqualTo(20));
+    expect((counts['questionAnswer'] ?? 0), greaterThanOrEqualTo(30));
+    expect((counts['parableLesson'] ?? 0), greaterThanOrEqualTo(15));
+    expect((counts['commandReward'] ?? 0), greaterThanOrEqualTo(80));
+    expect((counts['refrainAnchor'] ?? 0), greaterThanOrEqualTo(20));
   });
 }
