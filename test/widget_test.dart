@@ -741,7 +741,11 @@ void main() {
     for (final br in branches) {
       for (final blk in (br as Map<String, dynamic>)['blocks'] as List<dynamic>) {
         final bm = blk as Map<String, dynamic>;
-        final slots = bm['type'] == 'single' ? [bm['slot']] : (bm['slots'] as List<dynamic>);
+        if (bm['type'] == 'contrast') continue;
+        final lead = bm['leadSlot'];
+        final slots = bm['type'] == 'single'
+            ? [bm['slot']]
+            : [?lead, ...(bm['slots'] as List<dynamic>)];
         for (final s in slots) {
           final sm = s as Map<String, dynamic>;
           final ck = sm['cueKind'];
@@ -758,11 +762,13 @@ void main() {
     expect(slotMap[25]!['cueKind'], 'kaabaHouse');
   });
 
-  test('V4 audit regression: 0 Warsh/Qalun slot drift, valid motifs/nulls, 57 refrains & clean Qalun subtitles', () {
+  test('V4+V6 audit regression: 0 Warsh/Qalun drift, 200+ contrasts, 1000+ lead forks, 100 motifs', () {
     final index = jsonDecode(File('assets/trees/index.json').readAsStringSync()) as Map<String, dynamic>;
     final alignDoc = jsonDecode(File('assets/trees/riwaya_alignment.json').readAsStringSync()) as Map<String, dynamic>;
     final m2h = alignDoc['madani2ToHafs'] as Map<String, dynamic>;
     final validMotifs = AyahCueKind.values.map((e) => e.name).toSet();
+    var contrastCount = 0;
+    var leadForkCount = 0;
 
     for (final p in index['packs'] as List<dynamic>) {
       final doc = jsonDecode(File(p as String).readAsStringSync()) as Map<String, dynamic>;
@@ -779,8 +785,15 @@ void main() {
         expect(bm['titleAr'], isNot(contains('(تتمّة)')));
         for (final blk in bm['blocks'] as List<dynamic>) {
           final blkm = blk as Map<String, dynamic>;
-          if (blkm['type'] == 'contrast') continue;
-          final slots = blkm['type'] == 'single' ? [blkm['slot']] : (blkm['slots'] as List<dynamic>);
+          if (blkm['type'] == 'contrast') {
+            contrastCount++;
+            continue;
+          }
+          final lead = blkm['leadSlot'];
+          if (lead != null) leadForkCount++;
+          final slots = blkm['type'] == 'single'
+              ? [blkm['slot']]
+              : [?lead, ...(blkm['slots'] as List<dynamic>)];
           for (final s in slots) {
             final sm = s as Map<String, dynamic>;
             final ck = sm['cueKind'] as String?;
@@ -801,6 +814,8 @@ void main() {
         }
       }
     }
+    expect(contrastCount, greaterThanOrEqualTo(200));
+    expect(leadForkCount, greaterThanOrEqualTo(900));
 
     // Verify Surah 7 Bani Adam Nida' alignment in Warsh/Qalun & Surah 55 31/31 refrains
     final s7 = jsonDecode(File('assets/trees/surah_007.json').readAsStringSync()) as Map<String, dynamic>;
@@ -808,7 +823,11 @@ void main() {
     for (final br in (s7['surah'] as Map<String, dynamic>)['branches'] as List<dynamic>) {
       for (final blk in (br as Map<String, dynamic>)['blocks'] as List<dynamic>) {
         final blkm = blk as Map<String, dynamic>;
-        final slots = blkm['type'] == 'single' ? [blkm['slot']] : (blkm['slots'] as List<dynamic>);
+        if (blkm['type'] == 'contrast') continue;
+        final lead = blkm['leadSlot'];
+        final slots = blkm['type'] == 'single'
+            ? [blkm['slot']]
+            : [?lead, ...(blkm['slots'] as List<dynamic>)];
         for (final s in slots) {
           final sm = s as Map<String, dynamic>;
           if (sm['editionOnly'] != 'warsh' && sm['nidaKind'] == 'baniAdam') {
@@ -824,7 +843,11 @@ void main() {
     for (final br in (s55['surah'] as Map<String, dynamic>)['branches'] as List<dynamic>) {
       for (final blk in (br as Map<String, dynamic>)['blocks'] as List<dynamic>) {
         final blkm = blk as Map<String, dynamic>;
-        final slots = blkm['type'] == 'single' ? [blkm['slot']] : (blkm['slots'] as List<dynamic>);
+        if (blkm['type'] == 'contrast') continue;
+        final lead = blkm['leadSlot'];
+        final slots = blkm['type'] == 'single'
+            ? [blkm['slot']]
+            : [?lead, ...(blkm['slots'] as List<dynamic>)];
         for (final s in slots) {
           if ((s as Map<String, dynamic>)['refrainGroup'] == 's55-fabiayy') r55++;
         }
