@@ -309,7 +309,8 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                       tooltip: 'الآية السابقة',
                       onPressed: _hasPrev ? () => _stepVerse(-1) : null,
                       icon: Icon(
-                        Icons.chevron_right_rounded,
+                        // RTL: chevron_left_rounded visually points RIGHT (>) = previous
+                        Icons.chevron_left_rounded,
                         color: _hasPrev ? palette.brandPrimary : palette.textMuted.withValues(alpha: 0.35),
                       ),
                     ),
@@ -318,7 +319,8 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                       tooltip: 'الآية التالية',
                       onPressed: _hasNext ? () => _stepVerse(1) : null,
                       icon: Icon(
-                        Icons.chevron_left_rounded,
+                        // RTL: chevron_right_rounded visually points LEFT (<) = next
+                        Icons.chevron_right_rounded,
                         color: _hasNext ? palette.brandPrimary : palette.textMuted.withValues(alpha: 0.35),
                       ),
                     ),
