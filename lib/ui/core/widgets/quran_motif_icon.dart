@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../domain/models/quran_models.dart' show AyahIconStyle;
+import 'quran_motif_naqsh_map.dart';
 
 export '../../../domain/models/quran_models.dart' show AyahIconStyle;
 
@@ -453,13 +454,14 @@ class QuranMotifIcon extends StatelessWidget {
         halo: medallionBg,
         border: brassBorder,
       );
+      final lucide = naqshLucideIconFor(kind);
       final badge = Container(
         width: size,
         height: size,
         decoration: BoxDecoration(
           color: medallionBg,
           shape: BoxShape.circle,
-          border: Border.all(color: brassBorder, width: size >= 40 ? 1.3 : 1.1),
+          border: Border.all(color: brassBorder, width: size >= 40 ? 1.25 : 1.05),
           boxShadow: dark
               ? null
               : [
@@ -470,15 +472,17 @@ class QuranMotifIcon extends StatelessWidget {
                   ),
                 ],
         ),
-        padding: EdgeInsets.all(size * 0.16),
-        child: CustomPaint(
-          painter: _QuranMotifPainter(
-            kind: kind,
-            palette: brassPalette,
-            isDark: dark,
-            brassLineMode: true,
-          ),
-        ),
+        padding: EdgeInsets.all(lucide != null ? 0 : size * 0.16),
+        child: lucide != null
+            ? Center(child: Icon(lucide, size: size * 0.56, color: brassInk))
+            : CustomPaint(
+                painter: _QuranMotifPainter(
+                  kind: kind,
+                  palette: brassPalette,
+                  isDark: dark,
+                  brassLineMode: true,
+                ),
+              ),
       );
       if (caption == null || caption!.isEmpty) return badge;
       return Column(
