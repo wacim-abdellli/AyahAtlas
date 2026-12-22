@@ -1,10 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
-/// Refined, theme-adaptive AyahAtlas emblem:
-/// a classic rounded Kairouan mihrab arch medallion enclosing a calligraphic
-/// branching memory tree resting on an open manuscript base.
-/// Zero pointed-star polygons; adapts gracefully to Light (Walnut & Brass)
-/// and Dark (Warm Burnished Brown, never harsh yellow/gold).
+/// Refined, theme-adaptive Mathani (مَثاني) heirloom emblem:
+/// a classical Kairouan ogee-pointed mihrab arch medallion enclosing a sculpted
+/// two-layer open Mushaf cradle and a calligraphic paired memory tree with
+/// botanical olive/almond leaves and a luminous crown bud.
+///
+/// Matches `tool/generate_brand_icons.py` 1:1. Zero pointed-star polygons;
+/// adapts gracefully to Light (Kairouan Walnut & Antique Brass) and Dark
+/// (Warm Burnished Walnut & Brushed Bronze, never harsh yellow).
 class AyahAtlasEmblem extends StatelessWidget {
   const AyahAtlasEmblem({
     super.key,
@@ -31,7 +36,7 @@ class AyahAtlasEmblem extends StatelessWidget {
     final autoTrunk = trunkColor ??
         (effectiveFill.computeLuminance() > 0.45
             ? const Color(0xFF1F1610)
-            : const Color(0xFFFFF8EE));
+            : const Color(0xFFFFF9F0));
 
     return SizedBox(
       width: size,
@@ -67,36 +72,70 @@ class _EmblemPainter extends CustomPainter {
   final double drawProgress;
   final bool showAmbientRing;
 
-  /// Smooth Kairouan pointed-arch mihrab crest rounded gracefully at shoulders & base.
-  Path _buildMihrabShield(Offset c, double w, double h) {
-    final halfW = w * 0.46;
-    final topY = c.dy - h * 0.46;
-    final shoulderY = c.dy - h * 0.10;
-    final botY = c.dy + h * 0.44;
-    final cornerR = w * 0.14;
+  /// Classical Kairouan pointed mihrab arch with optically uniform geometric inset.
+  Path _buildMihrabArch(Offset c, double w, double h, {double inset = 0.0}) {
+    final hw = w * 0.405 - inset;
+    final topY = c.dy - h * 0.475 + inset * 1.42;
+    final shY = c.dy - h * 0.035 + inset * 0.12;
+    final botY = c.dy + h * 0.445 - inset;
+    final cr = math.max(1.5, w * 0.125 - inset * 0.85);
+    final spanH = shY - topY;
 
     return Path()
       ..moveTo(c.dx, topY)
       ..cubicTo(
-        c.dx + halfW * 0.42,
-        topY + h * 0.08,
-        c.dx + halfW,
-        shoulderY - h * 0.16,
-        c.dx + halfW,
-        shoulderY + h * 0.02,
+        c.dx + hw * 0.19,
+        topY + spanH * 0.24,
+        c.dx + hw,
+        shY - spanH * 0.56,
+        c.dx + hw,
+        shY,
       )
-      ..lineTo(c.dx + halfW, botY - cornerR)
-      ..quadraticBezierTo(c.dx + halfW, botY, c.dx + halfW - cornerR, botY)
-      ..lineTo(c.dx - halfW + cornerR, botY)
-      ..quadraticBezierTo(c.dx - halfW, botY, c.dx - halfW, botY - cornerR)
-      ..lineTo(c.dx - halfW, shoulderY + h * 0.02)
+      ..lineTo(c.dx + hw, botY - cr)
+      ..quadraticBezierTo(c.dx + hw, botY, c.dx + hw - cr, botY)
+      ..lineTo(c.dx - hw + cr, botY)
+      ..quadraticBezierTo(c.dx - hw, botY, c.dx - hw, botY - cr)
+      ..lineTo(c.dx - hw, shY)
       ..cubicTo(
-        c.dx - halfW,
-        shoulderY - h * 0.16,
-        c.dx - halfW * 0.42,
-        topY + h * 0.08,
+        c.dx - hw,
+        shY - spanH * 0.56,
+        c.dx - hw * 0.19,
+        topY + spanH * 0.24,
         c.dx,
         topY,
+      )
+      ..close();
+  }
+
+  /// Graceful botanical almond/olive leaf pointed smoothly at both base and tip.
+  Path _buildLeafPath(Offset base, Offset tip, {double widthRatio = 0.40}) {
+    final dx = tip.dx - base.dx;
+    final dy = tip.dy - base.dy;
+    final len = math.sqrt(dx * dx + dy * dy);
+    if (len < 0.01) return Path();
+    final ux = dx / len;
+    final uy = dy / len;
+    final nx = -uy;
+    final ny = ux;
+    final hw = len * widthRatio;
+
+    return Path()
+      ..moveTo(base.dx, base.dy)
+      ..cubicTo(
+        base.dx + ux * len * 0.28 + nx * hw * 0.92,
+        base.dy + uy * len * 0.28 + ny * hw * 0.92,
+        base.dx + ux * len * 0.72 + nx * hw * 0.66,
+        base.dy + uy * len * 0.72 + ny * hw * 0.66,
+        tip.dx,
+        tip.dy,
+      )
+      ..cubicTo(
+        base.dx + ux * len * 0.72 - nx * hw * 0.66,
+        base.dy + uy * len * 0.72 - ny * hw * 0.66,
+        base.dx + ux * len * 0.28 - nx * hw * 0.92,
+        base.dy + uy * len * 0.28 - ny * hw * 0.92,
+        base.dx,
+        base.dy,
       )
       ..close();
   }
@@ -111,163 +150,240 @@ class _EmblemPainter extends CustomPainter {
     }
   }
 
+  /// Draws an optically uniform architectural arch band using even-odd fill
+  /// so the pointed Kairouan crown stays razor-sharp at every size.
+  void _drawArchBand(
+    Canvas canvas,
+    Offset c,
+    double w,
+    double h,
+    double insetOuter,
+    double insetInner,
+    Color color,
+  ) {
+    final band = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addPath(_buildMihrabArch(c, w, h, inset: insetOuter), Offset.zero)
+      ..addPath(_buildMihrabArch(c, w, h, inset: insetInner), Offset.zero);
+    canvas.drawPath(band, Paint()..color = color);
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final c = Offset(size.width / 2, size.height / 2);
-    final shield = _buildMihrabShield(c, size.width, size.height);
+    final w = size.width;
+    final h = size.height;
+    final rimW = w * 0.031;
 
-    // Optional soft ambient circular halo for Splash / Hero
+    // Optional soft ambient halo for Splash / Hero
     if (showAmbientRing) {
       final haloT = (drawProgress * 1.15).clamp(0.0, 1.0);
       canvas.drawCircle(
         c,
-        size.width * 0.49 * (0.9 + 0.1 * haloT),
+        w * 0.49 * (0.9 + 0.1 * haloT),
         Paint()
-          ..color = accent.withValues(alpha: 0.22 * haloT)
+          ..color = accent.withValues(alpha: 0.20 * haloT)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = size.width * 0.014,
+          ..strokeWidth = w * 0.012,
       );
       canvas.drawCircle(
         c,
-        size.width * 0.47,
-        Paint()..color = accent.withValues(alpha: 0.06 * haloT),
+        w * 0.47,
+        Paint()..color = accent.withValues(alpha: 0.055 * haloT),
       );
     }
 
-    // 1. Warm burnished medallion body with subtle embossed radial sheen
-    final fillAlpha = ((drawProgress - 0.1) / 0.55).clamp(0.0, 1.0);
+    // 1. Warm embossed medallion body inside the Kairouan mihrab arch
+    final fillAlpha = ((drawProgress - 0.08) / 0.52).clamp(0.0, 1.0);
     if (fillAlpha > 0.01) {
-      final highlight = Color.lerp(fill, accent, 0.22)!.withValues(alpha: fillAlpha);
-      final deep = Color.lerp(fill, Colors.black, 0.22)!.withValues(alpha: fillAlpha);
+      final body = _buildMihrabArch(c, w, h, inset: rimW * 0.45);
+      final highlight = Color.lerp(fill, accent, 0.24)!.withValues(alpha: fillAlpha);
+      final deep = Color.lerp(fill, const Color(0xFF0C0704), 0.34)!.withValues(alpha: fillAlpha);
       canvas.drawPath(
-        shield,
+        body,
         Paint()
           ..shader = RadialGradient(
-            center: const Alignment(0.0, -0.35),
-            radius: 1.05,
+            center: const Alignment(0.0, -0.38),
+            radius: 1.08,
             colors: [highlight, fill.withValues(alpha: fillAlpha), deep],
-          ).createShader(Rect.fromCircle(center: c, radius: size.width * 0.5)),
+          ).createShader(Rect.fromCircle(center: c, radius: w * 0.52)),
       );
     }
 
-    // 2. Outer refined arch border
-    final strokeT = (drawProgress / 0.68).clamp(0.0, 1.0);
-    _drawPartial(
-      canvas,
-      shield,
-      Paint()
-        ..color = accent
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = size.width * 0.030
-        ..strokeJoin = StrokeJoin.round
-        ..strokeCap = StrokeCap.round,
-      strokeT,
-    );
-
-    // Subtle inner concentric arch filigree
-    if (fillAlpha > 0.2) {
-      final inner = _buildMihrabShield(
-        Offset(c.dx, c.dy + size.height * 0.006),
-        size.width * 0.80,
-        size.height * 0.80,
-      );
-      canvas.drawPath(
-        inner,
-        Paint()
-          ..color = trunk.withValues(alpha: 0.16 * fillAlpha)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = size.width * 0.012,
-      );
-    }
-
-    // 3. Calligraphic memory-tree rising from an open-book base curve
-    final treeT = ((drawProgress - 0.30) / 0.55).clamp(0.0, 1.0);
-    if (treeT > 0.01) {
-      final branchPaint = Paint()
-        ..color = trunk.withValues(alpha: 0.94)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = size.width * 0.038
-        ..strokeCap = StrokeCap.round;
-
-      final rootY = c.dy + size.height * 0.24;
-      final forkY = c.dy + size.height * 0.05;
-      final topY = c.dy - size.height * 0.14;
-
-      final trunkPath = Path()
-        ..moveTo(c.dx, rootY)
-        ..lineTo(c.dx, topY);
-      _drawPartial(canvas, trunkPath, branchPaint, (treeT * 1.25).clamp(0.0, 1.0));
-
-      final subT = ((treeT - 0.25) / 0.75).clamp(0.0, 1.0);
-      if (subT > 0.01) {
-        final leftPath = Path()
-          ..moveTo(c.dx, forkY)
-          ..cubicTo(
-            c.dx,
-            c.dy - size.height * 0.03,
-            c.dx - size.width * 0.15,
-            c.dy - size.height * 0.02,
-            c.dx - size.width * 0.175,
-            c.dy - size.height * 0.075,
-          );
-        final rightPath = Path()
-          ..moveTo(c.dx, forkY)
-          ..cubicTo(
-            c.dx,
-            c.dy - size.height * 0.03,
-            c.dx + size.width * 0.15,
-            c.dy - size.height * 0.02,
-            c.dx + size.width * 0.175,
-            c.dy - size.height * 0.075,
-          );
-        _drawPartial(canvas, leftPath, branchPaint, subT);
-        _drawPartial(canvas, rightPath, branchPaint, subT);
-      }
-
-      // Open-book / manuscript cradle curve at base of tree
-      final bookPath = Path()
-        ..moveTo(c.dx - size.width * 0.20, rootY - size.height * 0.015)
-        ..quadraticBezierTo(
-          c.dx - size.width * 0.08,
-          rootY - size.height * 0.04,
-          c.dx,
-          rootY + size.height * 0.01,
-        )
-        ..quadraticBezierTo(
-          c.dx + size.width * 0.08,
-          rootY - size.height * 0.04,
-          c.dx + size.width * 0.20,
-          rootY - size.height * 0.015,
-        );
+    // 2. Outer Kairouan mihrab arch rim (progressive stroke during animation, razor-sharp band at rest)
+    final strokeT = (drawProgress / 0.65).clamp(0.0, 1.0);
+    if (strokeT >= 0.995) {
+      _drawArchBand(canvas, c, w, h, 0.0, rimW, accent);
+    } else {
+      final strokeArch = _buildMihrabArch(c, w, h, inset: rimW * 0.5);
       _drawPartial(
         canvas,
-        bookPath,
+        strokeArch,
         Paint()
-          ..color = accent.withValues(alpha: 0.92 * treeT)
+          ..color = accent
           ..style = PaintingStyle.stroke
-          ..strokeWidth = size.width * 0.026
+          ..strokeWidth = rimW
+          ..strokeJoin = StrokeJoin.miter
+          ..strokeMiterLimit = 5.0
           ..strokeCap = StrokeCap.round,
-        treeT,
+        strokeT,
       );
     }
 
-    // 4. Three calm oval leaf buds blooming at the branch tips
-    final nodeT = ((drawProgress - 0.65) / 0.35).clamp(0.0, 1.0);
-    if (nodeT > 0.01) {
-      final nodeR = size.width * 0.046 * nodeT;
-      final topCy = c.dy - size.height * 0.168;
-      canvas.drawCircle(Offset(c.dx, topCy), nodeR * 1.02, Paint()..color = accent);
-      canvas.drawCircle(Offset(c.dx, topCy), nodeR * 0.38, Paint()..color = trunk);
-      canvas.drawCircle(
-        Offset(c.dx - size.width * 0.178, c.dy - size.height * 0.086),
-        nodeR * 0.80,
-        Paint()..color = trunk,
+    // 3. Delicate recessed inner manuscript filigree arch
+    if (fillAlpha > 0.2) {
+      _drawArchBand(
+        canvas,
+        c,
+        w,
+        h,
+        w * 0.068,
+        w * 0.078,
+        trunk.withValues(alpha: 0.20 * fillAlpha),
       );
-      canvas.drawCircle(
-        Offset(c.dx + size.width * 0.178, c.dy - size.height * 0.086),
-        nodeR * 0.80,
-        Paint()..color = trunk,
+    }
+
+    final spineY = c.dy + h * 0.278;
+
+    // 4. Calligraphic tapered memory tree rising from behind the open Mushaf spine
+    final treeT = ((drawProgress - 0.26) / 0.54).clamp(0.0, 1.0);
+    if (treeT > 0.01) {
+      final trunkT = (treeT * 1.25).clamp(0.0, 1.0);
+      final trunkBotY = spineY - h * 0.008;
+      final trunkTopY = trunkBotY - (trunkBotY - (c.dy - h * 0.162)) * trunkT;
+      final baseHalf = w * 0.019;
+      final topHalf = w * (0.019 - 0.0135 * trunkT);
+      final taperedTrunk = Path()
+        ..moveTo(c.dx - baseHalf, trunkBotY)
+        ..lineTo(c.dx - topHalf, trunkTopY)
+        ..lineTo(c.dx + topHalf, trunkTopY)
+        ..lineTo(c.dx + baseHalf, trunkBotY)
+        ..close();
+      canvas.drawPath(taperedTrunk, Paint()..color = trunk.withValues(alpha: 0.96));
+
+      // Two harmonious paired upward-sweeping branch tiers («مثاني»)
+      final subT = ((treeT - 0.22) / 0.78).clamp(0.0, 1.0);
+      if (subT > 0.01) {
+        final lowPaint = Paint()
+          ..color = trunk.withValues(alpha: 0.96)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = w * 0.020
+          ..strokeCap = StrokeCap.round;
+        final upPaint = Paint()
+          ..color = trunk.withValues(alpha: 0.96)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = w * 0.017
+          ..strokeCap = StrokeCap.round;
+
+        for (final sx in const [-1.0, 1.0]) {
+          final lowPath = Path()
+            ..moveTo(c.dx, c.dy + h * 0.135)
+            ..cubicTo(
+              c.dx + sx * w * 0.018,
+              c.dy + h * 0.048,
+              c.dx + sx * w * 0.115,
+              c.dy + h * 0.056,
+              c.dx + sx * w * 0.168,
+              c.dy - h * 0.004,
+            );
+          _drawPartial(canvas, lowPath, lowPaint, subT);
+
+          final upPath = Path()
+            ..moveTo(c.dx, c.dy - h * 0.010)
+            ..cubicTo(
+              c.dx + sx * w * 0.014,
+              c.dy - h * 0.078,
+              c.dx + sx * w * 0.076,
+              c.dy - h * 0.088,
+              c.dx + sx * w * 0.112,
+              c.dy - h * 0.140,
+            );
+          _drawPartial(canvas, upPath, upPaint, subT);
+        }
+      }
+    }
+
+    // 5. Botanical almond/olive leaves blooming harmoniously inside the arch
+    final leafT = ((drawProgress - 0.62) / 0.38).clamp(0.0, 1.0);
+    if (leafT > 0.01) {
+      final ivoryPaint = Paint()..color = trunk.withValues(alpha: 0.98 * leafT);
+      for (final sx in const [-1.0, 1.0]) {
+        final lowBase = Offset(c.dx + sx * w * 0.158, c.dy + h * 0.006);
+        final lowTip = Offset.lerp(lowBase, Offset(c.dx + sx * w * 0.242, c.dy - h * 0.088), leafT)!;
+        canvas.drawPath(_buildLeafPath(lowBase, lowTip, widthRatio: 0.39), ivoryPaint);
+
+        final upBase = Offset(c.dx + sx * w * 0.105, c.dy - h * 0.130);
+        final upTip = Offset.lerp(upBase, Offset(c.dx + sx * w * 0.158, c.dy - h * 0.228), leafT)!;
+        canvas.drawPath(_buildLeafPath(upBase, upTip, widthRatio: 0.39), ivoryPaint);
+      }
+
+      // Luminous antique-gold crown apex leaf nestled right under the mihrab peak
+      final crownBase = Offset(c.dx, c.dy - h * 0.150);
+      final crownTip = Offset.lerp(crownBase, Offset(c.dx, c.dy - h * 0.312), leafT)!;
+      canvas.drawPath(
+        _buildLeafPath(crownBase, crownTip, widthRatio: 0.41),
+        Paint()..color = accent.withValues(alpha: leafT),
       );
+      final innerBase = Offset(c.dx, c.dy - h * 0.180);
+      final innerTip = Offset.lerp(innerBase, Offset(c.dx, c.dy - h * 0.268), leafT)!;
+      canvas.drawPath(
+        _buildLeafPath(innerBase, innerTip, widthRatio: 0.37),
+        Paint()..color = trunk.withValues(alpha: leafT),
+      );
+    }
+
+    // 6. Sculpted two-layer Open Mushaf cradle drawn IN FRONT of the root spine
+    if (treeT > 0.01) {
+      final lowerPaint = Paint()
+        ..color = accent.withValues(alpha: 0.68 * treeT)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.018
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      final lowerBook = Path()
+        ..moveTo(c.dx - w * 0.244, spineY - h * 0.010)
+        ..quadraticBezierTo(
+          c.dx - w * 0.118,
+          spineY - h * 0.028,
+          c.dx,
+          spineY + h * 0.040,
+        )
+        ..quadraticBezierTo(
+          c.dx + w * 0.118,
+          spineY - h * 0.028,
+          c.dx + w * 0.244,
+          spineY - h * 0.010,
+        );
+      _drawPartial(canvas, lowerBook, lowerPaint, treeT);
+
+      final upperPaint = Paint()
+        ..color = accent.withValues(alpha: 0.98 * treeT)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.025
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      final upperLeft = Path()
+        ..moveTo(c.dx, spineY + h * 0.008)
+        ..cubicTo(
+          c.dx - w * 0.068,
+          spineY - h * 0.060,
+          c.dx - w * 0.166,
+          spineY - h * 0.064,
+          c.dx - w * 0.240,
+          spineY - h * 0.038,
+        );
+      final upperRight = Path()
+        ..moveTo(c.dx, spineY + h * 0.008)
+        ..cubicTo(
+          c.dx + w * 0.068,
+          spineY - h * 0.060,
+          c.dx + w * 0.166,
+          spineY - h * 0.064,
+          c.dx + w * 0.240,
+          spineY - h * 0.038,
+        );
+      _drawPartial(canvas, upperLeft, upperPaint, treeT);
+      _drawPartial(canvas, upperRight, upperPaint, treeT);
     }
   }
 
@@ -281,19 +397,20 @@ class _EmblemPainter extends CustomPainter {
       oldDelegate.showAmbientRing != showAmbientRing;
 }
 
-/// Convenience helper returning the dedicated warm brown logo tones for dark mode
-/// (never harsh yellow/gold!) and walnut/antique-brass tones for light mode.
+/// Convenience helper returning the dedicated warm burnished walnut brown logo
+/// tones for dark mode (never harsh yellow!) and classic Kairouan walnut/brass
+/// tones for light mode.
 (Color fill, Color accent, Color trunk) ayahAtlasLogoColors({required bool isDark}) {
   if (isDark) {
     return (
-      const Color(0xFF4B3121), // Deep roasted walnut brown
-      const Color(0xFFA07452), // Warm cinnamon-bronze rim
-      const Color(0xFFF6EBE0), // Soft parchment ivory tree
+      const Color(0xFF4B3121), // Deep burnished walnut brown
+      const Color(0xFFC99866), // Warm brushed bronze rim
+      const Color(0xFFF8EFE4), // Soft parchment ivory tree
     );
   }
   return (
     const Color(0xFF6B3E26), // Classic Kairouan walnut brown
-    const Color(0xFFB58430), // Muted antique brass rim
+    const Color(0xFFC4923E), // Warm antique brass rim
     const Color(0xFFFFFCF6), // Crisp vellum tree
   );
 }
