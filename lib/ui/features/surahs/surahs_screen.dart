@@ -473,7 +473,49 @@ class _SurahsScreenState extends State<SurahsScreen> {
                                 }
                               },
                             ),
-                            const SizedBox(width: 4),
+                            const SizedBox(width: 2),
+                            Builder(builder: (_) {
+                              final key = AppViewModel.packKey(
+                                'mp3quran-${vm.activeReciter.readId}',
+                                entry.surahNumber,
+                              );
+                              final isDown = vm.isSurahDownloaded(entry.surahNumber);
+                              final isDl = vm.downloadingPackKey == key;
+                              if (isDl) {
+                                return SizedBox(
+                                  width: 28,
+                                  height: 28,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(6),
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      value: vm.downloadTotal > 0
+                                          ? (vm.downloadDone / vm.downloadTotal).clamp(0.0, 1.0)
+                                          : null,
+                                      color: p.brandPrimary,
+                                    ),
+                                  ),
+                                );
+                              }
+                              return IconButton(
+                                tooltip: isDown ? 'محمّلة بدون إنترنت' : 'تحميل التلاوة بدون إنترنت',
+                                visualDensity: VisualDensity.compact,
+                                iconSize: 19,
+                                color: isDown ? p.success : p.textMuted,
+                                icon: Icon(
+                                  isDown
+                                      ? Icons.offline_pin_rounded
+                                      : Icons.download_for_offline_outlined,
+                                ),
+                                onPressed: isDown
+                                    ? null
+                                    : () => vm.downloadSurahByNumber(
+                                          entry.surahNumber,
+                                          nameAr: entry.nameAr,
+                                        ),
+                              );
+                            }),
+                            const SizedBox(width: 2),
                             Icon(
                               isTree ? Icons.account_tree_rounded : Icons.menu_book_outlined,
                               color: isTree ? p.brandPrimary.withValues(alpha: 0.78) : p.textMuted,
