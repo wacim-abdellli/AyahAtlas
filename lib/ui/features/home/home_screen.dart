@@ -10,6 +10,7 @@ import '../../core/theme.dart';
 import '../../core/widgets/ayah_atlas_emblem.dart';
 import '../../core/widgets/ayah_visual_cue.dart';
 import '../../core/widgets/immersive_quran_player.dart';
+import '../../core/widgets/offline_downloads_sheet.dart';
 import '../app_shell/view_models/app_view_model.dart';
 import '../quizzes/quiz_center_screen.dart';
 import '../quizzes/thematic_atlas_screen.dart';
@@ -454,36 +455,8 @@ class HomeScreen extends StatelessWidget {
         ),
         const SizedBox(height: 18),
 
-        // 4. Structured Memorization Paths («مسارات الحفظ»)
-        Text('مسارات الحفظ المقترحة', style: AtlasTypography.sectionHeading(p.textMuted)),
-        const SizedBox(height: 10),
-        SizedBox(
-          height: 94,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: [
-              _pathTile('جزء عمّ', '${formatNum(37)} سورة • بداية ميسّرة', ThematicColorKey.amberOchre, () {
-                vm.setTreeOnlyFilter(false);
-                vm.setJuzFilter(30);
-                vm.setTab(1);
-              }),
-              const SizedBox(width: 10),
-              _pathTile('جزء تبارك', '${formatNum(11)} سورة • توازن وتأمل', ThematicColorKey.slateTeal, () {
-                vm.setTreeOnlyFilter(false);
-                vm.setJuzFilter(29);
-                vm.setTab(1);
-              }),
-              const SizedBox(width: 10),
-              _pathTile('الأعراف', 'نداءات بني آدم (${formatNum(4)})', ThematicColorKey.deepGold, () {
-                vm.openSurahByNumber(7);
-              }),
-              const SizedBox(width: 10),
-              _pathTile('البقرة والكهف', 'مع التقسيم الدلالي للآيات', ThematicColorKey.emeraldEarth, () {
-                vm.openSurahByNumber(2);
-              }),
-            ],
-          ),
-        ),
+        // 4. Live Journey Snapshot («ملخّص رحلتك») — real learner progress & offline readiness
+        _buildJourneySnapshot(context, due.length),
         const SizedBox(height: 18),
 
         // 5. Bookmarks Quick Row (when saved)
@@ -531,86 +504,8 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 18),
         ],
 
-        // 6. Ready Mind-Map Surahs Shelf
-        Row(
-          children: [
-            Text('خرائط السور', style: AtlasTypography.sectionHeading(p.textMuted)),
-            const Spacer(),
-            Text(
-              '${formatNum(vm.availableTreeSurahs.isNotEmpty ? vm.availableTreeSurahs.length : vm.surahTrees.length)} سورة',
-              style: AtlasTypography.caption(p.textMuted),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        SizedBox(
-          height: 128,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: vm.surahTrees.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 10),
-            itemBuilder: (_, i) {
-              final su = vm.surahTrees[i];
-              final done = vm.completedBranchCount(su);
-              final total = su.branches.length;
-              final frac = vm.surahProgressFraction(su);
-              final firstSw = p.swatch(su.branches.first.colorKey);
-              final vCount = vm.isWarsh ? su.warshCount : su.hafsCount;
-              return InkWell(
-                borderRadius: AtlasRadii.lgBorder,
-                onTap: () => vm.openSurah(su),
-                child: Container(
-                  width: 150,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: p.bgSurface,
-                    borderRadius: AtlasRadii.lgBorder,
-                    border: Border.all(color: p.borderSubtle),
-                    boxShadow: AtlasShadows.soft(p.isDark),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          AyahVisualCue(
-                            kind: su.branches.first.headerCue,
-                            color: firstSw.stroke,
-                            backgroundColor: firstSw.fill,
-                            size: 30,
-                          ),
-                          const Spacer(),
-                          Text(
-                            '${formatNum(done)}/${formatNum(total)}',
-                            style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: firstSw.stroke),
-                          ),
-                        ],
-                      ),
-                      const Spacer(),
-                      Text(
-                        su.nameAr,
-                        style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14.5),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text('${formatNum(vCount)} آية', style: AtlasTypography.caption(p.textMuted)),
-                      const SizedBox(height: 6),
-                      ClipRRect(
-                        borderRadius: AtlasRadii.pillBorder,
-                        child: LinearProgressIndicator(
-                          value: frac,
-                          minHeight: 3.5,
-                          backgroundColor: p.bgElevated,
-                          valueColor: AlwaysStoppedAnimation<Color>(firstSw.stroke),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
+        // 6. Smart Actionable Surahs Shelf («سور تستحق اهتمامك»)
+        _buildActionableSurahsShelf(context, due),
         const SizedBox(height: 18),
 
         // 7. Full 114-Surah Mushaf Entry
@@ -872,29 +767,271 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _pathTile(String title, String sub, ThematicColorKey key, VoidCallback onTap) {
-    final sw = p.swatch(key);
+  Widget _buildJourneySnapshot(BuildContext context, int dueCount) {
+    final completedBranches = vm.activeEditionProgressList.length;
+    final touchedSurahs = vm.activeEditionProgressList.map((e) => e.surahNumber).toSet().length;
+    final downCount = vm.downloadedSurahCount;
+    final downMb = (vm.downloadedTotalBytes / (1024 * 1024)).toStringAsFixed(0);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('ملخّص رحلتك', style: AtlasTypography.sectionHeading(p.textMuted)),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: _statTile(
+                icon: Icons.verified_outlined,
+                color: p.brandPrimary,
+                value: formatNum(completedBranches),
+                label: 'فروع محفوظة',
+                hint: touchedSurahs > 0 ? 'في ${formatNum(touchedSurahs)} سور' : 'ابدأ الآن',
+                onTap: () => vm.setTab(2),
+              ),
+            ),
+            const SizedBox(width: 9),
+            Expanded(
+              child: _statTile(
+                icon: Icons.event_available_outlined,
+                color: dueCount > 0 ? p.warning : p.success,
+                value: formatNum(dueCount),
+                label: 'مستحق اليوم',
+                hint: dueCount > 0 ? 'للمراجعة' : 'مُنجز',
+                onTap: () => vm.setTab(3),
+              ),
+            ),
+            const SizedBox(width: 9),
+            Expanded(
+              child: _statTile(
+                icon: downCount > 0 ? Icons.offline_pin_rounded : Icons.cloud_download_outlined,
+                color: p.brandAccent,
+                value: formatNum(downCount),
+                label: 'بدون إنترنت',
+                hint: downCount > 0 ? '$downMb م.ب' : 'إدارة التحميل',
+                onTap: () => showOfflineDownloadsSheet(context: context, vm: vm, palette: p),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _statTile({
+    required IconData icon,
+    required Color color,
+    required String value,
+    required String label,
+    required String hint,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
-      borderRadius: AtlasRadii.mdBorder,
+      borderRadius: AtlasRadii.lgBorder,
       onTap: onTap,
       child: Container(
-        width: 158,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
         decoration: BoxDecoration(
           color: p.bgSurface,
-          borderRadius: AtlasRadii.mdBorder,
-          border: Border.all(color: sw.stroke.withValues(alpha: 0.48)),
+          borderRadius: AtlasRadii.lgBorder,
+          border: Border.all(color: p.borderSubtle),
+          boxShadow: AtlasShadows.soft(p.isDark),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(title, style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14)),
-            const SizedBox(height: 3),
-            Text(sub, style: AtlasTypography.caption(sw.text, weight: FontWeight.w600).copyWith(fontSize: 10.5), maxLines: 1, overflow: TextOverflow.ellipsis),
+            Row(
+              children: [
+                Icon(icon, size: 17, color: color),
+                const Spacer(),
+                Text(
+                  value,
+                  style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 18, height: 1.1),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AtlasTypography.caption(p.textPrimary, weight: FontWeight.w800).copyWith(fontSize: 11),
+            ),
+            Text(
+              hint,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500).copyWith(fontSize: 9.8),
+            ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildActionableSurahsShelf(BuildContext context, List<FsrsCardState> due) {
+    final byNum = <int, SurahTreeSpec>{for (final s in vm.surahTrees) s.surahNumber: s};
+    final dueSurahSet = due.map((c) => c.surahNumber).toSet();
+    final picked = <(SurahTreeSpec, String, ThematicColorKey)>[];
+    final seen = <int>{};
+
+    void addCandidate(int sNum, String reason, ThematicColorKey colorKey) {
+      if (picked.length >= 6 || seen.contains(sNum)) return;
+      final spec = byNum[sNum];
+      if (spec == null) return;
+      seen.add(sNum);
+      picked.add((spec, reason, colorKey));
+    }
+
+    // 1. In-progress Surahs (highest completion first so learner finishes what they started)
+    final inProgress = vm.surahTrees
+        .where((s) {
+          final f = vm.surahProgressFraction(s);
+          return f > 0 && f < 1;
+        })
+        .toList()
+      ..sort((a, b) => vm.surahProgressFraction(b).compareTo(vm.surahProgressFraction(a)));
+    for (final s in inProgress) {
+      addCandidate(s.surahNumber, 'قيد الحفظ', ThematicColorKey.deepGold);
+    }
+
+    // 2. Surahs with due reviews today
+    for (final sNum in dueSurahSet) {
+      addCandidate(sNum, 'مراجعة اليوم', ThematicColorKey.amberOchre);
+    }
+
+    // 3. Offline downloaded Surahs not yet finished
+    for (final s in vm.surahTrees) {
+      if (vm.isSurahDownloaded(s.surahNumber) && vm.surahProgressFraction(s) < 1) {
+        addCandidate(s.surahNumber, 'متاحة أوفلاين', ThematicColorKey.emeraldEarth);
+      }
+    }
+
+    // 4. Essential short & virtuous starter Surahs (only if not yet completed)
+    for (final sNum in const [1, 112, 113, 114, 67, 18, 36, 55]) {
+      final spec = byNum[sNum];
+      if (spec != null && vm.surahProgressFraction(spec) < 1) {
+        addCandidate(sNum, 'بداية ميسّرة', ThematicColorKey.slateTeal);
+      }
+    }
+
+    // Final fallback if everything above is already completed
+    for (final s in vm.surahTrees) {
+      addCandidate(s.surahNumber, 'للمراجعة', ThematicColorKey.deepGold);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text('ابدأ أو واصل من هنا', style: AtlasTypography.sectionHeading(p.textMuted)),
+            const Spacer(),
+            TextButton(
+              style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+              onPressed: () => vm.setTab(1),
+              child: Text(
+                'عرض الكل (${formatNum(114)})',
+                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: p.brandPrimary),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        SizedBox(
+          height: 132,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: picked.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (_, i) {
+              final (su, reason, reasonKey) = picked[i];
+              final done = vm.completedBranchCount(su);
+              final total = su.branches.length;
+              final frac = vm.surahProgressFraction(su);
+              final badgeSw = p.swatch(reasonKey);
+              final vCount = vm.isWarsh ? su.warshCount : su.hafsCount;
+              return InkWell(
+                borderRadius: AtlasRadii.lgBorder,
+                onTap: () => vm.openSurah(su),
+                child: Container(
+                  width: 158,
+                  padding: const EdgeInsets.all(13),
+                  decoration: BoxDecoration(
+                    color: p.bgSurface,
+                    borderRadius: AtlasRadii.lgBorder,
+                    border: Border.all(
+                      color: i == 0 && frac > 0
+                          ? p.brandAccent.withValues(alpha: 0.65)
+                          : p.borderSubtle,
+                    ),
+                    boxShadow: AtlasShadows.soft(p.isDark),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                              decoration: BoxDecoration(
+                                color: badgeSw.fill,
+                                borderRadius: AtlasRadii.pillBorder,
+                              ),
+                              child: Text(
+                                reason,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 9.8,
+                                  fontWeight: FontWeight.w800,
+                                  color: badgeSw.stroke,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          AyahVisualCue(
+                            kind: su.branches.first.headerCue,
+                            color: badgeSw.stroke,
+                            backgroundColor: badgeSw.fill,
+                            size: 24,
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Text(
+                        su.nameAr,
+                        style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 15),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        '${formatNum(vCount)} آية • ${formatNum(done)}/${formatNum(total)} فروع',
+                        style: AtlasTypography.caption(p.textMuted).copyWith(fontSize: 10.5),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 6),
+                      ClipRRect(
+                        borderRadius: AtlasRadii.pillBorder,
+                        child: LinearProgressIndicator(
+                          value: frac,
+                          minHeight: 3.5,
+                          backgroundColor: p.bgElevated,
+                          valueColor: AlwaysStoppedAnimation<Color>(badgeSw.stroke),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
