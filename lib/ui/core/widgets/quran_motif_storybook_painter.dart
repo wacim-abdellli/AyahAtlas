@@ -835,6 +835,274 @@ bool _paintStorybookScene(
       canvas.drawLine(Offset(w * 0.22, h * 0.86), Offset(w * 0.78, h * 0.86), st(const Color(0xFFF59E0B), w * 0.04));
       return true;
 
+    case AyahCueKind.ranksMajesty:
+      // Majestic golden-lit Islamic arched colonnade (replaces 4 flat matchsticks!)
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(cx, h * 0.84), width: w * 0.86, height: h * 0.14),
+        fl(const Color(0xFFD97706), isDark ? 0.28 : 0.22),
+      );
+      for (final x in [0.16, 0.39, 0.62]) {
+        final arch = Path()
+          ..moveTo(w * x, h * 0.82)
+          ..lineTo(w * x, h * 0.42)
+          ..quadraticBezierTo(w * (x + 0.11), h * 0.18, w * (x + 0.22), h * 0.42)
+          ..lineTo(w * (x + 0.22), h * 0.82)
+          ..close();
+        canvas.drawPath(
+          arch,
+          Paint()
+            ..shader = const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFFEF08A), Color(0xFFF59E0B), Color(0xFFB45309)],
+            ).createShader(Rect.fromLTWH(w * x, h * 0.20, w * 0.22, h * 0.62)),
+        );
+        canvas.drawPath(arch, st(const Color(0xFF92400E), w * 0.028));
+      }
+      canvas.drawLine(Offset(w * 0.10, h * 0.82), Offset(w * 0.90, h * 0.82), st(const Color(0xFF78350F), w * 0.05));
+      return true;
+
+    case AyahCueKind.shadowDark:
+      // Rich layered slate-indigo storm dusk clouds (replaces 2 plain blue circles!)
+      final back = Path()
+        ..moveTo(w * 0.18, h * 0.66)
+        ..cubicTo(w * 0.04, h * 0.66, w * 0.06, h * 0.32, w * 0.30, h * 0.34)
+        ..cubicTo(w * 0.36, h * 0.14, w * 0.68, h * 0.12, w * 0.74, h * 0.34)
+        ..cubicTo(w * 0.94, h * 0.34, w * 0.96, h * 0.66, w * 0.80, h * 0.66)
+        ..close();
+      canvas.drawPath(
+        back,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF475569), Color(0xFF1E293B)],
+          ).createShader(Rect.fromLTWH(0, h * 0.14, w, h * 0.55)),
+      );
+      final front = Path()
+        ..moveTo(w * 0.12, h * 0.80)
+        ..cubicTo(w * 0.02, h * 0.80, w * 0.08, h * 0.54, w * 0.28, h * 0.54)
+        ..cubicTo(w * 0.38, h * 0.40, w * 0.66, h * 0.42, w * 0.72, h * 0.56)
+        ..cubicTo(w * 0.92, h * 0.56, w * 0.92, h * 0.80, w * 0.76, h * 0.80)
+        ..close();
+      canvas.drawPath(
+        front,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF334155), Color(0xFF0F172A)],
+          ).createShader(Rect.fromLTWH(0, h * 0.42, w, h * 0.4)),
+      );
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset(w * 0.46, h * 0.34), radius: w * 0.16),
+        math.pi * 1.15,
+        math.pi * 0.6,
+        false,
+        st(const Color(0xFF94A3B8).withValues(alpha: 0.65), w * 0.032),
+      );
+      return true;
+
+    case AyahCueKind.truthMirror:
+      // Luminous indigo/gold split criterion diamond (replaces flat beige diamond!)
+      canvas.drawCircle(Offset(cx, cy), w * 0.44, fl(const Color(0xFFF59E0B), isDark ? 0.18 : 0.16));
+      final leftHalf = Path()
+        ..moveTo(cx, h * 0.10)
+        ..lineTo(w * 0.16, cy)
+        ..lineTo(cx, h * 0.90)
+        ..close();
+      final rightHalf = Path()
+        ..moveTo(cx, h * 0.10)
+        ..lineTo(w * 0.84, cy)
+        ..lineTo(cx, h * 0.90)
+        ..close();
+      canvas.drawPath(
+        leftHalf,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF6366F1), Color(0xFF312E81)],
+          ).createShader(Rect.fromLTWH(0, 0, cx, h)),
+      );
+      canvas.drawPath(
+        rightHalf,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFFEF08A), Color(0xFFD97706)],
+          ).createShader(Rect.fromLTWH(cx, 0, cx, h)),
+      );
+      canvas.drawLine(Offset(cx, h * 0.10), Offset(cx, h * 0.90), st(Colors.white, w * 0.04));
+      return true;
+
+    case AyahCueKind.covenantSeal:
+      // Ornate Islamic 8-point golden wax seal with ruby-emerald center gem
+      final pts = <Offset>[];
+      for (var i = 0; i < 16; i++) {
+        final r = i.isEven ? w * 0.42 : w * 0.30;
+        final ang = (i * math.pi / 8) - math.pi / 2;
+        pts.add(Offset(cx + math.cos(ang) * r, cy + math.sin(ang) * r));
+      }
+      final star = Path()..addPolygon(pts, true);
+      canvas.drawPath(
+        star,
+        Paint()
+          ..shader = const RadialGradient(
+            center: Alignment(-0.2, -0.2),
+            colors: [Color(0xFFFEF08A), Color(0xFFD97706), Color(0xFF92400E)],
+          ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: w * 0.42)),
+      );
+      canvas.drawCircle(Offset(cx, cy), w * 0.17, fl(const Color(0xFF0F766E)));
+      canvas.drawCircle(Offset(cx, cy), w * 0.17, st(const Color(0xFFFEF3C7), w * 0.032));
+      return true;
+
+    case AyahCueKind.pairs:
+      // Interlocking emerald & warm gold rings symbolizing harmony & pairs
+      canvas.drawCircle(Offset(w * 0.36, cy), w * 0.25, fl(const Color(0xFF0D9488), 0.28));
+      canvas.drawCircle(Offset(w * 0.64, cy), w * 0.25, fl(const Color(0xFFF59E0B), 0.30));
+      canvas.drawCircle(Offset(w * 0.36, cy), w * 0.25, st(const Color(0xFF0F766E), w * 0.068));
+      canvas.drawCircle(Offset(w * 0.64, cy), w * 0.25, st(const Color(0xFFD97706), w * 0.068));
+      return true;
+
+    case AyahCueKind.angelStream:
+      // Radiant ascending teal-gold light ribbons (dignified symbolic light, zero wings/faces)
+      for (final (y0, y1, col) in [(0.78, 0.22, const Color(0xFF0EA5E9)), (0.64, 0.14, const Color(0xFFF59E0B)), (0.86, 0.38, const Color(0xFF2DD4BF))]) {
+        final beam = Path()
+          ..moveTo(w * 0.14, h * y0)
+          ..cubicTo(w * 0.42, h * (y0 - 0.08), w * 0.56, h * (y1 + 0.10), w * 0.86, h * y1);
+        canvas.drawPath(beam, st(col, w * 0.075));
+      }
+      canvas.drawCircle(Offset(w * 0.86, h * 0.14), w * 0.07, fl(const Color(0xFFFEF08A)));
+      return true;
+
+    case AyahCueKind.duaHands:
+      // Luminous rising golden ray from an ornate cupped teal cradle
+      canvas.drawCircle(
+        Offset(cx, h * 0.30),
+        w * 0.26,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [const Color(0xFFFEF08A).withValues(alpha: 0.9), Colors.transparent],
+          ).createShader(Rect.fromCircle(center: Offset(cx, h * 0.30), radius: w * 0.26)),
+      );
+      canvas.drawLine(Offset(cx, h * 0.60), Offset(cx, h * 0.18), st(const Color(0xFFF59E0B), w * 0.065));
+      canvas.drawCircle(Offset(cx, h * 0.18), w * 0.065, fl(const Color(0xFFFEF08A)));
+      final bowl = Path()
+        ..moveTo(w * 0.12, h * 0.54)
+        ..quadraticBezierTo(cx, h * 0.92, w * 0.88, h * 0.54);
+      canvas.drawPath(bowl, st(const Color(0xFF0F766E), w * 0.11));
+      canvas.drawPath(bowl, st(const Color(0xFF5EEAD4), w * 0.045));
+      return true;
+
+    case AyahCueKind.dreamStars:
+      // Deep midnight celestial crescent + twinkling constellation (12:4 يوسف)
+      canvas.drawCircle(
+        Offset(cx, cy),
+        w * 0.44,
+        Paint()
+          ..shader = const RadialGradient(
+            colors: [Color(0xFF312E81), Color(0xFF0F172A)],
+          ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: w * 0.44)),
+      );
+      final outer = Path()..addOval(Rect.fromCircle(center: Offset(w * 0.44, h * 0.54), radius: w * 0.24));
+      final cut = Path()..addOval(Rect.fromCircle(center: Offset(w * 0.53, h * 0.46), radius: w * 0.20));
+      canvas.drawPath(Path.combine(PathOperation.difference, outer, cut), fl(const Color(0xFFFDE047)));
+      for (final (sx, sy, sr) in [(0.70, 0.28, 0.055), (0.30, 0.26, 0.045), (0.76, 0.58, 0.04), (0.58, 0.72, 0.036), (0.24, 0.56, 0.032)]) {
+        canvas.drawCircle(Offset(w * sx, h * sy), w * sr, fl(const Color(0xFFFEF9C3)));
+      }
+      return true;
+
+    case AyahCueKind.riverStream:
+      // Winding turquoise river between lush emerald banks (الأنهار الجارية)
+      final bankL = Path()
+        ..moveTo(0, h * 0.86)
+        ..lineTo(0, h * 0.34)
+        ..quadraticBezierTo(w * 0.42, h * 0.44, w * 0.26, h * 0.86)
+        ..close();
+      final bankR = Path()
+        ..moveTo(w, h * 0.86)
+        ..lineTo(w, h * 0.26)
+        ..quadraticBezierTo(w * 0.58, h * 0.40, w * 0.76, h * 0.86)
+        ..close();
+      final river = Path()
+        ..moveTo(w * 0.36, h * 0.14)
+        ..cubicTo(w * 0.72, h * 0.36, w * 0.18, h * 0.62, w * 0.52, h * 0.88)
+        ..lineTo(w * 0.78, h * 0.88)
+        ..cubicTo(w * 0.44, h * 0.62, w * 0.84, h * 0.34, w * 0.52, h * 0.14)
+        ..close();
+      canvas.drawPath(river, fl(const Color(0xFF0EA5E9)));
+      canvas.drawPath(bankL, fl(const Color(0xFF22C55E)));
+      canvas.drawPath(bankR, fl(const Color(0xFF16A34A)));
+      return true;
+
+    case AyahCueKind.shirtGarment:
+      // Dignified flowing emerald/gold traditional tunic silhouette (قميص يوسف / لباس التقوى)
+      final robe = Path()
+        ..moveTo(w * 0.36, h * 0.16)
+        ..quadraticBezierTo(cx, h * 0.28, w * 0.64, h * 0.16)
+        ..lineTo(w * 0.88, h * 0.36)
+        ..lineTo(w * 0.74, h * 0.50)
+        ..lineTo(w * 0.68, h * 0.42)
+        ..lineTo(w * 0.72, h * 0.88)
+        ..lineTo(w * 0.28, h * 0.88)
+        ..lineTo(w * 0.32, h * 0.42)
+        ..lineTo(w * 0.26, h * 0.50)
+        ..lineTo(w * 0.12, h * 0.36)
+        ..close();
+      canvas.drawPath(
+        robe,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF99F6E4), Color(0xFF0D9488)],
+          ).createShader(Rect.fromLTWH(0, h * 0.16, w, h * 0.74)),
+      );
+      canvas.drawPath(robe, st(const Color(0xFFB45309), w * 0.036));
+      return true;
+
+    case AyahCueKind.throneCouch:
+      // Ornate emerald & gold Paradise divan arch (الأرائك والسرر المتقابلة)
+      final arch = Path()
+        ..moveTo(w * 0.14, h * 0.74)
+        ..lineTo(w * 0.14, h * 0.46)
+        ..quadraticBezierTo(cx, h * 0.14, w * 0.86, h * 0.46)
+        ..lineTo(w * 0.86, h * 0.74)
+        ..close();
+      canvas.drawPath(arch, fl(const Color(0xFF059669)));
+      canvas.drawPath(arch, st(const Color(0xFFF59E0B), w * 0.048));
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.12, h * 0.58, w * 0.76, h * 0.22), Radius.circular(w * 0.08)),
+        fl(const Color(0xFFFEF3C7)),
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.12, h * 0.58, w * 0.76, h * 0.22), Radius.circular(w * 0.08)),
+        st(const Color(0xFFB45309), w * 0.042),
+      );
+      canvas.drawLine(Offset(w * 0.22, h * 0.80), Offset(w * 0.22, h * 0.89), st(const Color(0xFF78350F), w * 0.06));
+      canvas.drawLine(Offset(w * 0.78, h * 0.80), Offset(w * 0.78, h * 0.89), st(const Color(0xFF78350F), w * 0.06));
+      return true;
+
+    case AyahCueKind.blindVeil:
+      // Translucent veil curtain draped across soft light beam (الغشاوة والحجاب — zero eyes!)
+      canvas.drawCircle(
+        Offset(cx, cy),
+        w * 0.34,
+        Paint()
+          ..shader = const RadialGradient(
+            colors: [Color(0xFFFDE68A), Color(0xFFD97706)],
+          ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: w * 0.34)),
+      );
+      for (final (y, col) in [(0.26, const Color(0xFF475569)), (0.48, const Color(0xFF334155)), (0.70, const Color(0xFF1E293B))]) {
+        final bar = Path()
+          ..moveTo(w * 0.10, h * y)
+          ..quadraticBezierTo(cx, h * (y + 0.08), w * 0.90, h * y);
+        canvas.drawPath(bar, st(col, w * 0.11));
+      }
+      return true;
+
     default:
       return false;
   }

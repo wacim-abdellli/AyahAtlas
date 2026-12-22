@@ -97,6 +97,23 @@ enum AyahCueKind {
   desertTents,
   openDoorMercy,
   shadowDark,
+  // 16 new V6 narrative & Quranic-story motifs (total 100 — zero faces/eyes/living depictions)
+  deepWell,
+  dreamStars,
+  shirtGarment,
+  prisonGate,
+  throneCouch,
+  dustScatter,
+  riverStream,
+  soundWaveBlock,
+  blindVeil,
+  brokenIdol,
+  fireAsh,
+  measureScale,
+  giftChest,
+  ladderAscend,
+  sunMoonOrbit,
+  scrollOpen,
 }
 
 enum MotifCategory {
@@ -195,6 +212,8 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.mirageWaves ||
       AyahCueKind.stormWind ||
       AyahCueKind.floodWave ||
+      AyahCueKind.riverStream ||
+      AyahCueKind.deepWell ||
       AyahCueKind.pearlTreasure ||
       AyahCueKind.cupPure =>
         MotifCategory.skyWater,
@@ -213,9 +232,11 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.palmDate ||
       AyahCueKind.seedGrowth ||
       AyahCueKind.gateParadise ||
+      AyahCueKind.throneCouch ||
       AyahCueKind.oliveBranch ||
       AyahCueKind.fruitHarvest ||
       AyahCueKind.tableBounty ||
+      AyahCueKind.giftChest ||
       AyahCueKind.emphasisCheck =>
         MotifCategory.garden,
       AyahCueKind.mountains ||
@@ -228,21 +249,29 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.desertTents ||
       AyahCueKind.fortressWall ||
       AyahCueKind.ironForge ||
+      AyahCueKind.brokenIdol ||
+      AyahCueKind.dustScatter ||
       AyahCueKind.spiderWeb =>
         MotifCategory.earthMountain,
       AyahCueKind.nightMoon ||
       AyahCueKind.sleepRest ||
       AyahCueKind.starNight ||
+      AyahCueKind.dreamStars ||
+      AyahCueKind.sunMoonOrbit ||
       AyahCueKind.crescentMonth ||
       AyahCueKind.heavensLayers ||
       AyahCueKind.skyGates ||
       AyahCueKind.eclipseShadow ||
       AyahCueKind.shadowDark ||
+      AyahCueKind.blindVeil ||
+      AyahCueKind.ladderAscend ||
       AyahCueKind.birdFlock =>
         MotifCategory.nightCelestial,
       AyahCueKind.scalesJustice ||
+      AyahCueKind.measureScale ||
       AyahCueKind.penScroll ||
       AyahCueKind.bookKitab ||
+      AyahCueKind.scrollOpen ||
       AyahCueKind.clockHour ||
       AyahCueKind.hourglassTime ||
       AyahCueKind.crownKingdom ||
@@ -259,8 +288,11 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.question =>
         MotifCategory.justiceBook,
       AyahCueKind.warningFlame ||
+      AyahCueKind.fireAsh ||
       AyahCueKind.warningStop ||
       AyahCueKind.lockedSeal ||
+      AyahCueKind.prisonGate ||
+      AyahCueKind.soundWaveBlock ||
       AyahCueKind.thunderSign ||
       AyahCueKind.trumpetHour =>
         MotifCategory.warningFire,
@@ -271,6 +303,7 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
       AyahCueKind.kaabaHouse ||
       AyahCueKind.shieldRefuge ||
       AyahCueKind.handsCharity ||
+      AyahCueKind.shirtGarment ||
       AyahCueKind.prayerMat ||
       AyahCueKind.duaHands ||
       AyahCueKind.mercyDrop ||
@@ -281,59 +314,78 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
         MotifCategory.mercyRefuge,
     };
 
-/// 45 strictly vetted, MIT-licensed inanimate Microsoft Fluent UI Emoji 3D
-/// illustrations bundled offline inside `assets/motifs/<name>.webp` (~178 KB).
-/// Culturally/religiously sensitive or visually jarring sprites (`Diya lamp`,
-/// `Amphora`, cartoon `Camel`, Valentine `Beating heart`, pine `Evergreen tree`,
-/// saguaro cactus `Desert`, US `Motorway`, pimento cocktail `Olive`, concrete
-/// `Fountain`, weather `Sun behind cloud`, purple `Waxing crescent`, boxed
-/// `Sunrise`) are explicitly excluded and rendered via our dignified Islamic
-/// vector storybook art.
+/// 67 strictly vetted, MIT-licensed inanimate Microsoft Fluent UI Emoji 3D
+/// illustrations bundled offline inside `assets/motifs/<name>.webp`.
+/// Every sprite was visually inspected on a contact sheet: zero depictions of
+/// Allah, prophets, angels, human faces/figures, animal eyes, cacti, Greek
+/// temples, Western cities, or boxed weather emojis.
 const Set<String> kFluentSpriteMotifs = {
   'birdFlock',
   'bookKitab',
+  'brokenIdol',
   'clockHour',
+  'coinWealth',
+  'communityCircle',
   'compassQibla',
   'contractScroll',
   'crownHonor',
   'crownKingdom',
   'dawnStar',
+  'deepWell',
+  'desertTents',
+  'dustScatter',
   'eclipseShadow',
   'emphasisCheck',
   'familyHome',
+  'fireAsh',
+  'fortressWall',
+  'fruitHarvest',
   'gardenTree',
+  'giftChest',
   'grainSprout',
   'honeyBee',
   'hourglassTime',
+  'ironForge',
   'kaabaHouse',
   'keyOpening',
+  'ladderAscend',
   'lighthouseGuide',
+  'lockedSeal',
+  'measureScale',
   'mercyDrop',
   'mosqueDome',
   'mountainCave',
   'mountains',
   'nightMoon',
   'oliveBranch',
+  'openDoorMercy',
   'palmDate',
   'pathStraight',
+  'pearlTreasure',
   'penScroll',
+  'prisonGate',
   'question',
   'rainCloud',
   'rockSplit',
   'ropeHold',
   'scalesJustice',
+  'scrollOpen',
   'seaWaves',
   'seedGrowth',
   'shieldRefuge',
   'shipArk',
   'sleepRest',
+  'soundWaveBlock',
   'spiderWeb',
   'starNight',
   'stonePebble',
   'stormWind',
   'sunLamp',
+  'sunMoonOrbit',
+  'tableBounty',
   'thunderSign',
   'warningFlame',
+  'warningStop',
   'waterPasture',
 };
 

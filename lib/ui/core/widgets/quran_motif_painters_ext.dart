@@ -663,6 +663,34 @@ void _paintExtendedMotif(Canvas canvas, Size size, AyahCueKind kind, MotifPalett
       canvas.drawCircle(Offset(w * 0.62, h * 0.54), w * 0.24, fl(p, 0.42));
       canvas.drawCircle(Offset(w * 0.62, h * 0.54), w * 0.24, st(1.4));
 
+    case AyahCueKind.deepWell || AyahCueKind.riverStream:
+      final drop = Path()
+        ..moveTo(cx, h * 0.18)
+        ..quadraticBezierTo(w * 0.82, h * 0.56, cx, h * 0.84)
+        ..quadraticBezierTo(w * 0.18, h * 0.56, cx, h * 0.18);
+      canvas.drawPath(drop, fl(a, 0.55));
+      canvas.drawPath(drop, st(1.5));
+
+    case AyahCueKind.dreamStars || AyahCueKind.sunMoonOrbit:
+      canvas.drawCircle(Offset(cx, cy), w * 0.24, fl(a, 0.65));
+      canvas.drawCircle(Offset(cx, cy), w * 0.24, st(1.4));
+      canvas.drawOval(Rect.fromCenter(center: Offset(cx, cy), width: w * 0.84, height: h * 0.30), st(1.3));
+
+    case AyahCueKind.shirtGarment || AyahCueKind.throneCouch || AyahCueKind.giftChest:
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.20, h * 0.26, w * 0.60, h * 0.54), Radius.circular(w * 0.10)), fl(a, 0.52));
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.20, h * 0.26, w * 0.60, h * 0.54), Radius.circular(w * 0.10)), st(1.5));
+
+    case AyahCueKind.prisonGate || AyahCueKind.blindVeil || AyahCueKind.soundWaveBlock:
+      for (final x in [0.28, 0.50, 0.72]) {
+        canvas.drawLine(Offset(w * x, h * 0.18), Offset(w * x, h * 0.82), st(1.65));
+      }
+      canvas.drawLine(Offset(w * 0.16, h * 0.50), Offset(w * 0.84, h * 0.50), st(1.5, a));
+
+    case AyahCueKind.dustScatter || AyahCueKind.fireAsh || AyahCueKind.brokenIdol || AyahCueKind.measureScale || AyahCueKind.ladderAscend || AyahCueKind.scrollOpen:
+      canvas.drawLine(Offset(w * 0.20, h * 0.74), Offset(w * 0.80, h * 0.26), st(1.8));
+      canvas.drawCircle(Offset(cx, cy), w * 0.24, fl(a, 0.42));
+      canvas.drawCircle(Offset(cx, cy), w * 0.24, st(1.4));
+
     default:
       break;
   }
