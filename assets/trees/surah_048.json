@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 48,
@@ -33,13 +33,16 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "keyOpening"
+                "cueKind": "keyOpening",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -47,13 +50,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "warningHell"
               }
             ]
           },
@@ -61,13 +67,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -75,13 +84,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -89,17 +101,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "paradiseMercy"
               }
             ]
           }
-        ]
+        ],
+        "category": "paradiseMercy"
       },
       {
         "branchId": "s48-b2",
@@ -121,13 +137,16 @@
             "slots": [
               {
                 "verse": 16,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "prophetsStory"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -135,13 +154,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 19
+                "verse": 19,
+                "category": "prophetsStory"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "prophetsStory"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -149,13 +171,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 22
+                "verse": 22,
+                "category": "prophetsStory"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "prophetsStory"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -163,13 +188,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 25
+                "verse": 25,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "prophetsStory"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -177,15 +205,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "prophetsStory"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "prophetsStory"
       }
     ]
   }

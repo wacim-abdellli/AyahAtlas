@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 3,
@@ -14,18 +14,19 @@
     "warshCount": 200,
     "branches": [
       {
-        "branchId": "s3-b1",
+        "branchId": "s3-b1-p1",
         "titleAr": "الاستفتاح والمحور الأول",
         "hintAr": "بداية السورة — الثبات على الحق ووحدة الصف أمام المحن",
         "colorKey": "slateTeal",
         "headerCue": "ropeHold",
+        "category": "prophetsStory",
         "hafsRange": [
           1,
-          24
+          12
         ],
         "warshRange": [
           1,
-          24
+          12
         ],
         "blocks": [
           {
@@ -33,13 +34,16 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "ropeHold"
+                "cueKind": "ropeHold",
+                "category": "prophetsStory"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "prophetsStory"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -47,13 +51,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "prophetsStory"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "prophetsStory"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -61,13 +68,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "prophetsStory"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -75,87 +85,121 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "prophetsStory"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "prophetsStory"
               },
               {
-                "verse": 12
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 13
-              },
-              {
-                "verse": 14
-              },
-              {
-                "verse": 15
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 16
-              },
-              {
-                "verse": 17
-              },
-              {
-                "verse": 18
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 19
-              },
-              {
-                "verse": 20
-              },
-              {
-                "verse": 21
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 22
-              },
-              {
-                "verse": 23
-              },
-              {
-                "verse": 24
+                "verse": 12,
+                "category": "warningHell"
               }
             ]
           }
         ]
       },
       {
-        "branchId": "s3-b2",
-        "titleAr": "المقطع 2 من 9",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "deepGold",
+        "branchId": "s3-b1-p2",
+        "titleAr": "الاستفتاح والمحور الأول (تتمّة)",
+        "hintAr": "بداية السورة — الثبات على الحق ووحدة الصف أمام المحن",
+        "colorKey": "slateTeal",
+        "headerCue": "ropeHold",
+        "category": "prophetsStory",
+        "hafsRange": [
+          13,
+          24
+        ],
+        "warshRange": [
+          13,
+          24
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 14,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 15,
+                "category": "paradiseMercy"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 17,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 18,
+                "category": "prophetsStory"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 20,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 21,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 22,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 23,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 24,
+                "category": "prophetsStory"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s3-b2-p1",
+        "titleAr": "الحساب وقصة مريم وزكريا",
+        "hintAr": "جمع الخلق للحساب وبشرى يحيى وميلاد عيسى عليه السلام",
+        "colorKey": "slateTeal",
         "headerCue": "bookKitab",
+        "category": "prophetsStory",
         "hafsRange": [
           25,
-          48
+          36
         ],
         "warshRange": [
           25,
-          48
+          36
         ],
         "blocks": [
           {
@@ -163,13 +207,16 @@
             "slots": [
               {
                 "verse": 25,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "prophetsStory"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "prophetsStory"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -177,13 +224,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "prophetsStory"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "category": "prophetsStory"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -191,13 +241,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 31
+                "verse": 31,
+                "category": "prophetsStory"
               },
               {
-                "verse": 32
+                "verse": 32,
+                "category": "prophetsStory"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -205,69 +258,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34
+                "verse": 34,
+                "category": "prophetsStory"
               },
               {
-                "verse": 35
+                "verse": 35,
+                "category": "prophetsStory"
               },
               {
-                "verse": 36
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 37
-              },
-              {
-                "verse": 38
-              },
-              {
-                "verse": 39
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 40
-              },
-              {
-                "verse": 41
-              },
-              {
-                "verse": 42
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 43
-              },
-              {
-                "verse": 44
-              },
-              {
-                "verse": 45
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 46
-              },
-              {
-                "verse": 47
-              },
-              {
-                "verse": 48
+                "verse": 36,
+                "category": "prophetsStory"
               }
             ]
           }
@@ -275,18 +275,105 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s3-b3",
-        "titleAr": "المقطع 3 من 9",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "sageGarden",
+        "branchId": "s3-b2-p2",
+        "titleAr": "الحساب وقصة مريم وزكريا (تتمّة)",
+        "hintAr": "جمع الخلق للحساب وبشرى يحيى وميلاد عيسى عليه السلام",
+        "colorKey": "slateTeal",
         "headerCue": "bookKitab",
+        "category": "prophetsStory",
+        "hafsRange": [
+          37,
+          48
+        ],
+        "warshRange": [
+          37,
+          48
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 37,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 38,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 39,
+                "category": "prophetsStory"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 40,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 41,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 42,
+                "category": "prophetsStory"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 43,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 44,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 45,
+                "category": "prophetsStory"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 46,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 47,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 48,
+                "category": "prophetsStory"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s3-b3-p1",
+        "titleAr": "معجزات عيسى ومحاورة أهل الكتاب",
+        "hintAr": "دعوة عيسى والمباهلة والنداء إلى كلمة سواء",
+        "colorKey": "deepGold",
+        "headerCue": "bookKitab",
+        "category": "nidaCall",
         "hafsRange": [
           49,
-          72
+          60
         ],
         "warshRange": [
           49,
-          72
+          60
         ],
         "blocks": [
           {
@@ -294,13 +381,16 @@
             "slots": [
               {
                 "verse": 49,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "nidaCall"
               },
               {
-                "verse": 50
+                "verse": 50,
+                "category": "legislationEthics"
               },
               {
-                "verse": 51
+                "verse": 51,
+                "category": "nidaCall"
               }
             ]
           },
@@ -308,13 +398,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 52
+                "verse": 52,
+                "category": "nidaCall"
               },
               {
-                "verse": 53
+                "verse": 53,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 54
+                "verse": 54,
+                "category": "nidaCall"
               }
             ]
           },
@@ -322,13 +415,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 55
+                "verse": 55,
+                "category": "prophetsStory"
               },
               {
-                "verse": 56
+                "verse": 56,
+                "category": "nidaCall"
               },
               {
-                "verse": 57
+                "verse": 57,
+                "category": "nidaCall"
               }
             ]
           },
@@ -336,69 +432,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 58
+                "verse": 58,
+                "category": "nidaCall"
               },
               {
-                "verse": 59
+                "verse": 59,
+                "category": "nidaCall"
               },
               {
-                "verse": 60
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 61
-              },
-              {
-                "verse": 62
-              },
-              {
-                "verse": 63
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 64
-              },
-              {
-                "verse": 65
-              },
-              {
-                "verse": 66
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 67
-              },
-              {
-                "verse": 68
-              },
-              {
-                "verse": 69
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 70
-              },
-              {
-                "verse": 71
-              },
-              {
-                "verse": 72
+                "verse": 60,
+                "category": "nidaCall"
               }
             ]
           }
@@ -406,18 +449,125 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s3-b4",
-        "titleAr": "المقطع 4 من 9",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "terracotta",
+        "branchId": "s3-b3-p2",
+        "titleAr": "معجزات عيسى ومحاورة أهل الكتاب (تتمّة)",
+        "hintAr": "دعوة عيسى والمباهلة والنداء إلى كلمة سواء",
+        "colorKey": "deepGold",
         "headerCue": "bookKitab",
+        "category": "nidaCall",
+        "hafsRange": [
+          61,
+          72
+        ],
+        "warshRange": [
+          61,
+          72
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 61,
+                "category": "nidaCall"
+              },
+              {
+                "verse": 62,
+                "category": "nidaCall"
+              },
+              {
+                "verse": 63,
+                "category": "nidaCall"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 64,
+                "nidaKind": "peopleOfBook",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-peopleOfBook",
+                "refrainIndex": 1,
+                "refrainTotal": 6
+              },
+              {
+                "verse": 65,
+                "nidaKind": "peopleOfBook",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-peopleOfBook",
+                "refrainIndex": 2,
+                "refrainTotal": 6
+              },
+              {
+                "verse": 66,
+                "category": "nidaCall"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 67,
+                "category": "nidaCall"
+              },
+              {
+                "verse": 68,
+                "category": "nidaCall"
+              },
+              {
+                "verse": 69,
+                "category": "nidaCall"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 70,
+                "nidaKind": "peopleOfBook",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-peopleOfBook",
+                "refrainIndex": 3,
+                "refrainTotal": 6
+              },
+              {
+                "verse": 71,
+                "nidaKind": "peopleOfBook",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-peopleOfBook",
+                "refrainIndex": 4,
+                "refrainTotal": 6
+              },
+              {
+                "verse": 72,
+                "category": "nidaCall"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s3-b4-p1",
+        "titleAr": "دعوة أهل الكتاب وإبراهيم الحنيف",
+        "hintAr": "تحذير من اللبس والكذب وحقيقة الحنفية وبيعة النبيين",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           73,
-          96
+          84
         ],
         "warshRange": [
           73,
-          96
+          84
         ],
         "blocks": [
           {
@@ -425,13 +575,16 @@
             "slots": [
               {
                 "verse": 73,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
-                "verse": 74
+                "verse": 74,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 75
+                "verse": 75,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -439,13 +592,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 76
+                "verse": 76,
+                "category": "legislationEthics"
               },
               {
-                "verse": 77
+                "verse": 77,
+                "category": "warningHell"
               },
               {
-                "verse": 78
+                "verse": 78,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -453,13 +609,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 79
+                "verse": 79,
+                "category": "legislationEthics"
               },
               {
-                "verse": 80
+                "verse": 80,
+                "category": "legislationEthics"
               },
               {
-                "verse": 81
+                "verse": 81,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -467,69 +626,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 82
+                "verse": 82,
+                "category": "legislationEthics"
               },
               {
-                "verse": 83
+                "verse": 83,
+                "category": "legislationEthics"
               },
               {
-                "verse": 84
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 85
-              },
-              {
-                "verse": 86
-              },
-              {
-                "verse": 87
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 88
-              },
-              {
-                "verse": 89
-              },
-              {
-                "verse": 90
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 91
-              },
-              {
-                "verse": 92
-              },
-              {
-                "verse": 93
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 94
-              },
-              {
-                "verse": 95
-              },
-              {
-                "verse": 96
+                "verse": 84,
+                "category": "legislationEthics"
               }
             ]
           }
@@ -537,18 +643,105 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s3-b5",
-        "titleAr": "المقطع 5 من 9",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "slateTeal",
+        "branchId": "s3-b4-p2",
+        "titleAr": "دعوة أهل الكتاب وإبراهيم الحنيف (تتمّة)",
+        "hintAr": "تحذير من اللبس والكذب وحقيقة الحنفية وبيعة النبيين",
+        "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          85,
+          96
+        ],
+        "warshRange": [
+          85,
+          96
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 85,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 86,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 87,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 88,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 89,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 90,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 91,
+                "category": "warningHell"
+              },
+              {
+                "verse": 92,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 93,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 94,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 95,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 96,
+                "category": "legislationEthics"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s3-b5-p1",
+        "titleAr": "شرف البيت الحرام ووحدة الصف",
+        "hintAr": "آيات مقام إبراهيم والاعتصام بحبل الله وتقوى المؤمنين",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           97,
-          120
+          108
         ],
         "warshRange": [
           97,
-          120
+          108
         ],
         "blocks": [
           {
@@ -556,13 +749,26 @@
             "slots": [
               {
                 "verse": 97,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
-                "verse": 98
+                "verse": 98,
+                "nidaKind": "peopleOfBook",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-peopleOfBook",
+                "refrainIndex": 5,
+                "refrainTotal": 6
               },
               {
-                "verse": 99
+                "verse": 99,
+                "nidaKind": "peopleOfBook",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-peopleOfBook",
+                "refrainIndex": 6,
+                "refrainTotal": 6
               }
             ]
           },
@@ -570,13 +776,26 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 100
+                "verse": 100,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-believers",
+                "refrainIndex": 1,
+                "refrainTotal": 7
               },
               {
-                "verse": 101
+                "verse": 101,
+                "category": "legislationEthics"
               },
               {
-                "verse": 102
+                "verse": 102,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-believers",
+                "refrainIndex": 2,
+                "refrainTotal": 7
               }
             ]
           },
@@ -584,13 +803,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 103
+                "verse": 103,
+                "category": "legislationEthics"
               },
               {
-                "verse": 104
+                "verse": 104,
+                "category": "legislationEthics"
               },
               {
-                "verse": 105
+                "verse": 105,
+                "category": "warningHell"
               }
             ]
           },
@@ -598,69 +820,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 106
+                "verse": 106,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 107
+                "verse": 107,
+                "category": "legislationEthics"
               },
               {
-                "verse": 108
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 109
-              },
-              {
-                "verse": 110
-              },
-              {
-                "verse": 111
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 112
-              },
-              {
-                "verse": 113
-              },
-              {
-                "verse": 114
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 115
-              },
-              {
-                "verse": 116
-              },
-              {
-                "verse": 117
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 118
-              },
-              {
-                "verse": 119
-              },
-              {
-                "verse": 120
+                "verse": 108,
+                "category": "legislationEthics"
               }
             ]
           }
@@ -668,18 +837,110 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s3-b6",
-        "titleAr": "المقطع 6 من 9",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "amberOchre",
+        "branchId": "s3-b5-p2",
+        "titleAr": "شرف البيت الحرام ووحدة الصف (تتمّة)",
+        "hintAr": "آيات مقام إبراهيم والاعتصام بحبل الله وتقوى المؤمنين",
+        "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          109,
+          120
+        ],
+        "warshRange": [
+          109,
+          120
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 109,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 110,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 111,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 112,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 113,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 114,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 115,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 116,
+                "category": "warningHell"
+              },
+              {
+                "verse": 117,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 118,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-believers",
+                "refrainIndex": 3,
+                "refrainTotal": 7
+              },
+              {
+                "verse": 119,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 120,
+                "category": "legislationEthics"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s3-b6-p1",
+        "titleAr": "غزوة أحد والتمحيص والثبات",
+        "hintAr": "موعظة أحد والنصر ببدر وسنة تداول الأيام",
+        "colorKey": "slateTeal",
+        "headerCue": "bookKitab",
+        "category": "prophetsStory",
         "hafsRange": [
           121,
-          144
+          132
         ],
         "warshRange": [
           121,
-          144
+          132
         ],
         "blocks": [
           {
@@ -687,13 +948,16 @@
             "slots": [
               {
                 "verse": 121,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "prophetsStory"
               },
               {
-                "verse": 122
+                "verse": 122,
+                "category": "prophetsStory"
               },
               {
-                "verse": 123
+                "verse": 123,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -701,13 +965,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 124
+                "verse": 124,
+                "category": "prophetsStory"
               },
               {
-                "verse": 125
+                "verse": 125,
+                "category": "prophetsStory"
               },
               {
-                "verse": 126
+                "verse": 126,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -715,13 +982,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 127
+                "verse": 127,
+                "category": "prophetsStory"
               },
               {
-                "verse": 128
+                "verse": 128,
+                "category": "prophetsStory"
               },
               {
-                "verse": 129
+                "verse": 129,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -729,69 +999,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 130
+                "verse": 130,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-believers",
+                "refrainIndex": 4,
+                "refrainTotal": 7
               },
               {
-                "verse": 131
+                "verse": 131,
+                "category": "prophetsStory"
               },
               {
-                "verse": 132
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 133
-              },
-              {
-                "verse": 134
-              },
-              {
-                "verse": 135
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 136
-              },
-              {
-                "verse": 137
-              },
-              {
-                "verse": 138
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 139
-              },
-              {
-                "verse": 140
-              },
-              {
-                "verse": 141
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 142
-              },
-              {
-                "verse": 143
-              },
-              {
-                "verse": 144
+                "verse": 132,
+                "category": "prophetsStory"
               }
             ]
           }
@@ -799,18 +1021,105 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s3-b7",
-        "titleAr": "المقطع 7 من 9",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "indigo",
+        "branchId": "s3-b6-p2",
+        "titleAr": "غزوة أحد والتمحيص والثبات (تتمّة)",
+        "hintAr": "موعظة أحد والنصر ببدر وسنة تداول الأيام",
+        "colorKey": "slateTeal",
         "headerCue": "bookKitab",
+        "category": "prophetsStory",
+        "hafsRange": [
+          133,
+          144
+        ],
+        "warshRange": [
+          133,
+          144
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 133,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 134,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 135,
+                "category": "prophetsStory"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 136,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 137,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 138,
+                "category": "paradiseMercy"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 139,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 140,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 141,
+                "category": "prophetsStory"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 142,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 143,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 144,
+                "category": "prophetsStory"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s3-b7-p1",
+        "titleAr": "سنن النصر ولوم المتقاعسين",
+        "hintAr": "الثبات في القتال ولين النبي ﷺ وشورى المؤمنين",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           145,
-          168
+          156
         ],
         "warshRange": [
           145,
-          168
+          156
         ],
         "blocks": [
           {
@@ -818,13 +1127,16 @@
             "slots": [
               {
                 "verse": 145,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
-                "verse": 146
+                "verse": 146,
+                "category": "legislationEthics"
               },
               {
-                "verse": 147
+                "verse": 147,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -832,13 +1144,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 148
+                "verse": 148,
+                "category": "legislationEthics"
               },
               {
-                "verse": 149
+                "verse": 149,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-believers",
+                "refrainIndex": 5,
+                "refrainTotal": 7
               },
               {
-                "verse": 150
+                "verse": 150,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -846,13 +1166,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 151
+                "verse": 151,
+                "category": "legislationEthics"
               },
               {
-                "verse": 152
+                "verse": 152,
+                "category": "legislationEthics"
               },
               {
-                "verse": 153
+                "verse": 153,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -860,69 +1183,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 154
+                "verse": 154,
+                "category": "legislationEthics"
               },
               {
-                "verse": 155
+                "verse": 155,
+                "category": "legislationEthics"
               },
               {
-                "verse": 156
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 157
-              },
-              {
-                "verse": 158
-              },
-              {
-                "verse": 159
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 160
-              },
-              {
-                "verse": 161
-              },
-              {
-                "verse": 162
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 163
-              },
-              {
-                "verse": 164
-              },
-              {
-                "verse": 165
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 166
-              },
-              {
-                "verse": 167
-              },
-              {
-                "verse": 168
+                "verse": 156,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-believers",
+                "refrainIndex": 6,
+                "refrainTotal": 7
               }
             ]
           }
@@ -930,18 +1205,105 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s3-b8",
-        "titleAr": "المقطع 8 من 9",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
+        "branchId": "s3-b7-p2",
+        "titleAr": "سنن النصر ولوم المتقاعسين (تتمّة)",
+        "hintAr": "الثبات في القتال ولين النبي ﷺ وشورى المؤمنين",
         "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          157,
+          168
+        ],
+        "warshRange": [
+          157,
+          168
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 157,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 158,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 159,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 160,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 161,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 162,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 163,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 164,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 165,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 166,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 167,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 168,
+                "category": "legislationEthics"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s3-b8-p1",
+        "titleAr": "فضل الشهداء والتفكر في الكون",
+        "hintAr": "حياة الشهداء عند ربهم وأدعية أولي الألباب",
+        "colorKey": "sageGarden",
+        "headerCue": "bookKitab",
+        "category": "paradiseMercy",
         "hafsRange": [
           169,
-          192
+          180
         ],
         "warshRange": [
           169,
-          192
+          180
         ],
         "blocks": [
           {
@@ -949,13 +1311,16 @@
             "slots": [
               {
                 "verse": 169,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 170
+                "verse": 170,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 171
+                "verse": 171,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -963,13 +1328,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 172
+                "verse": 172,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 173
+                "verse": 173,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 174
+                "verse": 174,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -977,13 +1345,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 175
+                "verse": 175,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 176
+                "verse": 176,
+                "category": "warningHell"
               },
               {
-                "verse": 177
+                "verse": 177,
+                "category": "warningHell"
               }
             ]
           },
@@ -991,74 +1362,107 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 178
+                "verse": 178,
+                "category": "warningHell"
               },
               {
-                "verse": 179
+                "verse": 179,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 180
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 181
-              },
-              {
-                "verse": 182
-              },
-              {
-                "verse": 183
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 184
-              },
-              {
-                "verse": 185
-              },
-              {
-                "verse": 186
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 187
-              },
-              {
-                "verse": 188
-              },
-              {
-                "verse": 189
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 190
-              },
-              {
-                "verse": 191
-              },
-              {
-                "verse": 192
+                "verse": 180,
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s3-b8-p2",
+        "titleAr": "فضل الشهداء والتفكر في الكون (تتمّة)",
+        "hintAr": "حياة الشهداء عند ربهم وأدعية أولي الألباب",
+        "colorKey": "sageGarden",
+        "headerCue": "bookKitab",
+        "category": "paradiseMercy",
+        "hafsRange": [
+          181,
+          192
+        ],
+        "warshRange": [
+          181,
+          192
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 181,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 182,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 183,
+                "category": "paradiseMercy"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 184,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 185,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 186,
+                "category": "paradiseMercy"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 187,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 188,
+                "category": "warningHell"
+              },
+              {
+                "verse": 189,
+                "category": "paradiseMercy"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 190,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 191,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 192,
+                "category": "hereafterUnseen"
+              }
+            ]
+          }
+        ]
       },
       {
         "branchId": "s3-b9",
@@ -1080,13 +1484,16 @@
             "slots": [
               {
                 "verse": 193,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 194
+                "verse": 194,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 195
+                "verse": 195,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -1094,13 +1501,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 196
+                "verse": 196,
+                "category": "nidaCall"
               },
               {
-                "verse": 197
+                "verse": 197,
+                "category": "warningHell"
               },
               {
-                "verse": 198
+                "verse": 198,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -1108,15 +1518,23 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 199
+                "verse": 199,
+                "category": "nidaCall"
               },
               {
-                "verse": 200
+                "verse": 200,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s3-believers",
+                "refrainIndex": 7,
+                "refrainTotal": 7
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "nidaCall"
       }
     ]
   }

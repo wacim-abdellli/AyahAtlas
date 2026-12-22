@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 40,
@@ -17,7 +17,7 @@
         "branchId": "s40-b1",
         "titleAr": "الاستفتاح والمحور الأول",
         "hintAr": "بداية السورة — سعة المغفرة ومجادلة أهل الحق للباطل",
-        "colorKey": "slateTeal",
+        "colorKey": "sageGarden",
         "headerCue": "shieldRefuge",
         "hafsRange": [
           1,
@@ -33,16 +33,19 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "shieldRefuge"
+                "cueKind": "shieldRefuge",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 3,
-                "warshVerse": 2
+                "warshVerse": 2,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -51,15 +54,18 @@
             "slots": [
               {
                 "verse": 4,
-                "warshVerse": 3
+                "warshVerse": 3,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 5,
-                "warshVerse": 4
+                "warshVerse": 4,
+                "category": "prophetsStory"
               },
               {
                 "verse": 6,
-                "warshVerse": 5
+                "warshVerse": 5,
+                "category": "warningHell"
               }
             ]
           },
@@ -68,15 +74,18 @@
             "slots": [
               {
                 "verse": 7,
-                "warshVerse": 6
+                "warshVerse": 6,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 8,
-                "warshVerse": 7
+                "warshVerse": 7,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 9,
-                "warshVerse": 8
+                "warshVerse": 8,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -85,15 +94,18 @@
             "slots": [
               {
                 "verse": 10,
-                "warshVerse": 9
+                "warshVerse": 9,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 11,
-                "warshVerse": 10
+                "warshVerse": 10,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 12,
-                "warshVerse": 11
+                "warshVerse": 11,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -102,15 +114,18 @@
             "slots": [
               {
                 "verse": 13,
-                "warshVerse": 12
+                "warshVerse": 12,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 14,
-                "warshVerse": 13
+                "warshVerse": 13,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 15,
-                "warshVerse": 14
+                "warshVerse": 14,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -119,15 +134,18 @@
             "slots": [
               {
                 "verse": 16,
-                "warshVerse": 15
+                "warshVerse": 15,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 17,
-                "warshVerse": 16
+                "warshVerse": 16,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 18,
-                "warshVerse": 17
+                "warshVerse": 17,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -135,16 +153,18 @@
             "type": "single",
             "slot": {
               "verse": 18,
-              "editionOnly": "warsh"
+              "editionOnly": "warsh",
+              "category": "paradiseMercy"
             }
           }
-        ]
+        ],
+        "category": "paradiseMercy"
       },
       {
         "branchId": "s40-b2",
-        "titleAr": "المقطع 2 من 5",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "terracotta",
+        "titleAr": "إنذار الآزفة ومؤمن آل فرعون",
+        "hintAr": "حكم الله بالحق ودعوة الرجل المؤمن الحكيم لقومه",
+        "colorKey": "slateTeal",
         "headerCue": "bookKitab",
         "hafsRange": [
           19,
@@ -160,13 +180,16 @@
             "slots": [
               {
                 "verse": 19,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "prophetsStory"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "prophetsStory"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -174,13 +197,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 22
+                "verse": 22,
+                "category": "prophetsStory"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "prophetsStory"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -188,13 +214,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 25
+                "verse": 25,
+                "category": "prophetsStory"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "prophetsStory"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -202,13 +231,26 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "prophetsStory"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s40-myPeople",
+                "refrainIndex": 1,
+                "refrainTotal": 4
               },
               {
-                "verse": 30
+                "verse": 30,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s40-myPeople",
+                "refrainIndex": 2,
+                "refrainTotal": 4
               }
             ]
           },
@@ -216,13 +258,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 31
+                "verse": 31,
+                "category": "prophetsStory"
               },
               {
-                "verse": 32
+                "verse": 32,
+                "category": "prophetsStory"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -230,24 +275,28 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34
+                "verse": 34,
+                "category": "prophetsStory"
               },
               {
-                "verse": 35
+                "verse": 35,
+                "category": "prophetsStory"
               },
               {
-                "verse": 36
+                "verse": 36,
+                "category": "prophetsStory"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "prophetsStory"
       },
       {
         "branchId": "s40-b3",
-        "titleAr": "المقطع 3 من 5",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "slateTeal",
+        "titleAr": "صرح فرعون والحجة البالغة",
+        "hintAr": "تحذير مؤمن آل فرعون من يوم التناد وحوار النار",
+        "colorKey": "terracotta",
         "headerCue": "bookKitab",
         "hafsRange": [
           37,
@@ -263,13 +312,26 @@
             "slots": [
               {
                 "verse": 37,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "warningHell"
               },
               {
-                "verse": 38
+                "verse": 38,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s40-myPeople",
+                "refrainIndex": 3,
+                "refrainTotal": 4
               },
               {
-                "verse": 39
+                "verse": 39,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s40-myPeople",
+                "refrainIndex": 4,
+                "refrainTotal": 4
               }
             ]
           },
@@ -277,13 +339,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 40
+                "verse": 40,
+                "category": "warningHell"
               },
               {
-                "verse": 41
+                "verse": 41,
+                "category": "warningHell"
               },
               {
-                "verse": 42
+                "verse": 42,
+                "category": "warningHell"
               }
             ]
           },
@@ -291,13 +356,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 43
+                "verse": 43,
+                "category": "warningHell"
               },
               {
-                "verse": 44
+                "verse": 44,
+                "category": "warningHell"
               },
               {
-                "verse": 45
+                "verse": 45,
+                "category": "warningHell"
               }
             ]
           },
@@ -305,13 +373,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 46
+                "verse": 46,
+                "category": "warningHell"
               },
               {
-                "verse": 47
+                "verse": 47,
+                "category": "prophetsStory"
               },
               {
-                "verse": 48
+                "verse": 48,
+                "category": "warningHell"
               }
             ]
           },
@@ -319,13 +390,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 49
+                "verse": 49,
+                "category": "warningHell"
               },
               {
-                "verse": 50
+                "verse": 50,
+                "category": "warningHell"
               },
               {
-                "verse": 51
+                "verse": 51,
+                "category": "warningHell"
               }
             ]
           },
@@ -333,25 +407,29 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 52
+                "verse": 52,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 53
+                "verse": 53,
+                "category": "warningHell"
               },
               {
                 "verse": 54,
                 "warshVerse": 53,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "warningHell"
       },
       {
         "branchId": "s40-b4",
-        "titleAr": "المقطع 4 من 5",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
+        "titleAr": "نصر الرسل وآيات الليل والنهار",
+        "hintAr": "أمر الصبر والثبات والاستغفار وتأمل خلق السماوات",
         "colorKey": "amberOchre",
         "headerCue": "bookKitab",
         "hafsRange": [
@@ -369,15 +447,18 @@
               {
                 "verse": 55,
                 "warshVerse": 54,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 56,
-                "warshVerse": 55
+                "warshVerse": 55,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 57,
-                "warshVerse": 56
+                "warshVerse": 56,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -386,14 +467,17 @@
             "slots": [
               {
                 "verse": 58,
-                "warshVerse": 57
+                "warshVerse": 57,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 58,
-                "editionOnly": "warsh"
+                "editionOnly": "warsh",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 59
+                "verse": 59,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -401,13 +485,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 60
+                "verse": 60,
+                "category": "warningHell"
               },
               {
-                "verse": 61
+                "verse": 61,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 62
+                "verse": 62,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -415,13 +502,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 63
+                "verse": 63,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 64
+                "verse": 64,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 65
+                "verse": 65,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -429,13 +519,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 66
+                "verse": 66,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 67
+                "verse": 67,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 68
+                "verse": 68,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -443,24 +536,29 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 69
+                "verse": 69,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 70
+                "verse": 70,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 71
+                "verse": 71,
+                "category": "tawhidCreation"
               }
             ]
           },
           {
             "type": "single",
             "slot": {
-              "verse": 72
+              "verse": 72,
+              "category": "warningHell"
             }
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "tawhidCreation"
       },
       {
         "branchId": "s40-b5",
@@ -482,16 +580,19 @@
             "slots": [
               {
                 "verse": 73,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 74,
                 "warshVerse": 73,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 75,
-                "warshVerse": 74
+                "warshVerse": 74,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -500,15 +601,18 @@
             "slots": [
               {
                 "verse": 76,
-                "warshVerse": 75
+                "warshVerse": 75,
+                "category": "warningHell"
               },
               {
                 "verse": 77,
-                "warshVerse": 76
+                "warshVerse": 76,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 78,
-                "warshVerse": 77
+                "warshVerse": 77,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -517,15 +621,18 @@
             "slots": [
               {
                 "verse": 79,
-                "warshVerse": 78
+                "warshVerse": 78,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 80,
-                "warshVerse": 79
+                "warshVerse": 79,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 81,
-                "warshVerse": 80
+                "warshVerse": 80,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -534,15 +641,18 @@
             "slots": [
               {
                 "verse": 82,
-                "warshVerse": 81
+                "warshVerse": 81,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 83,
-                "warshVerse": 82
+                "warshVerse": 82,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 84,
-                "warshVerse": 83
+                "warshVerse": 83,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -550,11 +660,13 @@
             "type": "single",
             "slot": {
               "verse": 85,
-              "warshVerse": 84
+              "warshVerse": 84,
+              "category": "hereafterUnseen"
             }
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "hereafterUnseen"
       }
     ]
   }

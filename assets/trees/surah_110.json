@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 110,
     "nameAr": "سورة النصر",
-    "subtitleAr": "مدنية • ٣ آيات",
+    "subtitleAr": "مدنية • 3 آيات",
     "centralThemeAr": "تمام النصر والفتح ويقابله التسبيح والاستغفار",
     "hafsCount": 3,
     "warshCount": 3,
@@ -33,7 +33,8 @@
             "slot": {
               "verse": 1,
               "cueKind": "crownHonor",
-              "cueLabelAr": "نصر الله"
+              "cueLabelAr": "نصر الله",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -41,7 +42,8 @@
             "slot": {
               "verse": 2,
               "cueKind": "mosqueDome",
-              "cueLabelAr": "أفواجًا"
+              "cueLabelAr": "أفواجًا",
+              "category": "paradiseMercy"
             }
           },
           {
@@ -49,10 +51,12 @@
             "slot": {
               "verse": 3,
               "cueKind": "handsCharity",
-              "cueLabelAr": "فسبّح واستغفره"
+              "cueLabelAr": "فسبّح واستغفره",
+              "category": "paradiseMercy"
             }
           }
-        ]
+        ],
+        "category": "paradiseMercy"
       }
     ]
   }

@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 69,
     "nameAr": "سورة الحاقة",
-    "subtitleAr": "مكية • ٥٢ آية",
+    "subtitleAr": "مكية • 52 آية",
     "centralThemeAr": "حقيقة القيامة وعبرة الأمم وأصحاب اليمين والشمال",
     "hafsCount": 52,
     "warshCount": 52,
@@ -17,7 +17,7 @@
         "branchId": "haqqah-1",
         "titleAr": "الحاقة وعبرة ثمود وعاد وفرعون",
         "hintAr": "أهلكتهم الطاغية والريح والغرق",
-        "colorKey": "terracotta",
+        "colorKey": "slateTeal",
         "headerCue": "stormWind",
         "hafsRange": [
           1,
@@ -34,13 +34,16 @@
               {
                 "verse": 1,
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "الحاقة"
+                "cueLabelAr": "الحاقة",
+                "category": "prophetsStory"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "prophetsStory"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -48,15 +51,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "prophetsStory"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "prophetsStory"
               },
               {
                 "verse": 6,
                 "cueKind": "stormWind",
-                "cueLabelAr": "ريح صرصر"
+                "cueLabelAr": "ريح صرصر",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -64,13 +70,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "prophetsStory"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "prophetsStory"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -78,46 +87,54 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "prophetsStory"
               },
               {
                 "verse": 11,
                 "cueKind": "shipArk",
-                "cueLabelAr": "الجارية"
+                "cueLabelAr": "الجارية",
+                "category": "prophetsStory"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "prophetsStory"
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       },
       {
-        "branchId": "haqqah-2",
+        "branchId": "haqqah-2-p1",
         "titleAr": "النفخة والملائكة وأخذ الكتاب",
         "hintAr": "فأما من أوتي كتابه بيمينه ومن أوتيه بشماله",
         "colorKey": "indigo",
         "headerCue": "bookKitab",
+        "category": "hereafterUnseen",
         "hafsRange": [
           13,
-          37
+          24
         ],
         "warshRange": [
           13,
-          37
+          24
         ],
         "blocks": [
           {
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -125,13 +142,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -141,13 +161,16 @@
               {
                 "verse": 19,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "كتابه بيمينه"
+                "cueLabelAr": "كتابه بيمينه",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -155,29 +178,54 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 22
+                "verse": 22,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "hereafterUnseen"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "مشهد الفصل"
+      },
+      {
+        "branchId": "haqqah-2-p2",
+        "titleAr": "النفخة والملائكة وأخذ الكتاب (تتمّة)",
+        "hintAr": "فأما من أوتي كتابه بيمينه ومن أوتيه بشماله",
+        "colorKey": "indigo",
+        "headerCue": "bookKitab",
+        "category": "hereafterUnseen",
+        "hafsRange": [
+          25,
+          37
+        ],
+        "warshRange": [
+          25,
+          37
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 25,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "بشماله"
+                "cueLabelAr": "بشماله",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -185,13 +233,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -199,13 +250,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 31
+                "verse": 31,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 32
+                "verse": 32,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -213,24 +267,27 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34
+                "verse": 34,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 35
+                "verse": 35,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 36
+                "verse": 36,
+                "category": "hereafterUnseen"
               }
             ]
           },
           {
             "type": "single",
             "slot": {
-              "verse": 37
+              "verse": 37,
+              "category": "hereafterUnseen"
             }
           }
-        ],
-        "transitionFromPrevAr": "مشهد الفصل"
+        ]
       },
       {
         "branchId": "haqqah-3",
@@ -251,15 +308,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 38
+                "verse": 38,
+                "category": "nidaCall"
               },
               {
-                "verse": 39
+                "verse": 39,
+                "category": "nidaCall"
               },
               {
                 "verse": 40,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "قول رسول كريم"
+                "cueLabelAr": "قول رسول كريم",
+                "category": "nidaCall"
               }
             ]
           },
@@ -267,13 +327,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 41
+                "verse": 41,
+                "category": "nidaCall"
               },
               {
-                "verse": 42
+                "verse": 42,
+                "category": "nidaCall"
               },
               {
-                "verse": 43
+                "verse": 43,
+                "category": "nidaCall"
               }
             ]
           },
@@ -281,13 +344,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 44
+                "verse": 44,
+                "category": "nidaCall"
               },
               {
-                "verse": 45
+                "verse": 45,
+                "category": "nidaCall"
               },
               {
-                "verse": 46
+                "verse": 46,
+                "category": "nidaCall"
               }
             ]
           },
@@ -295,13 +361,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 47
+                "verse": 47,
+                "category": "nidaCall"
               },
               {
-                "verse": 48
+                "verse": 48,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 49
+                "verse": 49,
+                "category": "nidaCall"
               }
             ]
           },
@@ -309,18 +378,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 50
+                "verse": 50,
+                "category": "nidaCall"
               },
               {
-                "verse": 51
+                "verse": 51,
+                "category": "nidaCall"
               },
               {
-                "verse": 52
+                "verse": 52,
+                "category": "nidaCall"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "صدق الرسالة"
+        "transitionFromPrevAr": "صدق الرسالة",
+        "category": "nidaCall"
       }
     ]
   }

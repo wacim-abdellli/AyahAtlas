@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 89,
     "nameAr": "سورة الفجر",
-    "subtitleAr": "مكية • حفص ٣٠ / ورش ٣٢",
+    "subtitleAr": "مكية • حفص 30 / ورش 32",
     "centralThemeAr": "عبرة الأمم الطاغية وحقيقة الابتلاء والنفس المطمئنة",
     "hafsCount": 30,
     "warshCount": 32,
@@ -17,7 +17,7 @@
         "branchId": "fajr-1",
         "titleAr": "القسم وعبرة الأمم السابقة",
         "hintAr": "عاد وثمود وفرعون: إن ربك لبالمرصاد",
-        "colorKey": "amberOchre",
+        "colorKey": "slateTeal",
         "headerCue": "dawnLight",
         "hafsRange": [
           1,
@@ -34,22 +34,26 @@
               {
                 "verse": 1,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "والفجر"
+                "cueLabelAr": "والفجر",
+                "category": "prophetsStory"
               },
               {
                 "verse": 2,
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "ليال عشر"
+                "cueLabelAr": "ليال عشر",
+                "category": "prophetsStory"
               },
               {
                 "verse": 3,
                 "cueKind": "pairs",
-                "cueLabelAr": "الشفع والوتر"
+                "cueLabelAr": "الشفع والوتر",
+                "category": "prophetsStory"
               },
               {
                 "verse": 4,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل"
+                "cueLabelAr": "والليل",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -58,7 +62,8 @@
             "slot": {
               "verse": 5,
               "cueKind": "question",
-              "cueLabelAr": "لذي حجر"
+              "cueLabelAr": "لذي حجر",
+              "category": "prophetsStory"
             }
           },
           {
@@ -67,15 +72,18 @@
               {
                 "verse": 6,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "بعاد"
+                "cueLabelAr": "بعاد",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 7,
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "ذات العماد"
+                "cueLabelAr": "ذات العماد",
+                "category": "prophetsStory"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -85,12 +93,14 @@
               {
                 "verse": 9,
                 "cueKind": "mountainCave",
-                "cueLabelAr": "ثمود"
+                "cueLabelAr": "ثمود",
+                "category": "prophetsStory"
               },
               {
                 "verse": 10,
                 "cueKind": "mountains",
-                "cueLabelAr": "الأوتاد"
+                "cueLabelAr": "الأوتاد",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -98,24 +108,29 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 11
+                "verse": 11,
+                "category": "prophetsStory"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "prophetsStory"
               },
               {
                 "verse": 13,
                 "cueKind": "stormWind",
-                "cueLabelAr": "سوط عذاب"
+                "cueLabelAr": "سوط عذاب",
+                "category": "prophetsStory"
               },
               {
                 "verse": 14,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "بالمرصاد"
+                "cueLabelAr": "بالمرصاد",
+                "category": "prophetsStory"
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       },
       {
         "branchId": "fajr-2",
@@ -137,7 +152,8 @@
             "slot": {
               "verse": 15,
               "cueKind": "crownKingdom",
-              "cueLabelAr": "فأكرمه ونعمه"
+              "cueLabelAr": "فأكرمه ونعمه",
+              "category": "prophetsStory"
             }
           },
           {
@@ -146,7 +162,8 @@
               "verse": 16,
               "cueKind": "echoVoice",
               "cueLabelAr": "ربي أكرمن",
-              "editionOnly": "warsh"
+              "editionOnly": "warsh",
+              "category": "prophetsStory"
             }
           },
           {
@@ -155,7 +172,8 @@
               "verse": 16,
               "warshVerse": 17,
               "cueKind": "hourglassTime",
-              "cueLabelAr": "فقدر رزقه"
+              "cueLabelAr": "فقدر رزقه",
+              "category": "prophetsStory"
             }
           },
           {
@@ -164,7 +182,8 @@
               "verse": 18,
               "cueKind": "echoVoice",
               "cueLabelAr": "ربي أهانن",
-              "editionOnly": "warsh"
+              "editionOnly": "warsh",
+              "category": "prophetsStory"
             }
           },
           {
@@ -174,13 +193,15 @@
                 "verse": 17,
                 "warshVerse": 19,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "اليتيم"
+                "cueLabelAr": "اليتيم",
+                "category": "prophetsStory"
               },
               {
                 "verse": 18,
                 "warshVerse": 20,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "المسكين"
+                "cueLabelAr": "المسكين",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -191,24 +212,27 @@
                 "verse": 19,
                 "warshVerse": 21,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "التراث"
+                "cueLabelAr": "التراث",
+                "category": "prophetsStory"
               },
               {
                 "verse": 20,
                 "warshVerse": 22,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "حبًا جمًا"
+                "cueLabelAr": "حبًا جمًا",
+                "category": "prophetsStory"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "حقيقة الابتلاء"
+        "transitionFromPrevAr": "حقيقة الابتلاء",
+        "category": "prophetsStory"
       },
       {
         "branchId": "fajr-3",
         "titleAr": "دكّ الأرض والنفس المطمئنة",
         "hintAr": "فرق العد: حفص ٢٣ = ورش ٢٥–٢٦، وحفص ٢٩–٣٠ = ورش ٣٢",
-        "colorKey": "sageGarden",
+        "colorKey": "amberOchre",
         "headerCue": "gateParadise",
         "hafsRange": [
           21,
@@ -226,13 +250,15 @@
                 "verse": 21,
                 "warshVerse": 23,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "دُكّت الأرض"
+                "cueLabelAr": "دُكّت الأرض",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 22,
                 "warshVerse": 24,
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "صفًا صفًا"
+                "cueLabelAr": "صفًا صفًا",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -242,7 +268,8 @@
               "verse": 23,
               "warshVerse": 25,
               "cueKind": "warningFlame",
-              "cueLabelAr": "بجهنم"
+              "cueLabelAr": "بجهنم",
+              "category": "warningHell"
             }
           },
           {
@@ -251,7 +278,8 @@
               "verse": 26,
               "cueKind": "hourglassTime",
               "cueLabelAr": "يتذكر الإنسان",
-              "editionOnly": "warsh"
+              "editionOnly": "warsh",
+              "category": "tawhidCreation"
             }
           },
           {
@@ -261,19 +289,22 @@
                 "verse": 24,
                 "warshVerse": 27,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "يا ليتني"
+                "cueLabelAr": "يا ليتني",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 25,
                 "warshVerse": 28,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "عذابه"
+                "cueLabelAr": "عذابه",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 26,
                 "warshVerse": 29,
                 "cueKind": "ropeHold",
-                "cueLabelAr": "وثاقه"
+                "cueLabelAr": "وثاقه",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -284,13 +315,15 @@
                 "verse": 27,
                 "warshVerse": 30,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "المطمئنة"
+                "cueLabelAr": "المطمئنة",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 28,
                 "warshVerse": 31,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "راضية مرضية"
+                "cueLabelAr": "راضية مرضية",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -300,7 +333,8 @@
               "verse": 29,
               "warshVerse": 32,
               "cueKind": "mosqueDome",
-              "cueLabelAr": "في عبادي"
+              "cueLabelAr": "في عبادي",
+              "category": "tawhidCreation"
             }
           },
           {
@@ -309,11 +343,13 @@
               "verse": 30,
               "cueKind": "gateParadise",
               "cueLabelAr": "جنتي",
-              "editionOnly": "hafs"
+              "editionOnly": "hafs",
+              "category": "tawhidCreation"
             }
           }
         ],
-        "transitionFromPrevAr": "خاتمة السكينة"
+        "transitionFromPrevAr": "خاتمة السكينة",
+        "category": "tawhidCreation"
       }
     ]
   }

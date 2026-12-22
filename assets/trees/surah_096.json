@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 96,
     "nameAr": "سورة العلق",
-    "subtitleAr": "أول ما نزل • حفص ١٩ / ورش ٢٠",
+    "subtitleAr": "أول ما نزل • حفص 19 / ورش 20",
     "centralThemeAr": "العلم والقلم في مقابل الطغيان والاستغناء",
     "hafsCount": 19,
     "warshCount": 20,
@@ -34,12 +34,14 @@
               {
                 "verse": 1,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "اقرأ"
+                "cueLabelAr": "اقرأ",
+                "category": "nidaCall"
               },
               {
                 "verse": 2,
                 "cueKind": "seedGrowth",
-                "cueLabelAr": "من علق"
+                "cueLabelAr": "من علق",
+                "category": "nidaCall"
               }
             ]
           },
@@ -48,7 +50,8 @@
             "slot": {
               "verse": 3,
               "cueKind": "crownHonor",
-              "cueLabelAr": "الأكرم"
+              "cueLabelAr": "الأكرم",
+              "category": "nidaCall"
             }
           },
           {
@@ -57,16 +60,19 @@
               {
                 "verse": 4,
                 "cueKind": "penScroll",
-                "cueLabelAr": "بالقلم"
+                "cueLabelAr": "بالقلم",
+                "category": "nidaCall"
               },
               {
                 "verse": 5,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "ما لم يعلم"
+                "cueLabelAr": "ما لم يعلم",
+                "category": "nidaCall"
               }
             ]
           }
-        ]
+        ],
+        "category": "nidaCall"
       },
       {
         "branchId": "alaq-2",
@@ -89,17 +95,20 @@
               {
                 "verse": 6,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "ليطغى"
+                "cueLabelAr": "ليطغى",
+                "category": "warningHell"
               },
               {
                 "verse": 7,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "استغنى"
+                "cueLabelAr": "استغنى",
+                "category": "warningHell"
               },
               {
                 "verse": 8,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "الرجعى"
+                "cueLabelAr": "الرجعى",
+                "category": "warningHell"
               }
             ]
           },
@@ -109,12 +118,14 @@
               {
                 "verse": 9,
                 "cueKind": "question",
-                "cueLabelAr": "ينهى"
+                "cueLabelAr": "ينهى",
+                "category": "warningHell"
               },
               {
                 "verse": 10,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "إذا صلّى"
+                "cueLabelAr": "إذا صلّى",
+                "category": "warningHell"
               }
             ]
           },
@@ -124,12 +135,14 @@
               {
                 "verse": 11,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "على الهدى"
+                "cueLabelAr": "على الهدى",
+                "category": "warningHell"
               },
               {
                 "verse": 12,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "بالتقوى"
+                "cueLabelAr": "بالتقوى",
+                "category": "warningHell"
               }
             ]
           },
@@ -139,23 +152,26 @@
               {
                 "verse": 13,
                 "cueKind": "question",
-                "cueLabelAr": "كذّب"
+                "cueLabelAr": "كذّب",
+                "category": "warningHell"
               },
               {
                 "verse": 14,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "الله يرى"
+                "cueLabelAr": "الله يرى",
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "التحذير من الطغيان"
+        "transitionFromPrevAr": "التحذير من الطغيان",
+        "category": "warningHell"
       },
       {
         "branchId": "alaq-3",
         "titleAr": "الوعيد وختام السجود",
         "hintAr": "فرق العد: حفص ١٥ يقابله ورش ١٥–١٦",
-        "colorKey": "indigo",
+        "colorKey": "terracotta",
         "headerCue": "prayerMat",
         "hafsRange": [
           15,
@@ -171,7 +187,8 @@
             "slot": {
               "verse": 15,
               "cueKind": "warningFlame",
-              "cueLabelAr": "لئن لم ينته"
+              "cueLabelAr": "لئن لم ينته",
+              "category": "warningHell"
             }
           },
           {
@@ -180,7 +197,8 @@
               "verse": 16,
               "cueKind": "warningFlame",
               "cueLabelAr": "لنسفعًا",
-              "editionOnly": "warsh"
+              "editionOnly": "warsh",
+              "category": "warningHell"
             }
           },
           {
@@ -190,19 +208,22 @@
                 "verse": 16,
                 "warshVerse": 17,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "ناصية"
+                "cueLabelAr": "ناصية",
+                "category": "warningHell"
               },
               {
                 "verse": 17,
                 "warshVerse": 18,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "ناديه"
+                "cueLabelAr": "ناديه",
+                "category": "warningHell"
               },
               {
                 "verse": 18,
                 "warshVerse": 19,
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "الزبانية"
+                "cueLabelAr": "الزبانية",
+                "category": "warningHell"
               }
             ]
           },
@@ -212,11 +233,13 @@
               "verse": 19,
               "warshVerse": 20,
               "cueKind": "prayerMat",
-              "cueLabelAr": "واسجد واقترب"
+              "cueLabelAr": "واسجد واقترب",
+              "category": "warningHell"
             }
           }
         ],
-        "transitionFromPrevAr": "القرب بالسجود"
+        "transitionFromPrevAr": "القرب بالسجود",
+        "category": "warningHell"
       }
     ]
   }

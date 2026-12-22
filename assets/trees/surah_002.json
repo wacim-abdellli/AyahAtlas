@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 2,
@@ -14,18 +14,19 @@
     "warshCount": 285,
     "branches": [
       {
-        "branchId": "s2-b1",
+        "branchId": "s2-b1-p1",
         "titleAr": "الاستفتاح والمحور الأول",
         "hintAr": "بداية السورة — منهج الاستخلاف والتشريع واليقين بالآخرة",
-        "colorKey": "deepGold",
+        "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           1,
-          24
+          12
         ],
         "warshRange": [
           1,
-          23
+          11
         ],
         "blocks": [
           {
@@ -33,16 +34,19 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 3,
-                "warshVerse": 2
+                "warshVerse": 2,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -51,15 +55,18 @@
             "slots": [
               {
                 "verse": 4,
-                "warshVerse": 3
+                "warshVerse": 3,
+                "category": "legislationEthics"
               },
               {
                 "verse": 5,
-                "warshVerse": 4
+                "warshVerse": 4,
+                "category": "legislationEthics"
               },
               {
                 "verse": 6,
-                "warshVerse": 5
+                "warshVerse": 5,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -68,15 +75,18 @@
             "slots": [
               {
                 "verse": 7,
-                "warshVerse": 6
+                "warshVerse": 6,
+                "category": "warningHell"
               },
               {
                 "verse": 8,
-                "warshVerse": 7
+                "warshVerse": 7,
+                "category": "legislationEthics"
               },
               {
                 "verse": 9,
-                "warshVerse": 8
+                "warshVerse": 8,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -85,32 +95,56 @@
             "slots": [
               {
                 "verse": 10,
-                "warshVerse": 9
+                "warshVerse": 9,
+                "category": "warningHell"
               },
               {
                 "verse": 11,
-                "warshVerse": 10
+                "warshVerse": 10,
+                "category": "legislationEthics"
               },
               {
                 "verse": 12,
-                "warshVerse": 11
+                "warshVerse": 11,
+                "category": "legislationEthics"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "branchId": "s2-b1-p2",
+        "titleAr": "الاستفتاح والمحور الأول (تتمّة)",
+        "hintAr": "بداية السورة — منهج الاستخلاف والتشريع واليقين بالآخرة",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          13,
+          24
+        ],
+        "warshRange": [
+          12,
+          23
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 13,
-                "warshVerse": 12
+                "warshVerse": 12,
+                "category": "legislationEthics"
               },
               {
                 "verse": 14,
-                "warshVerse": 13
+                "warshVerse": 13,
+                "category": "legislationEthics"
               },
               {
                 "verse": 15,
-                "warshVerse": 14
+                "warshVerse": 14,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -119,15 +153,18 @@
             "slots": [
               {
                 "verse": 16,
-                "warshVerse": 15
+                "warshVerse": 15,
+                "category": "legislationEthics"
               },
               {
                 "verse": 17,
-                "warshVerse": 16
+                "warshVerse": 16,
+                "category": "legislationEthics"
               },
               {
                 "verse": 18,
-                "warshVerse": 17
+                "warshVerse": 17,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -136,15 +173,23 @@
             "slots": [
               {
                 "verse": 19,
-                "warshVerse": 18
+                "warshVerse": 18,
+                "category": "legislationEthics"
               },
               {
                 "verse": 20,
-                "warshVerse": 19
+                "warshVerse": 19,
+                "category": "legislationEthics"
               },
               {
                 "verse": 21,
-                "warshVerse": 20
+                "warshVerse": 20,
+                "nidaKind": "mankind",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-mankind",
+                "refrainIndex": 1,
+                "refrainTotal": 2
               }
             ]
           },
@@ -153,33 +198,37 @@
             "slots": [
               {
                 "verse": 22,
-                "warshVerse": 21
+                "warshVerse": 21,
+                "category": "legislationEthics"
               },
               {
                 "verse": 23,
-                "warshVerse": 22
+                "warshVerse": 22,
+                "category": "legislationEthics"
               },
               {
                 "verse": 24,
-                "warshVerse": 23
+                "warshVerse": 23,
+                "category": "legislationEthics"
               }
             ]
           }
         ]
       },
       {
-        "branchId": "s2-b2",
-        "titleAr": "المقطع 2 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "emeraldEarth",
+        "branchId": "s2-b2-p1",
+        "titleAr": "بشرى المؤمنين وقصة آدم",
+        "hintAr": "جزاء المتقين ومثل البعوضة واستخلاف آدم وبداية نداء بني إسرائيل",
+        "colorKey": "slateTeal",
         "headerCue": "bookKitab",
+        "category": "prophetsStory",
         "hafsRange": [
           25,
-          48
+          36
         ],
         "warshRange": [
           24,
-          47
+          35
         ],
         "blocks": [
           {
@@ -188,15 +237,18 @@
               {
                 "verse": 25,
                 "warshVerse": 24,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 26,
-                "warshVerse": 25
+                "warshVerse": 25,
+                "category": "prophetsStory"
               },
               {
                 "verse": 27,
-                "warshVerse": 26
+                "warshVerse": 26,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -205,15 +257,18 @@
             "slots": [
               {
                 "verse": 28,
-                "warshVerse": 27
+                "warshVerse": 27,
+                "category": "prophetsStory"
               },
               {
                 "verse": 29,
-                "warshVerse": 28
+                "warshVerse": 28,
+                "category": "prophetsStory"
               },
               {
                 "verse": 30,
-                "warshVerse": 29
+                "warshVerse": 29,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -222,15 +277,18 @@
             "slots": [
               {
                 "verse": 31,
-                "warshVerse": 30
+                "warshVerse": 30,
+                "category": "prophetsStory"
               },
               {
                 "verse": 32,
-                "warshVerse": 31
+                "warshVerse": 31,
+                "category": "prophetsStory"
               },
               {
                 "verse": 33,
-                "warshVerse": 32
+                "warshVerse": 32,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -239,32 +297,57 @@
             "slots": [
               {
                 "verse": 34,
-                "warshVerse": 33
+                "warshVerse": 33,
+                "category": "prophetsStory"
               },
               {
                 "verse": 35,
-                "warshVerse": 34
+                "warshVerse": 34,
+                "category": "prophetsStory"
               },
               {
                 "verse": 36,
-                "warshVerse": 35
+                "warshVerse": 35,
+                "category": "prophetsStory"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b2-p2",
+        "titleAr": "بشرى المؤمنين وقصة آدم (تتمّة)",
+        "hintAr": "جزاء المتقين ومثل البعوضة واستخلاف آدم وبداية نداء بني إسرائيل",
+        "colorKey": "slateTeal",
+        "headerCue": "bookKitab",
+        "category": "prophetsStory",
+        "hafsRange": [
+          37,
+          48
+        ],
+        "warshRange": [
+          36,
+          47
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 37,
-                "warshVerse": 36
+                "warshVerse": 36,
+                "category": "prophetsStory"
               },
               {
                 "verse": 38,
-                "warshVerse": 37
+                "warshVerse": 37,
+                "category": "prophetsStory"
               },
               {
                 "verse": 39,
-                "warshVerse": 38
+                "warshVerse": 38,
+                "category": "warningHell"
               }
             ]
           },
@@ -273,15 +356,23 @@
             "slots": [
               {
                 "verse": 40,
-                "warshVerse": 39
+                "warshVerse": 39,
+                "nidaKind": "baniIsrael",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-baniIsrael",
+                "refrainIndex": 1,
+                "refrainTotal": 3
               },
               {
                 "verse": 41,
-                "warshVerse": 40
+                "warshVerse": 40,
+                "category": "prophetsStory"
               },
               {
                 "verse": 42,
-                "warshVerse": 41
+                "warshVerse": 41,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -290,15 +381,18 @@
             "slots": [
               {
                 "verse": 43,
-                "warshVerse": 42
+                "warshVerse": 42,
+                "category": "legislationEthics"
               },
               {
                 "verse": 44,
-                "warshVerse": 43
+                "warshVerse": 43,
+                "category": "prophetsStory"
               },
               {
                 "verse": 45,
-                "warshVerse": 44
+                "warshVerse": 44,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -307,34 +401,42 @@
             "slots": [
               {
                 "verse": 46,
-                "warshVerse": 45
+                "warshVerse": 45,
+                "category": "prophetsStory"
               },
               {
                 "verse": 47,
-                "warshVerse": 46
+                "warshVerse": 46,
+                "nidaKind": "baniIsrael",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-baniIsrael",
+                "refrainIndex": 2,
+                "refrainTotal": 3
               },
               {
                 "verse": 48,
-                "warshVerse": 47
+                "warshVerse": 47,
+                "category": "prophetsStory"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b3",
-        "titleAr": "المقطع 3 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "deepGold",
+        "branchId": "s2-b3-p1",
+        "titleAr": "نعم الله على بني إسرائيل",
+        "hintAr": "الإنقاذ من فرعون والميثاق والمَنّ والسلوى وبقرة بني إسرائيل",
+        "colorKey": "slateTeal",
         "headerCue": "bookKitab",
+        "category": "prophetsStory",
         "hafsRange": [
           49,
-          72
+          60
         ],
         "warshRange": [
           48,
-          71
+          59
         ],
         "blocks": [
           {
@@ -343,15 +445,18 @@
               {
                 "verse": 49,
                 "warshVerse": 48,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "prophetsStory"
               },
               {
                 "verse": 50,
-                "warshVerse": 49
+                "warshVerse": 49,
+                "category": "prophetsStory"
               },
               {
                 "verse": 51,
-                "warshVerse": 50
+                "warshVerse": 50,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -360,15 +465,20 @@
             "slots": [
               {
                 "verse": 52,
-                "warshVerse": 51
+                "warshVerse": 51,
+                "category": "prophetsStory"
               },
               {
                 "verse": 53,
-                "warshVerse": 52
+                "warshVerse": 52,
+                "category": "prophetsStory"
               },
               {
                 "verse": 54,
-                "warshVerse": 53
+                "warshVerse": 53,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               }
             ]
           },
@@ -377,15 +487,18 @@
             "slots": [
               {
                 "verse": 55,
-                "warshVerse": 54
+                "warshVerse": 54,
+                "category": "prophetsStory"
               },
               {
                 "verse": 56,
-                "warshVerse": 55
+                "warshVerse": 55,
+                "category": "prophetsStory"
               },
               {
                 "verse": 57,
-                "warshVerse": 56
+                "warshVerse": 56,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -394,32 +507,57 @@
             "slots": [
               {
                 "verse": 58,
-                "warshVerse": 57
+                "warshVerse": 57,
+                "category": "prophetsStory"
               },
               {
                 "verse": 59,
-                "warshVerse": 58
+                "warshVerse": 58,
+                "category": "prophetsStory"
               },
               {
                 "verse": 60,
-                "warshVerse": 59
+                "warshVerse": 59,
+                "category": "prophetsStory"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b3-p2",
+        "titleAr": "نعم الله على بني إسرائيل (تتمّة)",
+        "hintAr": "الإنقاذ من فرعون والميثاق والمَنّ والسلوى وبقرة بني إسرائيل",
+        "colorKey": "slateTeal",
+        "headerCue": "bookKitab",
+        "category": "prophetsStory",
+        "hafsRange": [
+          61,
+          72
+        ],
+        "warshRange": [
+          60,
+          71
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 61,
-                "warshVerse": 60
+                "warshVerse": 60,
+                "category": "prophetsStory"
               },
               {
                 "verse": 62,
-                "warshVerse": 61
+                "warshVerse": 61,
+                "category": "prophetsStory"
               },
               {
                 "verse": 63,
-                "warshVerse": 62
+                "warshVerse": 62,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -428,15 +566,18 @@
             "slots": [
               {
                 "verse": 64,
-                "warshVerse": 63
+                "warshVerse": 63,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 65,
-                "warshVerse": 64
+                "warshVerse": 64,
+                "category": "prophetsStory"
               },
               {
                 "verse": 66,
-                "warshVerse": 65
+                "warshVerse": 65,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -445,15 +586,18 @@
             "slots": [
               {
                 "verse": 67,
-                "warshVerse": 66
+                "warshVerse": 66,
+                "category": "prophetsStory"
               },
               {
                 "verse": 68,
-                "warshVerse": 67
+                "warshVerse": 67,
+                "category": "prophetsStory"
               },
               {
                 "verse": 69,
-                "warshVerse": 68
+                "warshVerse": 68,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -462,34 +606,37 @@
             "slots": [
               {
                 "verse": 70,
-                "warshVerse": 69
+                "warshVerse": 69,
+                "category": "prophetsStory"
               },
               {
                 "verse": 71,
-                "warshVerse": 70
+                "warshVerse": 70,
+                "category": "prophetsStory"
               },
               {
                 "verse": 72,
-                "warshVerse": 71
+                "warshVerse": 71,
+                "category": "prophetsStory"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b4",
-        "titleAr": "المقطع 4 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "sageGarden",
+        "branchId": "s2-b4-p1",
+        "titleAr": "حوار أهل الكتاب وقسوة القلوب",
+        "hintAr": "القتيل والبقرة وتبديل التوراة والمجادلة بالباطل",
+        "colorKey": "slateTeal",
         "headerCue": "bookKitab",
+        "category": "prophetsStory",
         "hafsRange": [
           73,
-          96
+          84
         ],
         "warshRange": [
           72,
-          95
+          83
         ],
         "blocks": [
           {
@@ -498,15 +645,18 @@
               {
                 "verse": 73,
                 "warshVerse": 72,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "prophetsStory"
               },
               {
                 "verse": 74,
-                "warshVerse": 73
+                "warshVerse": 73,
+                "category": "prophetsStory"
               },
               {
                 "verse": 75,
-                "warshVerse": 74
+                "warshVerse": 74,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -515,15 +665,18 @@
             "slots": [
               {
                 "verse": 76,
-                "warshVerse": 75
+                "warshVerse": 75,
+                "category": "prophetsStory"
               },
               {
                 "verse": 77,
-                "warshVerse": 76
+                "warshVerse": 76,
+                "category": "prophetsStory"
               },
               {
                 "verse": 78,
-                "warshVerse": 77
+                "warshVerse": 77,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -532,15 +685,18 @@
             "slots": [
               {
                 "verse": 79,
-                "warshVerse": 78
+                "warshVerse": 78,
+                "category": "prophetsStory"
               },
               {
                 "verse": 80,
-                "warshVerse": 79
+                "warshVerse": 79,
+                "category": "prophetsStory"
               },
               {
                 "verse": 81,
-                "warshVerse": 80
+                "warshVerse": 80,
+                "category": "warningHell"
               }
             ]
           },
@@ -549,32 +705,57 @@
             "slots": [
               {
                 "verse": 82,
-                "warshVerse": 81
+                "warshVerse": 81,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 83,
-                "warshVerse": 82
+                "warshVerse": 82,
+                "category": "legislationEthics"
               },
               {
                 "verse": 84,
-                "warshVerse": 83
+                "warshVerse": 83,
+                "category": "prophetsStory"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b4-p2",
+        "titleAr": "حوار أهل الكتاب وقسوة القلوب (تتمّة)",
+        "hintAr": "القتيل والبقرة وتبديل التوراة والمجادلة بالباطل",
+        "colorKey": "slateTeal",
+        "headerCue": "bookKitab",
+        "category": "prophetsStory",
+        "hafsRange": [
+          85,
+          96
+        ],
+        "warshRange": [
+          84,
+          95
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 85,
-                "warshVerse": 84
+                "warshVerse": 84,
+                "category": "prophetsStory"
               },
               {
                 "verse": 86,
-                "warshVerse": 85
+                "warshVerse": 85,
+                "category": "prophetsStory"
               },
               {
                 "verse": 87,
-                "warshVerse": 86
+                "warshVerse": 86,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -583,15 +764,18 @@
             "slots": [
               {
                 "verse": 88,
-                "warshVerse": 87
+                "warshVerse": 87,
+                "category": "prophetsStory"
               },
               {
                 "verse": 89,
-                "warshVerse": 88
+                "warshVerse": 88,
+                "category": "prophetsStory"
               },
               {
                 "verse": 90,
-                "warshVerse": 89
+                "warshVerse": 89,
+                "category": "warningHell"
               }
             ]
           },
@@ -600,15 +784,18 @@
             "slots": [
               {
                 "verse": 91,
-                "warshVerse": 90
+                "warshVerse": 90,
+                "category": "prophetsStory"
               },
               {
                 "verse": 92,
-                "warshVerse": 91
+                "warshVerse": 91,
+                "category": "prophetsStory"
               },
               {
                 "verse": 93,
-                "warshVerse": 92
+                "warshVerse": 92,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -617,34 +804,37 @@
             "slots": [
               {
                 "verse": 94,
-                "warshVerse": 93
+                "warshVerse": 93,
+                "category": "prophetsStory"
               },
               {
                 "verse": 95,
-                "warshVerse": 94
+                "warshVerse": 94,
+                "category": "prophetsStory"
               },
               {
                 "verse": 96,
-                "warshVerse": 95
+                "warshVerse": 95,
+                "category": "prophetsStory"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b5",
-        "titleAr": "المقطع 5 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "terracotta",
+        "branchId": "s2-b5-p1",
+        "titleAr": "مواقف أهل الكتاب وإبراهيم",
+        "hintAr": "ذكر جبريل وهاروت وماروت وتكريم إبراهيم عليه السلام",
+        "colorKey": "slateTeal",
         "headerCue": "bookKitab",
+        "category": "prophetsStory",
         "hafsRange": [
           97,
-          120
+          108
         ],
         "warshRange": [
           96,
-          119
+          107
         ],
         "blocks": [
           {
@@ -653,15 +843,18 @@
               {
                 "verse": 97,
                 "warshVerse": 96,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "prophetsStory"
               },
               {
                 "verse": 98,
-                "warshVerse": 97
+                "warshVerse": 97,
+                "category": "prophetsStory"
               },
               {
                 "verse": 99,
-                "warshVerse": 98
+                "warshVerse": 98,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -670,15 +863,18 @@
             "slots": [
               {
                 "verse": 100,
-                "warshVerse": 99
+                "warshVerse": 99,
+                "category": "prophetsStory"
               },
               {
                 "verse": 101,
-                "warshVerse": 100
+                "warshVerse": 100,
+                "category": "prophetsStory"
               },
               {
                 "verse": 102,
-                "warshVerse": 101
+                "warshVerse": 101,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -687,15 +883,23 @@
             "slots": [
               {
                 "verse": 103,
-                "warshVerse": 102
+                "warshVerse": 102,
+                "category": "prophetsStory"
               },
               {
                 "verse": 104,
-                "warshVerse": 103
+                "warshVerse": 103,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 1,
+                "refrainTotal": 11
               },
               {
                 "verse": 105,
-                "warshVerse": 104
+                "warshVerse": 104,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -704,32 +908,57 @@
             "slots": [
               {
                 "verse": 106,
-                "warshVerse": 105
+                "warshVerse": 105,
+                "category": "prophetsStory"
               },
               {
                 "verse": 107,
-                "warshVerse": 106
+                "warshVerse": 106,
+                "category": "prophetsStory"
               },
               {
                 "verse": 108,
-                "warshVerse": 107
+                "warshVerse": 107,
+                "category": "prophetsStory"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b5-p2",
+        "titleAr": "مواقف أهل الكتاب وإبراهيم (تتمّة)",
+        "hintAr": "ذكر جبريل وهاروت وماروت وتكريم إبراهيم عليه السلام",
+        "colorKey": "slateTeal",
+        "headerCue": "bookKitab",
+        "category": "prophetsStory",
+        "hafsRange": [
+          109,
+          120
+        ],
+        "warshRange": [
+          108,
+          119
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 109,
-                "warshVerse": 108
+                "warshVerse": 108,
+                "category": "prophetsStory"
               },
               {
                 "verse": 110,
-                "warshVerse": 109
+                "warshVerse": 109,
+                "category": "legislationEthics"
               },
               {
                 "verse": 111,
-                "warshVerse": 110
+                "warshVerse": 110,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -738,15 +967,18 @@
             "slots": [
               {
                 "verse": 112,
-                "warshVerse": 111
+                "warshVerse": 111,
+                "category": "prophetsStory"
               },
               {
                 "verse": 113,
-                "warshVerse": 112
+                "warshVerse": 112,
+                "category": "prophetsStory"
               },
               {
                 "verse": 114,
-                "warshVerse": 113
+                "warshVerse": 113,
+                "category": "warningHell"
               }
             ]
           },
@@ -755,15 +987,18 @@
             "slots": [
               {
                 "verse": 115,
-                "warshVerse": 114
+                "warshVerse": 114,
+                "category": "prophetsStory"
               },
               {
                 "verse": 116,
-                "warshVerse": 115
+                "warshVerse": 115,
+                "category": "prophetsStory"
               },
               {
                 "verse": 117,
-                "warshVerse": 116
+                "warshVerse": 116,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -772,34 +1007,37 @@
             "slots": [
               {
                 "verse": 118,
-                "warshVerse": 117
+                "warshVerse": 117,
+                "category": "prophetsStory"
               },
               {
                 "verse": 119,
-                "warshVerse": 118
+                "warshVerse": 118,
+                "category": "prophetsStory"
               },
               {
                 "verse": 120,
-                "warshVerse": 119
+                "warshVerse": 119,
+                "category": "prophetsStory"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b6",
-        "titleAr": "المقطع 6 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "slateTeal",
+        "branchId": "s2-b6-p1",
+        "titleAr": "بناء الكعبة وتحويل القبلة",
+        "hintAr": "دعاء إبراهيم وإسماعيل وبداية التوجه إلى المسجد الحرام",
+        "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           121,
-          144
+          132
         ],
         "warshRange": [
           120,
-          143
+          131
         ],
         "blocks": [
           {
@@ -808,15 +1046,23 @@
               {
                 "verse": 121,
                 "warshVerse": 120,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
                 "verse": 122,
-                "warshVerse": 121
+                "warshVerse": 121,
+                "nidaKind": "baniIsrael",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-baniIsrael",
+                "refrainIndex": 3,
+                "refrainTotal": 3
               },
               {
                 "verse": 123,
-                "warshVerse": 122
+                "warshVerse": 122,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -825,15 +1071,18 @@
             "slots": [
               {
                 "verse": 124,
-                "warshVerse": 123
+                "warshVerse": 123,
+                "category": "prophetsStory"
               },
               {
                 "verse": 125,
-                "warshVerse": 124
+                "warshVerse": 124,
+                "category": "prophetsStory"
               },
               {
                 "verse": 126,
-                "warshVerse": 125
+                "warshVerse": 125,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -842,15 +1091,18 @@
             "slots": [
               {
                 "verse": 127,
-                "warshVerse": 126
+                "warshVerse": 126,
+                "category": "prophetsStory"
               },
               {
                 "verse": 128,
-                "warshVerse": 127
+                "warshVerse": 127,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 129,
-                "warshVerse": 128
+                "warshVerse": 128,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -859,32 +1111,59 @@
             "slots": [
               {
                 "verse": 130,
-                "warshVerse": 129
+                "warshVerse": 129,
+                "category": "legislationEthics"
               },
               {
                 "verse": 131,
-                "warshVerse": 130
+                "warshVerse": 130,
+                "category": "prophetsStory"
               },
               {
                 "verse": 132,
-                "warshVerse": 131
+                "warshVerse": 131,
+                "nidaKind": "myFatherOrSon",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b6-p2",
+        "titleAr": "بناء الكعبة وتحويل القبلة (تتمّة)",
+        "hintAr": "دعاء إبراهيم وإسماعيل وبداية التوجه إلى المسجد الحرام",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          133,
+          144
+        ],
+        "warshRange": [
+          132,
+          143
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 133,
-                "warshVerse": 132
+                "warshVerse": 132,
+                "category": "legislationEthics"
               },
               {
                 "verse": 134,
-                "warshVerse": 133
+                "warshVerse": 133,
+                "category": "legislationEthics"
               },
               {
                 "verse": 135,
-                "warshVerse": 134
+                "warshVerse": 134,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -893,15 +1172,18 @@
             "slots": [
               {
                 "verse": 136,
-                "warshVerse": 135
+                "warshVerse": 135,
+                "category": "legislationEthics"
               },
               {
                 "verse": 137,
-                "warshVerse": 136
+                "warshVerse": 136,
+                "category": "legislationEthics"
               },
               {
                 "verse": 138,
-                "warshVerse": 137
+                "warshVerse": 137,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -910,15 +1192,18 @@
             "slots": [
               {
                 "verse": 139,
-                "warshVerse": 138
+                "warshVerse": 138,
+                "category": "legislationEthics"
               },
               {
                 "verse": 140,
-                "warshVerse": 139
+                "warshVerse": 139,
+                "category": "legislationEthics"
               },
               {
                 "verse": 141,
-                "warshVerse": 140
+                "warshVerse": 140,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -927,34 +1212,37 @@
             "slots": [
               {
                 "verse": 142,
-                "warshVerse": 141
+                "warshVerse": 141,
+                "category": "legislationEthics"
               },
               {
                 "verse": 143,
-                "warshVerse": 142
+                "warshVerse": 142,
+                "category": "legislationEthics"
               },
               {
                 "verse": 144,
-                "warshVerse": 143
+                "warshVerse": 143,
+                "category": "legislationEthics"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b7",
-        "titleAr": "المقطع 7 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
+        "branchId": "s2-b7-p1",
+        "titleAr": "آيات الكون وتوحيد العبادة",
+        "hintAr": "ثبات القبلة وبراهين السماء والأرض والميثاق الإيماني",
         "colorKey": "amberOchre",
         "headerCue": "bookKitab",
+        "category": "tawhidCreation",
         "hafsRange": [
           145,
-          168
+          156
         ],
         "warshRange": [
           144,
-          167
+          155
         ],
         "blocks": [
           {
@@ -963,15 +1251,18 @@
               {
                 "verse": 145,
                 "warshVerse": 144,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 146,
-                "warshVerse": 145
+                "warshVerse": 145,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 147,
-                "warshVerse": 146
+                "warshVerse": 146,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -980,15 +1271,18 @@
             "slots": [
               {
                 "verse": 148,
-                "warshVerse": 147
+                "warshVerse": 147,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 149,
-                "warshVerse": 148
+                "warshVerse": 148,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 150,
-                "warshVerse": 149
+                "warshVerse": 149,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -997,15 +1291,23 @@
             "slots": [
               {
                 "verse": 151,
-                "warshVerse": 150
+                "warshVerse": 150,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 152,
-                "warshVerse": 151
+                "warshVerse": 151,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 153,
-                "warshVerse": 152
+                "warshVerse": 152,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 2,
+                "refrainTotal": 11
               }
             ]
           },
@@ -1014,32 +1316,57 @@
             "slots": [
               {
                 "verse": 154,
-                "warshVerse": 153
+                "warshVerse": 153,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 155,
-                "warshVerse": 154
+                "warshVerse": 154,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 156,
-                "warshVerse": 155
+                "warshVerse": 155,
+                "category": "tawhidCreation"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b7-p2",
+        "titleAr": "آيات الكون وتوحيد العبادة (تتمّة)",
+        "hintAr": "ثبات القبلة وبراهين السماء والأرض والميثاق الإيماني",
+        "colorKey": "amberOchre",
+        "headerCue": "bookKitab",
+        "category": "tawhidCreation",
+        "hafsRange": [
+          157,
+          168
+        ],
+        "warshRange": [
+          156,
+          167
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 157,
-                "warshVerse": 156
+                "warshVerse": 156,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 158,
-                "warshVerse": 157
+                "warshVerse": 157,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 159,
-                "warshVerse": 158
+                "warshVerse": 158,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -1048,15 +1375,18 @@
             "slots": [
               {
                 "verse": 160,
-                "warshVerse": 159
+                "warshVerse": 159,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 161,
-                "warshVerse": 160
+                "warshVerse": 160,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 162,
-                "warshVerse": 161
+                "warshVerse": 161,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -1065,15 +1395,18 @@
             "slots": [
               {
                 "verse": 163,
-                "warshVerse": 162
+                "warshVerse": 162,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 164,
-                "warshVerse": 163
+                "warshVerse": 163,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 165,
-                "warshVerse": 164
+                "warshVerse": 164,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -1082,34 +1415,42 @@
             "slots": [
               {
                 "verse": 166,
-                "warshVerse": 165
+                "warshVerse": 165,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 167,
-                "warshVerse": 166
+                "warshVerse": 166,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 168,
-                "warshVerse": 167
+                "warshVerse": 167,
+                "nidaKind": "mankind",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-mankind",
+                "refrainIndex": 2,
+                "refrainTotal": 2
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b8",
-        "titleAr": "المقطع 8 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "indigo",
+        "branchId": "s2-b8-p1",
+        "titleAr": "الطيبات وأحكام القصاص والصيام",
+        "hintAr": "التحذير من خطوات الشيطان والقصاص والوصية وشهر رمضان",
+        "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           169,
-          192
+          180
         ],
         "warshRange": [
           168,
-          191
+          179
         ],
         "blocks": [
           {
@@ -1118,15 +1459,18 @@
               {
                 "verse": 169,
                 "warshVerse": 168,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
                 "verse": 170,
-                "warshVerse": 169
+                "warshVerse": 169,
+                "category": "legislationEthics"
               },
               {
                 "verse": 171,
-                "warshVerse": 170
+                "warshVerse": 170,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1135,15 +1479,23 @@
             "slots": [
               {
                 "verse": 172,
-                "warshVerse": 171
+                "warshVerse": 171,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 3,
+                "refrainTotal": 11
               },
               {
                 "verse": 173,
-                "warshVerse": 172
+                "warshVerse": 172,
+                "category": "legislationEthics"
               },
               {
                 "verse": 174,
-                "warshVerse": 173
+                "warshVerse": 173,
+                "category": "warningHell"
               }
             ]
           },
@@ -1152,15 +1504,18 @@
             "slots": [
               {
                 "verse": 175,
-                "warshVerse": 174
+                "warshVerse": 174,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 176,
-                "warshVerse": 175
+                "warshVerse": 175,
+                "category": "legislationEthics"
               },
               {
                 "verse": 177,
-                "warshVerse": 176
+                "warshVerse": 176,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1169,32 +1524,67 @@
             "slots": [
               {
                 "verse": 178,
-                "warshVerse": 177
+                "warshVerse": 177,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 4,
+                "refrainTotal": 11
               },
               {
                 "verse": 179,
-                "warshVerse": 178
+                "warshVerse": 178,
+                "category": "legislationEthics"
               },
               {
                 "verse": 180,
-                "warshVerse": 179
+                "warshVerse": 179,
+                "category": "legislationEthics"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b8-p2",
+        "titleAr": "الطيبات وأحكام القصاص والصيام (تتمّة)",
+        "hintAr": "التحذير من خطوات الشيطان والقصاص والوصية وشهر رمضان",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          181,
+          192
+        ],
+        "warshRange": [
+          180,
+          191
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 181,
-                "warshVerse": 180
+                "warshVerse": 180,
+                "category": "legislationEthics"
               },
               {
                 "verse": 182,
-                "warshVerse": 181
+                "warshVerse": 181,
+                "category": "legislationEthics"
               },
               {
                 "verse": 183,
-                "warshVerse": 182
+                "warshVerse": 182,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 5,
+                "refrainTotal": 11
               }
             ]
           },
@@ -1203,15 +1593,18 @@
             "slots": [
               {
                 "verse": 184,
-                "warshVerse": 183
+                "warshVerse": 183,
+                "category": "legislationEthics"
               },
               {
                 "verse": 185,
-                "warshVerse": 184
+                "warshVerse": 184,
+                "category": "legislationEthics"
               },
               {
                 "verse": 186,
-                "warshVerse": 185
+                "warshVerse": 185,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1220,15 +1613,18 @@
             "slots": [
               {
                 "verse": 187,
-                "warshVerse": 186
+                "warshVerse": 186,
+                "category": "legislationEthics"
               },
               {
                 "verse": 188,
-                "warshVerse": 187
+                "warshVerse": 187,
+                "category": "legislationEthics"
               },
               {
                 "verse": 189,
-                "warshVerse": 188
+                "warshVerse": 188,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1237,34 +1633,37 @@
             "slots": [
               {
                 "verse": 190,
-                "warshVerse": 189
+                "warshVerse": 189,
+                "category": "legislationEthics"
               },
               {
                 "verse": 191,
-                "warshVerse": 190
+                "warshVerse": 190,
+                "category": "legislationEthics"
               },
               {
                 "verse": 192,
-                "warshVerse": 191
+                "warshVerse": 191,
+                "category": "legislationEthics"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b9",
-        "titleAr": "المقطع 9 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
+        "branchId": "s2-b9-p1",
+        "titleAr": "الحج والقتال والإنفاق",
+        "hintAr": "تشريع الدفاع والأشهر الحرم ومناسك الحج واليسر",
         "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           193,
-          216
+          204
         ],
         "warshRange": [
           192,
-          214
+          202
         ],
         "blocks": [
           {
@@ -1273,15 +1672,18 @@
               {
                 "verse": 193,
                 "warshVerse": 192,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
                 "verse": 194,
-                "warshVerse": 193
+                "warshVerse": 193,
+                "category": "legislationEthics"
               },
               {
                 "verse": 195,
-                "warshVerse": 194
+                "warshVerse": 194,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1290,15 +1692,18 @@
             "slots": [
               {
                 "verse": 196,
-                "warshVerse": 195
+                "warshVerse": 195,
+                "category": "legislationEthics"
               },
               {
                 "verse": 197,
-                "warshVerse": 196
+                "warshVerse": 196,
+                "category": "legislationEthics"
               },
               {
                 "verse": 198,
-                "warshVerse": 197
+                "warshVerse": 197,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1307,16 +1712,19 @@
             "slots": [
               {
                 "verse": 199,
-                "warshVerse": 198
+                "warshVerse": 198,
+                "category": "legislationEthics"
               },
               {
                 "verse": 200,
-                "warshVerse": 199
+                "warshVerse": 199,
+                "category": "legislationEthics"
               },
               {
                 "verse": 201,
                 "warshVerse": 199,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1325,32 +1733,57 @@
             "slots": [
               {
                 "verse": 202,
-                "warshVerse": 200
+                "warshVerse": 200,
+                "category": "legislationEthics"
               },
               {
                 "verse": 203,
-                "warshVerse": 201
+                "warshVerse": 201,
+                "category": "legislationEthics"
               },
               {
                 "verse": 204,
-                "warshVerse": 202
+                "warshVerse": 202,
+                "category": "legislationEthics"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b9-p2",
+        "titleAr": "الحج والقتال والإنفاق (تتمّة)",
+        "hintAr": "تشريع الدفاع والأشهر الحرم ومناسك الحج واليسر",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          205,
+          216
+        ],
+        "warshRange": [
+          203,
+          214
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 205,
-                "warshVerse": 203
+                "warshVerse": 203,
+                "category": "legislationEthics"
               },
               {
                 "verse": 206,
-                "warshVerse": 204
+                "warshVerse": 204,
+                "category": "warningHell"
               },
               {
                 "verse": 207,
-                "warshVerse": 205
+                "warshVerse": 205,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1359,15 +1792,23 @@
             "slots": [
               {
                 "verse": 208,
-                "warshVerse": 206
+                "warshVerse": 206,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 6,
+                "refrainTotal": 11
               },
               {
                 "verse": 209,
-                "warshVerse": 207
+                "warshVerse": 207,
+                "category": "legislationEthics"
               },
               {
                 "verse": 210,
-                "warshVerse": 208
+                "warshVerse": 208,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1376,15 +1817,18 @@
             "slots": [
               {
                 "verse": 211,
-                "warshVerse": 209
+                "warshVerse": 209,
+                "category": "legislationEthics"
               },
               {
                 "verse": 212,
-                "warshVerse": 210
+                "warshVerse": 210,
+                "category": "legislationEthics"
               },
               {
                 "verse": 213,
-                "warshVerse": 211
+                "warshVerse": 211,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1393,34 +1837,37 @@
             "slots": [
               {
                 "verse": 214,
-                "warshVerse": 212
+                "warshVerse": 212,
+                "category": "legislationEthics"
               },
               {
                 "verse": 215,
-                "warshVerse": 213
+                "warshVerse": 213,
+                "category": "legislationEthics"
               },
               {
                 "verse": 216,
-                "warshVerse": 214
+                "warshVerse": 214,
+                "category": "legislationEthics"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b10",
-        "titleAr": "المقطع 10 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "deepGold",
+        "branchId": "s2-b10-p1",
+        "titleAr": "أحكام الأسرة والطلاق والعدة",
+        "hintAr": "تحريم الخمر والميسر وحماية اليتامى وتشريعات الزواج والطلاق",
+        "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           217,
-          240
+          228
         ],
         "warshRange": [
           215,
-          238
+          226
         ],
         "blocks": [
           {
@@ -1429,15 +1876,18 @@
               {
                 "verse": 217,
                 "warshVerse": 215,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "warningHell"
               },
               {
                 "verse": 218,
-                "warshVerse": 216
+                "warshVerse": 216,
+                "category": "legislationEthics"
               },
               {
                 "verse": 219,
-                "warshVerse": 217
+                "warshVerse": 217,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1446,15 +1896,18 @@
             "slots": [
               {
                 "verse": 220,
-                "warshVerse": 218
+                "warshVerse": 218,
+                "category": "legislationEthics"
               },
               {
                 "verse": 221,
-                "warshVerse": 219
+                "warshVerse": 219,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 222,
-                "warshVerse": 220
+                "warshVerse": 220,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1463,15 +1916,18 @@
             "slots": [
               {
                 "verse": 223,
-                "warshVerse": 221
+                "warshVerse": 221,
+                "category": "legislationEthics"
               },
               {
                 "verse": 224,
-                "warshVerse": 222
+                "warshVerse": 222,
+                "category": "legislationEthics"
               },
               {
                 "verse": 225,
-                "warshVerse": 223
+                "warshVerse": 223,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1480,32 +1936,57 @@
             "slots": [
               {
                 "verse": 226,
-                "warshVerse": 224
+                "warshVerse": 224,
+                "category": "legislationEthics"
               },
               {
                 "verse": 227,
-                "warshVerse": 225
+                "warshVerse": 225,
+                "category": "legislationEthics"
               },
               {
                 "verse": 228,
-                "warshVerse": 226
+                "warshVerse": 226,
+                "category": "legislationEthics"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b10-p2",
+        "titleAr": "أحكام الأسرة والطلاق والعدة (تتمّة)",
+        "hintAr": "تحريم الخمر والميسر وحماية اليتامى وتشريعات الزواج والطلاق",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          229,
+          240
+        ],
+        "warshRange": [
+          227,
+          238
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 229,
-                "warshVerse": 227
+                "warshVerse": 227,
+                "category": "legislationEthics"
               },
               {
                 "verse": 230,
-                "warshVerse": 228
+                "warshVerse": 228,
+                "category": "legislationEthics"
               },
               {
                 "verse": 231,
-                "warshVerse": 229
+                "warshVerse": 229,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1514,15 +1995,18 @@
             "slots": [
               {
                 "verse": 232,
-                "warshVerse": 230
+                "warshVerse": 230,
+                "category": "legislationEthics"
               },
               {
                 "verse": 233,
-                "warshVerse": 231
+                "warshVerse": 231,
+                "category": "legislationEthics"
               },
               {
                 "verse": 234,
-                "warshVerse": 232
+                "warshVerse": 232,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1531,15 +2015,18 @@
             "slots": [
               {
                 "verse": 235,
-                "warshVerse": 233
+                "warshVerse": 233,
+                "category": "legislationEthics"
               },
               {
                 "verse": 236,
-                "warshVerse": 234
+                "warshVerse": 234,
+                "category": "legislationEthics"
               },
               {
                 "verse": 237,
-                "warshVerse": 235
+                "warshVerse": 235,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -1548,34 +2035,37 @@
             "slots": [
               {
                 "verse": 238,
-                "warshVerse": 236
+                "warshVerse": 236,
+                "category": "legislationEthics"
               },
               {
                 "verse": 239,
-                "warshVerse": 237
+                "warshVerse": 237,
+                "category": "legislationEthics"
               },
               {
                 "verse": 240,
-                "warshVerse": 238
+                "warshVerse": 238,
+                "category": "legislationEthics"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b11",
-        "titleAr": "المقطع 11 من 12",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "sageGarden",
+        "branchId": "s2-b11-p1",
+        "titleAr": "طالوت وجالوت وآية الكرسي",
+        "hintAr": "مضاعفة الإنفاق وقصة طالوت وعظمة آية الكرسي ولا إكراه في الدين",
+        "colorKey": "deepGold",
         "headerCue": "bookKitab",
+        "category": "nidaCall",
         "hafsRange": [
           241,
-          264
+          252
         ],
         "warshRange": [
           239,
-          263
+          250
         ],
         "blocks": [
           {
@@ -1584,15 +2074,18 @@
               {
                 "verse": 241,
                 "warshVerse": 239,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "nidaCall"
               },
               {
                 "verse": 242,
-                "warshVerse": 240
+                "warshVerse": 240,
+                "category": "nidaCall"
               },
               {
                 "verse": 243,
-                "warshVerse": 241
+                "warshVerse": 241,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -1601,15 +2094,18 @@
             "slots": [
               {
                 "verse": 244,
-                "warshVerse": 242
+                "warshVerse": 242,
+                "category": "nidaCall"
               },
               {
                 "verse": 245,
-                "warshVerse": 243
+                "warshVerse": 243,
+                "category": "nidaCall"
               },
               {
                 "verse": 246,
-                "warshVerse": 244
+                "warshVerse": 244,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -1618,15 +2114,18 @@
             "slots": [
               {
                 "verse": 247,
-                "warshVerse": 245
+                "warshVerse": 245,
+                "category": "nidaCall"
               },
               {
                 "verse": 248,
-                "warshVerse": 246
+                "warshVerse": 246,
+                "category": "nidaCall"
               },
               {
                 "verse": 249,
-                "warshVerse": 247
+                "warshVerse": 247,
+                "category": "nidaCall"
               }
             ]
           },
@@ -1635,32 +2134,100 @@
             "slots": [
               {
                 "verse": 250,
-                "warshVerse": 248
+                "warshVerse": 248,
+                "category": "nidaCall"
               },
               {
                 "verse": 251,
-                "warshVerse": 249
+                "warshVerse": 249,
+                "category": "nidaCall"
               },
               {
                 "verse": 252,
-                "warshVerse": 250
+                "warshVerse": 250,
+                "category": "nidaCall"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s2-b11-p2",
+        "titleAr": "طالوت وجالوت وآية الكرسي (تتمّة)",
+        "hintAr": "مضاعفة الإنفاق وقصة طالوت وعظمة آية الكرسي ولا إكراه في الدين",
+        "colorKey": "deepGold",
+        "headerCue": "bookKitab",
+        "category": "nidaCall",
+        "hafsRange": [
+          253,
+          264
+        ],
+        "warshRange": [
+          251,
+          263
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 253,
-                "warshVerse": 251
+                "warshVerse": 251,
+                "category": "nidaCall"
               },
               {
                 "verse": 254,
-                "warshVerse": 252
+                "warshVerse": 252,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 7,
+                "refrainTotal": 11
               },
               {
                 "verse": 255,
-                "warshVerse": 253
+                "editionOnly": "hafs",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 7,
+                    "cueLabelAr": "التوحيد"
+                  },
+                  {
+                    "startWord": 7,
+                    "endWord": 12,
+                    "cueLabelAr": "القيّوم"
+                  },
+                  {
+                    "startWord": 12,
+                    "endWord": 19,
+                    "cueLabelAr": "الملك"
+                  },
+                  {
+                    "startWord": 19,
+                    "endWord": 26,
+                    "cueLabelAr": "الشفاعة"
+                  },
+                  {
+                    "startWord": 26,
+                    "endWord": 40,
+                    "cueLabelAr": "العلم"
+                  },
+                  {
+                    "startWord": 40,
+                    "endWord": 51,
+                    "cueLabelAr": "الكرسي"
+                  }
+                ],
+                "category": "nidaCall"
+              },
+              {
+                "verse": 255,
+                "warshVerse": 253,
+                "editionOnly": "warsh",
+                "category": "nidaCall"
               }
             ]
           },
@@ -1670,15 +2237,45 @@
               {
                 "verse": 255,
                 "warshVerse": 254,
-                "editionOnly": "warsh"
+                "editionOnly": "warsh",
+                "clauses": [
+                  {
+                    "startWord": 0,
+                    "endWord": 5,
+                    "cueLabelAr": "القيّوم"
+                  },
+                  {
+                    "startWord": 5,
+                    "endWord": 12,
+                    "cueLabelAr": "الملك"
+                  },
+                  {
+                    "startWord": 12,
+                    "endWord": 19,
+                    "cueLabelAr": "الشفاعة"
+                  },
+                  {
+                    "startWord": 19,
+                    "endWord": 33,
+                    "cueLabelAr": "العلم"
+                  },
+                  {
+                    "startWord": 33,
+                    "endWord": 44,
+                    "cueLabelAr": "الكرسي"
+                  }
+                ],
+                "category": "nidaCall"
               },
               {
                 "verse": 256,
-                "warshVerse": 255
+                "warshVerse": 255,
+                "category": "nidaCall"
               },
               {
                 "verse": 257,
-                "warshVerse": 256
+                "warshVerse": 256,
+                "category": "warningHell"
               }
             ]
           },
@@ -1687,15 +2284,18 @@
             "slots": [
               {
                 "verse": 258,
-                "warshVerse": 257
+                "warshVerse": 257,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 259,
-                "warshVerse": 258
+                "warshVerse": 258,
+                "category": "nidaCall"
               },
               {
                 "verse": 260,
-                "warshVerse": 259
+                "warshVerse": 259,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -1704,15 +2304,18 @@
             "slots": [
               {
                 "verse": 261,
-                "warshVerse": 260
+                "warshVerse": 260,
+                "category": "nidaCall"
               },
               {
                 "verse": 262,
-                "warshVerse": 261
+                "warshVerse": 261,
+                "category": "nidaCall"
               },
               {
                 "verse": 263,
-                "warshVerse": 262
+                "warshVerse": 262,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -1720,25 +2323,31 @@
             "type": "single",
             "slot": {
               "verse": 264,
-              "warshVerse": 263
+              "warshVerse": 263,
+              "nidaKind": "believers",
+              "category": "nidaCall",
+              "cueKind": "nidaCallBanner",
+              "refrainGroup": "s2-believers",
+              "refrainIndex": 8,
+              "refrainTotal": 11
             }
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s2-b12",
+        "branchId": "s2-b12-p1",
         "titleAr": "الختام وتثبيت الرسالة",
         "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
         "colorKey": "terracotta",
         "headerCue": "compassQibla",
+        "category": "warningHell",
         "hafsRange": [
           265,
-          286
+          276
         ],
         "warshRange": [
           264,
-          285
+          275
         ],
         "blocks": [
           {
@@ -1747,15 +2356,23 @@
               {
                 "verse": 265,
                 "warshVerse": 264,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "warningHell"
               },
               {
                 "verse": 266,
-                "warshVerse": 265
+                "warshVerse": 265,
+                "category": "warningHell"
               },
               {
                 "verse": 267,
-                "warshVerse": 266
+                "warshVerse": 266,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 9,
+                "refrainTotal": 11
               }
             ]
           },
@@ -1764,15 +2381,18 @@
             "slots": [
               {
                 "verse": 268,
-                "warshVerse": 267
+                "warshVerse": 267,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 269,
-                "warshVerse": 268
+                "warshVerse": 268,
+                "category": "warningHell"
               },
               {
                 "verse": 270,
-                "warshVerse": 269
+                "warshVerse": 269,
+                "category": "warningHell"
               }
             ]
           },
@@ -1781,15 +2401,18 @@
             "slots": [
               {
                 "verse": 271,
-                "warshVerse": 270
+                "warshVerse": 270,
+                "category": "warningHell"
               },
               {
                 "verse": 272,
-                "warshVerse": 271
+                "warshVerse": 271,
+                "category": "warningHell"
               },
               {
                 "verse": 273,
-                "warshVerse": 272
+                "warshVerse": 272,
+                "category": "warningHell"
               }
             ]
           },
@@ -1798,32 +2421,62 @@
             "slots": [
               {
                 "verse": 274,
-                "warshVerse": 273
+                "warshVerse": 273,
+                "category": "warningHell"
               },
               {
                 "verse": 275,
-                "warshVerse": 274
+                "warshVerse": 274,
+                "category": "warningHell"
               },
               {
                 "verse": 276,
-                "warshVerse": 275
+                "warshVerse": 275,
+                "category": "warningHell"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      },
+      {
+        "branchId": "s2-b12-p2",
+        "titleAr": "الختام وتثبيت الرسالة (تتمّة)",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "terracotta",
+        "headerCue": "compassQibla",
+        "category": "warningHell",
+        "hafsRange": [
+          277,
+          286
+        ],
+        "warshRange": [
+          276,
+          285
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 277,
-                "warshVerse": 276
+                "warshVerse": 276,
+                "category": "legislationEthics"
               },
               {
                 "verse": 278,
-                "warshVerse": 277
+                "warshVerse": 277,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 10,
+                "refrainTotal": 11
               },
               {
                 "verse": 279,
-                "warshVerse": 278
+                "warshVerse": 278,
+                "category": "warningHell"
               }
             ]
           },
@@ -1832,15 +2485,23 @@
             "slots": [
               {
                 "verse": 280,
-                "warshVerse": 279
+                "warshVerse": 279,
+                "category": "warningHell"
               },
               {
                 "verse": 281,
-                "warshVerse": 280
+                "warshVerse": 280,
+                "category": "warningHell"
               },
               {
                 "verse": 282,
-                "warshVerse": 281
+                "warshVerse": 281,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s2-believers",
+                "refrainIndex": 11,
+                "refrainTotal": 11
               }
             ]
           },
@@ -1849,15 +2510,18 @@
             "slots": [
               {
                 "verse": 283,
-                "warshVerse": 282
+                "warshVerse": 282,
+                "category": "warningHell"
               },
               {
                 "verse": 284,
-                "warshVerse": 283
+                "warshVerse": 283,
+                "category": "warningHell"
               },
               {
                 "verse": 285,
-                "warshVerse": 284
+                "warshVerse": 284,
+                "category": "warningHell"
               }
             ]
           },
@@ -1865,11 +2529,11 @@
             "type": "single",
             "slot": {
               "verse": 286,
-              "warshVerse": 285
+              "warshVerse": 285,
+              "category": "warningHell"
             }
           }
-        ],
-        "transitionFromPrevAr": "ختام السورة"
+        ]
       }
     ]
   }

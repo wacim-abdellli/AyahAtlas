@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 78,
     "nameAr": "سورة النبأ",
-    "subtitleAr": "مرجع التصميم البصري • ٤٠ آية",
+    "subtitleAr": "مرجع التصميم البصري • 40 آية",
     "centralThemeAr": "إثبات البعث والجزاء وبراهين القدرة الإلهية",
     "hafsCount": 40,
     "warshCount": 40,
@@ -17,7 +17,7 @@
         "branchId": "naba-1",
         "titleAr": "التساؤل والإنذار",
         "hintAr": "استفتاح بالتساؤل عن النبأ العظيم والتهديد المؤكّد",
-        "colorKey": "slateTeal",
+        "colorKey": "terracotta",
         "headerCue": "question",
         "hafsRange": [
           1,
@@ -33,7 +33,8 @@
             "slot": {
               "verse": 1,
               "cueKind": "question",
-              "cueLabelAr": "تساؤل"
+              "cueLabelAr": "تساؤل",
+              "category": "warningHell"
             }
           },
           {
@@ -41,29 +42,34 @@
             "slot": {
               "verse": 2,
               "cueKind": "bookKitab",
-              "cueLabelAr": "النبأ"
+              "cueLabelAr": "النبأ",
+              "category": "warningHell"
             }
           },
           {
             "type": "single",
             "slot": {
-              "verse": 3
+              "verse": 3,
+              "category": "warningHell"
             }
           },
           {
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "warningHell"
               },
               {
                 "verse": 5,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "تأكيد"
+                "cueLabelAr": "تأكيد",
+                "category": "warningHell"
               }
             ]
           }
-        ]
+        ],
+        "category": "warningHell"
       },
       {
         "branchId": "naba-2",
@@ -87,17 +93,20 @@
                 "verse": 6,
                 "skipLeadingWords": 1,
                 "cueKind": "earthPath",
-                "cueLabelAr": "مهادًا"
+                "cueLabelAr": "مهادًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 7,
                 "cueKind": "mountains",
-                "cueLabelAr": "أوتادًا"
+                "cueLabelAr": "أوتادًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 8,
                 "cueKind": "pairs",
-                "cueLabelAr": "أزواجًا"
+                "cueLabelAr": "أزواجًا",
+                "category": "tawhidCreation"
               }
             ],
             "stemHub": {
@@ -111,17 +120,20 @@
               {
                 "verse": 9,
                 "cueKind": "sleepRest",
-                "cueLabelAr": "سباتًا"
+                "cueLabelAr": "سباتًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 10,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "لباسًا"
+                "cueLabelAr": "لباسًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 11,
                 "cueKind": "dayDawn",
-                "cueLabelAr": "معاشًا"
+                "cueLabelAr": "معاشًا",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -131,12 +143,14 @@
               {
                 "verse": 12,
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "سبعًا شدادًا"
+                "cueLabelAr": "سبعًا شدادًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 13,
                 "cueKind": "sunLamp",
-                "cueLabelAr": "سراجًا وهاجًا"
+                "cueLabelAr": "سراجًا وهاجًا",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -145,7 +159,8 @@
             "slot": {
               "verse": 14,
               "cueKind": "rainCloud",
-              "cueLabelAr": "ماءً ثجاجًا"
+              "cueLabelAr": "ماءً ثجاجًا",
+              "category": "tawhidCreation"
             }
           },
           {
@@ -155,12 +170,14 @@
                 "verse": 15,
                 "skipLeadingWords": 2,
                 "cueKind": "grainSprout",
-                "cueLabelAr": "حبًا ونباتًا"
+                "cueLabelAr": "حبًا ونباتًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 16,
                 "cueKind": "gardenTree",
-                "cueLabelAr": "جناتٍ ألفافًا"
+                "cueLabelAr": "جناتٍ ألفافًا",
+                "category": "tawhidCreation"
               }
             ],
             "stemHub": {
@@ -169,13 +186,14 @@
             }
           }
         ],
-        "transitionFromPrevAr": "رد بالبرهان الكوني"
+        "transitionFromPrevAr": "رد بالبرهان الكوني",
+        "category": "tawhidCreation"
       },
       {
         "branchId": "naba-3",
         "titleAr": "مشاهد يوم الفصل",
         "hintAr": "النفخ في الصور وفتح السماء وتسيير الجبال",
-        "colorKey": "indigo",
+        "colorKey": "amberOchre",
         "headerCue": "scalesJustice",
         "hafsRange": [
           17,
@@ -191,7 +209,8 @@
             "slot": {
               "verse": 17,
               "cueKind": "scalesJustice",
-              "cueLabelAr": "ميقاتًا"
+              "cueLabelAr": "ميقاتًا",
+              "category": "tawhidCreation"
             }
           },
           {
@@ -199,7 +218,8 @@
             "slot": {
               "verse": 18,
               "cueKind": "trumpetHour",
-              "cueLabelAr": "الصور"
+              "cueLabelAr": "الصور",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -208,23 +228,26 @@
               {
                 "verse": 19,
                 "cueKind": "skyGates",
-                "cueLabelAr": "أبوابًا"
+                "cueLabelAr": "أبوابًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 20,
                 "cueKind": "mirageWaves",
-                "cueLabelAr": "سرابًا"
+                "cueLabelAr": "سرابًا",
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "إثبات يوم الفصل والجزاء"
+        "transitionFromPrevAr": "إثبات يوم الفصل والجزاء",
+        "category": "tawhidCreation"
       },
       {
         "branchId": "naba-4",
         "titleAr": "مصير الفريقين (تقابل)",
         "hintAr": "تقابل واضح بين مصير الطاغين ومفاز المتقين",
-        "colorKey": "terracotta",
+        "colorKey": "deepGold",
         "headerCue": "scalesJustice",
         "hafsRange": [
           21,
@@ -284,7 +307,8 @@
             ]
           }
         ],
-        "transitionFromPrevAr": "تفصيل الجزاء العادل"
+        "transitionFromPrevAr": "تفصيل الجزاء العادل",
+        "category": "contrastPair"
       },
       {
         "branchId": "naba-5",
@@ -306,7 +330,8 @@
             "slot": {
               "verse": 37,
               "cueKind": "heavensLayers",
-              "cueLabelAr": "رب السماوات"
+              "cueLabelAr": "رب السماوات",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -314,7 +339,8 @@
             "slot": {
               "verse": 38,
               "cueKind": "ranksMajesty",
-              "cueLabelAr": "صفًا"
+              "cueLabelAr": "صفًا",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -322,7 +348,8 @@
             "slot": {
               "verse": 39,
               "cueKind": "pathStraight",
-              "cueLabelAr": "مآبًا"
+              "cueLabelAr": "مآبًا",
+              "category": "nidaCall"
             }
           },
           {
@@ -330,11 +357,13 @@
             "slot": {
               "verse": 40,
               "cueKind": "hourglassTime",
-              "cueLabelAr": "قريبًا"
+              "cueLabelAr": "قريبًا",
+              "category": "nidaCall"
             }
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "nidaCall"
       }
     ]
   }

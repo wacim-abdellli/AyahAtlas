@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 16,
@@ -14,18 +14,19 @@
     "warshCount": 128,
     "branches": [
       {
-        "branchId": "s16-b1",
+        "branchId": "s16-b1-p1",
         "titleAr": "الاستفتاح والمحور الأول",
         "hintAr": "بداية السورة — تعداد النعم الربانية ووجوب الشكر والعدل",
-        "colorKey": "amberOchre",
+        "colorKey": "emeraldEarth",
         "headerCue": "honeyBee",
+        "category": "legislationEthics",
         "hafsRange": [
           1,
-          24
+          12
         ],
         "warshRange": [
           1,
-          24
+          12
         ],
         "blocks": [
           {
@@ -33,13 +34,16 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "honeyBee"
+                "cueKind": "honeyBee",
+                "category": "legislationEthics"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "legislationEthics"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -47,13 +51,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "legislationEthics"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "legislationEthics"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -61,13 +68,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "legislationEthics"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "legislationEthics"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -75,87 +85,121 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "legislationEthics"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "legislationEthics"
               },
               {
-                "verse": 12
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 13
-              },
-              {
-                "verse": 14
-              },
-              {
-                "verse": 15
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 16
-              },
-              {
-                "verse": 17
-              },
-              {
-                "verse": 18
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 19
-              },
-              {
-                "verse": 20
-              },
-              {
-                "verse": 21
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 22
-              },
-              {
-                "verse": 23
-              },
-              {
-                "verse": 24
+                "verse": 12,
+                "category": "legislationEthics"
               }
             ]
           }
         ]
       },
       {
-        "branchId": "s16-b2",
-        "titleAr": "المقطع 2 من 6",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
+        "branchId": "s16-b1-p2",
+        "titleAr": "الاستفتاح والمحور الأول (تتمّة)",
+        "hintAr": "بداية السورة — تعداد النعم الربانية ووجوب الشكر والعدل",
         "colorKey": "emeraldEarth",
+        "headerCue": "honeyBee",
+        "category": "legislationEthics",
+        "hafsRange": [
+          13,
+          24
+        ],
+        "warshRange": [
+          13,
+          24
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 13,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 14,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 15,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 16,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 17,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 18,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 19,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 20,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 21,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 22,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 23,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 24,
+                "category": "legislationEthics"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s16-b2-p1",
+        "titleAr": "سنة الإمهال وشبهة الجاحدين",
+        "hintAr": "تحمل أوزار الإضلال وسجود كل دابة وملائكة لله",
+        "colorKey": "terracotta",
         "headerCue": "bookKitab",
+        "category": "warningHell",
         "hafsRange": [
           25,
-          48
+          36
         ],
         "warshRange": [
           25,
-          48
+          36
         ],
         "blocks": [
           {
@@ -163,13 +207,16 @@
             "slots": [
               {
                 "verse": 25,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "warningHell"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "warningHell"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "warningHell"
               }
             ]
           },
@@ -177,13 +224,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "warningHell"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "category": "warningHell"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "warningHell"
               }
             ]
           },
@@ -191,13 +241,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 31
+                "verse": 31,
+                "category": "warningHell"
               },
               {
-                "verse": 32
+                "verse": 32,
+                "category": "warningHell"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "warningHell"
               }
             ]
           },
@@ -205,69 +258,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34
+                "verse": 34,
+                "category": "warningHell"
               },
               {
-                "verse": 35
+                "verse": 35,
+                "category": "warningHell"
               },
               {
-                "verse": 36
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 37
-              },
-              {
-                "verse": 38
-              },
-              {
-                "verse": 39
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 40
-              },
-              {
-                "verse": 41
-              },
-              {
-                "verse": 42
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 43
-              },
-              {
-                "verse": 44
-              },
-              {
-                "verse": 45
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 46
-              },
-              {
-                "verse": 47
-              },
-              {
-                "verse": 48
+                "verse": 36,
+                "category": "warningHell"
               }
             ]
           }
@@ -275,18 +275,105 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s16-b3",
-        "titleAr": "المقطع 3 من 6",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "deepGold",
+        "branchId": "s16-b2-p2",
+        "titleAr": "سنة الإمهال وشبهة الجاحدين (تتمّة)",
+        "hintAr": "تحمل أوزار الإضلال وسجود كل دابة وملائكة لله",
+        "colorKey": "terracotta",
         "headerCue": "bookKitab",
+        "category": "warningHell",
+        "hafsRange": [
+          37,
+          48
+        ],
+        "warshRange": [
+          37,
+          48
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 37,
+                "category": "warningHell"
+              },
+              {
+                "verse": 38,
+                "category": "warningHell"
+              },
+              {
+                "verse": 39,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 40,
+                "category": "warningHell"
+              },
+              {
+                "verse": 41,
+                "category": "warningHell"
+              },
+              {
+                "verse": 42,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 43,
+                "category": "warningHell"
+              },
+              {
+                "verse": 44,
+                "category": "warningHell"
+              },
+              {
+                "verse": 45,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 46,
+                "category": "warningHell"
+              },
+              {
+                "verse": 47,
+                "category": "warningHell"
+              },
+              {
+                "verse": 48,
+                "category": "warningHell"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s16-b3-p1",
+        "titleAr": "نعم السمع والألبان والنحل",
+        "hintAr": "تدبر الرزق والمأكل وشراب النحل المختلف ألوانه شفاءً",
+        "colorKey": "amberOchre",
+        "headerCue": "bookKitab",
+        "category": "tawhidCreation",
         "hafsRange": [
           49,
-          72
+          60
         ],
         "warshRange": [
           49,
-          72
+          60
         ],
         "blocks": [
           {
@@ -294,13 +381,16 @@
             "slots": [
               {
                 "verse": 49,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 50
+                "verse": 50,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 51
+                "verse": 51,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -308,13 +398,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 52
+                "verse": 52,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 53
+                "verse": 53,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 54
+                "verse": 54,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -322,13 +415,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 55
+                "verse": 55,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 56
+                "verse": 56,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 57
+                "verse": 57,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -336,69 +432,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 58
+                "verse": 58,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 59
+                "verse": 59,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 60
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 61
-              },
-              {
-                "verse": 62
-              },
-              {
-                "verse": 63
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 64
-              },
-              {
-                "verse": 65
-              },
-              {
-                "verse": 66
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 67
-              },
-              {
-                "verse": 68
-              },
-              {
-                "verse": 69
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 70
-              },
-              {
-                "verse": 71
-              },
-              {
-                "verse": 72
+                "verse": 60,
+                "category": "tawhidCreation"
               }
             ]
           }
@@ -406,18 +449,105 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s16-b4",
-        "titleAr": "المقطع 4 من 6",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "sageGarden",
+        "branchId": "s16-b3-p2",
+        "titleAr": "نعم السمع والألبان والنحل (تتمّة)",
+        "hintAr": "تدبر الرزق والمأكل وشراب النحل المختلف ألوانه شفاءً",
+        "colorKey": "amberOchre",
         "headerCue": "bookKitab",
+        "category": "tawhidCreation",
+        "hafsRange": [
+          61,
+          72
+        ],
+        "warshRange": [
+          61,
+          72
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 61,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 62,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 63,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 64,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 65,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 66,
+                "category": "tawhidCreation"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 67,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 68,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 69,
+                "category": "tawhidCreation"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 70,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 71,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 72,
+                "category": "tawhidCreation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s16-b4-p1",
+        "titleAr": "بطلان الأصنام وأمر العدل والإحسان",
+        "hintAr": "ضرب الأمثال ووصية العدل والإحسان وإيتاء ذي القربى",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           73,
-          96
+          84
         ],
         "warshRange": [
           73,
-          96
+          84
         ],
         "blocks": [
           {
@@ -425,13 +555,16 @@
             "slots": [
               {
                 "verse": 73,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
-                "verse": 74
+                "verse": 74,
+                "category": "legislationEthics"
               },
               {
-                "verse": 75
+                "verse": 75,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -439,13 +572,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 76
+                "verse": 76,
+                "category": "legislationEthics"
               },
               {
-                "verse": 77
+                "verse": 77,
+                "category": "legislationEthics"
               },
               {
-                "verse": 78
+                "verse": 78,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -453,13 +589,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 79
+                "verse": 79,
+                "category": "legislationEthics"
               },
               {
-                "verse": 80
+                "verse": 80,
+                "category": "legislationEthics"
               },
               {
-                "verse": 81
+                "verse": 81,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -467,69 +606,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 82
+                "verse": 82,
+                "category": "legislationEthics"
               },
               {
-                "verse": 83
+                "verse": 83,
+                "category": "legislationEthics"
               },
               {
-                "verse": 84
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 85
-              },
-              {
-                "verse": 86
-              },
-              {
-                "verse": 87
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 88
-              },
-              {
-                "verse": 89
-              },
-              {
-                "verse": 90
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 91
-              },
-              {
-                "verse": 92
-              },
-              {
-                "verse": 93
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 94
-              },
-              {
-                "verse": 95
-              },
-              {
-                "verse": 96
+                "verse": 84,
+                "category": "legislationEthics"
               }
             ]
           }
@@ -537,18 +623,105 @@
         "transitionFromPrevAr": "انتقال متتابع"
       },
       {
-        "branchId": "s16-b5",
-        "titleAr": "المقطع 5 من 6",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "terracotta",
+        "branchId": "s16-b4-p2",
+        "titleAr": "بطلان الأصنام وأمر العدل والإحسان (تتمّة)",
+        "hintAr": "ضرب الأمثال ووصية العدل والإحسان وإيتاء ذي القربى",
+        "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          85,
+          96
+        ],
+        "warshRange": [
+          85,
+          96
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 85,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 86,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 87,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 88,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 89,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 90,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 91,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 92,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 93,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 94,
+                "category": "warningHell"
+              },
+              {
+                "verse": 95,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 96,
+                "category": "legislationEthics"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "branchId": "s16-b5-p1",
+        "titleAr": "الحياة الطيبة والوفاء بالعهد",
+        "hintAr": "جزاء العمل الصالح وإبراهيم أمةً والحكمة والموعظة الحسنة",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
         "hafsRange": [
           97,
-          120
+          108
         ],
         "warshRange": [
           97,
-          120
+          108
         ],
         "blocks": [
           {
@@ -556,13 +729,16 @@
             "slots": [
               {
                 "verse": 97,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
-                "verse": 98
+                "verse": 98,
+                "category": "legislationEthics"
               },
               {
-                "verse": 99
+                "verse": 99,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -570,13 +746,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 100
+                "verse": 100,
+                "category": "legislationEthics"
               },
               {
-                "verse": 101
+                "verse": 101,
+                "category": "legislationEthics"
               },
               {
-                "verse": 102
+                "verse": 102,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -584,13 +763,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 103
+                "verse": 103,
+                "category": "legislationEthics"
               },
               {
-                "verse": 104
+                "verse": 104,
+                "category": "warningHell"
               },
               {
-                "verse": 105
+                "verse": 105,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -598,74 +780,107 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 106
+                "verse": 106,
+                "category": "warningHell"
               },
               {
-                "verse": 107
+                "verse": 107,
+                "category": "legislationEthics"
               },
               {
-                "verse": 108
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 109
-              },
-              {
-                "verse": 110
-              },
-              {
-                "verse": 111
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 112
-              },
-              {
-                "verse": 113
-              },
-              {
-                "verse": 114
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 115
-              },
-              {
-                "verse": 116
-              },
-              {
-                "verse": 117
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 118
-              },
-              {
-                "verse": 119
-              },
-              {
-                "verse": 120
+                "verse": 108,
+                "category": "legislationEthics"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s16-b5-p2",
+        "titleAr": "الحياة الطيبة والوفاء بالعهد (تتمّة)",
+        "hintAr": "جزاء العمل الصالح وإبراهيم أمةً والحكمة والموعظة الحسنة",
+        "colorKey": "emeraldEarth",
+        "headerCue": "bookKitab",
+        "category": "legislationEthics",
+        "hafsRange": [
+          109,
+          120
+        ],
+        "warshRange": [
+          109,
+          120
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 109,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 110,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 111,
+                "category": "hereafterUnseen"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 112,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 113,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 114,
+                "category": "legislationEthics"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 115,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 116,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 117,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 118,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 119,
+                "category": "legislationEthics"
+              },
+              {
+                "verse": 120,
+                "category": "legislationEthics"
+              }
+            ]
+          }
+        ]
       },
       {
         "branchId": "s16-b6",
@@ -687,13 +902,16 @@
             "slots": [
               {
                 "verse": 121,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "prophetsStory"
               },
               {
-                "verse": 122
+                "verse": 122,
+                "category": "prophetsStory"
               },
               {
-                "verse": 123
+                "verse": 123,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -701,13 +919,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 124
+                "verse": 124,
+                "category": "prophetsStory"
               },
               {
-                "verse": 125
+                "verse": 125,
+                "category": "prophetsStory"
               },
               {
-                "verse": 126
+                "verse": 126,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -715,15 +936,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 127
+                "verse": 127,
+                "category": "prophetsStory"
               },
               {
-                "verse": 128
+                "verse": 128,
+                "category": "prophetsStory"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "prophetsStory"
       }
     ]
   }

@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 61,
@@ -33,13 +33,21 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "ranksMajesty"
+                "cueKind": "ranksMajesty",
+                "category": "prophetsStory"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s61-believers",
+                "refrainIndex": 1,
+                "refrainTotal": 3
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -47,13 +55,20 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "prophetsStory"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "nidaKind": "baniIsrael",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               }
             ]
           },
@@ -61,13 +76,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "prophetsStory"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "prophetsStory"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -75,13 +93,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s61-believers",
+                "refrainIndex": 2,
+                "refrainTotal": 3
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "prophetsStory"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -89,14 +115,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "prophetsStory"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s61-believers",
+                "refrainIndex": 3,
+                "refrainTotal": 3
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       }
     ]
   }

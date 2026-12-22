@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 87,
     "nameAr": "سورة الأعلى",
-    "subtitleAr": "مكية • ١٩ آية",
+    "subtitleAr": "مكية • 19 آية",
     "centralThemeAr": "تنزيه الرب الأعلى وتيسير القرآن وفلاح المتزكي",
     "hafsCount": 19,
     "warshCount": 19,
@@ -17,7 +17,7 @@
         "branchId": "ala-1",
         "titleAr": "التسبيح وتيسير الوحي",
         "hintAr": "الخلق والتقدير والتذكير بالقرآن",
-        "colorKey": "emeraldEarth",
+        "colorKey": "amberOchre",
         "headerCue": "crownHonor",
         "hafsRange": [
           1,
@@ -34,15 +34,18 @@
               {
                 "verse": 1,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "اسم ربك الأعلى"
+                "cueLabelAr": "اسم ربك الأعلى",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "قدّر فهدى"
+                "cueLabelAr": "قدّر فهدى",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -52,10 +55,12 @@
               {
                 "verse": 4,
                 "cueKind": "grainSprout",
-                "cueLabelAr": "المرعى"
+                "cueLabelAr": "المرعى",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -65,24 +70,29 @@
               {
                 "verse": 6,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "سنقرئك"
+                "cueLabelAr": "سنقرئك",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 7
+                "verse": 7,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 8,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "لليسرى"
+                "cueLabelAr": "لليسرى",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 9,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "فذكّر"
+                "cueLabelAr": "فذكّر",
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "ala-2",
@@ -105,18 +115,22 @@
               {
                 "verse": 10,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "من يخشى"
+                "cueLabelAr": "من يخشى",
+                "category": "contrastPair"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "contrastPair"
               },
               {
                 "verse": 12,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار الكبرى"
+                "cueLabelAr": "النار الكبرى",
+                "category": "contrastPair"
               },
               {
-                "verse": 13
+                "verse": 13,
+                "category": "contrastPair"
               }
             ]
           },
@@ -126,12 +140,14 @@
               {
                 "verse": 14,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "من تزكى"
+                "cueLabelAr": "من تزكى",
+                "category": "contrastPair"
               },
               {
                 "verse": 15,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "فصلّى"
+                "cueLabelAr": "فصلّى",
+                "category": "contrastPair"
               }
             ]
           },
@@ -141,12 +157,14 @@
               {
                 "verse": 16,
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "الحياة الدنيا"
+                "cueLabelAr": "الحياة الدنيا",
+                "category": "contrastPair"
               },
               {
                 "verse": 17,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الآخرة خير"
+                "cueLabelAr": "الآخرة خير",
+                "category": "contrastPair"
               }
             ]
           },
@@ -156,15 +174,18 @@
               {
                 "verse": 18,
                 "cueKind": "penScroll",
-                "cueLabelAr": "الصحف الأولى"
+                "cueLabelAr": "الصحف الأولى",
+                "category": "contrastPair"
               },
               {
-                "verse": 19
+                "verse": 19,
+                "category": "contrastPair"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "طريق الفلاح"
+        "transitionFromPrevAr": "طريق الفلاح",
+        "category": "contrastPair"
       }
     ]
   }

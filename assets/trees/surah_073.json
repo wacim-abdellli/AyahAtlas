@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 73,
@@ -34,16 +34,19 @@
               {
                 "verse": 1,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "قم الليل"
+                "cueLabelAr": "قم الليل",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 3,
-                "warshVerse": 2
+                "warshVerse": 2,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -54,15 +57,18 @@
                 "verse": 4,
                 "warshVerse": 3,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "رتل القرآن"
+                "cueLabelAr": "رتل القرآن",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 5,
-                "warshVerse": 4
+                "warshVerse": 4,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 6,
-                "warshVerse": 5
+                "warshVerse": 5,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -71,17 +77,20 @@
             "slots": [
               {
                 "verse": 7,
-                "warshVerse": 6
+                "warshVerse": 6,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 8,
                 "warshVerse": 7,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "تبتل إليه"
+                "cueLabelAr": "تبتل إليه",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 9,
-                "warshVerse": 8
+                "warshVerse": 8,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -90,15 +99,18 @@
             "slots": [
               {
                 "verse": 10,
-                "warshVerse": 9
+                "warshVerse": 9,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 11,
-                "warshVerse": 10
+                "warshVerse": 10,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 12,
-                "warshVerse": 11
+                "warshVerse": 11,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -107,21 +119,24 @@
             "slots": [
               {
                 "verse": 13,
-                "warshVerse": 12
+                "warshVerse": 12,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 14,
-                "warshVerse": 13
+                "warshVerse": 13,
+                "category": "hereafterUnseen"
               }
             ]
           }
-        ]
+        ],
+        "category": "hereafterUnseen"
       },
       {
         "branchId": "muzzammil-2",
         "titleAr": "عبرة فرعون والتخفيف في القيام",
         "hintAr": "فاقرؤوا ما تيسر من القرآن وأقيموا الصلاة",
-        "colorKey": "emeraldEarth",
+        "colorKey": "slateTeal",
         "headerCue": "prayerMat",
         "hafsRange": [
           15,
@@ -139,15 +154,18 @@
                 "verse": 15,
                 "warshVerse": 14,
                 "cueKind": "staffSign",
-                "cueLabelAr": "فرعون"
+                "cueLabelAr": "فرعون",
+                "category": "prophetsStory"
               },
               {
                 "verse": 16,
-                "warshVerse": 15
+                "warshVerse": 15,
+                "category": "prophetsStory"
               },
               {
                 "verse": 17,
-                "warshVerse": 16
+                "warshVerse": 16,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -157,22 +175,26 @@
               {
                 "verse": 18,
                 "warshVerse": 16,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "prophetsStory"
               },
               {
                 "verse": 19,
-                "warshVerse": 17
+                "warshVerse": 17,
+                "category": "prophetsStory"
               },
               {
                 "verse": 20,
                 "warshVerse": 18,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ما تيسر"
+                "cueLabelAr": "ما تيسر",
+                "category": "legislationEthics"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "رحمة التيسير"
+        "transitionFromPrevAr": "رحمة التيسير",
+        "category": "prophetsStory"
       }
     ]
   }

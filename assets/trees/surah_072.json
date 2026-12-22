@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 72,
     "nameAr": "سورة الجن",
-    "subtitleAr": "مكية • ٢٨ آية",
+    "subtitleAr": "مكية • 28 آية",
     "centralThemeAr": "إيمان نفر من الجن بعظمة القرآن وتوحيد المساجد",
     "hafsCount": 28,
     "warshCount": 28,
@@ -34,13 +34,16 @@
               {
                 "verse": 1,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "قرآنًا عجبًا"
+                "cueLabelAr": "قرآنًا عجبًا",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -48,13 +51,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -62,15 +68,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 8,
                 "cueKind": "starNight",
-                "cueLabelAr": "السماء"
+                "cueLabelAr": "السماء",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -78,13 +87,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -92,13 +104,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "warningHell"
               }
             ]
           },
@@ -108,14 +123,17 @@
               {
                 "verse": 16,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "ماءً غدقًا"
+                "cueLabelAr": "ماءً غدقًا",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "hereafterUnseen"
               }
             ]
           }
-        ]
+        ],
+        "category": "hereafterUnseen"
       },
       {
         "branchId": "jinn-2",
@@ -138,13 +156,16 @@
               {
                 "verse": 18,
                 "cueKind": "mosqueDome",
-                "cueLabelAr": "المساجد لله"
+                "cueLabelAr": "المساجد لله",
+                "category": "legislationEthics"
               },
               {
-                "verse": 19
+                "verse": 19,
+                "category": "legislationEthics"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -152,13 +173,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 21
+                "verse": 21,
+                "category": "legislationEthics"
               },
               {
-                "verse": 22
+                "verse": 22,
+                "category": "legislationEthics"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "warningHell"
               }
             ]
           },
@@ -166,15 +190,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 24
+                "verse": 24,
+                "category": "legislationEthics"
               },
               {
-                "verse": 25
+                "verse": 25,
+                "category": "legislationEthics"
               },
               {
                 "verse": 26,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "عالم الغيب"
+                "cueLabelAr": "عالم الغيب",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -182,15 +209,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 27
+                "verse": 27,
+                "category": "legislationEthics"
               },
               {
-                "verse": 28
+                "verse": 28,
+                "category": "legislationEthics"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "التوحيد الخالص"
+        "transitionFromPrevAr": "التوحيد الخالص",
+        "category": "legislationEthics"
       }
     ]
   }

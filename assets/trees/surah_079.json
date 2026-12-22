@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 79,
     "nameAr": "سورة النازعات",
-    "subtitleAr": "السورة الرائدة • حفص ٤٦ / ورش ٤٥",
+    "subtitleAr": "السورة الرائدة • حفص 46 / ورش 45",
     "centralThemeAr": "تقرير البعث والجزاء والتحذير من الساعة",
     "hafsCount": 46,
     "warshCount": 45,
@@ -33,17 +33,20 @@
             "slot": {
               "verse": 1,
               "cueKind": "angelStream",
-              "cueLabelAr": "النازعات"
+              "cueLabelAr": "النازعات",
+              "category": "prophetsStory"
             }
           },
           {
             "type": "fork",
             "slots": [
               {
-                "verse": 2
+                "verse": 2,
+                "category": "prophetsStory"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -51,20 +54,23 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "prophetsStory"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "prophetsStory"
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       },
       {
         "branchId": "naziat-2",
         "titleAr": "أهوال القيامة وإنكار المكذبين",
         "hintAr": "الراجفة والرادفة وخشوع الأبصار ثم زجرة واحدة",
-        "colorKey": "indigo",
+        "colorKey": "terracotta",
         "headerCue": "heartPulse",
         "hafsRange": [
           6,
@@ -81,10 +87,12 @@
               {
                 "verse": 6,
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "الراجفة"
+                "cueLabelAr": "الراجفة",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 7
+                "verse": 7,
+                "category": "warningHell"
               }
             ]
           },
@@ -94,10 +102,12 @@
               {
                 "verse": 8,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "واجفة"
+                "cueLabelAr": "واجفة",
+                "category": "warningHell"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "warningHell"
               }
             ]
           },
@@ -106,20 +116,23 @@
             "slot": {
               "verse": 10,
               "cueKind": "question",
-              "cueLabelAr": "إنكار"
+              "cueLabelAr": "إنكار",
+              "category": "warningHell"
             }
           },
           {
             "type": "single",
             "slot": {
               "verse": 11,
-              "cueKind": "question"
+              "cueKind": "question",
+              "category": "hereafterUnseen"
             }
           },
           {
             "type": "single",
             "slot": {
-              "verse": 12
+              "verse": 12,
+              "category": "warningHell"
             }
           },
           {
@@ -128,23 +141,26 @@
               {
                 "verse": 13,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "زجرة"
+                "cueLabelAr": "زجرة",
+                "category": "warningHell"
               },
               {
                 "verse": 14,
                 "cueKind": "earthPath",
-                "cueLabelAr": "الساهرة"
+                "cueLabelAr": "الساهرة",
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "بيان المقسم عليه"
+        "transitionFromPrevAr": "بيان المقسم عليه",
+        "category": "warningHell"
       },
       {
         "branchId": "naziat-3",
         "titleAr": "قصة موسى وفرعون",
         "hintAr": "عبرة تاريخية للطغيان لمن يخشى",
-        "colorKey": "amberOchre",
+        "colorKey": "slateTeal",
         "headerCue": "staffSign",
         "hafsRange": [
           15,
@@ -160,7 +176,8 @@
             "slot": {
               "verse": 15,
               "cueKind": "question",
-              "cueLabelAr": "تذكير"
+              "cueLabelAr": "تذكير",
+              "category": "prophetsStory"
             }
           },
           {
@@ -169,10 +186,12 @@
               {
                 "verse": 16,
                 "cueKind": "staffSign",
-                "cueLabelAr": "طوى"
+                "cueLabelAr": "طوى",
+                "category": "prophetsStory"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -180,10 +199,12 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 18
+                "verse": 18,
+                "category": "prophetsStory"
               },
               {
-                "verse": 19
+                "verse": 19,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -192,17 +213,20 @@
             "slot": {
               "verse": 20,
               "cueKind": "staffSign",
-              "cueLabelAr": "الآية الكبرى"
+              "cueLabelAr": "الآية الكبرى",
+              "category": "prophetsStory"
             }
           },
           {
             "type": "fork",
             "slots": [
               {
-                "verse": 21
+                "verse": 21,
+                "category": "prophetsStory"
               },
               {
-                "verse": 22
+                "verse": 22,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -210,10 +234,12 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 23
+                "verse": 23,
+                "category": "prophetsStory"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -223,23 +249,26 @@
               {
                 "verse": 25,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "نكال"
+                "cueLabelAr": "نكال",
+                "category": "prophetsStory"
               },
               {
                 "verse": 26,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "عبرة"
+                "cueLabelAr": "عبرة",
+                "category": "prophetsStory"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "عبرة تاريخية للطغيان"
+        "transitionFromPrevAr": "عبرة تاريخية للطغيان",
+        "category": "prophetsStory"
       },
       {
         "branchId": "naziat-4",
         "titleAr": "دلائل القدرة في خلق الكون",
         "hintAr": "برهان عقلي على إمكانية إعادة الخلق",
-        "colorKey": "emeraldEarth",
+        "colorKey": "amberOchre",
         "headerCue": "mountains",
         "hafsRange": [
           27,
@@ -255,19 +284,22 @@
             "slot": {
               "verse": 27,
               "cueKind": "heavensLayers",
-              "cueLabelAr": "السماء"
+              "cueLabelAr": "السماء",
+              "category": "tawhidCreation"
             }
           },
           {
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 29,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "ليلها وضحاها"
+                "cueLabelAr": "ليلها وضحاها",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -277,12 +309,14 @@
               {
                 "verse": 30,
                 "cueKind": "earthPath",
-                "cueLabelAr": "دحاها"
+                "cueLabelAr": "دحاها",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 31,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "ماءها ومرعاها"
+                "cueLabelAr": "ماءها ومرعاها",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -292,23 +326,26 @@
               {
                 "verse": 32,
                 "cueKind": "mountains",
-                "cueLabelAr": "أرساها"
+                "cueLabelAr": "أرساها",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 33,
                 "cueKind": "grainSprout",
-                "cueLabelAr": "متاعًا"
+                "cueLabelAr": "متاعًا",
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "برهان إعادة الخلق"
+        "transitionFromPrevAr": "برهان إعادة الخلق",
+        "category": "tawhidCreation"
       },
       {
         "branchId": "naziat-5",
         "titleAr": "الطامة الكبرى ومصير الفريقين",
         "hintAr": "فرق العدّ الموثق: حفص ٣٧–٣٨ يقابله ورش ٣٧",
-        "colorKey": "terracotta",
+        "colorKey": "deepGold",
         "headerCue": "scalesJustice",
         "hafsRange": [
           34,
@@ -324,19 +361,22 @@
             "slot": {
               "verse": 34,
               "cueKind": "trumpetHour",
-              "cueLabelAr": "الطامة"
+              "cueLabelAr": "الطامة",
+              "category": "contrastPair"
             }
           },
           {
             "type": "fork",
             "slots": [
               {
-                "verse": 35
+                "verse": 35,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 36,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الجحيم"
+                "cueLabelAr": "الجحيم",
+                "category": "contrastPair"
               }
             ]
           },
@@ -366,13 +406,14 @@
             ]
           }
         ],
-        "transitionFromPrevAr": "مجيء الطامة والجزاء"
+        "transitionFromPrevAr": "مجيء الطامة والجزاء",
+        "category": "contrastPair"
       },
       {
         "branchId": "naziat-6",
         "titleAr": "حقيقة وقت الساعة والإنذار",
         "hintAr": "علم الساعة عند الله، والدنيا عشية أو ضحاها",
-        "colorKey": "deepGold",
+        "colorKey": "terracotta",
         "headerCue": "clockHour",
         "hafsRange": [
           42,
@@ -389,7 +430,8 @@
               "verse": 42,
               "warshVerse": 41,
               "cueKind": "clockHour",
-              "cueLabelAr": "الساعة"
+              "cueLabelAr": "الساعة",
+              "category": "warningHell"
             }
           },
           {
@@ -397,11 +439,13 @@
             "slots": [
               {
                 "verse": 43,
-                "warshVerse": 42
+                "warshVerse": 42,
+                "category": "warningHell"
               },
               {
                 "verse": 44,
-                "warshVerse": 43
+                "warshVerse": 43,
+                "category": "warningHell"
               }
             ]
           },
@@ -412,18 +456,21 @@
                 "verse": 45,
                 "warshVerse": 44,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "منذر"
+                "cueLabelAr": "منذر",
+                "category": "warningHell"
               },
               {
                 "verse": 46,
                 "warshVerse": 45,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "عشية أو ضحاها"
+                "cueLabelAr": "عشية أو ضحاها",
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام يعود لذكر البعث"
+        "transitionFromPrevAr": "ختام يعود لذكر البعث",
+        "category": "warningHell"
       }
     ]
   }

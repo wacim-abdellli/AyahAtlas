@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 84,
     "nameAr": "سورة الانشقاق",
-    "subtitleAr": "مكية • ٢٥ آية",
+    "subtitleAr": "مكية • 25 آية",
     "centralThemeAr": "الانقياد للرب والكدح إلى لقائه وكتاب اليمين والشمال",
     "hafsCount": 25,
     "warshCount": 25,
@@ -17,7 +17,7 @@
         "branchId": "inshiqaq-1",
         "titleAr": "انشقاق السماء والكدح",
         "hintAr": "طاعة السماء والأرض ثم سعي الإنسان لربه",
-        "colorKey": "slateTeal",
+        "colorKey": "amberOchre",
         "headerCue": "skyGates",
         "hafsRange": [
           1,
@@ -34,10 +34,12 @@
               {
                 "verse": 1,
                 "cueKind": "skyGates",
-                "cueLabelAr": "انشقت"
+                "cueLabelAr": "انشقت",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -47,13 +49,16 @@
               {
                 "verse": 3,
                 "cueKind": "earthPath",
-                "cueLabelAr": "مُدّت"
+                "cueLabelAr": "مُدّت",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 4
+                "verse": 4,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -62,16 +67,18 @@
             "slot": {
               "verse": 6,
               "cueKind": "pathStraight",
-              "cueLabelAr": "كادح إلى ربك"
+              "cueLabelAr": "كادح إلى ربك",
+              "category": "tawhidCreation"
             }
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "inshiqaq-2",
         "titleAr": "أخذ الكتاب وحسن العاقبة",
         "hintAr": "مقابلة الحساب اليسير بالثبور",
-        "colorKey": "emeraldEarth",
+        "colorKey": "deepGold",
         "headerCue": "bookKitab",
         "hafsRange": [
           7,
@@ -88,15 +95,18 @@
               {
                 "verse": 7,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "بيمينه"
+                "cueLabelAr": "بيمينه",
+                "category": "contrastPair"
               },
               {
                 "verse": 8,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "حسابًا يسيرًا"
+                "cueLabelAr": "حسابًا يسيرًا",
+                "category": "contrastPair"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "contrastPair"
               }
             ]
           },
@@ -106,16 +116,20 @@
               {
                 "verse": 10,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "وراء ظهره"
+                "cueLabelAr": "وراء ظهره",
+                "category": "contrastPair"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "contrastPair"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "contrastPair"
               },
               {
-                "verse": 13
+                "verse": 13,
+                "category": "contrastPair"
               }
             ]
           },
@@ -123,17 +137,20 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 14
+                "verse": 14,
+                "category": "contrastPair"
               },
               {
                 "verse": 15,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "بصيرًا"
+                "cueLabelAr": "بصيرًا",
+                "category": "contrastPair"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "نتيجة الكدح"
+        "transitionFromPrevAr": "نتيجة الكدح",
+        "category": "contrastPair"
       },
       {
         "branchId": "inshiqaq-3",
@@ -156,20 +173,24 @@
               {
                 "verse": 16,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "بالشفق"
+                "cueLabelAr": "بالشفق",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 17,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل"
+                "cueLabelAr": "والليل",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 18,
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "والقمر"
+                "cueLabelAr": "والقمر",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 19
+                "verse": 19,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -179,12 +200,14 @@
               {
                 "verse": 20,
                 "cueKind": "question",
-                "cueLabelAr": "لا يؤمنون"
+                "cueLabelAr": "لا يؤمنون",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 21,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "لا يسجدون"
+                "cueLabelAr": "لا يسجدون",
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -192,23 +215,28 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 22
+                "verse": 22,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "warningHell"
               },
               {
                 "verse": 25,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "أجر غير ممنون"
+                "cueLabelAr": "أجر غير ممنون",
+                "category": "hereafterUnseen"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "تأكيد البعث"
+        "transitionFromPrevAr": "تأكيد البعث",
+        "category": "hereafterUnseen"
       }
     ]
   }

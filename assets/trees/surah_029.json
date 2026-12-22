@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 29,
@@ -33,13 +33,16 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "spiderWeb"
+                "cueKind": "spiderWeb",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -47,13 +50,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -61,13 +67,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -75,13 +84,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -89,13 +101,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "prophetsStory"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -103,23 +118,27 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "hereafterUnseen"
               }
             ]
           }
-        ]
+        ],
+        "category": "hereafterUnseen"
       },
       {
         "branchId": "s29-b2",
-        "titleAr": "المقطع 2 من 4",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "indigo",
+        "titleAr": "آيات البدء والإعادة ولوط",
+        "hintAr": "دلائل النشأة الأولى وحوار إبراهيم مع قومه ولوط",
+        "colorKey": "amberOchre",
         "headerCue": "bookKitab",
         "hafsRange": [
           19,
@@ -135,13 +154,16 @@
             "slots": [
               {
                 "verse": 19,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -149,13 +171,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 22
+                "verse": 22,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "warningHell"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -163,13 +188,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 25
+                "verse": 25,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -177,13 +205,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -191,13 +222,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 31
+                "verse": 31,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 32
+                "verse": 32,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -205,24 +239,30 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34
+                "verse": 34,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 35
+                "verse": 35,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 36
+                "verse": 36,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "tawhidCreation"
       },
       {
         "branchId": "s29-b3",
-        "titleAr": "المقطع 3 من 4",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "emeraldEarth",
+        "titleAr": "شعيب وعاد وثمود ومثل العنكبوت",
+        "hintAr": "أوهن البيوت ووصية تلاوة الكتاب وإقامة الصلاة",
+        "colorKey": "terracotta",
         "headerCue": "bookKitab",
         "hafsRange": [
           37,
@@ -238,13 +278,16 @@
             "slots": [
               {
                 "verse": 37,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "warningHell"
               },
               {
-                "verse": 38
+                "verse": 38,
+                "category": "warningHell"
               },
               {
-                "verse": 39
+                "verse": 39,
+                "category": "warningHell"
               }
             ]
           },
@@ -252,13 +295,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 40
+                "verse": 40,
+                "category": "warningHell"
               },
               {
-                "verse": 41
+                "verse": 41,
+                "category": "warningHell"
               },
               {
-                "verse": 42
+                "verse": 42,
+                "category": "warningHell"
               }
             ]
           },
@@ -266,13 +312,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 43
+                "verse": 43,
+                "category": "warningHell"
               },
               {
-                "verse": 44
+                "verse": 44,
+                "category": "warningHell"
               },
               {
-                "verse": 45
+                "verse": 45,
+                "category": "warningHell"
               }
             ]
           },
@@ -280,13 +329,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 46
+                "verse": 46,
+                "category": "warningHell"
               },
               {
-                "verse": 47
+                "verse": 47,
+                "category": "warningHell"
               },
               {
-                "verse": 48
+                "verse": 48,
+                "category": "warningHell"
               }
             ]
           },
@@ -294,13 +346,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 49
+                "verse": 49,
+                "category": "warningHell"
               },
               {
-                "verse": 50
+                "verse": 50,
+                "category": "warningHell"
               },
               {
-                "verse": 51
+                "verse": 51,
+                "category": "warningHell"
               }
             ]
           },
@@ -308,18 +363,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 52
+                "verse": 52,
+                "category": "warningHell"
               },
               {
-                "verse": 53
+                "verse": 53,
+                "category": "warningHell"
               },
               {
-                "verse": 54
+                "verse": 54,
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "warningHell"
       },
       {
         "branchId": "s29-b4",
@@ -341,13 +400,18 @@
             "slots": [
               {
                 "verse": 55,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 56
+                "verse": 56,
+                "nidaKind": "myServants",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               },
               {
-                "verse": 57
+                "verse": 57,
+                "category": "nidaCall"
               }
             ]
           },
@@ -355,13 +419,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 58
+                "verse": 58,
+                "category": "nidaCall"
               },
               {
-                "verse": 59
+                "verse": 59,
+                "category": "nidaCall"
               },
               {
-                "verse": 60
+                "verse": 60,
+                "category": "nidaCall"
               }
             ]
           },
@@ -369,13 +436,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 61
+                "verse": 61,
+                "category": "nidaCall"
               },
               {
-                "verse": 62
+                "verse": 62,
+                "category": "nidaCall"
               },
               {
-                "verse": 63
+                "verse": 63,
+                "category": "nidaCall"
               }
             ]
           },
@@ -383,13 +453,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 64
+                "verse": 64,
+                "category": "nidaCall"
               },
               {
-                "verse": 65
+                "verse": 65,
+                "category": "nidaCall"
               },
               {
-                "verse": 66
+                "verse": 66,
+                "category": "nidaCall"
               }
             ]
           },
@@ -397,18 +470,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 67
+                "verse": 67,
+                "category": "nidaCall"
               },
               {
-                "verse": 68
+                "verse": 68,
+                "category": "warningHell"
               },
               {
-                "verse": 69
+                "verse": 69,
+                "category": "nidaCall"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "nidaCall"
       }
     ]
   }

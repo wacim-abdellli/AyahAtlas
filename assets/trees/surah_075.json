@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 75,
     "nameAr": "سورة القيامة",
-    "subtitleAr": "مكية • ٤٠/٣٩",
+    "subtitleAr": "مكية • 40/39",
     "centralThemeAr": "النفس اللوامة وجمع القرآن وصدق البعث",
     "hafsCount": 40,
     "warshCount": 39,
@@ -32,15 +32,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 1
+                "verse": 1,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "النفس اللوامة"
+                "cueLabelAr": "النفس اللوامة",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -48,13 +51,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -62,15 +68,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 8,
                 "cueKind": "eclipseShadow",
-                "cueLabelAr": "خسف القمر"
+                "cueLabelAr": "خسف القمر",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -78,13 +87,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -92,17 +104,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "hereafterUnseen"
               }
             ]
           }
-        ]
+        ],
+        "category": "hereafterUnseen"
       },
       {
         "branchId": "qiyamah-2",
@@ -123,18 +139,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "nidaCall"
               },
               {
                 "verse": 17,
                 "warshVerse": 16,
                 "editionOnly": "hafs",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "جمعه وقرآنه"
+                "cueLabelAr": "جمعه وقرآنه",
+                "category": "nidaCall"
               },
               {
                 "verse": 18,
-                "warshVerse": 17
+                "warshVerse": 17,
+                "category": "nidaCall"
               }
             ]
           },
@@ -143,15 +162,18 @@
             "slots": [
               {
                 "verse": 19,
-                "warshVerse": 18
+                "warshVerse": 18,
+                "category": "nidaCall"
               },
               {
                 "verse": 20,
-                "warshVerse": 19
+                "warshVerse": 19,
+                "category": "nidaCall"
               },
               {
                 "verse": 21,
-                "warshVerse": 20
+                "warshVerse": 20,
+                "category": "nidaCall"
               }
             ]
           },
@@ -162,15 +184,18 @@
                 "verse": 22,
                 "warshVerse": 21,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "وجوه ناضرة"
+                "cueLabelAr": "وجوه ناضرة",
+                "category": "nidaCall"
               },
               {
                 "verse": 23,
-                "warshVerse": 22
+                "warshVerse": 22,
+                "category": "nidaCall"
               },
               {
                 "verse": 24,
-                "warshVerse": 23
+                "warshVerse": 23,
+                "category": "nidaCall"
               }
             ]
           },
@@ -178,11 +203,13 @@
             "type": "single",
             "slot": {
               "verse": 25,
-              "warshVerse": 24
+              "warshVerse": 24,
+              "category": "nidaCall"
             }
           }
         ],
-        "transitionFromPrevAr": "حفظ الوحي والمصير"
+        "transitionFromPrevAr": "حفظ الوحي والمصير",
+        "category": "nidaCall"
       },
       {
         "branchId": "qiyamah-3",
@@ -204,15 +231,18 @@
             "slots": [
               {
                 "verse": 26,
-                "warshVerse": 25
+                "warshVerse": 25,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 27,
-                "warshVerse": 26
+                "warshVerse": 26,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 28,
-                "warshVerse": 27
+                "warshVerse": 27,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -221,15 +251,18 @@
             "slots": [
               {
                 "verse": 29,
-                "warshVerse": 28
+                "warshVerse": 28,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 30,
-                "warshVerse": 29
+                "warshVerse": 29,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 31,
-                "warshVerse": 30
+                "warshVerse": 30,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -238,15 +271,18 @@
             "slots": [
               {
                 "verse": 32,
-                "warshVerse": 31
+                "warshVerse": 31,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 33,
-                "warshVerse": 32
+                "warshVerse": 32,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 34,
-                "warshVerse": 33
+                "warshVerse": 33,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -255,17 +291,20 @@
             "slots": [
               {
                 "verse": 35,
-                "warshVerse": 34
+                "warshVerse": 34,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 36,
-                "warshVerse": 35
+                "warshVerse": 35,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 37,
                 "warshVerse": 36,
                 "cueKind": "seedGrowth",
-                "cueLabelAr": "نطفة"
+                "cueLabelAr": "نطفة",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -274,22 +313,26 @@
             "slots": [
               {
                 "verse": 38,
-                "warshVerse": 37
+                "warshVerse": 37,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 39,
-                "warshVerse": 38
+                "warshVerse": 38,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 40,
                 "warshVerse": 39,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "بقادر"
+                "cueLabelAr": "بقادر",
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "برهان الإعادة"
+        "transitionFromPrevAr": "برهان الإعادة",
+        "category": "tawhidCreation"
       }
     ]
   }

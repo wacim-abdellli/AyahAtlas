@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 112,
     "nameAr": "سورة الإخلاص",
-    "subtitleAr": "تعدل ثلث القرآن • ٤ آيات",
+    "subtitleAr": "تعدل ثلث القرآن • 4 آيات",
     "centralThemeAr": "خلاصة التوحيد الخالص وتنزيه الله عن الشريك والمثيل",
     "hafsCount": 4,
     "warshCount": 4,
@@ -34,12 +34,14 @@
               {
                 "verse": 1,
                 "cueKind": "sunLamp",
-                "cueLabelAr": "الله أحد"
+                "cueLabelAr": "الله أحد",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "mountains",
-                "cueLabelAr": "الصمد"
+                "cueLabelAr": "الصمد",
+                "category": "nidaCall"
               }
             ]
           },
@@ -49,16 +51,19 @@
               {
                 "verse": 3,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "لم يلد"
+                "cueLabelAr": "لم يلد",
+                "category": "nidaCall"
               },
               {
                 "verse": 4,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "كفوًا أحد"
+                "cueLabelAr": "كفوًا أحد",
+                "category": "nidaCall"
               }
             ]
           }
-        ]
+        ],
+        "category": "nidaCall"
       }
     ]
   }

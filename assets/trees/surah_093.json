@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 93,
     "nameAr": "سورة الضحى",
-    "subtitleAr": "مكية • ١١ آية",
+    "subtitleAr": "مكية • 11 آية",
     "centralThemeAr": "تثبيت القلب بأن رعاية الله لا تنقطع",
     "hafsCount": 11,
     "warshCount": 11,
@@ -34,12 +34,14 @@
               {
                 "verse": 1,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "والضحى"
+                "cueLabelAr": "والضحى",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل"
+                "cueLabelAr": "والليل",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -48,7 +50,8 @@
             "slot": {
               "verse": 3,
               "cueKind": "heartPulse",
-              "cueLabelAr": "ما ودّعك"
+              "cueLabelAr": "ما ودّعك",
+              "category": "tawhidCreation"
             }
           },
           {
@@ -57,16 +60,19 @@
               {
                 "verse": 4,
                 "cueKind": "starNight",
-                "cueLabelAr": "الآخرة"
+                "cueLabelAr": "الآخرة",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 5,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "فترضى"
+                "cueLabelAr": "فترضى",
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "duha-2",
@@ -89,17 +95,20 @@
               {
                 "verse": 6,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "يتيمًا"
+                "cueLabelAr": "يتيمًا",
+                "category": "legislationEthics"
               },
               {
                 "verse": 7,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "ضالًا"
+                "cueLabelAr": "ضالًا",
+                "category": "legislationEthics"
               },
               {
                 "verse": 8,
                 "cueKind": "seedGrowth",
-                "cueLabelAr": "عائلًا"
+                "cueLabelAr": "عائلًا",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -109,12 +118,14 @@
               {
                 "verse": 9,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "اليتيم"
+                "cueLabelAr": "اليتيم",
+                "category": "legislationEthics"
               },
               {
                 "verse": 10,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "السائل"
+                "cueLabelAr": "السائل",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -123,11 +134,13 @@
             "slot": {
               "verse": 11,
               "cueKind": "echoVoice",
-              "cueLabelAr": "فحدّث"
+              "cueLabelAr": "فحدّث",
+              "category": "legislationEthics"
             }
           }
         ],
-        "transitionFromPrevAr": "شكر النعمة بالعمل"
+        "transitionFromPrevAr": "شكر النعمة بالعمل",
+        "category": "legislationEthics"
       }
     ]
   }

@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 64,
@@ -33,13 +33,16 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "hourglassTime"
+                "cueKind": "hourglassTime",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -47,13 +50,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "warningHell"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -61,17 +67,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "paradiseMercy"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "s64-b2",
@@ -93,13 +103,16 @@
             "slots": [
               {
                 "verse": 10,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "warningHell"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -107,13 +120,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -121,18 +139,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "hereafterUnseen"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "hereafterUnseen"
       }
     ]
   }

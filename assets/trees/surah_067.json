@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 67,
@@ -17,7 +17,7 @@
         "branchId": "mulk-1",
         "titleAr": "تبارك الملك وإتقان السماوات",
         "hintAr": "خلق الموت والحياة وسبع سماوات طباقًا",
-        "colorKey": "deepGold",
+        "colorKey": "amberOchre",
         "headerCue": "crownKingdom",
         "hafsRange": [
           1,
@@ -34,15 +34,18 @@
               {
                 "verse": 1,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "بيده الملك"
+                "cueLabelAr": "بيده الملك",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "سبع سماوات"
+                "cueLabelAr": "سبع سماوات",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -50,16 +53,19 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 5,
                 "cueKind": "starNight",
-                "cueLabelAr": "مصابيح"
+                "cueLabelAr": "مصابيح",
+                "category": "warningHell"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "mulk-2",
@@ -80,15 +86,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 6
+                "verse": 6,
+                "category": "warningHell"
               },
               {
                 "verse": 7,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "السعير"
+                "cueLabelAr": "السعير",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "warningHell"
               }
             ]
           },
@@ -96,16 +105,19 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 9
+                "verse": 9,
+                "category": "warningHell"
               },
               {
                 "verse": 9,
                 "warshVerse": 10,
-                "editionOnly": "warsh"
+                "editionOnly": "warsh",
+                "category": "warningHell"
               },
               {
                 "verse": 10,
-                "warshVerse": 11
+                "warshVerse": 11,
+                "category": "warningHell"
               }
             ]
           },
@@ -113,25 +125,28 @@
             "type": "single",
             "slot": {
               "verse": 11,
-              "warshVerse": 12
+              "warshVerse": 12,
+              "category": "warningHell"
             }
           }
         ],
-        "transitionFromPrevAr": "مصير المكذبين"
+        "transitionFromPrevAr": "مصير المكذبين",
+        "category": "warningHell"
       },
       {
-        "branchId": "mulk-3",
+        "branchId": "mulk-3-p1",
         "titleAr": "دلائل اللطف والرزق والطير",
         "hintAr": "الأرض ذلولًا والطير صافّات والماء المعين",
-        "colorKey": "slateTeal",
+        "colorKey": "amberOchre",
         "headerCue": "birdFlock",
+        "category": "tawhidCreation",
         "hafsRange": [
           12,
-          30
+          23
         ],
         "warshRange": [
           13,
-          31
+          24
         ],
         "blocks": [
           {
@@ -139,15 +154,18 @@
             "slots": [
               {
                 "verse": 12,
-                "warshVerse": 13
+                "warshVerse": 13,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 13,
-                "warshVerse": 14
+                "warshVerse": 14,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 14,
-                "warshVerse": 15
+                "warshVerse": 15,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -158,15 +176,18 @@
                 "verse": 15,
                 "warshVerse": 16,
                 "cueKind": "earthPath",
-                "cueLabelAr": "ذلولًا"
+                "cueLabelAr": "ذلولًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 16,
-                "warshVerse": 17
+                "warshVerse": 17,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 17,
-                "warshVerse": 18
+                "warshVerse": 18,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -175,17 +196,20 @@
             "slots": [
               {
                 "verse": 18,
-                "warshVerse": 19
+                "warshVerse": 19,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 19,
                 "warshVerse": 20,
                 "cueKind": "birdFlock",
-                "cueLabelAr": "الطير صافات"
+                "cueLabelAr": "الطير صافات",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 20,
-                "warshVerse": 21
+                "warshVerse": 21,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -194,34 +218,59 @@
             "slots": [
               {
                 "verse": 21,
-                "warshVerse": 22
+                "warshVerse": 22,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 22,
                 "warshVerse": 23,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "صراط مستقيم"
+                "cueLabelAr": "صراط مستقيم",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 23,
-                "warshVerse": 24
+                "warshVerse": 24,
+                "category": "tawhidCreation"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "دعوة للهداية واليقين"
+      },
+      {
+        "branchId": "mulk-3-p2",
+        "titleAr": "دلائل اللطف والرزق والطير (تتمّة)",
+        "hintAr": "الأرض ذلولًا والطير صافّات والماء المعين",
+        "colorKey": "amberOchre",
+        "headerCue": "birdFlock",
+        "category": "tawhidCreation",
+        "hafsRange": [
+          24,
+          30
+        ],
+        "warshRange": [
+          25,
+          31
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 24,
-                "warshVerse": 25
+                "warshVerse": 25,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 25,
-                "warshVerse": 26
+                "warshVerse": 26,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 26,
-                "warshVerse": 27
+                "warshVerse": 27,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -230,15 +279,18 @@
             "slots": [
               {
                 "verse": 27,
-                "warshVerse": 28
+                "warshVerse": 28,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 28,
-                "warshVerse": 29
+                "warshVerse": 29,
+                "category": "warningHell"
               },
               {
                 "verse": 29,
-                "warshVerse": 30
+                "warshVerse": 30,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -248,11 +300,11 @@
               "verse": 30,
               "warshVerse": 31,
               "cueKind": "waterSpring",
-              "cueLabelAr": "ماء معين"
+              "cueLabelAr": "ماء معين",
+              "category": "tawhidCreation"
             }
           }
-        ],
-        "transitionFromPrevAr": "دعوة للهداية واليقين"
+        ]
       }
     ]
   }

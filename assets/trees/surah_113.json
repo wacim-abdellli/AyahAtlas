@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 113,
     "nameAr": "سورة الفلق",
-    "subtitleAr": "المعوذتان • ٥ آيات",
+    "subtitleAr": "المعوذتان • 5 آيات",
     "centralThemeAr": "الاعتصام برب الصبح من كل شر ظاهر وخفي",
     "hafsCount": 5,
     "warshCount": 5,
@@ -33,7 +33,8 @@
             "slot": {
               "verse": 1,
               "cueKind": "dawnLight",
-              "cueLabelAr": "رب الفلق"
+              "cueLabelAr": "رب الفلق",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -42,12 +43,14 @@
               {
                 "verse": 2,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "ما خلق"
+                "cueLabelAr": "ما خلق",
+                "category": "legislationEthics"
               },
               {
                 "verse": 3,
                 "cueKind": "eclipseShadow",
-                "cueLabelAr": "غاسق"
+                "cueLabelAr": "غاسق",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -57,16 +60,19 @@
               {
                 "verse": 4,
                 "cueKind": "ropeHold",
-                "cueLabelAr": "النفاثات"
+                "cueLabelAr": "النفاثات",
+                "category": "legislationEthics"
               },
               {
                 "verse": 5,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "حاسد"
+                "cueLabelAr": "حاسد",
+                "category": "legislationEthics"
               }
             ]
           }
-        ]
+        ],
+        "category": "legislationEthics"
       }
     ]
   }

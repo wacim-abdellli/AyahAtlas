@@ -38,20 +38,94 @@ def split_at_leading_words(text: str, count: int):
         pos += 1
     return text[:pos], text[pos:]
 
+def _word_start_offsets(text: str) -> list[int]:
+    starts = []
+    i = 0
+    n = len(text)
+    while i < n:
+        while i < n and text[i].isspace():
+            i += 1
+        if i < n:
+            starts.append(i)
+            while i < n and not text[i].isspace():
+                i += 1
+    return starts
+
+def slice_word_range(text: str, start_word: int, end_word: int) -> str:
+    starts = _word_start_offsets(text)
+    if not starts:
+        return ""
+    cs = max(0, min(start_word, len(starts)))
+    ce = max(cs, min(end_word, len(starts)))
+    if cs >= ce:
+        return ""
+    lo = 0 if cs == 0 else starts[cs]
+    hi = len(text) if ce >= len(starts) else starts[ce]
+    return text[lo:hi]
+
+def validate_clauses(slot: dict, vn: int, verses_by_num: dict, motif_names: set[str], errors: list[str], tag: str):
+    clauses = slot.get("clauses")
+    if not clauses:
+        return
+    if vn not in verses_by_num:
+        errors.append(f"{tag}: clause target verse {vn} missing")
+        return
+    full = verses_by_num[vn]
+    total_words = len(_word_start_offsets(full))
+    cursor = 0
+    parts = []
+    for cl in clauses:
+        if cl.get("cueKind") and cl["cueKind"] not in motif_names:
+            errors.append(f"{tag}: unknown clause cueKind '{cl['cueKind']}'")
+        sw = cl["startWord"]
+        ew = cl["endWord"]
+        if sw != cursor or ew <= sw or ew > total_words:
+            errors.append(f"{tag}: invalid clause span [{sw},{ew}) on verse {vn} (expected start={cursor}, max={total_words})")
+            return
+        parts.append(slice_word_range(full, sw, ew))
+        cursor = ew
+    if cursor != total_words:
+        errors.append(f"{tag}: clauses incomplete on verse {vn} (covered {cursor}/{total_words})")
+        return
+    if "".join(parts) != full:
+        errors.append(f"{tag}: byte-exact clause reassembly FAILED on verse {vn}!")
+
+VALID_CATEGORIES = {
+    "nidaCall", "tawhidCreation", "paradiseMercy", "warningHell",
+    "contrastPair", "prophetsStory", "legislationEthics", "hereafterUnseen",
+}
+VALID_NIDA = {
+    "believers", "mankind", "baniAdam", "baniIsrael", "peopleOfBook",
+    "prophet", "messenger", "myPeople", "myServants", "myFatherOrSon", "disbelievers",
+}
+GENERIC_TITLE_RE = re.compile(r"^(المقطع|المحور|الجزء|القسم|الفرع)\s*[\d٠-٩]")
+
+def _check_semantic_fields(sl: dict, errors: list[str], tag: str):
+    cat = sl.get("category")
+    if cat is not None and cat not in VALID_CATEGORIES:
+        errors.append(f"{tag}: unknown category '{cat}'")
+    nida = sl.get("nidaKind")
+    if nida is not None and nida not in VALID_NIDA:
+        errors.append(f"{tag}: unknown nidaKind '{nida}'")
+
 def collect_verses(surah: dict, is_warsh: bool, verses_by_num: dict, motif_names: set[str], errors: list[str], tag: str):
     seen = []
     for branch in surah["branches"]:
         if branch.get("headerCue") not in motif_names:
             errors.append(f"{tag}: unknown headerCue '{branch.get('headerCue')}' in {branch['branchId']}")
+        if branch.get("category") is not None and branch["category"] not in VALID_CATEGORIES:
+            errors.append(f"{tag}: unknown branch category '{branch['category']}' in {branch['branchId']}")
         for blk in branch["blocks"]:
             btype = blk["type"]
             if btype == "single":
                 sl = blk["slot"]
                 if sl.get("cueKind") and sl["cueKind"] not in motif_names:
                     errors.append(f"{tag}: unknown cueKind '{sl['cueKind']}'")
+                _check_semantic_fields(sl, errors, tag)
                 eo = sl.get("editionOnly")
                 if eo is None or (eo == "warsh" and is_warsh) or (eo == "hafs" and not is_warsh):
                     vn = sl.get("warshVerse", sl["verse"]) if is_warsh else sl["verse"]
+                    validate_clauses(sl, vn, verses_by_num, motif_names, errors, tag)
                     seen.append(vn)
             elif btype == "fork":
                 hub = blk.get("stemHub")
@@ -70,6 +144,7 @@ def collect_verses(surah: dict, is_warsh: bool, verses_by_num: dict, motif_names
                     eo = sl.get("editionOnly")
                     if eo is None or (eo == "warsh" and is_warsh) or (eo == "hafs" and not is_warsh):
                         vn = sl.get("warshVerse", sl["verse"]) if is_warsh else sl["verse"]
+                        validate_clauses(sl, vn, verses_by_num, motif_names, errors, tag)
                         seen.append(vn)
             elif btype == "contrast":
                 lst = (blk["rightWarshVerses"] + blk["leftWarshVerses"]) if is_warsh else (blk["rightVerses"] + blk["leftVerses"])
@@ -79,30 +154,42 @@ def collect_verses(surah: dict, is_warsh: bool, verses_by_num: dict, motif_names
     return seen
 
 def main():
+    strict_v3 = "--strict-v3" in sys.argv
     motifs = parse_motif_names()
-    assert len(motifs) == 60, f"Expected 60 motifs, got {len(motifs)}"
+    assert len(motifs) >= 60, f"Expected >=60 motifs, got {len(motifs)}"
 
     with open("assets/trees/index.json", "r", encoding="utf-8") as f:
         index = json.load(f)
     assert index["schemaVersion"] == 1
     packs = index["packs"]
 
-    conn = sqlite3.connect("assets/data/quran_canonical_v1.db")
+    db_file = "assets/data/quran_canonical_v3.db"
+    conn = sqlite3.connect(db_file)
     errors = []
 
     for path in packs:
         with open(path, "r", encoding="utf-8") as f:
             doc = json.load(f)
-        if doc.get("schemaVersion") != 1:
+        if doc.get("schemaVersion") not in (1, 2):
             errors.append(f"{path}: bad schemaVersion")
         if not doc.get("reviewStatus") or not doc.get("sources"):
             errors.append(f"{path}: missing provenance metadata")
         surah = doc["surah"]
         s_no = surah["surahNumber"]
 
+        if strict_v3:
+            for b in surah["branches"]:
+                t = b["titleAr"].strip()
+                if GENERIC_TITLE_RE.search(t) or "مقطع" in t:
+                    errors.append(f"Surah {s_no:03d}: generic title '{t}' in {b['branchId']}")
+                span = b["hafsRange"][1] - b["hafsRange"][0] + 1
+                if span > 18 and not b.get("narrativeUnit"):
+                    errors.append(f"Surah {s_no:03d}: oversized branch ({span} ayahs) '{t}'")
+
         for ed_id, is_warsh, label in [
             ("kfgqpc-hafs-kufi-v1", False, "HAFS"),
             ("kfgqpc-warsh-madani2-v1", True, "WARSH"),
+            ("kfgqpc-qalun-madani2-v1", True, "QALUN"),
         ]:
             rows = conn.execute(
                 "SELECT verse_number, text_uthmani FROM verses WHERE edition_id=? AND surah_number=? ORDER BY verse_number",
@@ -130,7 +217,7 @@ def main():
             print("  -", e)
         sys.exit(1)
 
-    print(f"PASS: All {len(packs)} modular Surah tree packs passed 100% Hafs+Warsh coverage, stemHub byte reassembly, provenance & 60-motif checks!")
+    print(f"PASS: All {len(packs)} modular Surah tree packs passed 100% Hafs+Warsh+Qalun coverage, stemHub/clauses byte reassembly, provenance & {len(motifs)}-motif checks{' (strict-v3)' if strict_v3 else ''}!")
 
 if __name__ == "__main__":
     main()

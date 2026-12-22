@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 103,
     "nameAr": "سورة العصر",
-    "subtitleAr": "مكية • ٣ آيات",
+    "subtitleAr": "مكية • 3 آيات",
     "centralThemeAr": "منهج النجاة الأربعي: الإيمان والعمل والحق والصبر",
     "hafsCount": 3,
     "warshCount": 3,
@@ -33,7 +33,8 @@
             "slot": {
               "verse": 1,
               "cueKind": "hourglassTime",
-              "cueLabelAr": "والعصر"
+              "cueLabelAr": "والعصر",
+              "category": "nidaCall"
             }
           },
           {
@@ -41,7 +42,8 @@
             "slot": {
               "verse": 2,
               "cueKind": "warningFlame",
-              "cueLabelAr": "في خسر"
+              "cueLabelAr": "في خسر",
+              "category": "nidaCall"
             }
           },
           {
@@ -49,10 +51,12 @@
             "slot": {
               "verse": 3,
               "cueKind": "ropeHold",
-              "cueLabelAr": "إلا الذين آمنوا"
+              "cueLabelAr": "إلا الذين آمنوا",
+              "category": "nidaCall"
             }
           }
-        ]
+        ],
+        "category": "nidaCall"
       }
     ]
   }

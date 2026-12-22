@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 42,
@@ -33,16 +33,19 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "ropeHold"
+                "cueKind": "ropeHold",
+                "category": "prophetsStory"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "prophetsStory"
               },
               {
                 "verse": 3,
-                "warshVerse": 2
+                "warshVerse": 2,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -52,15 +55,18 @@
               {
                 "verse": 4,
                 "warshVerse": 2,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "prophetsStory"
               },
               {
                 "verse": 5,
-                "warshVerse": 3
+                "warshVerse": 3,
+                "category": "prophetsStory"
               },
               {
                 "verse": 6,
-                "warshVerse": 4
+                "warshVerse": 4,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -69,15 +75,18 @@
             "slots": [
               {
                 "verse": 7,
-                "warshVerse": 5
+                "warshVerse": 5,
+                "category": "warningHell"
               },
               {
                 "verse": 8,
-                "warshVerse": 6
+                "warshVerse": 6,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 9,
-                "warshVerse": 7
+                "warshVerse": 7,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -86,15 +95,18 @@
             "slots": [
               {
                 "verse": 10,
-                "warshVerse": 8
+                "warshVerse": 8,
+                "category": "prophetsStory"
               },
               {
                 "verse": 11,
-                "warshVerse": 9
+                "warshVerse": 9,
+                "category": "prophetsStory"
               },
               {
                 "verse": 12,
-                "warshVerse": 10
+                "warshVerse": 10,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -103,15 +115,18 @@
             "slots": [
               {
                 "verse": 13,
-                "warshVerse": 11
+                "warshVerse": 11,
+                "category": "prophetsStory"
               },
               {
                 "verse": 14,
-                "warshVerse": 12
+                "warshVerse": 12,
+                "category": "prophetsStory"
               },
               {
                 "verse": 15,
-                "warshVerse": 13
+                "warshVerse": 13,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -120,25 +135,29 @@
             "slots": [
               {
                 "verse": 16,
-                "warshVerse": 14
+                "warshVerse": 14,
+                "category": "prophetsStory"
               },
               {
                 "verse": 17,
-                "warshVerse": 15
+                "warshVerse": 15,
+                "category": "prophetsStory"
               },
               {
                 "verse": 18,
-                "warshVerse": 16
+                "warshVerse": 16,
+                "category": "prophetsStory"
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       },
       {
         "branchId": "s42-b2",
-        "titleAr": "المقطع 2 من 3",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "amberOchre",
+        "titleAr": "لطف الله وصفات المؤمنين",
+        "hintAr": "تقدير الرزق وحقيقة التوكل والشورى والعفو",
+        "colorKey": "emeraldEarth",
         "headerCue": "bookKitab",
         "hafsRange": [
           19,
@@ -155,15 +174,18 @@
               {
                 "verse": 19,
                 "warshVerse": 17,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "legislationEthics"
               },
               {
                 "verse": 20,
-                "warshVerse": 18
+                "warshVerse": 18,
+                "category": "legislationEthics"
               },
               {
                 "verse": 21,
-                "warshVerse": 19
+                "warshVerse": 19,
+                "category": "warningHell"
               }
             ]
           },
@@ -172,15 +194,18 @@
             "slots": [
               {
                 "verse": 22,
-                "warshVerse": 20
+                "warshVerse": 20,
+                "category": "legislationEthics"
               },
               {
                 "verse": 23,
-                "warshVerse": 21
+                "warshVerse": 21,
+                "category": "legislationEthics"
               },
               {
                 "verse": 24,
-                "warshVerse": 22
+                "warshVerse": 22,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -189,15 +214,18 @@
             "slots": [
               {
                 "verse": 25,
-                "warshVerse": 23
+                "warshVerse": 23,
+                "category": "legislationEthics"
               },
               {
                 "verse": 26,
-                "warshVerse": 24
+                "warshVerse": 24,
+                "category": "legislationEthics"
               },
               {
                 "verse": 27,
-                "warshVerse": 25
+                "warshVerse": 25,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -206,15 +234,18 @@
             "slots": [
               {
                 "verse": 28,
-                "warshVerse": 26
+                "warshVerse": 26,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 29,
-                "warshVerse": 27
+                "warshVerse": 27,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 30,
-                "warshVerse": 28
+                "warshVerse": 28,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -223,16 +254,19 @@
             "slots": [
               {
                 "verse": 31,
-                "warshVerse": 29
+                "warshVerse": 29,
+                "category": "legislationEthics"
               },
               {
                 "verse": 32,
-                "warshVerse": 30
+                "warshVerse": 30,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 33,
                 "warshVerse": 30,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -241,20 +275,24 @@
             "slots": [
               {
                 "verse": 34,
-                "warshVerse": 31
+                "warshVerse": 31,
+                "category": "legislationEthics"
               },
               {
                 "verse": 35,
-                "warshVerse": 32
+                "warshVerse": 32,
+                "category": "legislationEthics"
               },
               {
                 "verse": 36,
-                "warshVerse": 33
+                "warshVerse": 33,
+                "category": "legislationEthics"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "legislationEthics"
       },
       {
         "branchId": "s42-b3",
@@ -277,15 +315,18 @@
               {
                 "verse": 37,
                 "warshVerse": 34,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 38,
-                "warshVerse": 35
+                "warshVerse": 35,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 39,
-                "warshVerse": 36
+                "warshVerse": 36,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -294,15 +335,18 @@
             "slots": [
               {
                 "verse": 40,
-                "warshVerse": 37
+                "warshVerse": 37,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 41,
-                "warshVerse": 38
+                "warshVerse": 38,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 42,
-                "warshVerse": 39
+                "warshVerse": 39,
+                "category": "warningHell"
               }
             ]
           },
@@ -311,15 +355,18 @@
             "slots": [
               {
                 "verse": 43,
-                "warshVerse": 40
+                "warshVerse": 40,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 44,
-                "warshVerse": 41
+                "warshVerse": 41,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 45,
-                "warshVerse": 42
+                "warshVerse": 42,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -328,15 +375,18 @@
             "slots": [
               {
                 "verse": 46,
-                "warshVerse": 43
+                "warshVerse": 43,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 47,
-                "warshVerse": 44
+                "warshVerse": 44,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 48,
-                "warshVerse": 45
+                "warshVerse": 45,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -345,15 +395,18 @@
             "slots": [
               {
                 "verse": 49,
-                "warshVerse": 46
+                "warshVerse": 46,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 50,
-                "warshVerse": 47
+                "warshVerse": 47,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 51,
-                "warshVerse": 48
+                "warshVerse": 48,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -362,16 +415,19 @@
             "slots": [
               {
                 "verse": 52,
-                "warshVerse": 49
+                "warshVerse": 49,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 53,
-                "warshVerse": 50
+                "warshVerse": 50,
+                "category": "hereafterUnseen"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "hereafterUnseen"
       }
     ]
   }

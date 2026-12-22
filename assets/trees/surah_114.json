@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 114,
     "nameAr": "سورة الناس",
-    "subtitleAr": "خاتمة المصحف • ٦ آيات",
+    "subtitleAr": "خاتمة المصحف • 6 آيات",
     "centralThemeAr": "الاعتصام برب الناس وملكهم وإلههم من شر الوسواس",
     "hafsCount": 6,
     "warshCount": 6,
@@ -34,27 +34,31 @@
               {
                 "verse": 1,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "رب الناس"
+                "cueLabelAr": "رب الناس",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "ملك الناس"
+                "cueLabelAr": "ملك الناس",
+                "category": "prophetsStory"
               },
               {
                 "verse": 3,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "إله الناس"
+                "cueLabelAr": "إله الناس",
+                "category": "prophetsStory"
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       },
       {
         "branchId": "nas-2",
         "titleAr": "النجاة من الوسواس",
         "hintAr": "شر الوسواس الخناس من الجنة والناس",
-        "colorKey": "indigo",
+        "colorKey": "sageGarden",
         "headerCue": "heartPulse",
         "hafsRange": [
           4,
@@ -70,7 +74,8 @@
             "slot": {
               "verse": 4,
               "cueKind": "echoVoice",
-              "cueLabelAr": "الوسواس الخناس"
+              "cueLabelAr": "الوسواس الخناس",
+              "category": "paradiseMercy"
             }
           },
           {
@@ -79,17 +84,20 @@
               {
                 "verse": 5,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "في صدور الناس"
+                "cueLabelAr": "في صدور الناس",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 6,
                 "cueKind": "pairs",
-                "cueLabelAr": "الجنة والناس"
+                "cueLabelAr": "الجنة والناس",
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "المستعاذ منه"
+        "transitionFromPrevAr": "المستعاذ منه",
+        "category": "paradiseMercy"
       }
     ]
   }

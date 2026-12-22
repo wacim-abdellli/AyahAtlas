@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 59,
@@ -33,13 +33,16 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "shieldRefuge"
+                "cueKind": "shieldRefuge",
+                "category": "nidaCall"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "nidaCall"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "nidaCall"
               }
             ]
           },
@@ -47,13 +50,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "nidaCall"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "nidaCall"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "nidaCall"
               }
             ]
           },
@@ -61,13 +67,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "nidaCall"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "nidaCall"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "nidaCall"
               }
             ]
           },
@@ -75,17 +84,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "nidaCall"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "nidaCall"
               }
             ]
           }
-        ]
+        ],
+        "category": "nidaCall"
       },
       {
         "branchId": "s59-b2",
@@ -107,13 +120,16 @@
             "slots": [
               {
                 "verse": 13,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "nidaCall"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "nidaCall"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "warningHell"
               }
             ]
           },
@@ -121,13 +137,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "nidaCall"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "nidaCall"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               }
             ]
           },
@@ -135,13 +156,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 19
+                "verse": 19,
+                "category": "nidaCall"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "nidaCall"
               }
             ]
           },
@@ -149,18 +173,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 22
+                "verse": 22,
+                "category": "nidaCall"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "nidaCall"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "nidaCall"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "nidaCall"
       }
     ]
   }

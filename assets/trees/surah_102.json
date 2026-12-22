@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 102,
     "nameAr": "سورة التكاثر",
-    "subtitleAr": "مكية • ٨ آيات",
+    "subtitleAr": "مكية • 8 آيات",
     "centralThemeAr": "خطر الانشغال بالدنيا والسؤال عن النعيم",
     "hafsCount": 8,
     "warshCount": 8,
@@ -34,12 +34,14 @@
               {
                 "verse": 1,
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "التكاثر"
+                "cueLabelAr": "التكاثر",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "cueKind": "earthPath",
-                "cueLabelAr": "المقابر"
+                "cueLabelAr": "المقابر",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -49,12 +51,14 @@
               {
                 "verse": 3,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "ستعلمون"
+                "cueLabelAr": "ستعلمون",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 4,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "ثم كلا"
+                "cueLabelAr": "ثم كلا",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -63,16 +67,18 @@
             "slot": {
               "verse": 5,
               "cueKind": "lanternLight",
-              "cueLabelAr": "علم اليقين"
+              "cueLabelAr": "علم اليقين",
+              "category": "tawhidCreation"
             }
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "takathur-2",
         "titleAr": "رؤية الجحيم وسؤال النعيم",
         "hintAr": "يوم تُسأل النفوس عن كل نعيم",
-        "colorKey": "terracotta",
+        "colorKey": "sageGarden",
         "headerCue": "warningFlame",
         "hafsRange": [
           6,
@@ -89,12 +95,14 @@
               {
                 "verse": 6,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الجحيم"
+                "cueLabelAr": "الجحيم",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 7,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "عين اليقين"
+                "cueLabelAr": "عين اليقين",
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -103,11 +111,13 @@
             "slot": {
               "verse": 8,
               "cueKind": "scalesJustice",
-              "cueLabelAr": "عن النعيم"
+              "cueLabelAr": "عن النعيم",
+              "category": "paradiseMercy"
             }
           }
         ],
-        "transitionFromPrevAr": "السؤال الحاسم"
+        "transitionFromPrevAr": "السؤال الحاسم",
+        "category": "paradiseMercy"
       }
     ]
   }

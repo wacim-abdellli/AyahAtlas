@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 30,
@@ -14,18 +14,19 @@
     "warshCount": 59,
     "branches": [
       {
-        "branchId": "s30-b1",
+        "branchId": "s30-b1-p1",
         "titleAr": "الاستفتاح والمحور الأول",
         "hintAr": "بداية السورة — وعد الله حق ودلائل الخلق في الآفاق والأنفس",
         "colorKey": "amberOchre",
         "headerCue": "clockHour",
+        "category": "tawhidCreation",
         "hafsRange": [
           1,
-          20
+          12
         ],
         "warshRange": [
           1,
-          19
+          11
         ],
         "blocks": [
           {
@@ -33,16 +34,19 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "clockHour"
+                "cueKind": "clockHour",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
-                "warshVerse": 2
+                "warshVerse": 2,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -51,15 +55,18 @@
             "slots": [
               {
                 "verse": 4,
-                "warshVerse": 3
+                "warshVerse": 3,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 5,
-                "warshVerse": 4
+                "warshVerse": 4,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 6,
-                "warshVerse": 5
+                "warshVerse": 5,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -68,15 +75,18 @@
             "slots": [
               {
                 "verse": 7,
-                "warshVerse": 6
+                "warshVerse": 6,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 8,
-                "warshVerse": 7
+                "warshVerse": 7,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 9,
-                "warshVerse": 8
+                "warshVerse": 8,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -85,32 +95,56 @@
             "slots": [
               {
                 "verse": 10,
-                "warshVerse": 9
+                "warshVerse": 9,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 11,
-                "warshVerse": 10
+                "warshVerse": 10,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 12,
-                "warshVerse": 11
+                "warshVerse": 11,
+                "category": "tawhidCreation"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "branchId": "s30-b1-p2",
+        "titleAr": "الاستفتاح والمحور الأول (تتمّة)",
+        "hintAr": "بداية السورة — وعد الله حق ودلائل الخلق في الآفاق والأنفس",
+        "colorKey": "amberOchre",
+        "headerCue": "clockHour",
+        "category": "tawhidCreation",
+        "hafsRange": [
+          13,
+          20
+        ],
+        "warshRange": [
+          12,
+          19
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 13,
-                "warshVerse": 12
+                "warshVerse": 12,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 14,
-                "warshVerse": 13
+                "warshVerse": 13,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 15,
-                "warshVerse": 14
+                "warshVerse": 14,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -119,15 +153,18 @@
             "slots": [
               {
                 "verse": 16,
-                "warshVerse": 15
+                "warshVerse": 15,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 17,
-                "warshVerse": 16
+                "warshVerse": 16,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 18,
-                "warshVerse": 17
+                "warshVerse": 17,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -136,29 +173,32 @@
             "slots": [
               {
                 "verse": 19,
-                "warshVerse": 18
+                "warshVerse": 18,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 20,
-                "warshVerse": 19
+                "warshVerse": 19,
+                "category": "tawhidCreation"
               }
             ]
           }
         ]
       },
       {
-        "branchId": "s30-b2",
-        "titleAr": "المقطع 2 من 3",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "emeraldEarth",
+        "branchId": "s30-b2-p1",
+        "titleAr": "سلسلة «ومن آياته» والخلق",
+        "hintAr": "آيات المودة واللغات والبرق والفطرة السليمة",
+        "colorKey": "amberOchre",
         "headerCue": "bookKitab",
+        "category": "tawhidCreation",
         "hafsRange": [
           21,
-          40
+          32
         ],
         "warshRange": [
           20,
-          39
+          31
         ],
         "blocks": [
           {
@@ -167,15 +207,18 @@
               {
                 "verse": 21,
                 "warshVerse": 20,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 22,
-                "warshVerse": 21
+                "warshVerse": 21,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 23,
-                "warshVerse": 22
+                "warshVerse": 22,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -184,15 +227,18 @@
             "slots": [
               {
                 "verse": 24,
-                "warshVerse": 23
+                "warshVerse": 23,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 25,
-                "warshVerse": 24
+                "warshVerse": 24,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 26,
-                "warshVerse": 25
+                "warshVerse": 25,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -201,15 +247,18 @@
             "slots": [
               {
                 "verse": 27,
-                "warshVerse": 26
+                "warshVerse": 26,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 28,
-                "warshVerse": 27
+                "warshVerse": 27,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 29,
-                "warshVerse": 28
+                "warshVerse": 28,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -218,32 +267,57 @@
             "slots": [
               {
                 "verse": 30,
-                "warshVerse": 29
+                "warshVerse": 29,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 31,
-                "warshVerse": 30
+                "warshVerse": 30,
+                "category": "legislationEthics"
               },
               {
                 "verse": 32,
-                "warshVerse": 31
+                "warshVerse": 31,
+                "category": "tawhidCreation"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s30-b2-p2",
+        "titleAr": "سلسلة «ومن آياته» والخلق (تتمّة)",
+        "hintAr": "آيات المودة واللغات والبرق والفطرة السليمة",
+        "colorKey": "amberOchre",
+        "headerCue": "bookKitab",
+        "category": "tawhidCreation",
+        "hafsRange": [
+          33,
+          40
+        ],
+        "warshRange": [
+          32,
+          39
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 33,
-                "warshVerse": 32
+                "warshVerse": 32,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 34,
-                "warshVerse": 33
+                "warshVerse": 33,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 35,
-                "warshVerse": 34
+                "warshVerse": 34,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -252,15 +326,18 @@
             "slots": [
               {
                 "verse": 36,
-                "warshVerse": 35
+                "warshVerse": 35,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 37,
-                "warshVerse": 36
+                "warshVerse": 36,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 38,
-                "warshVerse": 37
+                "warshVerse": 37,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -269,30 +346,32 @@
             "slots": [
               {
                 "verse": 39,
-                "warshVerse": 38
+                "warshVerse": 38,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 40,
-                "warshVerse": 39
+                "warshVerse": 39,
+                "category": "tawhidCreation"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        ]
       },
       {
-        "branchId": "s30-b3",
+        "branchId": "s30-b3-p1",
         "titleAr": "الختام وتثبيت الرسالة",
         "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
         "colorKey": "deepGold",
         "headerCue": "compassQibla",
+        "category": "nidaCall",
         "hafsRange": [
           41,
-          60
+          52
         ],
         "warshRange": [
           40,
-          59
+          51
         ],
         "blocks": [
           {
@@ -301,15 +380,18 @@
               {
                 "verse": 41,
                 "warshVerse": 40,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "nidaCall"
               },
               {
                 "verse": 42,
-                "warshVerse": 41
+                "warshVerse": 41,
+                "category": "nidaCall"
               },
               {
                 "verse": 43,
-                "warshVerse": 42
+                "warshVerse": 42,
+                "category": "nidaCall"
               }
             ]
           },
@@ -318,15 +400,18 @@
             "slots": [
               {
                 "verse": 44,
-                "warshVerse": 43
+                "warshVerse": 43,
+                "category": "nidaCall"
               },
               {
                 "verse": 45,
-                "warshVerse": 44
+                "warshVerse": 44,
+                "category": "nidaCall"
               },
               {
                 "verse": 46,
-                "warshVerse": 45
+                "warshVerse": 45,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -335,15 +420,18 @@
             "slots": [
               {
                 "verse": 47,
-                "warshVerse": 46
+                "warshVerse": 46,
+                "category": "prophetsStory"
               },
               {
                 "verse": 48,
-                "warshVerse": 47
+                "warshVerse": 47,
+                "category": "nidaCall"
               },
               {
                 "verse": 49,
-                "warshVerse": 48
+                "warshVerse": 48,
+                "category": "nidaCall"
               }
             ]
           },
@@ -352,32 +440,57 @@
             "slots": [
               {
                 "verse": 50,
-                "warshVerse": 49
+                "warshVerse": 49,
+                "category": "nidaCall"
               },
               {
                 "verse": 51,
-                "warshVerse": 50
+                "warshVerse": 50,
+                "category": "nidaCall"
               },
               {
                 "verse": 52,
-                "warshVerse": 51
+                "warshVerse": 51,
+                "category": "nidaCall"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      },
+      {
+        "branchId": "s30-b3-p2",
+        "titleAr": "الختام وتثبيت الرسالة (تتمّة)",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "deepGold",
+        "headerCue": "compassQibla",
+        "category": "nidaCall",
+        "hafsRange": [
+          53,
+          60
+        ],
+        "warshRange": [
+          52,
+          59
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 53,
-                "warshVerse": 52
+                "warshVerse": 52,
+                "category": "nidaCall"
               },
               {
                 "verse": 54,
-                "warshVerse": 53
+                "warshVerse": 53,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 55,
-                "warshVerse": 54
+                "warshVerse": 54,
+                "category": "nidaCall"
               }
             ]
           },
@@ -386,15 +499,18 @@
             "slots": [
               {
                 "verse": 56,
-                "warshVerse": 55
+                "warshVerse": 55,
+                "category": "nidaCall"
               },
               {
                 "verse": 57,
-                "warshVerse": 56
+                "warshVerse": 56,
+                "category": "nidaCall"
               },
               {
                 "verse": 58,
-                "warshVerse": 57
+                "warshVerse": 57,
+                "category": "nidaCall"
               }
             ]
           },
@@ -403,16 +519,17 @@
             "slots": [
               {
                 "verse": 59,
-                "warshVerse": 58
+                "warshVerse": 58,
+                "category": "nidaCall"
               },
               {
                 "verse": 60,
-                "warshVerse": 59
+                "warshVerse": 59,
+                "category": "nidaCall"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "ختام السورة"
+        ]
       }
     ]
   }

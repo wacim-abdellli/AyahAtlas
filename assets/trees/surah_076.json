@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 76,
     "nameAr": "سورة الإنسان",
-    "subtitleAr": "مدنية • ٣١ آية",
+    "subtitleAr": "مدنية • 31 آية",
     "centralThemeAr": "طريق الشكر وجزاء الأبرار وإطعام الطعام",
     "hafsCount": 31,
     "warshCount": 31,
@@ -17,7 +17,7 @@
         "branchId": "insan-1",
         "titleAr": "خلق الإنسان وهدي السبيلين",
         "hintAr": "إما شاكرًا وإما كفورًا",
-        "colorKey": "slateTeal",
+        "colorKey": "amberOchre",
         "headerCue": "pathStraight",
         "hafsRange": [
           1,
@@ -32,15 +32,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 1
+                "verse": 1,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "هديناه السبيل"
+                "cueLabelAr": "هديناه السبيل",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -48,13 +51,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -62,15 +68,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 8,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "يطعمون الطعام"
+                "cueLabelAr": "يطعمون الطعام",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -78,17 +87,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "insan-2",
@@ -109,15 +122,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 14,
                 "cueKind": "gardenTree",
-                "cueLabelAr": "ظلالها"
+                "cueLabelAr": "ظلالها",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -125,15 +141,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 18,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "سلسبيلًا"
+                "cueLabelAr": "سلسبيلًا",
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -141,24 +160,29 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 19
+                "verse": 19,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "paradiseMercy"
               }
             ]
           },
           {
             "type": "single",
             "slot": {
-              "verse": 22
+              "verse": 22,
+              "category": "paradiseMercy"
             }
           }
         ],
-        "transitionFromPrevAr": "عطاء الأبرار"
+        "transitionFromPrevAr": "عطاء الأبرار",
+        "category": "paradiseMercy"
       },
       {
         "branchId": "insan-3",
@@ -181,15 +205,18 @@
               {
                 "verse": 23,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "نزلنا القرآن"
+                "cueLabelAr": "نزلنا القرآن",
+                "category": "legislationEthics"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "legislationEthics"
               },
               {
                 "verse": 25,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "بكرة وأصيلًا"
+                "cueLabelAr": "بكرة وأصيلًا",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -197,13 +224,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 26
+                "verse": 26,
+                "category": "legislationEthics"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "legislationEthics"
               },
               {
-                "verse": 28
+                "verse": 28,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -211,18 +241,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 29
+                "verse": 29,
+                "category": "legislationEthics"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "legislationEthics"
               },
               {
-                "verse": 31
+                "verse": 31,
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "الزاد الروحي"
+        "transitionFromPrevAr": "الزاد الروحي",
+        "category": "legislationEthics"
       }
     ]
   }

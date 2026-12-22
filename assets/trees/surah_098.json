@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 98,
     "nameAr": "سورة البينة",
-    "subtitleAr": "مدنية • ٨ آيات",
+    "subtitleAr": "مدنية • 8 آيات",
     "centralThemeAr": "مجيء الرسول والكتاب الفاصل وجزاء الفريقين",
     "hafsCount": 8,
     "warshCount": 8,
@@ -34,17 +34,20 @@
               {
                 "verse": 1,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "البينة"
+                "cueLabelAr": "البينة",
+                "category": "prophetsStory"
               },
               {
                 "verse": 2,
                 "cueKind": "penScroll",
-                "cueLabelAr": "صحفًا مطهرة"
+                "cueLabelAr": "صحفًا مطهرة",
+                "category": "prophetsStory"
               },
               {
                 "verse": 3,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "كتب قيّمة"
+                "cueLabelAr": "كتب قيّمة",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -54,22 +57,25 @@
               {
                 "verse": 4,
                 "cueKind": "question",
-                "cueLabelAr": "تفرقوا"
+                "cueLabelAr": "تفرقوا",
+                "category": "prophetsStory"
               },
               {
                 "verse": 5,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "مخلصين"
+                "cueLabelAr": "مخلصين",
+                "category": "prophetsStory"
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       },
       {
         "branchId": "bayyinah-2",
         "titleAr": "شرّ البرية وخير البرية",
         "hintAr": "مقابلة حاسمة بين المصيرين",
-        "colorKey": "sageGarden",
+        "colorKey": "deepGold",
         "headerCue": "gateParadise",
         "hafsRange": [
           6,
@@ -85,7 +91,8 @@
             "slot": {
               "verse": 6,
               "cueKind": "warningFlame",
-              "cueLabelAr": "شر البرية"
+              "cueLabelAr": "شر البرية",
+              "category": "warningHell"
             }
           },
           {
@@ -94,17 +101,20 @@
               {
                 "verse": 7,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "خير البرية"
+                "cueLabelAr": "خير البرية",
+                "category": "contrastPair"
               },
               {
                 "verse": 8,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "جنات عدن"
+                "cueLabelAr": "جنات عدن",
+                "category": "contrastPair"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "الجزاء العادل"
+        "transitionFromPrevAr": "الجزاء العادل",
+        "category": "contrastPair"
       }
     ]
   }

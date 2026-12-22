@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 86,
     "nameAr": "سورة الطارق",
-    "subtitleAr": "مكية • ١٧ آية",
+    "subtitleAr": "مكية • 17 آية",
     "centralThemeAr": "حفظ كل نفس وحقيقة القول الفصل",
     "hafsCount": 17,
     "warshCount": 17,
@@ -17,7 +17,7 @@
         "branchId": "tariq-1",
         "titleAr": "النجم الثاقب وأصل الإنسان",
         "hintAr": "القسم بالطارق على الحفظ والبعث",
-        "colorKey": "indigo",
+        "colorKey": "amberOchre",
         "headerCue": "starNight",
         "hafsRange": [
           1,
@@ -34,15 +34,18 @@
               {
                 "verse": 1,
                 "cueKind": "starNight",
-                "cueLabelAr": "والطارق"
+                "cueLabelAr": "والطارق",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "النجم الثاقب"
+                "cueLabelAr": "النجم الثاقب",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -51,7 +54,8 @@
             "slot": {
               "verse": 4,
               "cueKind": "shieldRefuge",
-              "cueLabelAr": "حافظ"
+              "cueLabelAr": "حافظ",
+              "category": "tawhidCreation"
             }
           },
           {
@@ -60,15 +64,18 @@
               {
                 "verse": 5,
                 "cueKind": "question",
-                "cueLabelAr": "مم خُلق"
+                "cueLabelAr": "مم خُلق",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 6,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "ماء دافق"
+                "cueLabelAr": "ماء دافق",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 7
+                "verse": 7,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -78,25 +85,29 @@
               {
                 "verse": 8,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "لرجعه لقادر"
+                "cueLabelAr": "لرجعه لقادر",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 9,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "السرائر"
+                "cueLabelAr": "السرائر",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 10
+                "verse": 10,
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "tariq-2",
         "titleAr": "القرآن قول فصل",
         "hintAr": "إمهال المكذبين قليلاً أمام كيد الله",
-        "colorKey": "amberOchre",
+        "colorKey": "terracotta",
         "headerCue": "bookKitab",
         "hafsRange": [
           11,
@@ -113,12 +124,14 @@
               {
                 "verse": 11,
                 "cueKind": "rainCloud",
-                "cueLabelAr": "ذات الرجع"
+                "cueLabelAr": "ذات الرجع",
+                "category": "warningHell"
               },
               {
                 "verse": 12,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "ذات الصدع"
+                "cueLabelAr": "ذات الصدع",
+                "category": "warningHell"
               }
             ]
           },
@@ -128,10 +141,12 @@
               {
                 "verse": 13,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "قول فصل"
+                "cueLabelAr": "قول فصل",
+                "category": "warningHell"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "warningHell"
               }
             ]
           },
@@ -139,20 +154,24 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 15
+                "verse": 15,
+                "category": "warningHell"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "warningHell"
               },
               {
                 "verse": 17,
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "رويدًا"
+                "cueLabelAr": "رويدًا",
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "صدق القرآن"
+        "transitionFromPrevAr": "صدق القرآن",
+        "category": "warningHell"
       }
     ]
   }

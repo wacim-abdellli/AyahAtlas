@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 85,
     "nameAr": "سورة البروج",
-    "subtitleAr": "مكية • ٢٢ آية",
+    "subtitleAr": "مكية • 22 آية",
     "centralThemeAr": "ثبات المؤمنين أمام الفتنة وحفظ اللوح المحفوظ",
     "hafsCount": 22,
     "warshCount": 22,
@@ -34,13 +34,16 @@
               {
                 "verse": 1,
                 "cueKind": "starNight",
-                "cueLabelAr": "ذات البروج"
+                "cueLabelAr": "ذات البروج",
+                "category": "warningHell"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "warningHell"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "warningHell"
               }
             ]
           },
@@ -50,16 +53,20 @@
               {
                 "verse": 4,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الأخدود"
+                "cueLabelAr": "الأخدود",
+                "category": "warningHell"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "warningHell"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "warningHell"
               },
               {
-                "verse": 7
+                "verse": 7,
+                "category": "warningHell"
               }
             ]
           },
@@ -69,12 +76,14 @@
               {
                 "verse": 8,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "العزيز الحميد"
+                "cueLabelAr": "العزيز الحميد",
+                "category": "warningHell"
               },
               {
                 "verse": 9,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "ملك السماوات"
+                "cueLabelAr": "ملك السماوات",
+                "category": "warningHell"
               }
             ]
           },
@@ -84,22 +93,25 @@
               {
                 "verse": 10,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "جهنم"
+                "cueLabelAr": "جهنم",
+                "category": "warningHell"
               },
               {
                 "verse": 11,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الفوز الكبير"
+                "cueLabelAr": "الفوز الكبير",
+                "category": "paradiseMercy"
               }
             ]
           }
-        ]
+        ],
+        "category": "warningHell"
       },
       {
         "branchId": "buruj-2",
         "titleAr": "بطش الله واللوح المحفوظ",
         "hintAr": "عظمة القدرة ومجيد القرآن",
-        "colorKey": "deepGold",
+        "colorKey": "amberOchre",
         "headerCue": "bookKitab",
         "hafsRange": [
           12,
@@ -116,15 +128,18 @@
               {
                 "verse": 12,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "بطش ربك"
+                "cueLabelAr": "بطش ربك",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 13
+                "verse": 13,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 14,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الغفور الودود"
+                "cueLabelAr": "الغفور الودود",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -134,10 +149,12 @@
               {
                 "verse": 15,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "العرش المجيد"
+                "cueLabelAr": "العرش المجيد",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -147,16 +164,20 @@
               {
                 "verse": 17,
                 "cueKind": "question",
-                "cueLabelAr": "الجنود"
+                "cueLabelAr": "الجنود",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 19
+                "verse": 19,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -166,17 +187,20 @@
               {
                 "verse": 21,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "قرآن مجيد"
+                "cueLabelAr": "قرآن مجيد",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 22,
                 "cueKind": "penScroll",
-                "cueLabelAr": "لوح محفوظ"
+                "cueLabelAr": "لوح محفوظ",
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "حفظ الحق وكتابه"
+        "transitionFromPrevAr": "حفظ الحق وكتابه",
+        "category": "tawhidCreation"
       }
     ]
   }

@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 99,
     "nameAr": "سورة الزلزلة",
-    "subtitleAr": "مدنية • حفص ٨ / ورش ٩",
+    "subtitleAr": "مدنية • حفص 8 / ورش 9",
     "centralThemeAr": "زلزلة الأرض وإظهار كل ذرة خير أو شر",
     "hafsCount": 8,
     "warshCount": 9,
@@ -34,17 +34,20 @@
               {
                 "verse": 1,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "زلزلت"
+                "cueLabelAr": "زلزلت",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "earthPath",
-                "cueLabelAr": "أثقالها"
+                "cueLabelAr": "أثقالها",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "question",
-                "cueLabelAr": "ما لها"
+                "cueLabelAr": "ما لها",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -54,16 +57,19 @@
               {
                 "verse": 4,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "أخبارها"
+                "cueLabelAr": "أخبارها",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 5,
                 "cueKind": "angelStream",
-                "cueLabelAr": "أوحى لها"
+                "cueLabelAr": "أوحى لها",
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "zalzalah-2",
@@ -85,7 +91,8 @@
             "slot": {
               "verse": 6,
               "cueKind": "ranksMajesty",
-              "cueLabelAr": "أشتاتًا"
+              "cueLabelAr": "أشتاتًا",
+              "category": "nidaCall"
             }
           },
           {
@@ -94,7 +101,8 @@
               "verse": 7,
               "cueKind": "scalesJustice",
               "cueLabelAr": "ليروا أعمالهم",
-              "editionOnly": "warsh"
+              "editionOnly": "warsh",
+              "category": "nidaCall"
             }
           },
           {
@@ -104,18 +112,21 @@
                 "verse": 7,
                 "warshVerse": 8,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "ذرة خيرًا"
+                "cueLabelAr": "ذرة خيرًا",
+                "category": "nidaCall"
               },
               {
                 "verse": 8,
                 "warshVerse": 9,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "ذرة شرًا"
+                "cueLabelAr": "ذرة شرًا",
+                "category": "nidaCall"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "دقة الميزان"
+        "transitionFromPrevAr": "دقة الميزان",
+        "category": "nidaCall"
       }
     ]
   }

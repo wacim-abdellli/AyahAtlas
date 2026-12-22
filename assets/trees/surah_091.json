@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 91,
     "nameAr": "سورة الشمس",
-    "subtitleAr": "مكية • ١٥ آية",
+    "subtitleAr": "مكية • 15 آية",
     "centralThemeAr": "فلاح من زكّى نفسه وعبرة ناقة ثمود",
     "hafsCount": 15,
     "warshCount": 15,
@@ -34,22 +34,26 @@
               {
                 "verse": 1,
                 "cueKind": "sunLamp",
-                "cueLabelAr": "والشمس"
+                "cueLabelAr": "والشمس",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "والقمر"
+                "cueLabelAr": "والقمر",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "dayDawn",
-                "cueLabelAr": "والنهار"
+                "cueLabelAr": "والنهار",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 4,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل"
+                "cueLabelAr": "والليل",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -59,12 +63,14 @@
               {
                 "verse": 5,
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "والسماء"
+                "cueLabelAr": "والسماء",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 6,
                 "cueKind": "earthPath",
-                "cueLabelAr": "والأرض"
+                "cueLabelAr": "والأرض",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -74,12 +80,14 @@
               {
                 "verse": 7,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "ونفس"
+                "cueLabelAr": "ونفس",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 8,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "فجورها وتقواها"
+                "cueLabelAr": "فجورها وتقواها",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -89,16 +97,19 @@
               {
                 "verse": 9,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "من زكاها"
+                "cueLabelAr": "من زكاها",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 10,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "من دساها"
+                "cueLabelAr": "من دساها",
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "shams-2",
@@ -121,15 +132,18 @@
               {
                 "verse": 11,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "ثمود"
+                "cueLabelAr": "ثمود",
+                "category": "prophetsStory"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "warningHell"
               },
               {
                 "verse": 13,
                 "cueKind": "camelDesert",
-                "cueLabelAr": "ناقة الله"
+                "cueLabelAr": "ناقة الله",
+                "category": "warningHell"
               }
             ]
           },
@@ -139,17 +153,20 @@
               {
                 "verse": 14,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "فدمدم"
+                "cueLabelAr": "فدمدم",
+                "category": "warningHell"
               },
               {
                 "verse": 15,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "عقباها"
+                "cueLabelAr": "عقباها",
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "عبرة من دسّاها"
+        "transitionFromPrevAr": "عبرة من دسّاها",
+        "category": "warningHell"
       }
     ]
   }

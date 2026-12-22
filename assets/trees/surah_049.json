@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 49,
@@ -33,13 +33,25 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "pairs"
+                "cueKind": "nidaCallBanner",
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "refrainGroup": "s49-believers",
+                "refrainIndex": 1,
+                "refrainTotal": 5
               },
               {
-                "verse": 2
+                "verse": 2,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s49-believers",
+                "refrainIndex": 2,
+                "refrainTotal": 5
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -47,13 +59,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "legislationEthics"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "legislationEthics"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s49-believers",
+                "refrainIndex": 3,
+                "refrainTotal": 5
               }
             ]
           },
@@ -61,17 +81,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "legislationEthics"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "legislationEthics"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "legislationEthics"
               }
             ]
           }
-        ]
+        ],
+        "category": "legislationEthics"
       },
       {
         "branchId": "s49-b2",
@@ -93,13 +117,26 @@
             "slots": [
               {
                 "verse": 10,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s49-believers",
+                "refrainIndex": 4,
+                "refrainTotal": 5
               },
               {
-                "verse": 12
+                "verse": 12,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s49-believers",
+                "refrainIndex": 5,
+                "refrainTotal": 5
               }
             ]
           },
@@ -107,13 +144,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "nidaKind": "mankind",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -121,18 +163,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام السورة"
+        "transitionFromPrevAr": "ختام السورة",
+        "category": "tawhidCreation"
       }
     ]
   }

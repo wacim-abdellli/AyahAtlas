@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 18,
     "nameAr": "سورة الكهف",
-    "subtitleAr": "مكية • ١١٠/١٠٥",
+    "subtitleAr": "مكية • 110/105",
     "centralThemeAr": "أربع فتن كبرى (الدين والمال والعلم والسلطة) وعلاجها",
     "hafsCount": 110,
     "warshCount": 105,
@@ -17,7 +17,7 @@
         "branchId": "kahf-1",
         "titleAr": "افتتاح الحمد والقرآن",
         "hintAr": "بشارة المؤمنين وإنذار القائلين اتخذ الله ولدًا",
-        "colorKey": "deepGold",
+        "colorKey": "terracotta",
         "headerCue": "bookKitab",
         "hafsRange": [
           1,
@@ -34,13 +34,16 @@
               {
                 "verse": 1,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "الكتاب"
+                "cueLabelAr": "الكتاب",
+                "category": "warningHell"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "warningHell"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "warningHell"
               }
             ]
           },
@@ -48,13 +51,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "warningHell"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "warningHell"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "warningHell"
               }
             ]
           },
@@ -62,20 +68,23 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "warningHell"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "warningHell"
               }
             ]
           }
-        ]
+        ],
+        "category": "warningHell"
       },
       {
         "branchId": "kahf-2",
         "titleAr": "قصة أصحاب الكهف",
         "hintAr": "فتنة الدين: الاعتصام بالله والثبات في الكهف",
-        "colorKey": "indigo",
+        "colorKey": "slateTeal",
         "headerCue": "mountainCave",
         "hafsRange": [
           9,
@@ -90,15 +99,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 9
+                "verse": 9,
+                "category": "prophetsStory"
               },
               {
                 "verse": 10,
                 "cueKind": "mountainCave",
-                "cueLabelAr": "الكهف"
+                "cueLabelAr": "الكهف",
+                "category": "prophetsStory"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -106,13 +118,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 12
+                "verse": 12,
+                "category": "prophetsStory"
               },
               {
-                "verse": 13
+                "verse": 13,
+                "category": "prophetsStory"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -120,13 +135,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 15
+                "verse": 15,
+                "category": "prophetsStory"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -134,13 +152,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 18
+                "verse": 18,
+                "category": "prophetsStory"
               },
               {
-                "verse": 19
+                "verse": 19,
+                "category": "prophetsStory"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -148,15 +169,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 21
+                "verse": 21,
+                "category": "prophetsStory"
               },
               {
-                "verse": 22
+                "verse": 22,
+                "category": "prophetsStory"
               },
               {
                 "verse": 22,
                 "warshVerse": 23,
-                "editionOnly": "warsh"
+                "editionOnly": "warsh",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -165,52 +189,61 @@
             "slots": [
               {
                 "verse": 23,
-                "warshVerse": 24
+                "warshVerse": 24,
+                "category": "prophetsStory"
               },
               {
                 "verse": 24,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "prophetsStory"
               },
               {
-                "verse": 25
+                "verse": 25,
+                "category": "prophetsStory"
               }
             ]
           },
           {
             "type": "single",
             "slot": {
-              "verse": 26
+              "verse": 26,
+              "category": "prophetsStory"
             }
           }
         ],
-        "transitionFromPrevAr": "الفتنة الأولى: الدين"
+        "transitionFromPrevAr": "الفتنة الأولى: الدين",
+        "category": "prophetsStory"
       },
       {
-        "branchId": "kahf-3",
+        "branchId": "kahf-3-p1",
         "titleAr": "حفظ التوحيد وصاحب الجنتين",
         "hintAr": "فتنة المال: المثل المضروب للغنى والافتقار لله",
         "colorKey": "sageGarden",
         "headerCue": "gardenTree",
+        "category": "paradiseMercy",
         "hafsRange": [
           27,
-          46
+          38
         ],
         "warshRange": [
           27,
-          45
+          37
         ],
         "blocks": [
           {
             "type": "fork",
             "slots": [
               {
-                "verse": 27
+                "verse": 27,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 28
+                "verse": 28,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -218,15 +251,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 30
+                "verse": 30,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 31
+                "verse": 31,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 32,
                 "cueKind": "gardenTree",
-                "cueLabelAr": "جنتين"
+                "cueLabelAr": "جنتين",
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -234,13 +270,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 33
+                "verse": 33,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 34
+                "verse": 34,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 35
+                "verse": 35,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -250,32 +289,57 @@
               {
                 "verse": 36,
                 "warshVerse": 35,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 37,
-                "warshVerse": 36
+                "warshVerse": 36,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 38,
-                "warshVerse": 37
+                "warshVerse": 37,
+                "category": "paradiseMercy"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "الفتنة الثانية: المال"
+      },
+      {
+        "branchId": "kahf-3-p2",
+        "titleAr": "حفظ التوحيد وصاحب الجنتين (تتمّة)",
+        "hintAr": "فتنة المال: المثل المضروب للغنى والافتقار لله",
+        "colorKey": "sageGarden",
+        "headerCue": "gardenTree",
+        "category": "paradiseMercy",
+        "hafsRange": [
+          39,
+          46
+        ],
+        "warshRange": [
+          38,
+          45
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 39,
-                "warshVerse": 38
+                "warshVerse": 38,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 40,
-                "warshVerse": 39
+                "warshVerse": 39,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 41,
-                "warshVerse": 40
+                "warshVerse": 40,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -284,15 +348,18 @@
             "slots": [
               {
                 "verse": 42,
-                "warshVerse": 41
+                "warshVerse": 41,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 43,
-                "warshVerse": 42
+                "warshVerse": 42,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 44,
-                "warshVerse": 43
+                "warshVerse": 43,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -301,18 +368,19 @@
             "slots": [
               {
                 "verse": 45,
-                "warshVerse": 44
+                "warshVerse": 44,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 46,
                 "warshVerse": 45,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "الباقيات"
+                "cueLabelAr": "الباقيات",
+                "category": "paradiseMercy"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "الفتنة الثانية: المال"
+        ]
       },
       {
         "branchId": "kahf-4",
@@ -334,15 +402,18 @@
             "slots": [
               {
                 "verse": 47,
-                "warshVerse": 46
+                "warshVerse": 46,
+                "category": "warningHell"
               },
               {
                 "verse": 48,
-                "warshVerse": 47
+                "warshVerse": 47,
+                "category": "warningHell"
               },
               {
                 "verse": 49,
-                "warshVerse": 48
+                "warshVerse": 48,
+                "category": "warningHell"
               }
             ]
           },
@@ -351,15 +422,18 @@
             "slots": [
               {
                 "verse": 50,
-                "warshVerse": 49
+                "warshVerse": 49,
+                "category": "prophetsStory"
               },
               {
                 "verse": 51,
-                "warshVerse": 50
+                "warshVerse": 50,
+                "category": "warningHell"
               },
               {
                 "verse": 52,
-                "warshVerse": 51
+                "warshVerse": 51,
+                "category": "warningHell"
               }
             ]
           },
@@ -368,15 +442,18 @@
             "slots": [
               {
                 "verse": 53,
-                "warshVerse": 52
+                "warshVerse": 52,
+                "category": "warningHell"
               },
               {
                 "verse": 54,
-                "warshVerse": 53
+                "warshVerse": 53,
+                "category": "warningHell"
               },
               {
                 "verse": 55,
-                "warshVerse": 54
+                "warshVerse": 54,
+                "category": "warningHell"
               }
             ]
           },
@@ -385,15 +462,18 @@
             "slots": [
               {
                 "verse": 56,
-                "warshVerse": 55
+                "warshVerse": 55,
+                "category": "warningHell"
               },
               {
                 "verse": 57,
-                "warshVerse": 56
+                "warshVerse": 56,
+                "category": "warningHell"
               },
               {
                 "verse": 58,
-                "warshVerse": 57
+                "warshVerse": 57,
+                "category": "warningHell"
               }
             ]
           },
@@ -401,25 +481,28 @@
             "type": "single",
             "slot": {
               "verse": 59,
-              "warshVerse": 58
+              "warshVerse": 58,
+              "category": "warningHell"
             }
           }
         ],
-        "transitionFromPrevAr": "عاقبة الاستكبار"
+        "transitionFromPrevAr": "عاقبة الاستكبار",
+        "category": "warningHell"
       },
       {
-        "branchId": "kahf-5",
+        "branchId": "kahf-5-p1",
         "titleAr": "قصة موسى والخضر",
         "hintAr": "فتنة العلم: التواضع لحكمة الله الخفية",
         "colorKey": "slateTeal",
         "headerCue": "shipArk",
+        "category": "prophetsStory",
         "hafsRange": [
           60,
-          82
+          71
         ],
         "warshRange": [
           59,
-          81
+          70
         ],
         "blocks": [
           {
@@ -429,15 +512,18 @@
                 "verse": 60,
                 "warshVerse": 59,
                 "cueKind": "seaWaves",
-                "cueLabelAr": "مجمع البحرين"
+                "cueLabelAr": "مجمع البحرين",
+                "category": "prophetsStory"
               },
               {
                 "verse": 61,
-                "warshVerse": 60
+                "warshVerse": 60,
+                "category": "prophetsStory"
               },
               {
                 "verse": 62,
-                "warshVerse": 61
+                "warshVerse": 61,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -446,15 +532,18 @@
             "slots": [
               {
                 "verse": 63,
-                "warshVerse": 62
+                "warshVerse": 62,
+                "category": "prophetsStory"
               },
               {
                 "verse": 64,
-                "warshVerse": 63
+                "warshVerse": 63,
+                "category": "prophetsStory"
               },
               {
                 "verse": 65,
-                "warshVerse": 64
+                "warshVerse": 64,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -463,15 +552,18 @@
             "slots": [
               {
                 "verse": 66,
-                "warshVerse": 65
+                "warshVerse": 65,
+                "category": "prophetsStory"
               },
               {
                 "verse": 67,
-                "warshVerse": 66
+                "warshVerse": 66,
+                "category": "prophetsStory"
               },
               {
                 "verse": 68,
-                "warshVerse": 67
+                "warshVerse": 67,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -480,34 +572,59 @@
             "slots": [
               {
                 "verse": 69,
-                "warshVerse": 68
+                "warshVerse": 68,
+                "category": "prophetsStory"
               },
               {
                 "verse": 70,
-                "warshVerse": 69
+                "warshVerse": 69,
+                "category": "prophetsStory"
               },
               {
                 "verse": 71,
                 "warshVerse": 70,
                 "cueKind": "shipArk",
-                "cueLabelAr": "السفينة"
+                "cueLabelAr": "السفينة",
+                "category": "prophetsStory"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "الفتنة الثالثة: العلم"
+      },
+      {
+        "branchId": "kahf-5-p2",
+        "titleAr": "قصة موسى والخضر (تتمّة)",
+        "hintAr": "فتنة العلم: التواضع لحكمة الله الخفية",
+        "colorKey": "slateTeal",
+        "headerCue": "shipArk",
+        "category": "prophetsStory",
+        "hafsRange": [
+          72,
+          82
+        ],
+        "warshRange": [
+          71,
+          81
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 72,
-                "warshVerse": 71
+                "warshVerse": 71,
+                "category": "prophetsStory"
               },
               {
                 "verse": 73,
-                "warshVerse": 72
+                "warshVerse": 72,
+                "category": "prophetsStory"
               },
               {
                 "verse": 74,
-                "warshVerse": 73
+                "warshVerse": 73,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -516,15 +633,18 @@
             "slots": [
               {
                 "verse": 75,
-                "warshVerse": 74
+                "warshVerse": 74,
+                "category": "prophetsStory"
               },
               {
                 "verse": 76,
-                "warshVerse": 75
+                "warshVerse": 75,
+                "category": "prophetsStory"
               },
               {
                 "verse": 77,
-                "warshVerse": 76
+                "warshVerse": 76,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -533,15 +653,18 @@
             "slots": [
               {
                 "verse": 78,
-                "warshVerse": 77
+                "warshVerse": 77,
+                "category": "prophetsStory"
               },
               {
                 "verse": 79,
-                "warshVerse": 78
+                "warshVerse": 78,
+                "category": "prophetsStory"
               },
               {
                 "verse": 80,
-                "warshVerse": 79
+                "warshVerse": 79,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -550,30 +673,32 @@
             "slots": [
               {
                 "verse": 81,
-                "warshVerse": 80
+                "warshVerse": 80,
+                "category": "prophetsStory"
               },
               {
                 "verse": 82,
-                "warshVerse": 81
+                "warshVerse": 81,
+                "category": "prophetsStory"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "الفتنة الثالثة: العلم"
+        ]
       },
       {
-        "branchId": "kahf-6",
+        "branchId": "kahf-6-p1",
         "titleAr": "ذو القرنين ويأجوج ومأجوج",
         "hintAr": "فتنة السلطة: العدل وبناء الردم بالرحمة",
-        "colorKey": "amberOchre",
+        "colorKey": "sageGarden",
         "headerCue": "crownKingdom",
+        "category": "paradiseMercy",
         "hafsRange": [
           83,
-          101
+          94
         ],
         "warshRange": [
           82,
-          97
+          90
         ],
         "blocks": [
           {
@@ -583,15 +708,18 @@
                 "verse": 83,
                 "warshVerse": 82,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "ذي القرنين"
+                "cueLabelAr": "ذي القرنين",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 84,
-                "warshVerse": 83
+                "warshVerse": 83,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 85,
-                "warshVerse": 84
+                "warshVerse": 84,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -601,15 +729,18 @@
               {
                 "verse": 86,
                 "warshVerse": 84,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 87,
-                "warshVerse": 85
+                "warshVerse": 85,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 88,
-                "warshVerse": 86
+                "warshVerse": 86,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -618,16 +749,19 @@
             "slots": [
               {
                 "verse": 89,
-                "warshVerse": 87
+                "warshVerse": 87,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 90,
                 "warshVerse": 87,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 91,
-                "warshVerse": 88
+                "warshVerse": 88,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -636,35 +770,60 @@
             "slots": [
               {
                 "verse": 92,
-                "warshVerse": 89
+                "warshVerse": 89,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 93,
                 "warshVerse": 89,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 94,
-                "warshVerse": 90
+                "warshVerse": 90,
+                "category": "paradiseMercy"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "الفتنة الرابعة: السلطة"
+      },
+      {
+        "branchId": "kahf-6-p2",
+        "titleAr": "ذو القرنين ويأجوج ومأجوج (تتمّة)",
+        "hintAr": "فتنة السلطة: العدل وبناء الردم بالرحمة",
+        "colorKey": "sageGarden",
+        "headerCue": "crownKingdom",
+        "category": "paradiseMercy",
+        "hafsRange": [
+          95,
+          101
+        ],
+        "warshRange": [
+          91,
+          97
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 95,
-                "warshVerse": 91
+                "warshVerse": 91,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 96,
                 "warshVerse": 92,
                 "cueKind": "mountains",
-                "cueLabelAr": "زبر الحديد"
+                "cueLabelAr": "زبر الحديد",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 97,
-                "warshVerse": 93
+                "warshVerse": 93,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -673,15 +832,18 @@
             "slots": [
               {
                 "verse": 98,
-                "warshVerse": 94
+                "warshVerse": 94,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 99,
-                "warshVerse": 95
+                "warshVerse": 95,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 100,
-                "warshVerse": 96
+                "warshVerse": 96,
+                "category": "warningHell"
               }
             ]
           },
@@ -689,11 +851,11 @@
             "type": "single",
             "slot": {
               "verse": 101,
-              "warshVerse": 97
+              "warshVerse": 97,
+              "category": "paradiseMercy"
             }
           }
-        ],
-        "transitionFromPrevAr": "الفتنة الرابعة: السلطة"
+        ]
       },
       {
         "branchId": "kahf-7",
@@ -715,16 +877,19 @@
             "slots": [
               {
                 "verse": 102,
-                "warshVerse": 98
+                "warshVerse": 98,
+                "category": "warningHell"
               },
               {
                 "verse": 103,
-                "warshVerse": 99
+                "warshVerse": 99,
+                "category": "legislationEthics"
               },
               {
                 "verse": 104,
                 "warshVerse": 99,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -733,15 +898,18 @@
             "slots": [
               {
                 "verse": 105,
-                "warshVerse": 100
+                "warshVerse": 100,
+                "category": "legislationEthics"
               },
               {
                 "verse": 106,
-                "warshVerse": 101
+                "warshVerse": 101,
+                "category": "warningHell"
               },
               {
                 "verse": 107,
-                "warshVerse": 102
+                "warshVerse": 102,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -750,24 +918,28 @@
             "slots": [
               {
                 "verse": 108,
-                "warshVerse": 103
+                "warshVerse": 103,
+                "category": "legislationEthics"
               },
               {
                 "verse": 109,
                 "warshVerse": 104,
                 "cueKind": "seaWaves",
-                "cueLabelAr": "البحر مدادًا"
+                "cueLabelAr": "البحر مدادًا",
+                "category": "legislationEthics"
               },
               {
                 "verse": 110,
                 "warshVerse": 105,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "عملًا صالحًا"
+                "cueLabelAr": "عملًا صالحًا",
+                "category": "legislationEthics"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "خاتمة السورة"
+        "transitionFromPrevAr": "خاتمة السورة",
+        "category": "legislationEthics"
       }
     ]
   }

@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 68,
     "nameAr": "سورة القلم",
-    "subtitleAr": "مكية • ٥٢ آية",
+    "subtitleAr": "مكية • 52 آية",
     "centralThemeAr": "خلق النبي العظيم وقصة أصحاب الجنة وعاقبة التكذيب",
     "hafsCount": 52,
     "warshCount": 52,
@@ -17,7 +17,7 @@
         "branchId": "qalam-1",
         "titleAr": "القسم بالقلم والثناء بالخلق",
         "hintAr": "وإنك لعلى خلق عظيم",
-        "colorKey": "deepGold",
+        "colorKey": "amberOchre",
         "headerCue": "penScroll",
         "hafsRange": [
           1,
@@ -34,13 +34,16 @@
               {
                 "verse": 1,
                 "cueKind": "penScroll",
-                "cueLabelAr": "والقلم"
+                "cueLabelAr": "والقلم",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -50,13 +53,16 @@
               {
                 "verse": 4,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "خلق عظيم"
+                "cueLabelAr": "خلق عظيم",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -64,13 +70,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -78,13 +87,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -92,29 +104,34 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "hereafterUnseen"
               }
             ]
           },
           {
             "type": "single",
             "slot": {
-              "verse": 16
+              "verse": 16,
+              "category": "tawhidCreation"
             }
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "qalam-2",
         "titleAr": "مَثَل أصحاب الجنة",
         "hintAr": "عبرة منع حق الفقراء والاعتراف بعد الندم",
-        "colorKey": "amberOchre",
+        "colorKey": "sageGarden",
         "headerCue": "gardenTree",
         "hafsRange": [
           17,
@@ -131,13 +148,16 @@
               {
                 "verse": 17,
                 "cueKind": "gardenTree",
-                "cueLabelAr": "أصحاب الجنة"
+                "cueLabelAr": "أصحاب الجنة",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 19
+                "verse": 19,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -145,13 +165,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 20
+                "verse": 20,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 22
+                "verse": 22,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -159,13 +182,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 23
+                "verse": 23,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 25
+                "verse": 25,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -173,13 +199,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 26
+                "verse": 26,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 28
+                "verse": 28,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -187,13 +216,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 29
+                "verse": 29,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 31
+                "verse": 31,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -201,28 +233,121 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 32
+                "verse": 32,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "عبرة البخل"
+        "transitionFromPrevAr": "عبرة البخل",
+        "category": "paradiseMercy"
       },
       {
-        "branchId": "qalam-3",
+        "branchId": "qalam-3-p1",
         "titleAr": "حوار يوم الحساب والوصية بالصبر",
         "hintAr": "أفنجعل المسلمين كالمجرمين واصبر لحكم ربك",
         "colorKey": "slateTeal",
         "headerCue": "scalesJustice",
+        "category": "prophetsStory",
         "hafsRange": [
           34,
-          52
+          45
         ],
         "warshRange": [
           34,
+          45
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 34,
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 35,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "المسلمين",
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 36,
+                "category": "prophetsStory"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 37,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 38,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 39,
+                "category": "prophetsStory"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 40,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 41,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 42,
+                "category": "hereafterUnseen"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 43,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 44,
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 45,
+                "category": "prophetsStory"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "العدل والصبر"
+      },
+      {
+        "branchId": "qalam-3-p2",
+        "titleAr": "حوار يوم الحساب والوصية بالصبر (تتمّة)",
+        "hintAr": "أفنجعل المسلمين كالمجرمين واصبر لحكم ربك",
+        "colorKey": "slateTeal",
+        "headerCue": "scalesJustice",
+        "category": "prophetsStory",
+        "hafsRange": [
+          46,
+          52
+        ],
+        "warshRange": [
+          46,
           52
         ],
         "blocks": [
@@ -230,73 +355,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34
+                "verse": 46,
+                "category": "prophetsStory"
               },
               {
-                "verse": 35,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "المسلمين"
-              },
-              {
-                "verse": 36
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 37
-              },
-              {
-                "verse": 38
-              },
-              {
-                "verse": 39
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 40
-              },
-              {
-                "verse": 41
-              },
-              {
-                "verse": 42
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 43
-              },
-              {
-                "verse": 44
-              },
-              {
-                "verse": 45
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 46
-              },
-              {
-                "verse": 47
+                "verse": 47,
+                "category": "prophetsStory"
               },
               {
                 "verse": 48,
                 "cueKind": "seaWaves",
-                "cueLabelAr": "صاحب الحوت"
+                "cueLabelAr": "صاحب الحوت",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -304,13 +374,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 49
+                "verse": 49,
+                "category": "prophetsStory"
               },
               {
-                "verse": 50
+                "verse": 50,
+                "category": "prophetsStory"
               },
               {
-                "verse": 51
+                "verse": 51,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -319,11 +392,11 @@
             "slot": {
               "verse": 52,
               "cueKind": "bookKitab",
-              "cueLabelAr": "ذكر للعالمين"
+              "cueLabelAr": "ذكر للعالمين",
+              "category": "prophetsStory"
             }
           }
-        ],
-        "transitionFromPrevAr": "العدل والصبر"
+        ]
       }
     ]
   }

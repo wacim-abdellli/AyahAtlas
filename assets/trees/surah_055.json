@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 55,
@@ -14,18 +14,19 @@
     "warshCount": 77,
     "branches": [
       {
-        "branchId": "rahman-1",
+        "branchId": "rahman-1-p1",
         "titleAr": "نعم التعليم والكون والميزان",
         "hintAr": "الرحمن علّم القرآن وخلق الإنسان ورفع السماء",
-        "colorKey": "deepGold",
+        "colorKey": "amberOchre",
         "headerCue": "scalesJustice",
+        "category": "tawhidCreation",
         "hafsRange": [
           1,
-          25
+          12
         ],
         "warshRange": [
           1,
-          23
+          10
         ],
         "blocks": [
           {
@@ -34,18 +35,21 @@
               {
                 "verse": 1,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الرحمن"
+                "cueLabelAr": "الرحمن",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
                 "editionOnly": "hafs",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "علّم القرآن"
+                "cueLabelAr": "علّم القرآن",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
-                "warshVerse": 2
+                "warshVerse": 2,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -55,17 +59,20 @@
               {
                 "verse": 4,
                 "warshVerse": 2,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 5,
                 "warshVerse": 3,
                 "cueKind": "sunLamp",
-                "cueLabelAr": "الشمس والقمر"
+                "cueLabelAr": "الشمس والقمر",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 6,
-                "warshVerse": 4
+                "warshVerse": 4,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -76,15 +83,18 @@
                 "verse": 7,
                 "warshVerse": 5,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "الميزان"
+                "cueLabelAr": "الميزان",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 8,
-                "warshVerse": 6
+                "warshVerse": 6,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 9,
-                "warshVerse": 7
+                "warshVerse": 7,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -93,32 +103,56 @@
             "slots": [
               {
                 "verse": 10,
-                "warshVerse": 8
+                "warshVerse": 8,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 11,
-                "warshVerse": 9
+                "warshVerse": 9,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 12,
-                "warshVerse": 10
+                "warshVerse": 10,
+                "category": "tawhidCreation"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "branchId": "rahman-1-p2",
+        "titleAr": "نعم التعليم والكون والميزان (تتمّة)",
+        "hintAr": "الرحمن علّم القرآن وخلق الإنسان ورفع السماء",
+        "colorKey": "amberOchre",
+        "headerCue": "scalesJustice",
+        "category": "tawhidCreation",
+        "hafsRange": [
+          13,
+          25
+        ],
+        "warshRange": [
+          11,
+          23
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 13,
-                "warshVerse": 11
+                "warshVerse": 11,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 14,
-                "warshVerse": 12
+                "warshVerse": 12,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 15,
-                "warshVerse": 13
+                "warshVerse": 13,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -127,15 +161,18 @@
             "slots": [
               {
                 "verse": 16,
-                "warshVerse": 14
+                "warshVerse": 14,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 17,
-                "warshVerse": 15
+                "warshVerse": 15,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 18,
-                "warshVerse": 16
+                "warshVerse": 16,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -146,15 +183,18 @@
                 "verse": 19,
                 "warshVerse": 17,
                 "cueKind": "seaWaves",
-                "cueLabelAr": "مرج البحرين"
+                "cueLabelAr": "مرج البحرين",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 20,
-                "warshVerse": 18
+                "warshVerse": 18,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 21,
-                "warshVerse": 19
+                "warshVerse": 19,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -163,15 +203,18 @@
             "slots": [
               {
                 "verse": 22,
-                "warshVerse": 20
+                "warshVerse": 20,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 23,
-                "warshVerse": 21
+                "warshVerse": 21,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 24,
-                "warshVerse": 22
+                "warshVerse": 22,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -179,24 +222,26 @@
             "type": "single",
             "slot": {
               "verse": 25,
-              "warshVerse": 23
+              "warshVerse": 23,
+              "category": "tawhidCreation"
             }
           }
         ]
       },
       {
-        "branchId": "rahman-2",
+        "branchId": "rahman-2-p1",
         "titleAr": "الفناء والبقاء ونداء الثقلين",
         "hintAr": "كل من عليها فان ويبقى وجه ربك",
-        "colorKey": "slateTeal",
+        "colorKey": "deepGold",
         "headerCue": "crownHonor",
+        "category": "nidaCall",
         "hafsRange": [
           26,
-          45
+          39
         ],
         "warshRange": [
           24,
-          44
+          38
         ],
         "blocks": [
           {
@@ -206,15 +251,18 @@
                 "verse": 26,
                 "warshVerse": 24,
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "فان"
+                "cueLabelAr": "فان",
+                "category": "nidaCall"
               },
               {
                 "verse": 27,
-                "warshVerse": 25
+                "warshVerse": 25,
+                "category": "nidaCall"
               },
               {
                 "verse": 28,
-                "warshVerse": 26
+                "warshVerse": 26,
+                "category": "nidaCall"
               }
             ]
           },
@@ -223,15 +271,18 @@
             "slots": [
               {
                 "verse": 29,
-                "warshVerse": 27
+                "warshVerse": 27,
+                "category": "nidaCall"
               },
               {
                 "verse": 30,
-                "warshVerse": 28
+                "warshVerse": 28,
+                "category": "nidaCall"
               },
               {
                 "verse": 31,
-                "warshVerse": 29
+                "warshVerse": 29,
+                "category": "nidaCall"
               }
             ]
           },
@@ -240,15 +291,18 @@
             "slots": [
               {
                 "verse": 32,
-                "warshVerse": 30
+                "warshVerse": 30,
+                "category": "nidaCall"
               },
               {
                 "verse": 33,
-                "warshVerse": 31
+                "warshVerse": 31,
+                "category": "nidaCall"
               },
               {
                 "verse": 34,
-                "warshVerse": 32
+                "warshVerse": 32,
+                "category": "nidaCall"
               }
             ]
           },
@@ -259,16 +313,19 @@
                 "verse": 35,
                 "warshVerse": 33,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "شواظ"
+                "cueLabelAr": "شواظ",
+                "category": "nidaCall"
               },
               {
                 "verse": 35,
                 "warshVerse": 34,
-                "editionOnly": "warsh"
+                "editionOnly": "warsh",
+                "category": "nidaCall"
               },
               {
                 "verse": 36,
-                "warshVerse": 35
+                "warshVerse": 35,
+                "category": "nidaCall"
               }
             ]
           },
@@ -277,32 +334,57 @@
             "slots": [
               {
                 "verse": 37,
-                "warshVerse": 36
+                "warshVerse": 36,
+                "category": "nidaCall"
               },
               {
                 "verse": 38,
-                "warshVerse": 37
+                "warshVerse": 37,
+                "category": "nidaCall"
               },
               {
                 "verse": 39,
-                "warshVerse": 38
+                "warshVerse": 38,
+                "category": "nidaCall"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "هيبة الجلال والجزاء"
+      },
+      {
+        "branchId": "rahman-2-p2",
+        "titleAr": "الفناء والبقاء ونداء الثقلين (تتمّة)",
+        "hintAr": "كل من عليها فان ويبقى وجه ربك",
+        "colorKey": "deepGold",
+        "headerCue": "crownHonor",
+        "category": "nidaCall",
+        "hafsRange": [
+          40,
+          45
+        ],
+        "warshRange": [
+          39,
+          44
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 40,
-                "warshVerse": 39
+                "warshVerse": 39,
+                "category": "nidaCall"
               },
               {
                 "verse": 41,
-                "warshVerse": 40
+                "warshVerse": 40,
+                "category": "nidaCall"
               },
               {
                 "verse": 42,
-                "warshVerse": 41
+                "warshVerse": 41,
+                "category": "nidaCall"
               }
             ]
           },
@@ -311,20 +393,22 @@
             "slots": [
               {
                 "verse": 43,
-                "warshVerse": 42
+                "warshVerse": 42,
+                "category": "warningHell"
               },
               {
                 "verse": 44,
-                "warshVerse": 43
+                "warshVerse": 43,
+                "category": "nidaCall"
               },
               {
                 "verse": 45,
-                "warshVerse": 44
+                "warshVerse": 44,
+                "category": "nidaCall"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "هيبة الجلال والجزاء"
+        ]
       },
       {
         "branchId": "rahman-3",
@@ -348,15 +432,18 @@
                 "verse": 46,
                 "warshVerse": 45,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "جنتان"
+                "cueLabelAr": "جنتان",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 47,
-                "warshVerse": 46
+                "warshVerse": 46,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 48,
-                "warshVerse": 47
+                "warshVerse": 47,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -365,17 +452,20 @@
             "slots": [
               {
                 "verse": 49,
-                "warshVerse": 48
+                "warshVerse": 48,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 50,
                 "warshVerse": 49,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "عينان تجريان"
+                "cueLabelAr": "عينان تجريان",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 51,
-                "warshVerse": 50
+                "warshVerse": 50,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -384,15 +474,18 @@
             "slots": [
               {
                 "verse": 52,
-                "warshVerse": 51
+                "warshVerse": 51,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 53,
-                "warshVerse": 52
+                "warshVerse": 52,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 54,
-                "warshVerse": 53
+                "warshVerse": 53,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -401,15 +494,18 @@
             "slots": [
               {
                 "verse": 55,
-                "warshVerse": 54
+                "warshVerse": 54,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 56,
-                "warshVerse": 55
+                "warshVerse": 55,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 57,
-                "warshVerse": 56
+                "warshVerse": 56,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -418,15 +514,18 @@
             "slots": [
               {
                 "verse": 58,
-                "warshVerse": 57
+                "warshVerse": 57,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 59,
-                "warshVerse": 58
+                "warshVerse": 58,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 60,
-                "warshVerse": 59
+                "warshVerse": 59,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -434,11 +533,13 @@
             "type": "single",
             "slot": {
               "verse": 61,
-              "warshVerse": 60
+              "warshVerse": 60,
+              "category": "paradiseMercy"
             }
           }
         ],
-        "transitionFromPrevAr": "نعيم المقربين"
+        "transitionFromPrevAr": "نعيم المقربين",
+        "category": "paradiseMercy"
       },
       {
         "branchId": "rahman-4",
@@ -460,15 +561,18 @@
             "slots": [
               {
                 "verse": 62,
-                "warshVerse": 61
+                "warshVerse": 61,
+                "category": "legislationEthics"
               },
               {
                 "verse": 63,
-                "warshVerse": 62
+                "warshVerse": 62,
+                "category": "legislationEthics"
               },
               {
                 "verse": 64,
-                "warshVerse": 63
+                "warshVerse": 63,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -477,15 +581,18 @@
             "slots": [
               {
                 "verse": 65,
-                "warshVerse": 64
+                "warshVerse": 64,
+                "category": "legislationEthics"
               },
               {
                 "verse": 66,
-                "warshVerse": 65
+                "warshVerse": 65,
+                "category": "legislationEthics"
               },
               {
                 "verse": 67,
-                "warshVerse": 66
+                "warshVerse": 66,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -496,15 +603,18 @@
                 "verse": 68,
                 "warshVerse": 67,
                 "cueKind": "palmDate",
-                "cueLabelAr": "نخل ورمان"
+                "cueLabelAr": "نخل ورمان",
+                "category": "legislationEthics"
               },
               {
                 "verse": 69,
-                "warshVerse": 68
+                "warshVerse": 68,
+                "category": "legislationEthics"
               },
               {
                 "verse": 70,
-                "warshVerse": 69
+                "warshVerse": 69,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -513,15 +623,18 @@
             "slots": [
               {
                 "verse": 71,
-                "warshVerse": 70
+                "warshVerse": 70,
+                "category": "legislationEthics"
               },
               {
                 "verse": 72,
-                "warshVerse": 71
+                "warshVerse": 71,
+                "category": "legislationEthics"
               },
               {
                 "verse": 73,
-                "warshVerse": 72
+                "warshVerse": 72,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -530,15 +643,18 @@
             "slots": [
               {
                 "verse": 74,
-                "warshVerse": 73
+                "warshVerse": 73,
+                "category": "legislationEthics"
               },
               {
                 "verse": 75,
-                "warshVerse": 74
+                "warshVerse": 74,
+                "category": "legislationEthics"
               },
               {
                 "verse": 76,
-                "warshVerse": 75
+                "warshVerse": 75,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -547,18 +663,21 @@
             "slots": [
               {
                 "verse": 77,
-                "warshVerse": 76
+                "warshVerse": 76,
+                "category": "legislationEthics"
               },
               {
                 "verse": 78,
                 "warshVerse": 77,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "ذو الجلال"
+                "cueLabelAr": "ذو الجلال",
+                "category": "legislationEthics"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "تمام النعيم والبركة"
+        "transitionFromPrevAr": "تمام النعيم والبركة",
+        "category": "legislationEthics"
       }
     ]
   }

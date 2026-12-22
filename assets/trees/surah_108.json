@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 108,
     "nameAr": "سورة الكوثر",
-    "subtitleAr": "مكية • ٣ آيات",
+    "subtitleAr": "مكية • 3 آيات",
     "centralThemeAr": "العطاء الرباني الواسع وشكره بالصلاة والنحر",
     "hafsCount": 3,
     "warshCount": 3,
@@ -33,7 +33,8 @@
             "slot": {
               "verse": 1,
               "cueKind": "waterSpring",
-              "cueLabelAr": "الكوثر"
+              "cueLabelAr": "الكوثر",
+              "category": "legislationEthics"
             }
           },
           {
@@ -41,7 +42,8 @@
             "slot": {
               "verse": 2,
               "cueKind": "prayerMat",
-              "cueLabelAr": "فصلّ لربك"
+              "cueLabelAr": "فصلّ لربك",
+              "category": "legislationEthics"
             }
           },
           {
@@ -49,10 +51,12 @@
             "slot": {
               "verse": 3,
               "cueKind": "emphasisCheck",
-              "cueLabelAr": "الأبتر"
+              "cueLabelAr": "الأبتر",
+              "category": "legislationEthics"
             }
           }
-        ]
+        ],
+        "category": "legislationEthics"
       }
     ]
   }

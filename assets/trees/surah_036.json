@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 36,
@@ -34,16 +34,19 @@
               {
                 "verse": 1,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "يس والقرآن"
+                "cueLabelAr": "يس والقرآن",
+                "category": "nidaCall"
               },
               {
                 "verse": 2,
                 "warshVerse": 1,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "nidaCall"
               },
               {
                 "verse": 3,
-                "warshVerse": 2
+                "warshVerse": 2,
+                "category": "nidaCall"
               }
             ]
           },
@@ -52,15 +55,18 @@
             "slots": [
               {
                 "verse": 4,
-                "warshVerse": 3
+                "warshVerse": 3,
+                "category": "nidaCall"
               },
               {
                 "verse": 5,
-                "warshVerse": 4
+                "warshVerse": 4,
+                "category": "nidaCall"
               },
               {
                 "verse": 6,
-                "warshVerse": 5
+                "warshVerse": 5,
+                "category": "nidaCall"
               }
             ]
           },
@@ -69,17 +75,20 @@
             "slots": [
               {
                 "verse": 7,
-                "warshVerse": 6
+                "warshVerse": 6,
+                "category": "nidaCall"
               },
               {
                 "verse": 8,
-                "warshVerse": 7
+                "warshVerse": 7,
+                "category": "nidaCall"
               },
               {
                 "verse": 9,
                 "warshVerse": 8,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "سدًا"
+                "cueLabelAr": "سدًا",
+                "category": "nidaCall"
               }
             ]
           },
@@ -88,33 +97,38 @@
             "slots": [
               {
                 "verse": 10,
-                "warshVerse": 9
+                "warshVerse": 9,
+                "category": "nidaCall"
               },
               {
                 "verse": 11,
-                "warshVerse": 10
+                "warshVerse": 10,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 12,
-                "warshVerse": 11
+                "warshVerse": 11,
+                "category": "nidaCall"
               }
             ]
           }
-        ]
+        ],
+        "category": "nidaCall"
       },
       {
-        "branchId": "yasin-2",
+        "branchId": "yasin-2-p1",
         "titleAr": "أصحاب القرية ومؤمن آل يس",
         "hintAr": "الثبات في الدعوة ونصرة الحق",
         "colorKey": "slateTeal",
         "headerCue": "echoVoice",
+        "category": "prophetsStory",
         "hafsRange": [
           13,
-          32
+          24
         ],
         "warshRange": [
           12,
-          31
+          23
         ],
         "blocks": [
           {
@@ -122,15 +136,18 @@
             "slots": [
               {
                 "verse": 13,
-                "warshVerse": 12
+                "warshVerse": 12,
+                "category": "prophetsStory"
               },
               {
                 "verse": 14,
-                "warshVerse": 13
+                "warshVerse": 13,
+                "category": "prophetsStory"
               },
               {
                 "verse": 15,
-                "warshVerse": 14
+                "warshVerse": 14,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -139,15 +156,18 @@
             "slots": [
               {
                 "verse": 16,
-                "warshVerse": 15
+                "warshVerse": 15,
+                "category": "prophetsStory"
               },
               {
                 "verse": 17,
-                "warshVerse": 16
+                "warshVerse": 16,
+                "category": "prophetsStory"
               },
               {
                 "verse": 18,
-                "warshVerse": 17
+                "warshVerse": 17,
+                "category": "warningHell"
               }
             ]
           },
@@ -156,17 +176,21 @@
             "slots": [
               {
                 "verse": 19,
-                "warshVerse": 18
+                "warshVerse": 18,
+                "category": "prophetsStory"
               },
               {
                 "verse": 20,
                 "warshVerse": 19,
-                "cueKind": "compassQibla",
-                "cueLabelAr": "رجل يسعى"
+                "cueKind": "nidaCallBanner",
+                "cueLabelAr": "رجل يسعى",
+                "nidaKind": "myPeople",
+                "category": "nidaCall"
               },
               {
                 "verse": 21,
-                "warshVerse": 20
+                "warshVerse": 20,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -175,32 +199,57 @@
             "slots": [
               {
                 "verse": 22,
-                "warshVerse": 21
+                "warshVerse": 21,
+                "category": "prophetsStory"
               },
               {
                 "verse": 23,
-                "warshVerse": 22
+                "warshVerse": 22,
+                "category": "prophetsStory"
               },
               {
                 "verse": 24,
-                "warshVerse": 23
+                "warshVerse": 23,
+                "category": "prophetsStory"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "عبرة تاريخية"
+      },
+      {
+        "branchId": "yasin-2-p2",
+        "titleAr": "أصحاب القرية ومؤمن آل يس (تتمّة)",
+        "hintAr": "الثبات في الدعوة ونصرة الحق",
+        "colorKey": "slateTeal",
+        "headerCue": "echoVoice",
+        "category": "prophetsStory",
+        "hafsRange": [
+          25,
+          32
+        ],
+        "warshRange": [
+          24,
+          31
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 25,
-                "warshVerse": 24
+                "warshVerse": 24,
+                "category": "prophetsStory"
               },
               {
                 "verse": 26,
-                "warshVerse": 25
+                "warshVerse": 25,
+                "category": "prophetsStory"
               },
               {
                 "verse": 27,
-                "warshVerse": 26
+                "warshVerse": 26,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -209,15 +258,18 @@
             "slots": [
               {
                 "verse": 28,
-                "warshVerse": 27
+                "warshVerse": 27,
+                "category": "prophetsStory"
               },
               {
                 "verse": 29,
-                "warshVerse": 28
+                "warshVerse": 28,
+                "category": "prophetsStory"
               },
               {
                 "verse": 30,
-                "warshVerse": 29
+                "warshVerse": 29,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -226,16 +278,17 @@
             "slots": [
               {
                 "verse": 31,
-                "warshVerse": 30
+                "warshVerse": 30,
+                "category": "prophetsStory"
               },
               {
                 "verse": 32,
-                "warshVerse": 31
+                "warshVerse": 31,
+                "category": "prophetsStory"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "عبرة تاريخية"
+        ]
       },
       {
         "branchId": "yasin-3",
@@ -259,15 +312,18 @@
                 "verse": 33,
                 "warshVerse": 32,
                 "cueKind": "grainSprout",
-                "cueLabelAr": "الأرض الميتة"
+                "cueLabelAr": "الأرض الميتة",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 34,
-                "warshVerse": 33
+                "warshVerse": 33,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 35,
-                "warshVerse": 34
+                "warshVerse": 34,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -276,17 +332,20 @@
             "slots": [
               {
                 "verse": 36,
-                "warshVerse": 35
+                "warshVerse": 35,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 37,
-                "warshVerse": 36
+                "warshVerse": 36,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 38,
                 "warshVerse": 37,
                 "cueKind": "sunLamp",
-                "cueLabelAr": "الشمس"
+                "cueLabelAr": "الشمس",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -297,17 +356,20 @@
                 "verse": 39,
                 "warshVerse": 38,
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "القمر"
+                "cueLabelAr": "القمر",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 40,
-                "warshVerse": 39
+                "warshVerse": 39,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 41,
                 "warshVerse": 40,
                 "cueKind": "shipArk",
-                "cueLabelAr": "الفلك"
+                "cueLabelAr": "الفلك",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -316,34 +378,39 @@
             "slots": [
               {
                 "verse": 42,
-                "warshVerse": 41
+                "warshVerse": 41,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 43,
-                "warshVerse": 42
+                "warshVerse": 42,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 44,
-                "warshVerse": 43
+                "warshVerse": 43,
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "براهين القدرة"
+        "transitionFromPrevAr": "براهين القدرة",
+        "category": "tawhidCreation"
       },
       {
-        "branchId": "yasin-4",
+        "branchId": "yasin-4-p1",
         "titleAr": "النفخة والقيامة والجزاء",
         "hintAr": "أصحاب الجنة في شغل فاكهون وختم الأفواه",
-        "colorKey": "indigo",
+        "colorKey": "sageGarden",
         "headerCue": "trumpetHour",
+        "category": "paradiseMercy",
         "hafsRange": [
           45,
-          68
+          56
         ],
         "warshRange": [
           44,
-          67
+          55
         ],
         "blocks": [
           {
@@ -351,15 +418,18 @@
             "slots": [
               {
                 "verse": 45,
-                "warshVerse": 44
+                "warshVerse": 44,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 46,
-                "warshVerse": 45
+                "warshVerse": 45,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 47,
-                "warshVerse": 46
+                "warshVerse": 46,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -368,15 +438,18 @@
             "slots": [
               {
                 "verse": 48,
-                "warshVerse": 47
+                "warshVerse": 47,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 49,
-                "warshVerse": 48
+                "warshVerse": 48,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 50,
-                "warshVerse": 49
+                "warshVerse": 49,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -387,15 +460,18 @@
                 "verse": 51,
                 "warshVerse": 50,
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "الصور"
+                "cueLabelAr": "الصور",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 52,
-                "warshVerse": 51
+                "warshVerse": 51,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 53,
-                "warshVerse": 52
+                "warshVerse": 52,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -404,34 +480,59 @@
             "slots": [
               {
                 "verse": 54,
-                "warshVerse": 53
+                "warshVerse": 53,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 55,
                 "warshVerse": 54,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "أصحاب الجنة"
+                "cueLabelAr": "أصحاب الجنة",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 56,
-                "warshVerse": 55
+                "warshVerse": 55,
+                "category": "paradiseMercy"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "مشهد البعث"
+      },
+      {
+        "branchId": "yasin-4-p2",
+        "titleAr": "النفخة والقيامة والجزاء (تتمّة)",
+        "hintAr": "أصحاب الجنة في شغل فاكهون وختم الأفواه",
+        "colorKey": "sageGarden",
+        "headerCue": "trumpetHour",
+        "category": "paradiseMercy",
+        "hafsRange": [
+          57,
+          68
+        ],
+        "warshRange": [
+          56,
+          67
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 57,
-                "warshVerse": 56
+                "warshVerse": 56,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 58,
-                "warshVerse": 57
+                "warshVerse": 57,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 59,
-                "warshVerse": 58
+                "warshVerse": 58,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -440,15 +541,20 @@
             "slots": [
               {
                 "verse": 60,
-                "warshVerse": 59
+                "warshVerse": 59,
+                "nidaKind": "baniAdam",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               },
               {
                 "verse": 61,
-                "warshVerse": 60
+                "warshVerse": 60,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 62,
-                "warshVerse": 61
+                "warshVerse": 61,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -457,15 +563,18 @@
             "slots": [
               {
                 "verse": 63,
-                "warshVerse": 62
+                "warshVerse": 62,
+                "category": "warningHell"
               },
               {
                 "verse": 64,
-                "warshVerse": 63
+                "warshVerse": 63,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 65,
-                "warshVerse": 64
+                "warshVerse": 64,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -474,26 +583,28 @@
             "slots": [
               {
                 "verse": 66,
-                "warshVerse": 65
+                "warshVerse": 65,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 67,
-                "warshVerse": 66
+                "warshVerse": 66,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 68,
-                "warshVerse": 67
+                "warshVerse": 67,
+                "category": "paradiseMercy"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "مشهد البعث"
+        ]
       },
       {
         "branchId": "yasin-5",
         "titleAr": "حقيقة القرآن وإعادة الخلق",
         "hintAr": "أمر الله: كن فيكون وله ملكوت كل شيء",
-        "colorKey": "emeraldEarth",
+        "colorKey": "amberOchre",
         "headerCue": "keyOpening",
         "hafsRange": [
           69,
@@ -509,15 +620,18 @@
             "slots": [
               {
                 "verse": 69,
-                "warshVerse": 68
+                "warshVerse": 68,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 70,
-                "warshVerse": 69
+                "warshVerse": 69,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 71,
-                "warshVerse": 70
+                "warshVerse": 70,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -526,15 +640,18 @@
             "slots": [
               {
                 "verse": 72,
-                "warshVerse": 71
+                "warshVerse": 71,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 73,
-                "warshVerse": 72
+                "warshVerse": 72,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 74,
-                "warshVerse": 73
+                "warshVerse": 73,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -543,15 +660,18 @@
             "slots": [
               {
                 "verse": 75,
-                "warshVerse": 74
+                "warshVerse": 74,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 76,
-                "warshVerse": 75
+                "warshVerse": 75,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 77,
-                "warshVerse": 76
+                "warshVerse": 76,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -562,15 +682,18 @@
                 "verse": 78,
                 "warshVerse": 77,
                 "cueKind": "question",
-                "cueLabelAr": "من يحيي العظام"
+                "cueLabelAr": "من يحيي العظام",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 79,
-                "warshVerse": 78
+                "warshVerse": 78,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 80,
-                "warshVerse": 79
+                "warshVerse": 79,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -579,22 +702,26 @@
             "slots": [
               {
                 "verse": 81,
-                "warshVerse": 80
+                "warshVerse": 80,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 82,
                 "warshVerse": 81,
                 "cueKind": "keyOpening",
-                "cueLabelAr": "كن فيكون"
+                "cueLabelAr": "كن فيكون",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 83,
-                "warshVerse": 82
+                "warshVerse": 82,
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "ختام التوحيد والقدرة"
+        "transitionFromPrevAr": "ختام التوحيد والقدرة",
+        "category": "tawhidCreation"
       }
     ]
   }

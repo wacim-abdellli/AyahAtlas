@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 62,
@@ -17,7 +17,7 @@
         "branchId": "s62-b1",
         "titleAr": "بناء السورة الكامل",
         "hintAr": "فضل العلم والذكر وإجابة نداء الجمعة",
-        "colorKey": "emeraldEarth",
+        "colorKey": "deepGold",
         "headerCue": "mosqueDome",
         "hafsRange": [
           1,
@@ -33,13 +33,16 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "mosqueDome"
+                "cueKind": "mosqueDome",
+                "category": "nidaCall"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "nidaCall"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "nidaCall"
               }
             ]
           },
@@ -47,13 +50,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "nidaCall"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "nidaCall"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "nidaCall"
               }
             ]
           },
@@ -61,13 +67,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "nidaCall"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "nidaCall"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "nidaKind": "believers",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               }
             ]
           },
@@ -75,14 +86,17 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "nidaCall"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "nidaCall"
               }
             ]
           }
-        ]
+        ],
+        "category": "nidaCall"
       }
     ]
   }

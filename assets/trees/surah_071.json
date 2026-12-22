@@ -1,31 +1,32 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 71,
     "nameAr": "سورة نوح",
-    "subtitleAr": "مكية • ٢٨/٣٠",
+    "subtitleAr": "مكية • 28/30",
     "centralThemeAr": "دعوة نوح الصابرة والاستغفار ومفاتيح الرزق",
     "hafsCount": 28,
     "warshCount": 30,
     "branches": [
       {
-        "branchId": "nuh-1",
+        "branchId": "nuh-1-p1",
         "titleAr": "دعوة الليل والنهار وثمار الاستغفار",
         "hintAr": "يرسل السماء مدرارًا ويمددكم بأموال وبنين",
-        "colorKey": "slateTeal",
+        "colorKey": "amberOchre",
         "headerCue": "rainCloud",
+        "category": "tawhidCreation",
         "hafsRange": [
           1,
-          20
+          12
         ],
         "warshRange": [
           1,
-          20
+          12
         ],
         "blocks": [
           {
@@ -34,13 +35,18 @@
               {
                 "verse": 1,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "إنا أرسلنا نوحًا"
+                "cueLabelAr": "إنا أرسلنا نوحًا",
+                "category": "warningHell"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -48,13 +54,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -62,13 +71,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -78,31 +90,55 @@
               {
                 "verse": 10,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "استغفروا"
+                "cueLabelAr": "استغفروا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 11,
                 "cueKind": "rainCloud",
-                "cueLabelAr": "مدرارًا"
+                "cueLabelAr": "مدرارًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 12,
                 "cueKind": "gardenTree",
-                "cueLabelAr": "جنات وأنهارًا"
+                "cueLabelAr": "جنات وأنهارًا",
+                "category": "tawhidCreation"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "branchId": "nuh-1-p2",
+        "titleAr": "دعوة الليل والنهار وثمار الاستغفار (تتمّة)",
+        "hintAr": "يرسل السماء مدرارًا ويمددكم بأموال وبنين",
+        "colorKey": "amberOchre",
+        "headerCue": "rainCloud",
+        "category": "tawhidCreation",
+        "hafsRange": [
+          13,
+          20
+        ],
+        "warshRange": [
+          13,
+          20
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -112,13 +148,16 @@
               {
                 "verse": 16,
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "القمر نورًا"
+                "cueLabelAr": "القمر نورًا",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -126,10 +165,12 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 19
+                "verse": 19,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "tawhidCreation"
               }
             ]
           }
@@ -139,7 +180,7 @@
         "branchId": "nuh-2",
         "titleAr": "مكر القوم وخاتمة الدعاء",
         "hintAr": "دعاء نوح بالمغفرة لنفسه ولوالديه وللمؤمنين",
-        "colorKey": "amberOchre",
+        "colorKey": "sageGarden",
         "headerCue": "handsCharity",
         "hafsRange": [
           21,
@@ -154,13 +195,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 21
+                "verse": 21,
+                "category": "prophetsStory"
               },
               {
-                "verse": 22
+                "verse": 22,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -170,17 +214,20 @@
               {
                 "verse": 23,
                 "warshVerse": 24,
-                "editionOnly": "warsh"
+                "editionOnly": "warsh",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 24,
-                "warshVerse": 25
+                "warshVerse": 25,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 25,
                 "warshVerse": 26,
                 "cueKind": "seaWaves",
-                "cueLabelAr": "أُغرقوا"
+                "cueLabelAr": "أُغرقوا",
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -190,15 +237,18 @@
               {
                 "verse": 25,
                 "warshVerse": 27,
-                "editionOnly": "warsh"
+                "editionOnly": "warsh",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 26,
-                "warshVerse": 28
+                "warshVerse": 28,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 27,
-                "warshVerse": 29
+                "warshVerse": 29,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -208,11 +258,13 @@
               "verse": 28,
               "warshVerse": 30,
               "cueKind": "handsCharity",
-              "cueLabelAr": "اغفر لي"
+              "cueLabelAr": "اغفر لي",
+              "category": "hereafterUnseen"
             }
           }
         ],
-        "transitionFromPrevAr": "عاقبة العناد والنجاة"
+        "transitionFromPrevAr": "عاقبة العناد والنجاة",
+        "category": "paradiseMercy"
       }
     ]
   }

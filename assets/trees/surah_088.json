@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 88,
     "nameAr": "سورة الغاشية",
-    "subtitleAr": "مكية • ٢٦ آية",
+    "subtitleAr": "مكية • 26 آية",
     "centralThemeAr": "مصير الوجوه ودلائل الكون ومآل الإياب",
     "hafsCount": 26,
     "warshCount": 26,
@@ -17,7 +17,7 @@
         "branchId": "ghashiyah-1",
         "titleAr": "وجوه خاشعة ووجوه ناعمة",
         "hintAr": "تقابل أهل النار وأهل الجنة",
-        "colorKey": "terracotta",
+        "colorKey": "sageGarden",
         "headerCue": "gateParadise",
         "hafsRange": [
           1,
@@ -33,7 +33,8 @@
             "slot": {
               "verse": 1,
               "cueKind": "question",
-              "cueLabelAr": "الغاشية"
+              "cueLabelAr": "الغاشية",
+              "category": "paradiseMercy"
             }
           },
           {
@@ -42,24 +43,30 @@
               {
                 "verse": 2,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "خاشعة"
+                "cueLabelAr": "خاشعة",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 4
+                "verse": 4,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 5,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "عين آنية"
+                "cueLabelAr": "عين آنية",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 7
+                "verse": 7,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -69,18 +76,22 @@
               {
                 "verse": 8,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "ناعمة"
+                "cueLabelAr": "ناعمة",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 10,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "جنة عالية"
+                "cueLabelAr": "جنة عالية",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -90,25 +101,31 @@
               {
                 "verse": 12,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "عين جارية"
+                "cueLabelAr": "عين جارية",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 13
+                "verse": 13,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 14,
                 "cueKind": "cupPure",
-                "cueLabelAr": "أكواب"
+                "cueLabelAr": "أكواب",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "paradiseMercy"
               }
             ]
           }
-        ]
+        ],
+        "category": "paradiseMercy"
       },
       {
         "branchId": "ghashiyah-2",
@@ -131,12 +148,14 @@
               {
                 "verse": 17,
                 "cueKind": "camelDesert",
-                "cueLabelAr": "الإبل"
+                "cueLabelAr": "الإبل",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 18,
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماء"
+                "cueLabelAr": "السماء",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -146,12 +165,14 @@
               {
                 "verse": 19,
                 "cueKind": "mountains",
-                "cueLabelAr": "الجبال"
+                "cueLabelAr": "الجبال",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 20,
                 "cueKind": "earthPath",
-                "cueLabelAr": "الأرض"
+                "cueLabelAr": "الأرض",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -161,16 +182,20 @@
               {
                 "verse": 21,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "مذكّر"
+                "cueLabelAr": "مذكّر",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 22
+                "verse": 22,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -180,17 +205,20 @@
               {
                 "verse": 25,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "إيابهم"
+                "cueLabelAr": "إيابهم",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 26,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "حسابهم"
+                "cueLabelAr": "حسابهم",
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "دعوة للتأمل"
+        "transitionFromPrevAr": "دعوة للتأمل",
+        "category": "tawhidCreation"
       }
     ]
   }

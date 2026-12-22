@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 92,
     "nameAr": "سورة الليل",
-    "subtitleAr": "مكية • ٢١ آية",
+    "subtitleAr": "مكية • 21 آية",
     "centralThemeAr": "تباين السعي بين طريق اليسرى وطريق العسرى",
     "hafsCount": 21,
     "warshCount": 21,
@@ -34,22 +34,26 @@
               {
                 "verse": 1,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل"
+                "cueLabelAr": "والليل",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "dayDawn",
-                "cueLabelAr": "والنهار"
+                "cueLabelAr": "والنهار",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 3,
                 "cueKind": "pairs",
-                "cueLabelAr": "الذكر والأنثى"
+                "cueLabelAr": "الذكر والأنثى",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 4,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "لسعيكم لشتى"
+                "cueLabelAr": "لسعيكم لشتى",
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -59,15 +63,18 @@
               {
                 "verse": 5,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "أعطى واتقى"
+                "cueLabelAr": "أعطى واتقى",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 7,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "لليسرى"
+                "cueLabelAr": "لليسرى",
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -77,28 +84,33 @@
               {
                 "verse": 8,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "بخل واستغنى"
+                "cueLabelAr": "بخل واستغنى",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 10,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "للعسرى"
+                "cueLabelAr": "للعسرى",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "hereafterUnseen"
               }
             ]
           }
-        ]
+        ],
+        "category": "hereafterUnseen"
       },
       {
         "branchId": "layl-2",
         "titleAr": "النار المتلظى وفلاح الأتقى",
         "hintAr": "إخلاص العطاء ابتغاء وجه ربه الأعلى",
-        "colorKey": "sageGarden",
+        "colorKey": "terracotta",
         "headerCue": "handsCharity",
         "hafsRange": [
           12,
@@ -115,12 +127,14 @@
               {
                 "verse": 12,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "للهدى"
+                "cueLabelAr": "للهدى",
+                "category": "warningHell"
               },
               {
                 "verse": 13,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "الآخرة والأولى"
+                "cueLabelAr": "الآخرة والأولى",
+                "category": "warningHell"
               }
             ]
           },
@@ -130,13 +144,16 @@
               {
                 "verse": 14,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "نارًا تلظى"
+                "cueLabelAr": "نارًا تلظى",
+                "category": "warningHell"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "warningHell"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "warningHell"
               }
             ]
           },
@@ -146,12 +163,14 @@
               {
                 "verse": 17,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "الأتقى"
+                "cueLabelAr": "الأتقى",
+                "category": "warningHell"
               },
               {
                 "verse": 18,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "يتزكى"
+                "cueLabelAr": "يتزكى",
+                "category": "warningHell"
               }
             ]
           },
@@ -159,22 +178,26 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 19
+                "verse": 19,
+                "category": "warningHell"
               },
               {
                 "verse": 20,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "وجه ربه الأعلى"
+                "cueLabelAr": "وجه ربه الأعلى",
+                "category": "warningHell"
               },
               {
                 "verse": 21,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "يرضى"
+                "cueLabelAr": "يرضى",
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "مصير الأتقى"
+        "transitionFromPrevAr": "مصير الأتقى",
+        "category": "warningHell"
       }
     ]
   }

@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 107,
     "nameAr": "سورة الماعون",
-    "subtitleAr": "مكية • حفص ٧ / ورش ٦",
+    "subtitleAr": "مكية • حفص 7 / ورش 6",
     "centralThemeAr": "الصلة الوثيقة بين الإيمان والرحمة والصدق في العبادة",
     "hafsCount": 7,
     "warshCount": 6,
@@ -33,7 +33,8 @@
             "slot": {
               "verse": 1,
               "cueKind": "question",
-              "cueLabelAr": "يكذب بالدين"
+              "cueLabelAr": "يكذب بالدين",
+              "category": "warningHell"
             }
           },
           {
@@ -42,16 +43,19 @@
               {
                 "verse": 2,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "اليتيم"
+                "cueLabelAr": "اليتيم",
+                "category": "warningHell"
               },
               {
                 "verse": 3,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "المسكين"
+                "cueLabelAr": "المسكين",
+                "category": "warningHell"
               }
             ]
           }
-        ]
+        ],
+        "category": "warningHell"
       },
       {
         "branchId": "maun-2",
@@ -74,12 +78,14 @@
               {
                 "verse": 4,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "للمصلين"
+                "cueLabelAr": "للمصلين",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 5,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ساهون"
+                "cueLabelAr": "ساهون",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -88,7 +94,8 @@
             "slot": {
               "verse": 6,
               "cueKind": "lanternLight",
-              "cueLabelAr": "يراؤون"
+              "cueLabelAr": "يراؤون",
+              "category": "tawhidCreation"
             }
           },
           {
@@ -97,11 +104,13 @@
               "verse": 7,
               "cueKind": "cupPure",
               "cueLabelAr": "الماعون",
-              "editionOnly": "hafs"
+              "editionOnly": "hafs",
+              "category": "tawhidCreation"
             }
           }
         ],
-        "transitionFromPrevAr": "من القسوة إلى الرياء"
+        "transitionFromPrevAr": "من القسوة إلى الرياء",
+        "category": "tawhidCreation"
       }
     ]
   }

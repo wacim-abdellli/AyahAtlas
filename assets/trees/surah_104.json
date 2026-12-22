@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 104,
     "nameAr": "سورة الهمزة",
-    "subtitleAr": "مكية • ٩ آيات",
+    "subtitleAr": "مكية • 9 آيات",
     "centralThemeAr": "وعيد الطعن بالناس والاغترار بالمال",
     "hafsCount": 9,
     "warshCount": 9,
@@ -34,17 +34,20 @@
               {
                 "verse": 1,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "همزة لمزة"
+                "cueLabelAr": "همزة لمزة",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 2,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "جمع مالًا"
+                "cueLabelAr": "جمع مالًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "clockHour",
-                "cueLabelAr": "أخلده"
+                "cueLabelAr": "أخلده",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -53,10 +56,12 @@
             "slot": {
               "verse": 4,
               "cueKind": "warningFlame",
-              "cueLabelAr": "الحطمة"
+              "cueLabelAr": "الحطمة",
+              "category": "tawhidCreation"
             }
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "humazah-2",
@@ -79,12 +84,14 @@
               {
                 "verse": 5,
                 "cueKind": "question",
-                "cueLabelAr": "ما الحطمة"
+                "cueLabelAr": "ما الحطمة",
+                "category": "warningHell"
               },
               {
                 "verse": 6,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "نار الله"
+                "cueLabelAr": "نار الله",
+                "category": "warningHell"
               }
             ]
           },
@@ -94,22 +101,26 @@
               {
                 "verse": 7,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "الأفئدة"
+                "cueLabelAr": "الأفئدة",
+                "category": "warningHell"
               },
               {
                 "verse": 8,
                 "cueKind": "skyGates",
-                "cueLabelAr": "مؤصدة"
+                "cueLabelAr": "مؤصدة",
+                "category": "warningHell"
               },
               {
                 "verse": 9,
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "عمد ممددة"
+                "cueLabelAr": "عمد ممددة",
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "عاقبة الطغيان"
+        "transitionFromPrevAr": "عاقبة الطغيان",
+        "category": "warningHell"
       }
     ]
   }

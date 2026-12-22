@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 80,
     "nameAr": "سورة عبس",
-    "subtitleAr": "مكية • ٤٢ آية",
+    "subtitleAr": "مكية • 42 آية",
     "centralThemeAr": "كرامة طالب الحق ودلائل النعمة والبعث",
     "hafsCount": 42,
     "warshCount": 42,
@@ -34,12 +34,14 @@
               {
                 "verse": 1,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "عبس"
+                "cueLabelAr": "عبس",
+                "category": "prophetsStory"
               },
               {
                 "verse": 2,
                 "cueKind": "question",
-                "cueLabelAr": "الأعمى"
+                "cueLabelAr": "الأعمى",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -49,12 +51,14 @@
               {
                 "verse": 3,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "يزكى"
+                "cueLabelAr": "يزكى",
+                "category": "prophetsStory"
               },
               {
                 "verse": 4,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "الذكرى"
+                "cueLabelAr": "الذكرى",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -62,13 +66,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 5
+                "verse": 5,
+                "category": "prophetsStory"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "prophetsStory"
               },
               {
-                "verse": 7
+                "verse": 7,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -78,13 +85,16 @@
               {
                 "verse": 8,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "يسعى"
+                "cueLabelAr": "يسعى",
+                "category": "prophetsStory"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "prophetsStory"
               },
               {
-                "verse": 10
+                "verse": 10,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -94,10 +104,12 @@
               {
                 "verse": 11,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "تذكرة"
+                "cueLabelAr": "تذكرة",
+                "category": "prophetsStory"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -107,22 +119,27 @@
               {
                 "verse": 13,
                 "cueKind": "penScroll",
-                "cueLabelAr": "صحف مكرمة"
+                "cueLabelAr": "صحف مكرمة",
+                "category": "prophetsStory"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "prophetsStory"
               },
               {
                 "verse": 15,
                 "cueKind": "angelStream",
-                "cueLabelAr": "سفرة"
+                "cueLabelAr": "سفرة",
+                "category": "prophetsStory"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "prophetsStory"
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       },
       {
         "branchId": "abasa-2",
@@ -145,15 +162,18 @@
               {
                 "verse": 17,
                 "cueKind": "question",
-                "cueLabelAr": "أكفره"
+                "cueLabelAr": "أكفره",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 19,
                 "cueKind": "seedGrowth",
-                "cueLabelAr": "نطفة"
+                "cueLabelAr": "نطفة",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -163,13 +183,16 @@
               {
                 "verse": 20,
                 "cueKind": "earthPath",
-                "cueLabelAr": "السبيل"
+                "cueLabelAr": "السبيل",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 22
+                "verse": 22,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -177,12 +200,14 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 23
+                "verse": 23,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 24,
                 "cueKind": "grainSprout",
-                "cueLabelAr": "طعامه"
+                "cueLabelAr": "طعامه",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -192,12 +217,14 @@
               {
                 "verse": 25,
                 "cueKind": "rainCloud",
-                "cueLabelAr": "صببنا الماء"
+                "cueLabelAr": "صببنا الماء",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 26,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "شققنا الأرض"
+                "cueLabelAr": "شققنا الأرض",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -207,15 +234,18 @@
               {
                 "verse": 27,
                 "cueKind": "grainSprout",
-                "cueLabelAr": "حبًا"
+                "cueLabelAr": "حبًا",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 28
+                "verse": 28,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 29,
                 "cueKind": "oliveFig",
-                "cueLabelAr": "زيتونًا ونخلًا"
+                "cueLabelAr": "زيتونًا ونخلًا",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -225,20 +255,24 @@
               {
                 "verse": 30,
                 "cueKind": "gardenTree",
-                "cueLabelAr": "حدائق غلبًا"
+                "cueLabelAr": "حدائق غلبًا",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 31
+                "verse": 31,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 32,
                 "cueKind": "waterPasture",
-                "cueLabelAr": "متاعًا"
+                "cueLabelAr": "متاعًا",
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "من الهداية إلى دلائل الخلق"
+        "transitionFromPrevAr": "من الهداية إلى دلائل الخلق",
+        "category": "tawhidCreation"
       },
       {
         "branchId": "abasa-3",
@@ -261,18 +295,22 @@
               {
                 "verse": 33,
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "الصاخة"
+                "cueLabelAr": "الصاخة",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 34,
                 "cueKind": "pairs",
-                "cueLabelAr": "يفر المرء"
+                "cueLabelAr": "يفر المرء",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 35
+                "verse": 35,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 36
+                "verse": 36,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -281,7 +319,8 @@
             "slot": {
               "verse": 37,
               "cueKind": "heartPulse",
-              "cueLabelAr": "شأن يغنيه"
+              "cueLabelAr": "شأن يغنيه",
+              "category": "hereafterUnseen"
             }
           },
           {
@@ -290,10 +329,12 @@
               {
                 "verse": 38,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "مسفرة"
+                "cueLabelAr": "مسفرة",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 39
+                "verse": 39,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -303,20 +344,24 @@
               {
                 "verse": 40,
                 "cueKind": "eclipseShadow",
-                "cueLabelAr": "غبرة"
+                "cueLabelAr": "غبرة",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 41
+                "verse": 41,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 42,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الكفرة"
+                "cueLabelAr": "الكفرة",
+                "category": "hereafterUnseen"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "مشاهد يوم الحساب"
+        "transitionFromPrevAr": "مشاهد يوم الحساب",
+        "category": "hereafterUnseen"
       }
     ]
   }

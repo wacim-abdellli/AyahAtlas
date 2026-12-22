@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 1,
     "nameAr": "سورة الفاتحة",
-    "subtitleAr": "أم الكتاب • ٧ آيات",
+    "subtitleAr": "أم الكتاب • 7 آيات",
     "centralThemeAr": "تمجيد الله وتوحيده في العبادة والدعاء بالهداية",
     "hafsCount": 7,
     "warshCount": 7,
@@ -17,7 +17,7 @@
         "branchId": "fatiha-1",
         "titleAr": "الثناء والتمجيد",
         "hintAr": "افتتاح بالحمد والرحمة وملك يوم الدين",
-        "colorKey": "deepGold",
+        "colorKey": "sageGarden",
         "headerCue": "bookKitab",
         "hafsRange": [
           1,
@@ -34,7 +34,8 @@
               "verse": 1,
               "cueKind": "bookKitab",
               "cueLabelAr": "البسملة",
-              "editionOnly": "hafs"
+              "editionOnly": "hafs",
+              "category": "paradiseMercy"
             }
           },
           {
@@ -43,7 +44,8 @@
               "verse": 2,
               "warshVerse": 1,
               "cueKind": "crownHonor",
-              "cueLabelAr": "الحمد لله"
+              "cueLabelAr": "الحمد لله",
+              "category": "paradiseMercy"
             }
           },
           {
@@ -53,17 +55,20 @@
                 "verse": 3,
                 "warshVerse": 2,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "الرحمن"
+                "cueLabelAr": "الرحمن",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 4,
                 "warshVerse": 3,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "يوم الدين"
+                "cueLabelAr": "يوم الدين",
+                "category": "paradiseMercy"
               }
             ]
           }
-        ]
+        ],
+        "category": "paradiseMercy"
       },
       {
         "branchId": "fatiha-2",
@@ -86,11 +91,13 @@
               "verse": 5,
               "warshVerse": 4,
               "cueKind": "prayerMat",
-              "cueLabelAr": "إياك نعبد"
+              "cueLabelAr": "إياك نعبد",
+              "category": "legislationEthics"
             }
           }
         ],
-        "transitionFromPrevAr": "من الثناء إلى العهد"
+        "transitionFromPrevAr": "من الثناء إلى العهد",
+        "category": "legislationEthics"
       },
       {
         "branchId": "fatiha-3",
@@ -113,7 +120,8 @@
               "verse": 6,
               "warshVerse": 5,
               "cueKind": "pathStraight",
-              "cueLabelAr": "الصراط المستقيم"
+              "cueLabelAr": "الصراط المستقيم",
+              "category": "paradiseMercy"
             }
           },
           {
@@ -122,7 +130,8 @@
               "verse": 7,
               "warshVerse": 6,
               "cueKind": "emphasisCheck",
-              "cueLabelAr": "أنعمت عليهم"
+              "cueLabelAr": "أنعمت عليهم",
+              "category": "paradiseMercy"
             }
           },
           {
@@ -132,11 +141,13 @@
               "warshVerse": 7,
               "cueKind": "shieldRefuge",
               "cueLabelAr": "غير المغضوب",
-              "editionOnly": "warsh"
+              "editionOnly": "warsh",
+              "category": "paradiseMercy"
             }
           }
         ],
-        "transitionFromPrevAr": "أعظم مطلوب في الدعاء"
+        "transitionFromPrevAr": "أعظم مطلوب في الدعاء",
+        "category": "paradiseMercy"
       }
     ]
   }

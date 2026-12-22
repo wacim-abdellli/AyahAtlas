@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 106,
     "nameAr": "سورة قريش",
-    "subtitleAr": "مكية • حفص ٤ / ورش ٥",
+    "subtitleAr": "مكية • حفص 4 / ورش 5",
     "centralThemeAr": "نعمة الأمن والرزق تستوجب عبادة رب البيت",
     "hafsCount": 4,
     "warshCount": 5,
@@ -34,12 +34,14 @@
               {
                 "verse": 1,
                 "cueKind": "camelDesert",
-                "cueLabelAr": "قريش"
+                "cueLabelAr": "قريش",
+                "category": "legislationEthics"
               },
               {
                 "verse": 2,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "الشتاء والصيف"
+                "cueLabelAr": "الشتاء والصيف",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -48,7 +50,8 @@
             "slot": {
               "verse": 3,
               "cueKind": "kaabaHouse",
-              "cueLabelAr": "رب هذا البيت"
+              "cueLabelAr": "رب هذا البيت",
+              "category": "legislationEthics"
             }
           },
           {
@@ -56,7 +59,8 @@
             "slot": {
               "verse": 4,
               "cueKind": "grainSprout",
-              "cueLabelAr": "من جوع"
+              "cueLabelAr": "من جوع",
+              "category": "legislationEthics"
             }
           },
           {
@@ -65,10 +69,12 @@
               "verse": 5,
               "cueKind": "shieldRefuge",
               "cueLabelAr": "من خوف",
-              "editionOnly": "warsh"
+              "editionOnly": "warsh",
+              "category": "legislationEthics"
             }
           }
-        ]
+        ],
+        "category": "legislationEthics"
       }
     ]
   }

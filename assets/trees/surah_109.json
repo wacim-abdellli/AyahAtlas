@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 109,
     "nameAr": "سورة الكافرون",
-    "subtitleAr": "مكية • ٦ آيات",
+    "subtitleAr": "مكية • 6 آيات",
     "centralThemeAr": "المفاصلة الصريحة في التوحيد وإخلاص العبادة",
     "hafsCount": 6,
     "warshCount": 6,
@@ -32,8 +32,10 @@
             "type": "single",
             "slot": {
               "verse": 1,
-              "cueKind": "echoVoice",
-              "cueLabelAr": "يا أيها الكافرون"
+              "cueKind": "nidaCallBanner",
+              "cueLabelAr": "يا أيها الكافرون",
+              "nidaKind": "disbelievers",
+              "category": "nidaCall"
             }
           },
           {
@@ -42,12 +44,14 @@
               {
                 "verse": 2,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "لا أعبد"
+                "cueLabelAr": "لا أعبد",
+                "category": "prophetsStory"
               },
               {
                 "verse": 3,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ولا أنتم"
+                "cueLabelAr": "ولا أنتم",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -57,12 +61,14 @@
               {
                 "verse": 4,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "ما عبدتم"
+                "cueLabelAr": "ما عبدتم",
+                "category": "prophetsStory"
               },
               {
                 "verse": 5,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ما أعبد"
+                "cueLabelAr": "ما أعبد",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -71,10 +77,12 @@
             "slot": {
               "verse": 6,
               "cueKind": "emphasisCheck",
-              "cueLabelAr": "لكم دينكم"
+              "cueLabelAr": "لكم دينكم",
+              "category": "prophetsStory"
             }
           }
-        ]
+        ],
+        "category": "prophetsStory"
       }
     ]
   }

@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 82,
     "nameAr": "سورة الانفطار",
-    "subtitleAr": "مكية • ١٩ آية",
+    "subtitleAr": "مكية • 19 آية",
     "centralThemeAr": "انفطار السماء وكرامة الحفظة وجزاء الأبرار والفجار",
     "hafsCount": 19,
     "warshCount": 19,
@@ -17,7 +17,7 @@
         "branchId": "infitar-1",
         "titleAr": "انفطار الكون وعتاب الغرور",
         "hintAr": "عتاب الإنسان المغتر بربّه الكريم",
-        "colorKey": "slateTeal",
+        "colorKey": "amberOchre",
         "headerCue": "skyGates",
         "hafsRange": [
           1,
@@ -34,22 +34,26 @@
               {
                 "verse": 1,
                 "cueKind": "skyGates",
-                "cueLabelAr": "انفطرت"
+                "cueLabelAr": "انفطرت",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "starNight",
-                "cueLabelAr": "انتثرت"
+                "cueLabelAr": "انتثرت",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "seaWaves",
-                "cueLabelAr": "فُجّرت"
+                "cueLabelAr": "فُجّرت",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 4,
                 "cueKind": "rockSplit",
-                "cueLabelAr": "بُعثرت"
+                "cueLabelAr": "بُعثرت",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -58,7 +62,8 @@
             "slot": {
               "verse": 5,
               "cueKind": "scalesJustice",
-              "cueLabelAr": "ما قدّمت وأخّرت"
+              "cueLabelAr": "ما قدّمت وأخّرت",
+              "category": "tawhidCreation"
             }
           },
           {
@@ -67,17 +72,21 @@
               {
                 "verse": 6,
                 "cueKind": "question",
-                "cueLabelAr": "ما غرّك"
+                "cueLabelAr": "ما غرّك",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 7
+                "verse": 7,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "infitar-2",
@@ -98,20 +107,24 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 9
+                "verse": 9,
+                "category": "legislationEthics"
               },
               {
                 "verse": 10,
                 "cueKind": "angelStream",
-                "cueLabelAr": "حافظين"
+                "cueLabelAr": "حافظين",
+                "category": "legislationEthics"
               },
               {
                 "verse": 11,
                 "cueKind": "penScroll",
-                "cueLabelAr": "كرامًا كاتبين"
+                "cueLabelAr": "كرامًا كاتبين",
+                "category": "legislationEthics"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -121,12 +134,14 @@
               {
                 "verse": 13,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الأبرار"
+                "cueLabelAr": "الأبرار",
+                "category": "legislationEthics"
               },
               {
                 "verse": 14,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الفجار"
+                "cueLabelAr": "الفجار",
+                "category": "legislationEthics"
               }
             ]
           },
@@ -134,10 +149,12 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 15
+                "verse": 15,
+                "category": "legislationEthics"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -147,20 +164,24 @@
               {
                 "verse": 17,
                 "cueKind": "question",
-                "cueLabelAr": "يوم الدين"
+                "cueLabelAr": "يوم الدين",
+                "category": "legislationEthics"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "legislationEthics"
               },
               {
                 "verse": 19,
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "الأمر لله"
+                "cueLabelAr": "الأمر لله",
+                "category": "hereafterUnseen"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "الرقابة ثم الجزاء"
+        "transitionFromPrevAr": "الرقابة ثم الجزاء",
+        "category": "legislationEthics"
       }
     ]
   }

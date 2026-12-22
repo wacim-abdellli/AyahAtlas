@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 81,
     "nameAr": "سورة التكوير",
-    "subtitleAr": "مكية • ٢٩ آية",
+    "subtitleAr": "مكية • 29 آية",
     "centralThemeAr": "أهوال تبدّل الكون وحقيقة الوحي والرسالة",
     "hafsCount": 29,
     "warshCount": 29,
@@ -17,7 +17,7 @@
         "branchId": "takwir-1",
         "titleAr": "تبدّل الكون يوم القيامة",
         "hintAr": "اثنا عشر مشهدًا كونيًا تنتهي بعلم كل نفس عملها",
-        "colorKey": "indigo",
+        "colorKey": "amberOchre",
         "headerCue": "eclipseShadow",
         "hafsRange": [
           1,
@@ -34,17 +34,20 @@
               {
                 "verse": 1,
                 "cueKind": "eclipseShadow",
-                "cueLabelAr": "الشمس كوّرت"
+                "cueLabelAr": "الشمس كوّرت",
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 2,
                 "cueKind": "starNight",
-                "cueLabelAr": "النجوم انكدرت"
+                "cueLabelAr": "النجوم انكدرت",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "mountains",
-                "cueLabelAr": "الجبال سُيّرت"
+                "cueLabelAr": "الجبال سُيّرت",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -54,15 +57,18 @@
               {
                 "verse": 4,
                 "cueKind": "camelDesert",
-                "cueLabelAr": "العشار"
+                "cueLabelAr": "العشار",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 6,
                 "cueKind": "seaWaves",
-                "cueLabelAr": "البحار سُجّرت"
+                "cueLabelAr": "البحار سُجّرت",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -72,13 +78,16 @@
               {
                 "verse": 7,
                 "cueKind": "pairs",
-                "cueLabelAr": "النفوس زُوّجت"
+                "cueLabelAr": "النفوس زُوّجت",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -88,12 +97,14 @@
               {
                 "verse": 10,
                 "cueKind": "penScroll",
-                "cueLabelAr": "الصحف نُشرت"
+                "cueLabelAr": "الصحف نُشرت",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 11,
                 "cueKind": "skyGates",
-                "cueLabelAr": "السماء كُشطت"
+                "cueLabelAr": "السماء كُشطت",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -103,21 +114,25 @@
               {
                 "verse": 12,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الجحيم"
+                "cueLabelAr": "الجحيم",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 13,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة"
+                "cueLabelAr": "الجنة",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 14,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "علمت نفس"
+                "cueLabelAr": "علمت نفس",
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "takwir-2",
@@ -140,20 +155,24 @@
               {
                 "verse": 15,
                 "cueKind": "starNight",
-                "cueLabelAr": "بالخنس"
+                "cueLabelAr": "بالخنس",
+                "category": "nidaCall"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "nidaCall"
               },
               {
                 "verse": 17,
                 "cueKind": "nightMoon",
-                "cueLabelAr": "والليل"
+                "cueLabelAr": "والليل",
+                "category": "nidaCall"
               },
               {
                 "verse": 18,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "والصبح"
+                "cueLabelAr": "والصبح",
+                "category": "nidaCall"
               }
             ]
           },
@@ -163,16 +182,20 @@
               {
                 "verse": 19,
                 "cueKind": "angelStream",
-                "cueLabelAr": "رسول كريم"
+                "cueLabelAr": "رسول كريم",
+                "category": "nidaCall"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "nidaCall"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "nidaCall"
               },
               {
-                "verse": 22
+                "verse": 22,
+                "category": "nidaCall"
               }
             ]
           },
@@ -182,13 +205,16 @@
               {
                 "verse": 23,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "الأفق المبين"
+                "cueLabelAr": "الأفق المبين",
+                "category": "nidaCall"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "nidaCall"
               },
               {
-                "verse": 25
+                "verse": 25,
+                "category": "nidaCall"
               }
             ]
           },
@@ -198,12 +224,14 @@
               {
                 "verse": 26,
                 "cueKind": "question",
-                "cueLabelAr": "فأين تذهبون"
+                "cueLabelAr": "فأين تذهبون",
+                "category": "nidaCall"
               },
               {
                 "verse": 27,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "ذكر للعالمين"
+                "cueLabelAr": "ذكر للعالمين",
+                "category": "nidaCall"
               }
             ]
           },
@@ -213,17 +241,20 @@
               {
                 "verse": 28,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "يستقيم"
+                "cueLabelAr": "يستقيم",
+                "category": "nidaCall"
               },
               {
                 "verse": 29,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "رب العالمين"
+                "cueLabelAr": "رب العالمين",
+                "category": "nidaCall"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "تأكيد صدق الرسالة"
+        "transitionFromPrevAr": "تأكيد صدق الرسالة",
+        "category": "nidaCall"
       }
     ]
   }

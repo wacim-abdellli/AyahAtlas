@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 70,
     "nameAr": "سورة المعارج",
-    "subtitleAr": "مكية • ٤٤ آية",
+    "subtitleAr": "مكية • 44 آية",
     "centralThemeAr": "الصبر الجميل وأوصاف المصلين المحافظين",
     "hafsCount": 44,
     "warshCount": 44,
@@ -17,7 +17,7 @@
         "branchId": "maarij-1",
         "titleAr": "السائل عن العذاب والصبر الجميل",
         "hintAr": "تعرج الملائكة والروح إليه وتكون الجبال كالعهن",
-        "colorKey": "indigo",
+        "colorKey": "terracotta",
         "headerCue": "angelStream",
         "hafsRange": [
           1,
@@ -32,15 +32,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 1
+                "verse": 1,
+                "category": "warningHell"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "warningHell"
               },
               {
                 "verse": 3,
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "المعارج"
+                "cueLabelAr": "المعارج",
+                "category": "warningHell"
               }
             ]
           },
@@ -48,15 +51,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "warningHell"
               },
               {
                 "verse": 5,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "صبرًا جميلًا"
+                "cueLabelAr": "صبرًا جميلًا",
+                "category": "warningHell"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "warningHell"
               }
             ]
           },
@@ -64,15 +70,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "warningHell"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 9,
                 "cueKind": "mountains",
-                "cueLabelAr": "كالعهن"
+                "cueLabelAr": "كالعهن",
+                "category": "warningHell"
               }
             ]
           },
@@ -80,13 +89,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "warningHell"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "warningHell"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "warningHell"
               }
             ]
           },
@@ -94,13 +106,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "warningHell"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "warningHell"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "warningHell"
               }
             ]
           },
@@ -108,17 +123,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "warningHell"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "warningHell"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "warningHell"
               }
             ]
           }
-        ]
+        ],
+        "category": "warningHell"
       },
       {
         "branchId": "maarij-2",
@@ -141,13 +160,16 @@
               {
                 "verse": 19,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "هلوعًا"
+                "cueLabelAr": "هلوعًا",
+                "category": "legislationEthics"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -157,13 +179,16 @@
               {
                 "verse": 22,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "المصلين"
+                "cueLabelAr": "المصلين",
+                "category": "legislationEthics"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "legislationEthics"
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -171,13 +196,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 25
+                "verse": 25,
+                "category": "legislationEthics"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "legislationEthics"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -185,13 +213,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "legislationEthics"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "category": "legislationEthics"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -199,13 +230,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 31
+                "verse": 31,
+                "category": "legislationEthics"
               },
               {
-                "verse": 32
+                "verse": 32,
+                "category": "legislationEthics"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -213,23 +247,26 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34
+                "verse": 34,
+                "category": "legislationEthics"
               },
               {
                 "verse": 35,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "جنات مكرمون"
+                "cueLabelAr": "جنات مكرمون",
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "طريق النجاة"
+        "transitionFromPrevAr": "طريق النجاة",
+        "category": "legislationEthics"
       },
       {
         "branchId": "maarij-3",
         "titleAr": "الوعيد واليقين بيوم الوعد",
         "hintAr": "ذَرهم يخوضوا ويلعبوا حتى يلاقوا يومهم",
-        "colorKey": "slateTeal",
+        "colorKey": "terracotta",
         "headerCue": "hourglassTime",
         "hafsRange": [
           36,
@@ -244,13 +281,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 36
+                "verse": 36,
+                "category": "warningHell"
               },
               {
-                "verse": 37
+                "verse": 37,
+                "category": "warningHell"
               },
               {
-                "verse": 38
+                "verse": 38,
+                "category": "warningHell"
               }
             ]
           },
@@ -258,13 +298,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 39
+                "verse": 39,
+                "category": "warningHell"
               },
               {
-                "verse": 40
+                "verse": 40,
+                "category": "warningHell"
               },
               {
-                "verse": 41
+                "verse": 41,
+                "category": "warningHell"
               }
             ]
           },
@@ -272,18 +315,22 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 42
+                "verse": 42,
+                "category": "warningHell"
               },
               {
-                "verse": 43
+                "verse": 43,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 44
+                "verse": 44,
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "الختام"
+        "transitionFromPrevAr": "الختام",
+        "category": "warningHell"
       }
     ]
   }

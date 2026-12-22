@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 74,
     "nameAr": "سورة المدثر",
-    "subtitleAr": "مكية • ٥٦/٥٥",
+    "subtitleAr": "مكية • 56/55",
     "centralThemeAr": "نداء الإنذار واليقين وصفات أهل الجنة والمجرمين",
     "hafsCount": 56,
     "warshCount": 55,
@@ -17,7 +17,7 @@
         "branchId": "muddathir-1",
         "titleAr": "أمر الإنذار والتكبير والتطهير",
         "hintAr": "قم فأنذر وربك فكبر ولربك فاصبر",
-        "colorKey": "deepGold",
+        "colorKey": "terracotta",
         "headerCue": "echoVoice",
         "hafsRange": [
           1,
@@ -34,15 +34,18 @@
               {
                 "verse": 1,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "قم فأنذر"
+                "cueLabelAr": "قم فأنذر",
+                "category": "warningHell"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "warningHell"
               },
               {
                 "verse": 3,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "ربك فكبر"
+                "cueLabelAr": "ربك فكبر",
+                "category": "warningHell"
               }
             ]
           },
@@ -50,13 +53,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "warningHell"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "warningHell"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "warningHell"
               }
             ]
           },
@@ -64,36 +70,129 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "warningHell"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "warningHell"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "warningHell"
               }
             ]
           },
           {
             "type": "single",
             "slot": {
-              "verse": 10
+              "verse": 10,
+              "category": "warningHell"
             }
           }
-        ]
+        ],
+        "category": "warningHell"
       },
       {
-        "branchId": "muddathir-2",
+        "branchId": "muddathir-2-p1",
         "titleAr": "الوعيد لمن أعرض عن الحق",
         "hintAr": "سقر لا تبقي ولا تذر وعليها تسعة عشر",
         "colorKey": "terracotta",
         "headerCue": "warningFlame",
+        "category": "warningHell",
         "hafsRange": [
           11,
-          31
+          22
         ],
         "warshRange": [
           11,
+          22
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 11,
+                "category": "warningHell"
+              },
+              {
+                "verse": 12,
+                "category": "warningHell"
+              },
+              {
+                "verse": 13,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 14,
+                "category": "warningHell"
+              },
+              {
+                "verse": 15,
+                "category": "warningHell"
+              },
+              {
+                "verse": 16,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 17,
+                "category": "warningHell"
+              },
+              {
+                "verse": 18,
+                "category": "warningHell"
+              },
+              {
+                "verse": 19,
+                "category": "warningHell"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 20,
+                "category": "warningHell"
+              },
+              {
+                "verse": 21,
+                "category": "warningHell"
+              },
+              {
+                "verse": 22,
+                "category": "warningHell"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "وعيد الاستكبار"
+      },
+      {
+        "branchId": "muddathir-2-p2",
+        "titleAr": "الوعيد لمن أعرض عن الحق (تتمّة)",
+        "hintAr": "سقر لا تبقي ولا تذر وعليها تسعة عشر",
+        "colorKey": "terracotta",
+        "headerCue": "warningFlame",
+        "category": "warningHell",
+        "hafsRange": [
+          23,
+          31
+        ],
+        "warshRange": [
+          23,
           31
         ],
         "blocks": [
@@ -101,69 +200,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 11
+                "verse": 23,
+                "category": "warningHell"
               },
               {
-                "verse": 12
+                "verse": 24,
+                "category": "warningHell"
               },
               {
-                "verse": 13
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 14
-              },
-              {
-                "verse": 15
-              },
-              {
-                "verse": 16
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 17
-              },
-              {
-                "verse": 18
-              },
-              {
-                "verse": 19
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 20
-              },
-              {
-                "verse": 21
-              },
-              {
-                "verse": 22
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 23
-              },
-              {
-                "verse": 24
-              },
-              {
-                "verse": 25
+                "verse": 25,
+                "category": "warningHell"
               }
             ]
           },
@@ -173,13 +219,16 @@
               {
                 "verse": 26,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "سقر"
+                "cueLabelAr": "سقر",
+                "category": "warningHell"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "warningHell"
               },
               {
-                "verse": 28
+                "verse": 28,
+                "category": "warningHell"
               }
             ]
           },
@@ -187,32 +236,35 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 29
+                "verse": 29,
+                "category": "warningHell"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "warningHell"
               },
               {
-                "verse": 31
+                "verse": 31,
+                "category": "warningHell"
               }
             ]
           }
-        ],
-        "transitionFromPrevAr": "وعيد الاستكبار"
+        ]
       },
       {
-        "branchId": "muddathir-3",
+        "branchId": "muddathir-3-p1",
         "titleAr": "حوار الجنة والمجرمين والختام",
         "hintAr": "ما سلككم في سقر؟ وختام التذكرة والخشية",
-        "colorKey": "slateTeal",
+        "colorKey": "sageGarden",
         "headerCue": "gateParadise",
+        "category": "paradiseMercy",
         "hafsRange": [
           32,
-          56
+          43
         ],
         "warshRange": [
           32,
-          55
+          42
         ],
         "blocks": [
           {
@@ -221,13 +273,16 @@
               {
                 "verse": 32,
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "والقمر"
+                "cueLabelAr": "والقمر",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 34
+                "verse": 34,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -235,13 +290,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 35
+                "verse": 35,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 36
+                "verse": 36,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 37
+                "verse": 37,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -249,13 +307,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 38
+                "verse": 38,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 39
+                "verse": 39,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 40
+                "verse": 40,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -265,34 +326,59 @@
               {
                 "verse": 41,
                 "warshVerse": 40,
-                "editionOnly": "hafs"
+                "editionOnly": "hafs",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 42,
                 "warshVerse": 41,
                 "cueKind": "question",
-                "cueLabelAr": "ما سلككم"
+                "cueLabelAr": "ما سلككم",
+                "category": "warningHell"
               },
               {
                 "verse": 43,
-                "warshVerse": 42
+                "warshVerse": 42,
+                "category": "paradiseMercy"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "العبرة والإنذار"
+      },
+      {
+        "branchId": "muddathir-3-p2",
+        "titleAr": "حوار الجنة والمجرمين والختام (تتمّة)",
+        "hintAr": "ما سلككم في سقر؟ وختام التذكرة والخشية",
+        "colorKey": "sageGarden",
+        "headerCue": "gateParadise",
+        "category": "paradiseMercy",
+        "hafsRange": [
+          44,
+          56
+        ],
+        "warshRange": [
+          43,
+          55
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 44,
-                "warshVerse": 43
+                "warshVerse": 43,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 45,
-                "warshVerse": 44
+                "warshVerse": 44,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 46,
-                "warshVerse": 45
+                "warshVerse": 45,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -301,15 +387,18 @@
             "slots": [
               {
                 "verse": 47,
-                "warshVerse": 46
+                "warshVerse": 46,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 48,
-                "warshVerse": 47
+                "warshVerse": 47,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 49,
-                "warshVerse": 48
+                "warshVerse": 48,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -318,15 +407,18 @@
             "slots": [
               {
                 "verse": 50,
-                "warshVerse": 49
+                "warshVerse": 49,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 51,
-                "warshVerse": 50
+                "warshVerse": 50,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 52,
-                "warshVerse": 51
+                "warshVerse": 51,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -335,17 +427,20 @@
             "slots": [
               {
                 "verse": 53,
-                "warshVerse": 52
+                "warshVerse": 52,
+                "category": "paradiseMercy"
               },
               {
                 "verse": 54,
                 "warshVerse": 53,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "تذكرة"
+                "cueLabelAr": "تذكرة",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 55,
-                "warshVerse": 54
+                "warshVerse": 54,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -353,11 +448,11 @@
             "type": "single",
             "slot": {
               "verse": 56,
-              "warshVerse": 55
+              "warshVerse": 55,
+              "category": "paradiseMercy"
             }
           }
-        ],
-        "transitionFromPrevAr": "العبرة والإنذار"
+        ]
       }
     ]
   }

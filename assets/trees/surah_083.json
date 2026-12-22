@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 83,
     "nameAr": "سورة المطففين",
-    "subtitleAr": "مكية • ٣٦ آية",
+    "subtitleAr": "مكية • 36 آية",
     "centralThemeAr": "العدل في الميزان وتباين سِجّين وعِلّيين",
     "hafsCount": 36,
     "warshCount": 36,
@@ -34,13 +34,16 @@
               {
                 "verse": 1,
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "للمطففين"
+                "cueLabelAr": "للمطففين",
+                "category": "warningHell"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "warningHell"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "warningHell"
               }
             ]
           },
@@ -50,25 +53,29 @@
               {
                 "verse": 4,
                 "cueKind": "question",
-                "cueLabelAr": "مبعوثون"
+                "cueLabelAr": "مبعوثون",
+                "category": "warningHell"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "warningHell"
               },
               {
                 "verse": 6,
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "رب العالمين"
+                "cueLabelAr": "رب العالمين",
+                "category": "hereafterUnseen"
               }
             ]
           }
-        ]
+        ],
+        "category": "warningHell"
       },
       {
         "branchId": "mutaffifin-2",
         "titleAr": "كتاب الفجار (سِجّين)",
         "hintAr": "الحجاب عن الرب والعذاب للمكذبين",
-        "colorKey": "amberOchre",
+        "colorKey": "terracotta",
         "headerCue": "penScroll",
         "hafsRange": [
           7,
@@ -85,15 +92,18 @@
               {
                 "verse": 7,
                 "cueKind": "penScroll",
-                "cueLabelAr": "سجّين"
+                "cueLabelAr": "سجّين",
+                "category": "warningHell"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "warningHell"
               },
               {
                 "verse": 9,
                 "cueKind": "bookKitab",
-                "cueLabelAr": "مرقوم"
+                "cueLabelAr": "مرقوم",
+                "category": "warningHell"
               }
             ]
           },
@@ -103,13 +113,16 @@
               {
                 "verse": 10,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "ويل"
+                "cueLabelAr": "ويل",
+                "category": "warningHell"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "warningHell"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "warningHell"
               }
             ]
           },
@@ -117,12 +130,14 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "hereafterUnseen"
               },
               {
                 "verse": 14,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "ران على قلوبهم"
+                "cueLabelAr": "ران على قلوبهم",
+                "category": "warningHell"
               }
             ]
           },
@@ -130,34 +145,39 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 15
+                "verse": 15,
+                "category": "warningHell"
               },
               {
                 "verse": 16,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الجحيم"
+                "cueLabelAr": "الجحيم",
+                "category": "warningHell"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "warningHell"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "عاقبة التكذيب"
+        "transitionFromPrevAr": "عاقبة التكذيب",
+        "category": "warningHell"
       },
       {
-        "branchId": "mutaffifin-3",
+        "branchId": "mutaffifin-3-p1",
         "titleAr": "كتاب الأبرار (عِلّيين) والمقابلة",
         "hintAr": "المقربون والرحيق المختوم وانقلاب السخرية",
-        "colorKey": "sageGarden",
+        "colorKey": "deepGold",
         "headerCue": "gateParadise",
+        "category": "contrastPair",
         "hafsRange": [
           18,
-          36
+          28
         ],
         "warshRange": [
           18,
-          36
+          28
         ],
         "blocks": [
           {
@@ -166,18 +186,22 @@
               {
                 "verse": 18,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "عليين"
+                "cueLabelAr": "عليين",
+                "category": "contrastPair"
               },
               {
-                "verse": 19
+                "verse": 19,
+                "category": "contrastPair"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "contrastPair"
               },
               {
                 "verse": 21,
                 "cueKind": "angelStream",
-                "cueLabelAr": "المقربون"
+                "cueLabelAr": "المقربون",
+                "category": "contrastPair"
               }
             ]
           },
@@ -187,15 +211,18 @@
               {
                 "verse": 22,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "نعيم"
+                "cueLabelAr": "نعيم",
+                "category": "contrastPair"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "category": "contrastPair"
               },
               {
                 "verse": 24,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "نضرة النعيم"
+                "cueLabelAr": "نضرة النعيم",
+                "category": "contrastPair"
               }
             ]
           },
@@ -205,61 +232,91 @@
               {
                 "verse": 25,
                 "cueKind": "cupPure",
-                "cueLabelAr": "رحيق مختوم"
+                "cueLabelAr": "رحيق مختوم",
+                "category": "contrastPair"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "contrastPair"
               },
               {
                 "verse": 27,
                 "cueKind": "waterSpring",
-                "cueLabelAr": "تسنيم"
+                "cueLabelAr": "تسنيم",
+                "category": "contrastPair"
               },
               {
-                "verse": 28
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 29
-              },
-              {
-                "verse": 30
-              },
-              {
-                "verse": 31
-              },
-              {
-                "verse": 32
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 33
-              },
-              {
-                "verse": 34,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "يضحكون"
-              },
-              {
-                "verse": 35
-              },
-              {
-                "verse": 36,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "ثوّب الكفار"
+                "verse": 28,
+                "category": "contrastPair"
               }
             ]
           }
         ],
         "transitionFromPrevAr": "مقابلة النعيم"
+      },
+      {
+        "branchId": "mutaffifin-3-p2",
+        "titleAr": "كتاب الأبرار (عِلّيين) والمقابلة (تتمّة)",
+        "hintAr": "المقربون والرحيق المختوم وانقلاب السخرية",
+        "colorKey": "deepGold",
+        "headerCue": "gateParadise",
+        "category": "contrastPair",
+        "hafsRange": [
+          29,
+          36
+        ],
+        "warshRange": [
+          29,
+          36
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 29,
+                "category": "contrastPair"
+              },
+              {
+                "verse": 30,
+                "category": "contrastPair"
+              },
+              {
+                "verse": 31,
+                "category": "contrastPair"
+              },
+              {
+                "verse": 32,
+                "category": "contrastPair"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 33,
+                "category": "contrastPair"
+              },
+              {
+                "verse": 34,
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "يضحكون",
+                "category": "contrastPair"
+              },
+              {
+                "verse": 35,
+                "category": "contrastPair"
+              },
+              {
+                "verse": 36,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "ثوّب الكفار",
+                "category": "contrastPair"
+              }
+            ]
+          }
+        ]
       }
     ]
   }

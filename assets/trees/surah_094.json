@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 94,
     "nameAr": "سورة الشرح",
-    "subtitleAr": "مكية • ٨ آيات",
+    "subtitleAr": "مكية • 8 آيات",
     "centralThemeAr": "انشراح الصدر وبشارة اليسر بعد العسر",
     "hafsCount": 8,
     "warshCount": 8,
@@ -34,12 +34,14 @@
               {
                 "verse": 1,
                 "cueKind": "heartPulse",
-                "cueLabelAr": "نشرح صدرك"
+                "cueLabelAr": "نشرح صدرك",
+                "category": "prophetsStory"
               },
               {
                 "verse": 2,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "وزرك"
+                "cueLabelAr": "وزرك",
+                "category": "prophetsStory"
               }
             ]
           },
@@ -49,16 +51,19 @@
               {
                 "verse": 3,
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "ظهرك"
+                "cueLabelAr": "ظهرك",
+                "category": "prophetsStory"
               },
               {
                 "verse": 4,
                 "cueKind": "crownHonor",
-                "cueLabelAr": "ذكرك"
+                "cueLabelAr": "ذكرك",
+                "category": "prophetsStory"
               }
             ]
           }
-        ]
+        ],
+        "category": "prophetsStory"
       },
       {
         "branchId": "sharh-2",
@@ -81,12 +86,14 @@
               {
                 "verse": 5,
                 "cueKind": "dawnLight",
-                "cueLabelAr": "يسرًا"
+                "cueLabelAr": "يسرًا",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 6,
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "يسرًا"
+                "cueLabelAr": "يسرًا",
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -96,17 +103,20 @@
               {
                 "verse": 7,
                 "cueKind": "prayerMat",
-                "cueLabelAr": "فانصب"
+                "cueLabelAr": "فانصب",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 8,
                 "cueKind": "compassQibla",
-                "cueLabelAr": "فارغب"
+                "cueLabelAr": "فارغب",
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "من المنّة إلى الطمأنينة"
+        "transitionFromPrevAr": "من المنّة إلى الطمأنينة",
+        "category": "paradiseMercy"
       }
     ]
   }

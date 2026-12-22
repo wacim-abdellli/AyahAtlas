@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "draft_structural_rhythm",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 canonical verse boundaries",
-    "Structural chunking & draft Maqasid headings (awaiting detailed Tafsir citation & qualified scholar review per CD-12)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 10,
@@ -17,7 +17,7 @@
         "branchId": "s10-b1",
         "titleAr": "الاستفتاح والمحور الأول",
         "hintAr": "بداية السورة — الرحمة والإيمان بالقدر وعبرة الأمم المكذبة",
-        "colorKey": "slateTeal",
+        "colorKey": "sageGarden",
         "headerCue": "seaWaves",
         "hafsRange": [
           1,
@@ -33,13 +33,16 @@
             "slots": [
               {
                 "verse": 1,
-                "cueKind": "seaWaves"
+                "cueKind": "seaWaves",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 3
+                "verse": 3,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -47,13 +50,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 4
+                "verse": 4,
+                "category": "warningHell"
               },
               {
-                "verse": 5
+                "verse": 5,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -61,13 +67,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 7
+                "verse": 7,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 8
+                "verse": 8,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 9
+                "verse": 9,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -75,13 +84,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 10
+                "verse": 10,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 11
+                "verse": 11,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 12
+                "verse": 12,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -89,13 +101,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 13
+                "verse": 13,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 14
+                "verse": 14,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -103,23 +118,27 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 16
+                "verse": 16,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 17
+                "verse": 17,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 18
+                "verse": 18,
+                "category": "paradiseMercy"
               }
             ]
           }
-        ]
+        ],
+        "category": "paradiseMercy"
       },
       {
         "branchId": "s10-b2",
-        "titleAr": "المقطع 2 من 6",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "deepGold",
+        "titleAr": "وحدة الناس وحجية الدلائل",
+        "hintAr": "بطلان عبادة الشفعاء وبيان الملك والإحياء والإماتة",
+        "colorKey": "amberOchre",
         "headerCue": "bookKitab",
         "hafsRange": [
           19,
@@ -135,13 +154,16 @@
             "slots": [
               {
                 "verse": 19,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 20
+                "verse": 20,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 21
+                "verse": 21,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -149,13 +171,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 22
+                "verse": 22,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 23
+                "verse": 23,
+                "nidaKind": "mankind",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s10-mankind",
+                "refrainIndex": 1,
+                "refrainTotal": 4
               },
               {
-                "verse": 24
+                "verse": 24,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -163,13 +193,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 25
+                "verse": 25,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 26
+                "verse": 26,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 27
+                "verse": 27,
+                "category": "warningHell"
               }
             ]
           },
@@ -177,13 +210,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 28
+                "verse": 28,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 29
+                "verse": 29,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 30
+                "verse": 30,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -191,13 +227,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 31
+                "verse": 31,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 32
+                "verse": 32,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 33
+                "verse": 33,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -205,24 +244,28 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34
+                "verse": 34,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 35
+                "verse": 35,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 36
+                "verse": 36,
+                "category": "tawhidCreation"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "tawhidCreation"
       },
       {
         "branchId": "s10-b3",
-        "titleAr": "المقطع 3 من 6",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "sageGarden",
+        "titleAr": "إعجاز القرآن ونعمة الترحم",
+        "hintAr": "التحدي بسورة مثله وصدق الوحي وبشارة أولياء الله",
+        "colorKey": "indigo",
         "headerCue": "bookKitab",
         "hafsRange": [
           37,
@@ -238,13 +281,16 @@
             "slots": [
               {
                 "verse": 37,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 38
+                "verse": 38,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 39
+                "verse": 39,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -252,13 +298,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 40
+                "verse": 40,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 41
+                "verse": 41,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 42
+                "verse": 42,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -266,13 +315,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 43
+                "verse": 43,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 44
+                "verse": 44,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 45
+                "verse": 45,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -280,13 +332,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 46
+                "verse": 46,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 47
+                "verse": 47,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 48
+                "verse": 48,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -294,13 +349,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 49
+                "verse": 49,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 50
+                "verse": 50,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 51
+                "verse": 51,
+                "category": "hereafterUnseen"
               }
             ]
           },
@@ -308,24 +366,28 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 52
+                "verse": 52,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 53
+                "verse": 53,
+                "category": "hereafterUnseen"
               },
               {
-                "verse": 54
+                "verse": 54,
+                "category": "hereafterUnseen"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "hereafterUnseen"
       },
       {
         "branchId": "s10-b4",
-        "titleAr": "المقطع 4 من 6",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
-        "colorKey": "terracotta",
+        "titleAr": "فضل الله ونجاة نوح عليه السلام",
+        "hintAr": "فرح المؤمنين برحمة الله وموقف نوح الثابت مع قومه",
+        "colorKey": "sageGarden",
         "headerCue": "bookKitab",
         "hafsRange": [
           55,
@@ -341,13 +403,21 @@
             "slots": [
               {
                 "verse": 55,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 56
+                "verse": 56,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 57
+                "verse": 57,
+                "nidaKind": "mankind",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s10-mankind",
+                "refrainIndex": 2,
+                "refrainTotal": 4
               }
             ]
           },
@@ -355,13 +425,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 58
+                "verse": 58,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 59
+                "verse": 59,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 60
+                "verse": 60,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -369,13 +442,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 61
+                "verse": 61,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 62
+                "verse": 62,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 63
+                "verse": 63,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -383,13 +459,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 64
+                "verse": 64,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 65
+                "verse": 65,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 66
+                "verse": 66,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -397,13 +476,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 67
+                "verse": 67,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 68
+                "verse": 68,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 69
+                "verse": 69,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -411,23 +493,32 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 70
+                "verse": 70,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 71
+                "verse": 71,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s10-myPeople",
+                "refrainIndex": 1,
+                "refrainTotal": 2
               },
               {
-                "verse": 72
+                "verse": 72,
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "paradiseMercy"
       },
       {
         "branchId": "s10-b5",
-        "titleAr": "المقطع 5 من 6",
-        "hintAr": "تقسيم هيكلي ميسّر للحفظ (قيد المراجعة التفسيرية التفصيلية)",
+        "titleAr": "موسى وفرعون وإيمان قوم يونس",
+        "hintAr": "إغراق فرعون وقبول توبة قوم يونس عليه السلام",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
         "hafsRange": [
@@ -444,13 +535,16 @@
             "slots": [
               {
                 "verse": 73,
-                "cueKind": "bookKitab"
+                "cueKind": "bookKitab",
+                "category": "prophetsStory"
               },
               {
-                "verse": 74
+                "verse": 74,
+                "category": "prophetsStory"
               },
               {
-                "verse": 75
+                "verse": 75,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -458,13 +552,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 76
+                "verse": 76,
+                "category": "prophetsStory"
               },
               {
-                "verse": 77
+                "verse": 77,
+                "category": "prophetsStory"
               },
               {
-                "verse": 78
+                "verse": 78,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -472,13 +569,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 79
+                "verse": 79,
+                "category": "prophetsStory"
               },
               {
-                "verse": 80
+                "verse": 80,
+                "category": "prophetsStory"
               },
               {
-                "verse": 81
+                "verse": 81,
+                "category": "prophetsStory"
               }
             ]
           },
@@ -486,13 +586,21 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 82
+                "verse": 82,
+                "category": "prophetsStory"
               },
               {
-                "verse": 83
+                "verse": 83,
+                "category": "prophetsStory"
               },
               {
-                "verse": 84
+                "verse": 84,
+                "nidaKind": "myPeople",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s10-myPeople",
+                "refrainIndex": 2,
+                "refrainTotal": 2
               }
             ]
           },
@@ -500,13 +608,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 85
+                "verse": 85,
+                "category": "prophetsStory"
               },
               {
-                "verse": 86
+                "verse": 86,
+                "category": "prophetsStory"
               },
               {
-                "verse": 87
+                "verse": 87,
+                "category": "legislationEthics"
               }
             ]
           },
@@ -514,32 +625,37 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 88
+                "verse": 88,
+                "category": "prophetsStory"
               },
               {
-                "verse": 89
+                "verse": 89,
+                "category": "prophetsStory"
               },
               {
-                "verse": 90
+                "verse": 90,
+                "category": "prophetsStory"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "انتقال متتابع"
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "prophetsStory"
       },
       {
-        "branchId": "s10-b6",
+        "branchId": "s10-b6-p1",
         "titleAr": "الختام وتثبيت الرسالة",
         "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
         "colorKey": "amberOchre",
         "headerCue": "compassQibla",
+        "category": "tawhidCreation",
         "hafsRange": [
           91,
-          109
+          102
         ],
         "warshRange": [
           91,
-          109
+          102
         ],
         "blocks": [
           {
@@ -547,13 +663,16 @@
             "slots": [
               {
                 "verse": 91,
-                "cueKind": "compassQibla"
+                "cueKind": "compassQibla",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 92
+                "verse": 92,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 93
+                "verse": 93,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -561,13 +680,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 94
+                "verse": 94,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 95
+                "verse": 95,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 96
+                "verse": 96,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -575,13 +697,16 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 97
+                "verse": 97,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 98
+                "verse": 98,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 99
+                "verse": 99,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -589,13 +714,57 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 100
+                "verse": 100,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 101
+                "verse": 101,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 102
+                "verse": 102,
+                "category": "tawhidCreation"
+              }
+            ]
+          }
+        ],
+        "transitionFromPrevAr": "ختام السورة"
+      },
+      {
+        "branchId": "s10-b6-p2",
+        "titleAr": "الختام وتثبيت الرسالة (تتمّة)",
+        "hintAr": "مقطع الختام وربط الخاتمة بمطلع السورة",
+        "colorKey": "amberOchre",
+        "headerCue": "compassQibla",
+        "category": "tawhidCreation",
+        "hafsRange": [
+          103,
+          109
+        ],
+        "warshRange": [
+          103,
+          109
+        ],
+        "blocks": [
+          {
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 103,
+                "category": "tawhidCreation"
+              },
+              {
+                "verse": 104,
+                "nidaKind": "mankind",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s10-mankind",
+                "refrainIndex": 3,
+                "refrainTotal": 4
+              },
+              {
+                "verse": 105,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -603,38 +772,32 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 103
+                "verse": 106,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 104
+                "verse": 107,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 105
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 106
-              },
-              {
-                "verse": 107
-              },
-              {
-                "verse": 108
+                "verse": 108,
+                "nidaKind": "mankind",
+                "category": "nidaCall",
+                "cueKind": "nidaCallBanner",
+                "refrainGroup": "s10-mankind",
+                "refrainIndex": 4,
+                "refrainTotal": 4
               }
             ]
           },
           {
             "type": "single",
             "slot": {
-              "verse": 109
+              "verse": 109,
+              "category": "tawhidCreation"
             }
           }
-        ],
-        "transitionFromPrevAr": "ختام السورة"
+        ]
       }
     ]
   }

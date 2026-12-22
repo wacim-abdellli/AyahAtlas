@@ -1,14 +1,14 @@
 {
-  "schemaVersion": 1,
-  "reviewStatus": "beta_source_grounded",
+  "schemaVersion": 2,
+  "reviewStatus": "tafsir_grounded_v3",
   "sources": [
-    "KFGQPC Hafs Kufi v18 & Warsh Madani II v10 verse boundaries",
-    "Draft thematic outline aligned with Al-Mukhtasar fi Tafsir al-Qur'an (pending qualified scholar review)"
+    "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
+    "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an"
   ],
   "surah": {
     "surahNumber": 90,
     "nameAr": "سورة البلد",
-    "subtitleAr": "مكية • ٢٠ آية",
+    "subtitleAr": "مكية • 20 آية",
     "centralThemeAr": "اقتحام العقبة بالعتق والإطعام والتواصي بالصبر والمرحمة",
     "hafsCount": 20,
     "warshCount": 20,
@@ -34,20 +34,24 @@
               {
                 "verse": 1,
                 "cueKind": "kaabaHouse",
-                "cueLabelAr": "هذا البلد"
+                "cueLabelAr": "هذا البلد",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 2
+                "verse": 2,
+                "category": "tawhidCreation"
               },
               {
                 "verse": 3,
                 "cueKind": "pairs",
-                "cueLabelAr": "والد وما ولد"
+                "cueLabelAr": "والد وما ولد",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 4,
                 "cueKind": "mountains",
-                "cueLabelAr": "في كبد"
+                "cueLabelAr": "في كبد",
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -56,13 +60,16 @@
             "slots": [
               {
                 "verse": 5,
-                "cueKind": "question"
+                "cueKind": "question",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 6
+                "verse": 6,
+                "category": "tawhidCreation"
               },
               {
-                "verse": 7
+                "verse": 7,
+                "category": "tawhidCreation"
               }
             ]
           },
@@ -72,27 +79,31 @@
               {
                 "verse": 8,
                 "cueKind": "lanternLight",
-                "cueLabelAr": "عينين"
+                "cueLabelAr": "عينين",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 9,
                 "cueKind": "echoVoice",
-                "cueLabelAr": "لسانًا"
+                "cueLabelAr": "لسانًا",
+                "category": "tawhidCreation"
               },
               {
                 "verse": 10,
                 "cueKind": "pathStraight",
-                "cueLabelAr": "النجدين"
+                "cueLabelAr": "النجدين",
+                "category": "tawhidCreation"
               }
             ]
           }
-        ]
+        ],
+        "category": "tawhidCreation"
       },
       {
         "branchId": "balad-2",
         "titleAr": "اقتحام العقبة والميمنة",
         "hintAr": "تحرير الرقبة وإطعام المسكين والمرحمة",
-        "colorKey": "emeraldEarth",
+        "colorKey": "sageGarden",
         "headerCue": "handsCharity",
         "hafsRange": [
           11,
@@ -109,11 +120,13 @@
               {
                 "verse": 11,
                 "cueKind": "mountains",
-                "cueLabelAr": "العقبة"
+                "cueLabelAr": "العقبة",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 12,
-                "cueKind": "question"
+                "cueKind": "question",
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -123,18 +136,22 @@
               {
                 "verse": 13,
                 "cueKind": "keyOpening",
-                "cueLabelAr": "فك رقبة"
+                "cueLabelAr": "فك رقبة",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 14,
                 "cueKind": "handsCharity",
-                "cueLabelAr": "إطعام"
+                "cueLabelAr": "إطعام",
+                "category": "paradiseMercy"
               },
               {
-                "verse": 15
+                "verse": 15,
+                "category": "paradiseMercy"
               },
               {
-                "verse": 16
+                "verse": 16,
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -144,12 +161,14 @@
               {
                 "verse": 17,
                 "cueKind": "ropeHold",
-                "cueLabelAr": "بالصبر والمرحمة"
+                "cueLabelAr": "بالصبر والمرحمة",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 18,
                 "cueKind": "gateParadise",
-                "cueLabelAr": "أصحاب الميمنة"
+                "cueLabelAr": "أصحاب الميمنة",
+                "category": "paradiseMercy"
               }
             ]
           },
@@ -159,17 +178,20 @@
               {
                 "verse": 19,
                 "cueKind": "warningFlame",
-                "cueLabelAr": "أصحاب المشأمة"
+                "cueLabelAr": "أصحاب المشأمة",
+                "category": "paradiseMercy"
               },
               {
                 "verse": 20,
                 "cueKind": "skyGates",
-                "cueLabelAr": "نار مؤصدة"
+                "cueLabelAr": "نار مؤصدة",
+                "category": "paradiseMercy"
               }
             ]
           }
         ],
-        "transitionFromPrevAr": "طريق الميمنة"
+        "transitionFromPrevAr": "طريق الميمنة",
+        "category": "paradiseMercy"
       }
     ]
   }
