@@ -245,14 +245,16 @@ class HomeScreen extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                               shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
                             ),
-                            onPressed: () {
+                            onPressed: () async {
                               if (vm.playingVerse == null) {
-                                vm.playSurah(
+                                final ok = await vm.playSurah(
                                   fromVerse: savedPos != null && savedPos.verseNumber > 1
                                       ? savedPos.verseNumber
                                       : 1,
                                 );
+                                if (!ok) return;
                               }
+                              if (!context.mounted) return;
                               showImmersiveQuranPlayer(context: context, vm: vm, palette: p);
                             },
                             icon: Icon(Icons.headphones_rounded, size: 17, color: p.brandAccent),
@@ -401,8 +403,12 @@ class HomeScreen extends StatelessWidget {
                 title: 'مشغّل التلاوة',
                 subtitle: '${vm.activeReciter.nameAr.split(' ').first} • ${formatNum(vm.availableReciters.length)}',
                 colorKey: ThematicColorKey.indigo,
-                onTap: () {
-                  if (vm.playingVerse == null) vm.playSurah();
+                onTap: () async {
+                  if (vm.playingVerse == null) {
+                    final ok = await vm.playSurah();
+                    if (!ok) return;
+                  }
+                  if (!context.mounted) return;
                   showImmersiveQuranPlayer(context: context, vm: vm, palette: p);
                 },
               ),

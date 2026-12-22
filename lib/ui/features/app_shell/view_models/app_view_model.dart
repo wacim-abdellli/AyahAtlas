@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
@@ -1031,9 +1032,38 @@ class AppViewModel extends ChangeNotifier {
     if (changed) notifyListeners();
   }
 
-  Future<void> playSurah({int fromVerse = 1}) async {
+  static const String _offlineAudioMsg =
+      'لا يوجد اتصال بالإنترنت، وهذه السورة غير محمّلة للاستماع بدون إنترنت. يمكنك تحميلها من قائمة السور أو الإعدادات.';
+
+  /// Checks fast whether playback can start: always true when cached locally
+  /// or running in headless/mock tests; otherwise checks DNS reachability.
+  Future<bool> _canPlayAudio(int surahNumber) async {
+    final cache = _cacheService;
+    if (cache == null) return true;
+    if (isSurahDownloaded(surahNumber)) return true;
+    try {
+      final cached = await cache.getCachedSurahFile(activeReciter.readId, surahNumber);
+      if (cached != null) return true;
+    } catch (_) {}
+    try {
+      final res = await InternetAddress.lookup('cdn.mp3quran.net')
+          .timeout(const Duration(seconds: 2));
+      return res.isNotEmpty && res.first.rawAddress.isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> playSurah({int fromVerse = 1}) async {
     final total = isWarsh ? activeSurah.warshCount : activeSurah.hafsCount;
     final start = fromVerse.clamp(1, total);
+    if (!await _canPlayAudio(activeSurah.surahNumber)) {
+      playingVerse = null;
+      isAudioPaused = false;
+      snackMessage = _offlineAudioMsg;
+      notifyListeners();
+      return false;
+    }
     playingSurahNumber = activeSurah.surahNumber;
     playingSurahNameAr = activeSurah.nameAr;
     try {
@@ -1052,7 +1082,7 @@ class AppViewModel extends ChangeNotifier {
       );
     } catch (_) {
       playingVerse = null;
-      snackMessage = 'تعذّر تشغيل مقطع الصوت (تأكد من الاتصال بالإنترنت).';
+      snackMessage = _offlineAudioMsg;
       notifyListeners();
     }
   }
@@ -1110,6 +1140,13 @@ class AppViewModel extends ChangeNotifier {
   }
 
   Future<void> playCatalogSurah(SurahCatalogEntry entry) async {
+    if (!await _canPlayAudio(entry.surahNumber)) {
+      playingVerse = null;
+      isAudioPaused = false;
+      snackMessage = _offlineAudioMsg;
+      notifyListeners();
+      return;
+    }
     final total = entry.verseCountFor(riwaya);
     playingSurahNumber = entry.surahNumber;
     playingSurahNameAr = entry.nameAr;
@@ -1127,16 +1164,25 @@ class AppViewModel extends ChangeNotifier {
         },
         onSnapshot: _handleAudioSnapshot,
       );
+      return true;
     } catch (_) {
       playingVerse = null;
-      snackMessage = 'تعذّر تشغيل مقطع الصوت (تأكد من الاتصال بالإنترنت).';
+      snackMessage = _offlineAudioMsg;
       notifyListeners();
+      return false;
     }
   }
 
   Future<void> playCatalogVerse(SurahCatalogEntry entry, int verseNum) async {
     if (playingSurahNumber == entry.surahNumber && playingVerse == verseNum) {
       await stopAudio();
+      return;
+    }
+    if (!await _canPlayAudio(entry.surahNumber)) {
+      playingVerse = null;
+      isAudioPaused = false;
+      snackMessage = _offlineAudioMsg;
+      notifyListeners();
       return;
     }
     playingSurahNumber = entry.surahNumber;
@@ -1158,12 +1204,19 @@ class AppViewModel extends ChangeNotifier {
       );
     } catch (_) {
       playingVerse = null;
-      snackMessage = 'تعذّر تشغيل مقطع الصوت (تأكد من الاتصال بالإنترنت).';
+      snackMessage = _offlineAudioMsg;
       notifyListeners();
     }
   }
 
   Future<void> _playRange(int startVerse, {int? endVerse}) async {
+    if (!await _canPlayAudio(activeSurah.surahNumber)) {
+      playingVerse = null;
+      isAudioPaused = false;
+      snackMessage = _offlineAudioMsg;
+      notifyListeners();
+      return;
+    }
     final total = isWarsh ? activeSurah.warshCount : activeSurah.hafsCount;
     playingSurahNumber = activeSurah.surahNumber;
     playingSurahNameAr = activeSurah.nameAr;
@@ -1184,7 +1237,7 @@ class AppViewModel extends ChangeNotifier {
       );
     } catch (_) {
       playingVerse = null;
-      snackMessage = 'تعذّر تشغيل مقطع الصوت (تأكد من الاتصال بالإنترنت).';
+      snackMessage = _offlineAudioMsg;
       notifyListeners();
     }
   }

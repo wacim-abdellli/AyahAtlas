@@ -482,17 +482,26 @@ class _SurahsScreenState extends State<SurahsScreen> {
                               final isDown = vm.isSurahDownloaded(entry.surahNumber);
                               final isDl = vm.downloadingPackKey == key;
                               if (isDl) {
-                                return SizedBox(
-                                  width: 28,
-                                  height: 28,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(6),
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      value: vm.downloadTotal > 0
-                                          ? (vm.downloadDone / vm.downloadTotal).clamp(0.0, 1.0)
-                                          : null,
-                                      color: p.brandPrimary,
+                                return IconButton(
+                                  tooltip: 'إيقاف التحميل',
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: vm.cancelAudioDownload,
+                                  icon: SizedBox(
+                                    width: 24,
+                                    height: 24,
+                                    child: Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        CircularProgressIndicator(
+                                          strokeWidth: 2.2,
+                                          value: vm.downloadTotal > 0
+                                              ? (vm.downloadDone / vm.downloadTotal).clamp(0.0, 1.0)
+                                              : null,
+                                          color: p.error,
+                                          backgroundColor: p.bgElevated,
+                                        ),
+                                        Icon(Icons.stop_rounded, size: 12, color: p.error),
+                                      ],
                                     ),
                                   ),
                                 );
@@ -507,7 +516,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
                                       ? Icons.offline_pin_rounded
                                       : Icons.download_for_offline_outlined,
                                 ),
-                                onPressed: isDown
+                                onPressed: (isDown || vm.downloadingPackKey != null)
                                     ? null
                                     : () => vm.downloadSurahByNumber(
                                           entry.surahNumber,
