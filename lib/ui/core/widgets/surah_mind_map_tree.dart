@@ -1586,24 +1586,37 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                             activeChildIndex: activeChildIdx,
                           ),
                           if (row.any((s) => (s.edgeLabelAr ?? '').trim().isNotEmpty))
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 4),
+                            IntrinsicHeight(
                               child: Row(
                                 textDirection: TextDirection.rtl,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   for (var i = 0; i < row.length; i++) ...[
                                     if (i > 0) const SizedBox(width: 7),
                                     Expanded(
-                                      child: Center(
-                                        child: (row[i].edgeLabelAr ?? '').trim().isNotEmpty
-                                            ? _buildRelationPill(
-                                                row[i].edgeLabelAr!,
-                                                swatch.stroke,
-                                                p.bgSurface,
-                                                swatch.text,
-                                              )
-                                            : const SizedBox.shrink(),
-                                      ),
+                                      child: (row[i].edgeLabelAr ?? '').trim().isNotEmpty
+                                          ? Column(
+                                              children: [
+                                                _buildRelationPill(
+                                                  row[i].edgeLabelAr!,
+                                                  swatch.stroke,
+                                                  p.bgSurface,
+                                                  swatch.text,
+                                                ),
+                                                Expanded(
+                                                  child: Container(
+                                                    width: 2.2,
+                                                    color: swatch.stroke.withValues(alpha: 0.72),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          : Center(
+                                              child: Container(
+                                                width: 2.2,
+                                                color: swatch.stroke.withValues(alpha: 0.72),
+                                              ),
+                                            ),
                                     ),
                                   ],
                                 ],
