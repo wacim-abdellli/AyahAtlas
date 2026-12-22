@@ -8,6 +8,7 @@ import '../../core/design_system/atlas_typography.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/ayah_rosette.dart';
 import '../../core/widgets/ayah_visual_cue.dart';
+import '../../core/widgets/surah_info_sheet.dart';
 import '../app_shell/view_models/app_view_model.dart';
 import 'linear_reader_screen.dart';
 
@@ -36,9 +37,9 @@ class _SurahsScreenState extends State<SurahsScreen> {
     super.dispose();
   }
 
-  Future<void> _openCatalogSurah(SurahCatalogEntry entry, {int? focusVerse}) async {
+  Future<void> _openCatalogSurah(SurahCatalogEntry entry, {int? focusVerse, String? focusBranch}) async {
     if (vm.hasTreeMap(entry.surahNumber)) {
-      final opened = await vm.openSurahByNumber(entry.surahNumber, focusVerse: focusVerse);
+      final opened = await vm.openSurahByNumber(entry.surahNumber, focusVerse: focusVerse, focusBranch: focusBranch);
       if (opened) return;
     }
     if (!mounted) return;
@@ -450,7 +451,29 @@ class _SurahsScreenState extends State<SurahsScreen> {
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 4),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                              tooltip: 'بطاقة السورة والمحاور',
+                              icon: Icon(Icons.info_outline_rounded, size: 19, color: p.textMuted),
+                              onPressed: () async {
+                                final spec = cachedTree ?? await vm.ensureTreeLoaded(entry.surahNumber);
+                                if (!context.mounted) return;
+                                final branchId = await showSurahInfoSheet(
+                                  context: context,
+                                  entry: entry,
+                                  treeSpec: spec,
+                                  riwaya: vm.riwaya,
+                                  palette: p,
+                                );
+                                if (branchId != null && context.mounted) {
+                                  _openCatalogSurah(entry, focusBranch: branchId);
+                                }
+                              },
+                            ),
+                            const SizedBox(width: 4),
                             Icon(
                               isTree ? Icons.account_tree_rounded : Icons.menu_book_outlined,
                               color: isTree ? p.brandPrimary.withValues(alpha: 0.78) : p.textMuted,
