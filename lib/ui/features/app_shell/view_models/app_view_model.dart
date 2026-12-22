@@ -7,10 +7,12 @@ import '../../../../data/services/audio_playback_service.dart';
 import '../../../../data/services/ayat_timing_service.dart';
 import '../../../../data/services/canonical_asset_service.dart';
 import '../../../../data/services/local_storage_service.dart';
+import '../../../../data/services/mutashabihat_service.dart';
 import '../../../../data/services/tree_pack_service.dart';
 import '../../../../data/surah_trees.dart';
 import '../../../../domain/models/quran_models.dart';
 import '../../../../domain/use_cases/fsrs_and_recall.dart';
+import '../../../../domain/use_cases/quiz_academy_engine.dart';
 import '../../../core/widgets/quran_motif_icon.dart' show AtlasIconStyle;
 
 class VerseSearchHit {
@@ -1281,6 +1283,69 @@ class AppViewModel extends ChangeNotifier {
     await _storageService.setFavoriteReciters(favoriteReciters).catchError((_) {});
     notifyListeners();
   }
+
+  /// Last 6 visited/studied Surahs sorted by real SQLite timestamps.
+  List<RecentSurahEntry> get recentSurahs {
+    final latestBySurah = <int, ({DateTime ts, int verse})>{};
+    for (final pos in readingPositions.values) {
+      if (pos.editionId != activeEditionId) continue;
+      final prev = latestBySurah[pos.surahNumber];
+      if (prev == null || pos.updatedAt.isAfter(prev.ts)) {
+        latestBySurah[pos.surahNumber] = (ts: pos.updatedAt, verse: pos.verseNumber);
+      }
+    }
+    for (final pr in progress.values) {
+      if (pr.editionId != activeEditionId || pr.lastPracticedAt == null) continue;
+      final prev = latestBySurah[pr.surahNumber];
+      if (prev == null || pr.lastPracticedAt!.isAfter(prev.ts)) {
+        latestBySurah[pr.surahNumber] = (
+          ts: pr.lastPracticedAt!,
+          verse: prev?.verse ?? 1,
+        );
+      }
+    }
+    final sorted = latestBySurah.entries.toList()
+      ..sort((a, b) => b.value.ts.compareTo(a.value.ts));
+    final out = <RecentSurahEntry>[];
+    for (final e in sorted.take(6)) {
+      final sNum = e.key;
+      final spec = surahTrees.where((s) => s.surahNumber == sNum).firstOrNull;
+      final cat = surahCatalog.where((c) => c.surahNumber == sNum).firstOrNull;
+      final name = spec?.nameAr ?? cat?.nameAr ?? 'سورة ${formatNum(sNum)}';
+      final totalV = spec != null
+          ? (isWarsh ? spec.warshCount : spec.hafsCount)
+          : (cat != null ? (isWarsh ? cat.warshCount : cat.hafsCount) : 0);
+      out.add(
+        RecentSurahEntry(
+          surahNumber: sNum,
+          nameAr: name,
+          lastVerseNumber: e.value.verse,
+          totalVerses: totalV,
+          updatedAt: e.value.ts,
+          progressFraction: spec != null ? surahProgressFraction(spec) : 0.0,
+          doneBranches: spec != null ? completedBranchCount(spec) : 0,
+          totalBranches: spec?.branches.length ?? 0,
+        ),
+      );
+    }
+    return out;
+  }
+
+  /// Real SQLite-backed Quiz Academy XP, rank, accuracy & missed verses bank.
+  QuizAcademyStats get quizAcademyStats => computeQuizAcademyStats(
+        quizResults.where((r) => r.editionId == activeEditionId).toList(),
+      );
+
+  /// `0..3` mastery stars for a specific Surah × Mode on the active riwaya.
+  int quizStarsFor(int surahNumber, QuizMode mode) => quizStarsForSurahMode(
+        quizResults,
+        surahNumber: surahNumber,
+        mode: mode,
+        editionId: activeEditionId,
+      );
+
+  /// Preloads the compact CC0 1.0 Mutashabihat ID graph (no-op after first call).
+  Future<void> ensureMutashabihatLoaded() => MutashabihatService.instance.ensureLoaded();
 
   Future<void> recordQuizResult(QuizResult result) async {
     quizResults.insert(0, result);
