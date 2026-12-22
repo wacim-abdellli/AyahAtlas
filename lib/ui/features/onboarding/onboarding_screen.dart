@@ -10,6 +10,10 @@ import '../../core/widgets/ayah_atlas_emblem.dart';
 import '../../core/widgets/mini_tree_preview.dart';
 import '../app_shell/view_models/app_view_model.dart';
 
+/// Handcrafted, warm, Arabic-first Landing & Quick Setup page.
+/// Introduces the AyahAtlas method clearly, lets learners preview Light/Dark,
+/// choose their verified KFGQPC riwaya + display level, and start immediately
+/// as a zero-friction offline guest.
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key, required this.vm, required this.p});
   final AppViewModel vm;
@@ -24,75 +28,221 @@ class OnboardingScreen extends StatelessWidget {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(AtlasSpacing.lg, AtlasSpacing.md, AtlasSpacing.lg, AtlasSpacing.md),
+                padding: const EdgeInsets.fromLTRB(AtlasSpacing.md, AtlasSpacing.sm, AtlasSpacing.md, AtlasSpacing.lg),
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      AyahAtlasEmblem(
-                        primaryColor: p.brandPrimary,
-                        accentColor: p.brandAccent,
-                        size: 52,
+                  // Hero brand canvas card
+                  Container(
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(
+                      color: p.bgSurface,
+                      borderRadius: AtlasRadii.xlBorder,
+                      border: Border.all(color: p.brandAccent.withValues(alpha: 0.35), width: 1.2),
+                      boxShadow: AtlasShadows.soft(p.isDark),
+                    ),
+                    child: AtlasGeometricHeaderBg(
+                      palette: p,
+                      opacity: p.isDark ? 0.05 : 0.065,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 18),
+                        child: Column(
+                          children: [
+                            // Quiet top bar: privacy badge + Light/Dark switch
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: p.swatch(ThematicColorKey.deepGold).fill,
+                                    borderRadius: AtlasRadii.pillBorder,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(Icons.offline_pin_outlined, size: 13, color: p.brandAccent),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        'دون إنترنت',
+                                        style: TextStyle(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: p.swatch(ThematicColorKey.deepGold).text,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const Spacer(),
+                                InkWell(
+                                  borderRadius: AtlasRadii.pillBorder,
+                                  onTap: vm.toggleTheme,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                    decoration: BoxDecoration(
+                                      color: p.bgElevated,
+                                      borderRadius: AtlasRadii.pillBorder,
+                                      border: Border.all(color: p.borderSubtle),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          p.isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                                          size: 14,
+                                          color: p.brandPrimary,
+                                        ),
+                                        const SizedBox(width: 5),
+                                        Text(
+                                          p.isDark ? 'نهاري' : 'ليلي',
+                                          style: TextStyle(
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w700,
+                                            color: p.textSecondary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            AyahAtlasEmblem(
+                              primaryColor: p.brandPrimary,
+                              accentColor: p.brandAccent,
+                              size: 74,
+                              showAmbientRing: true,
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              'أطلس الآيات',
+                              style: AtlasTypography.displayTitle(p.textPrimary).copyWith(fontSize: 28),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'افهم بناء السورة بصريًا، واحفظها بثبات وطمأنينة',
+                              textAlign: TextAlign.center,
+                              style: AtlasTypography.body(p.textSecondary, size: 13.5, weight: FontWeight.w500),
+                            ),
+                            const SizedBox(height: 12),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 8,
+                              runSpacing: 6,
+                              children: [
+                                _statPill('${formatNum(114)} سورة'),
+                                _statPill('${formatNum(3)} روايات'),
+                                _statPill('${formatNum(72)} رمزًا بصريًا'),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                      const SizedBox(width: AtlasSpacing.sm),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('أطلس الآيات', style: AtlasTypography.displayTitle(p.textPrimary).copyWith(fontSize: 24)),
-                          Text(
-                            'احفظ السورة كشجرة بصرية حيّة',
-                            style: AtlasTypography.caption(p.brandPrimary, weight: FontWeight.w700),
-                          ),
-                        ],
+                    ),
+                  ),
+
+                  const SizedBox(height: AtlasSpacing.md),
+                  MiniTreePreview(palette: p),
+
+                  const SizedBox(height: AtlasSpacing.md),
+                  // 3 handcrafted feature pillars
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _pillarCard(
+                          icon: Icons.account_tree_outlined,
+                          title: 'خرائط حية',
+                          sub: 'عناوين ومحاور ونداءات',
+                          colorKey: ThematicColorKey.slateTeal,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _pillarCard(
+                          icon: Icons.graphic_eq_rounded,
+                          title: '${formatNum(43)} قارئًا',
+                          sub: 'تلاوة وتفسير متزامن',
+                          colorKey: ThematicColorKey.deepGold,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _pillarCard(
+                          icon: Icons.auto_awesome_outlined,
+                          title: 'مراجعة ذكية',
+                          sub: 'جدولة FSRS واختبارات',
+                          colorKey: ThematicColorKey.emeraldEarth,
+                        ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: AtlasSpacing.md),
-                  MiniTreePreview(palette: p),
+
                   const SizedBox(height: AtlasSpacing.lg),
-                  Text('اختر الرواية المعتمدة', style: AtlasTypography.sectionHeading(p.textMuted)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Row(
+                      children: [
+                        Text('اختر الرواية المعتمدة', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 15)),
+                        const Spacer(),
+                        Text('خط مجمع الملك فهد', style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w600)),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: AtlasSpacing.xs),
                   _editionTile(
                     kHafsEditionId,
                     'حفص عن عاصم',
-                    'العد الكوفي • ${formatNum(46)} آية في النازعات • ${formatNum(40)} في النبأ',
+                    'العد الكوفي • ${formatNum(6236)} آية',
                     'الكوفي',
                   ),
                   const SizedBox(height: AtlasSpacing.xs),
                   _editionTile(
                     kWarshEditionId,
                     'ورش عن نافع',
-                    'العد المدني الأخير • ${formatNum(45)} آية في النازعات • ${formatNum(40)} في النبأ',
+                    'العد المدني الأخير • ${formatNum(6214)} آية',
                     'المدني الأخير',
                   ),
                   const SizedBox(height: AtlasSpacing.xs),
                   _editionTile(
                     kQalunEditionId,
                     'قالون عن نافع',
-                    'العد المدني الأخير • ${formatNum(45)} آية في النازعات • ${formatNum(40)} في النبأ',
+                    'العد المدني الأخير • ${formatNum(6214)} آية',
                     'المدني الأخير',
                   ),
+
                   const SizedBox(height: AtlasSpacing.md),
-                  Text('مستوى العرض (النص القرآني ثابت للجميع)', style: AtlasTypography.sectionHeading(p.textMuted)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Text(
+                      'مستوى العرض (النص القرآني ثابت للجميع)',
+                      style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 14),
+                    ),
+                  ),
                   const SizedBox(height: AtlasSpacing.xs),
-                  Wrap(
-                    spacing: AtlasSpacing.xs,
-                    runSpacing: AtlasSpacing.xs,
+                  Row(
                     children: [
-                      _complexityChip(ComplexityLevel.simple, 'مبسّط (أطفال ومبتدئين)'),
-                      _complexityChip(ComplexityLevel.standard, 'قياسي'),
-                      _complexityChip(ComplexityLevel.advanced, 'متقدم (حفّاظ)'),
+                      Expanded(child: _complexityCard(ComplexityLevel.simple, 'مبسّط', 'أطفال ومبتدئين')),
+                      const SizedBox(width: 8),
+                      Expanded(child: _complexityCard(ComplexityLevel.standard, 'قياسي', 'توازن ووضوح')),
+                      const SizedBox(width: 8),
+                      Expanded(child: _complexityCard(ComplexityLevel.advanced, 'متقدم', 'للحفّاظ')),
                     ],
                   ),
                 ],
               ),
             ),
-            // Pinned zero-friction Guest CTA above safe-area bottom (no empty bottom void!)
+            // Pinned zero-friction Guest CTA
             Container(
-              padding: const EdgeInsets.fromLTRB(AtlasSpacing.lg, AtlasSpacing.sm, AtlasSpacing.lg, AtlasSpacing.md),
+              padding: const EdgeInsets.fromLTRB(AtlasSpacing.md, AtlasSpacing.sm, AtlasSpacing.md, AtlasSpacing.md),
               decoration: BoxDecoration(
                 color: p.bgSurface,
                 border: Border(top: BorderSide(color: p.borderSubtle, width: 0.9)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: p.isDark ? 0.28 : 0.06),
+                    blurRadius: 14,
+                    offset: const Offset(0, -4),
+                  ),
+                ],
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -108,15 +258,15 @@ class OnboardingScreen extends StatelessWidget {
                     onPressed: vm.finishOnboarding,
                     icon: const Icon(Icons.arrow_forward_rounded, size: 19),
                     label: const Text(
-                      'ابدأ كضيف الآن (بدون حساب)',
-                      style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
+                      'ابدأ رحلة الحفظ الآن',
+                      style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800),
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'خالٍ من الإعلانات والتتبع • يعمل دون إنترنت',
+                    'دون حساب • دون إعلانات • دون تتبع',
                     textAlign: TextAlign.center,
-                    style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500),
+                    style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w600),
                   ),
                 ],
               ),
@@ -127,21 +277,86 @@ class OnboardingScreen extends StatelessWidget {
     );
   }
 
+  Widget _statPill(String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3.5),
+      decoration: BoxDecoration(
+        color: p.bgElevated,
+        borderRadius: AtlasRadii.pillBorder,
+        border: Border.all(color: p.borderSubtle),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.textSecondary),
+      ),
+    );
+  }
+
+  Widget _pillarCard({
+    required IconData icon,
+    required String title,
+    required String sub,
+    required ThematicColorKey colorKey,
+  }) {
+    final sw = p.swatch(colorKey);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 11),
+      decoration: BoxDecoration(
+        color: p.bgSurface,
+        borderRadius: AtlasRadii.mdBorder,
+        border: Border.all(color: p.borderSubtle),
+      ),
+      child: Column(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: sw.fill,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 18, color: sw.stroke),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            sub,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w500, color: p.textMuted),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _editionTile(String id, String title, String sub, String badge) {
     final active = vm.activeEditionId == id;
-    final sw = p.swatch(ThematicColorKey.slateTeal);
+    final sw = p.swatch(ThematicColorKey.deepGold);
     return AtlasSurfaceCard(
       palette: p,
       borderRadius: AtlasRadii.md,
       gradient: active ? sw.softGradient : null,
       color: active ? null : p.bgSurface,
       borderColor: active ? p.brandPrimary : p.borderSubtle,
-      borderWidth: active ? 1.9 : 1.1,
+      borderWidth: active ? 1.8 : 1.1,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       onTap: () => vm.setEdition(id),
       child: Row(
         children: [
-          Icon(active ? Icons.radio_button_checked : Icons.radio_button_off, color: p.brandPrimary),
+          Icon(
+            active ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+            color: active ? p.brandPrimary : p.textMuted,
+            size: 22,
+          ),
           const SizedBox(width: AtlasSpacing.sm),
           Expanded(
             child: Column(
@@ -149,7 +364,14 @@ class OnboardingScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(title, style: AtlasTypography.cardTitle(p.textPrimary)),
+                    Flexible(
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AtlasTypography.cardTitle(p.textPrimary),
+                      ),
+                    ),
                     const SizedBox(width: 6),
                     AtlasPillBadge(
                       label: badge,
@@ -169,14 +391,46 @@ class OnboardingScreen extends StatelessWidget {
     );
   }
 
-  Widget _complexityChip(ComplexityLevel lvl, String label) {
+  Widget _complexityCard(ComplexityLevel lvl, String title, String sub) {
     final active = vm.complexity == lvl;
-    return ChoiceChip(
-      label: Text(label),
-      selected: active,
-      onSelected: (_) => vm.setComplexity(lvl),
-      selectedColor: p.brandPrimary,
-      labelStyle: TextStyle(color: active ? p.brandPrimaryText : p.textPrimary, fontWeight: FontWeight.w600),
+    return InkWell(
+      borderRadius: AtlasRadii.mdBorder,
+      onTap: () => vm.setComplexity(lvl),
+      child: AnimatedContainer(
+        duration: AtlasMotion.fast,
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+        decoration: BoxDecoration(
+          color: active ? p.brandPrimary : p.bgSurface,
+          borderRadius: AtlasRadii.mdBorder,
+          border: Border.all(color: active ? p.brandPrimary : p.borderSubtle, width: active ? 1.5 : 1.0),
+        ),
+        child: Column(
+          children: [
+            Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+                color: active ? p.brandPrimaryText : p.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              sub,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 9.5,
+                fontWeight: FontWeight.w500,
+                color: active ? p.brandPrimaryText.withValues(alpha: 0.85) : p.textMuted,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

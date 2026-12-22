@@ -196,35 +196,46 @@ class _EmblemPainter extends CustomPainter {
         _drawPartial(canvas, rightPath, branchPaint, subT);
       }
 
-      // Grounding subtle root base curve
+      // Grounding subtle root base curve + secondary ornament dot
       canvas.drawLine(
-        Offset(center.dx - size.width * 0.075, rootY),
-        Offset(center.dx + size.width * 0.075, rootY),
+        Offset(center.dx - size.width * 0.088, rootY),
+        Offset(center.dx + size.width * 0.088, rootY),
         Paint()
-          ..color = accent.withValues(alpha: 0.75 * treeT)
-          ..strokeWidth = size.width * 0.022
+          ..color = accent.withValues(alpha: 0.90 * treeT)
+          ..strokeWidth = size.width * 0.026
           ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawCircle(
+        Offset(center.dx, rootY + size.height * 0.042),
+        size.width * 0.015 * treeT,
+        Paint()..color = accent.withValues(alpha: 0.85 * treeT),
       );
     }
 
     // 4. Three glowing leaf nodes blooming at the end of entrance
     final nodeT = ((drawProgress - 0.65) / 0.35).clamp(0.0, 1.0);
     if (nodeT > 0.01) {
-      final nodeR = size.width * 0.050 * nodeT;
-      final topY = center.dy - size.height * 0.16;
+      final nodeR = size.width * 0.048 * nodeT;
+      final topY = center.dy - size.height * 0.145;
+      final topCy = topY - nodeR * 0.65;
       canvas.drawCircle(
-        Offset(center.dx, topY - nodeR * 0.45),
-        nodeR * 1.18,
+        Offset(center.dx, topCy),
+        nodeR * 1.04,
         Paint()..color = accent,
       );
       canvas.drawCircle(
-        Offset(center.dx - size.width * 0.175, center.dy - size.height * 0.105),
-        nodeR * 0.92,
+        Offset(center.dx, topCy),
+        nodeR * 0.36,
         Paint()..color = trunk,
       );
       canvas.drawCircle(
-        Offset(center.dx + size.width * 0.175, center.dy - size.height * 0.105),
-        nodeR * 0.92,
+        Offset(center.dx - size.width * 0.178, center.dy - size.height * 0.104),
+        nodeR * 0.84,
+        Paint()..color = trunk,
+      );
+      canvas.drawCircle(
+        Offset(center.dx + size.width * 0.178, center.dy - size.height * 0.104),
+        nodeR * 0.84,
         Paint()..color = trunk,
       );
     }
