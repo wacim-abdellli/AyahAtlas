@@ -444,7 +444,7 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: p.isDark
-                    ? const [Color(0xFF0E0E10), Color(0xFF050506), Color(0xFF000000)]
+                    ? const [Color(0xFF10191C), Color(0xFF0A0D14), Color(0xFF050507)]
                     : [
                         Color.alphaBlend(p.brandAccent.withValues(alpha: 0.06), p.bgCanvas),
                         p.bgCanvas,
