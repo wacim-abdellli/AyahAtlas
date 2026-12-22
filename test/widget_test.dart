@@ -1,6 +1,7 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'dart:io';
 import 'package:ayah_atlas/data/services/audio_playback_service.dart';
 import 'package:ayah_atlas/data/services/ayat_timing_service.dart';
 import 'package:ayah_atlas/data/services/canonical_asset_service.dart';
@@ -13,6 +14,7 @@ import 'package:ayah_atlas/domain/use_cases/fsrs_and_recall.dart';
 import 'package:ayah_atlas/ui/core/theme.dart';
 import 'package:ayah_atlas/ui/core/widgets/parental_gate_dialog.dart';
 import 'package:ayah_atlas/ui/core/widgets/quran_motif_icon.dart';
+import 'package:ayah_atlas/ui/core/widgets/surah_mind_map_tree.dart';
 import 'package:ayah_atlas/ui/features/app_shell/view_models/app_view_model.dart';
 import 'package:ayah_atlas/ui/features/home/home_screen.dart';
 import 'package:ayah_atlas/ui/features/onboarding/onboarding_screen.dart';
@@ -582,5 +584,139 @@ void main() {
     expect(alignJson, contains('"1":{"1":[2]'));
     expect(alignJson, contains('"37":[37,38]'));
     expect(TafsirSource.values.length, 4);
+  });
+
+  testWidgets('V3.5 adaptive ForkRowBlock stacks long ayahs cleanly with zero overflow on 360dp phone', (tester) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final longSampleA = List.filled(20, 'كلمة').join(' ');
+    final longSampleB = List.filled(16, 'معنى').join(' ');
+    final longSampleC = List.filled(15, 'بيان').join(' ');
+
+    final spec = SurahTreeSpec(
+      surahNumber: 22,
+      nameAr: 'اختبار',
+      subtitleAr: 'اختبار تخطيط',
+      centralThemeAr: 'عنوان مركزي تجريبي',
+      hafsCount: 6,
+      warshCount: 6,
+      branches: const [
+        TreeBranch(
+          branchId: 't-b1',
+          titleAr: 'عنوان فرع واضح وكبير للتخطيط',
+          hintAr: 'وصف موجز للمحور الاختباري',
+          colorKey: ThematicColorKey.deepGold,
+          headerCue: AyahCueKind.kaabaHouse,
+          hafsRange: (1, 6),
+          warshRange: (1, 6),
+          category: AyahCategory.tawhidCreation,
+          blocks: [
+            ForkRowBlock(
+              slots: [
+                TreeVerseSlot(
+                  verse: 1,
+                  cueKind: AyahCueKind.nidaCallBanner,
+                  nidaKind: NidaKind.mankind,
+                  category: AyahCategory.nidaCall,
+                  refrainGroup: 't-nida',
+                  refrainIndex: 1,
+                  refrainTotal: 2,
+                ),
+                TreeVerseSlot(verse: 2, cueKind: AyahCueKind.bookKitab),
+                TreeVerseSlot(verse: 3, cueKind: AyahCueKind.warningFlame),
+              ],
+            ),
+            ForkRowBlock(
+              slots: [
+                TreeVerseSlot(verse: 4, cueKind: AyahCueKind.kaabaHouse),
+                TreeVerseSlot(verse: 5, cueKind: AyahCueKind.prayerMat),
+                TreeVerseSlot(verse: 6, cueKind: AyahCueKind.pathStraight),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+
+    final verses = [
+      CanonicalVerse(verseUid: 't:1', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 1, textUthmani: 'نداء', searchNormalized: '', sha256VerseHash: ''),
+      CanonicalVerse(verseUid: 't:2', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 2, textUthmani: 'نص قصير', searchNormalized: '', sha256VerseHash: ''),
+      CanonicalVerse(verseUid: 't:3', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 3, textUthmani: 'عبارة ثانية', searchNormalized: '', sha256VerseHash: ''),
+      CanonicalVerse(verseUid: 't:4', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 4, textUthmani: longSampleA, searchNormalized: '', sha256VerseHash: ''),
+      CanonicalVerse(verseUid: 't:5', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 5, textUthmani: longSampleB, searchNormalized: '', sha256VerseHash: ''),
+      CanonicalVerse(verseUid: 't:6', editionId: kHafsEditionId, surahNumber: 22, verseNumber: 6, textUthmani: longSampleC, searchNormalized: '', sha256VerseHash: ''),
+    ];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: SingleChildScrollView(
+              child: SurahMindMapTree(
+                spec: spec,
+                verses: verses,
+                palette: AtlasPalette.light,
+                complexity: ComplexityLevel.simple,
+                hideMode: TreeHideMode.cloze,
+                fontScale: 1.0,
+                playingVerse: null,
+                revealedVerses: const {},
+                virtualized: false,
+                onPlayVerse: (_) {},
+                onPlayBranch: (_) {},
+                onPeekVerse: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final err = tester.takeException();
+    expect(err, isNull, reason: err?.toString());
+    expect(find.text('1. عنوان فرع واضح وكبير للتخطيط'), findsOneWidget);
+
+    // Long verses 4, 5, 6 should stack vertically (distinct Y positions), not side-by-side!
+    final dy4 = tester.getCenter(find.text('4')).dy;
+    final dy5 = tester.getCenter(find.text('5')).dy;
+    final dy6 = tester.getCenter(find.text('6')).dy;
+    expect(dy5, greaterThan(dy4 + 20));
+    expect(dy6, greaterThan(dy5 + 20));
+  });
+
+  test('V3.5 Surah 22 pack has real titles, accurate Nida tags & 100% motif coverage', () {
+    final doc = jsonDecode(File('assets/trees/surah_022.json').readAsStringSync()) as Map<String, dynamic>;
+    final branches = (doc['surah'] as Map<String, dynamic>)['branches'] as List<dynamic>;
+    final b1 = branches.first as Map<String, dynamic>;
+    final b4 = branches[3] as Map<String, dynamic>;
+    final b5 = branches[4] as Map<String, dynamic>;
+
+    expect(b1['titleAr'], isNot(contains('الاستفتاح والمحور الأول')));
+    expect(b5['titleAr'], isNot(contains('الختام وتثبيت الرسالة')));
+    expect(b4['titleAr'], isNot(contains('الذباب')));
+    expect(b5['titleAr'], contains('الذباب'));
+
+    final validMotifs = AyahCueKind.values.map((e) => e.name).toSet();
+    final slotMap = <int, Map<String, dynamic>>{};
+    for (final br in branches) {
+      for (final blk in (br as Map<String, dynamic>)['blocks'] as List<dynamic>) {
+        final bm = blk as Map<String, dynamic>;
+        final slots = bm['type'] == 'single' ? [bm['slot']] : (bm['slots'] as List<dynamic>);
+        for (final s in slots) {
+          final sm = s as Map<String, dynamic>;
+          expect(validMotifs.contains(sm['cueKind']), isTrue, reason: 'Missing/invalid motif on 22:${sm['verse']}');
+          slotMap[sm['verse'] as int] = sm;
+        }
+      }
+    }
+    expect(slotMap[1]!['category'], 'nidaCall');
+    expect(slotMap[5]!['category'], 'nidaCall');
+    expect(slotMap[3]!['category'], isNot('nidaCall'));
+    expect(slotMap[12]!['cueKind'], 'mirageWaves');
+    expect(slotMap[25]!['cueKind'], 'kaabaHouse');
   });
 }
