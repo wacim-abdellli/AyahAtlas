@@ -243,6 +243,7 @@ class SurahMindMapTree extends StatefulWidget {
     this.activeCategoryFilter,
     this.memorizeMode = false,
     this.showStoryIcons = true,
+    this.bookmarkedVerses = const {},
   });
 
   final SurahTreeSpec spec;
@@ -280,6 +281,9 @@ class SurahMindMapTree extends StatefulWidget {
   /// Displays colorful 3D storybook illustrations beside every ayah across all
   /// complexity levels (toggleable directly from the study toolbar).
   final bool showStoryIcons;
+
+  /// Verse numbers currently saved/bookmarked in the active edition.
+  final Set<int> bookmarkedVerses;
 
   @override
   State<SurahMindMapTree> createState() => _SurahMindMapTreeState();
@@ -695,15 +699,33 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             Positioned(
               top: -11,
               left: isCompact ? 6 : 10,
-              child: GestureDetector(
-                onTap: () => widget.onInspectVerse?.call(rawVerse, swatch),
-                child: AyahRosette(
-                  label: formatNum(vNum),
-                  strokeColor: p.brandAccent,
-                  fillColor: p.bgSurface,
-                  textColor: p.brandAccent,
-                  size: isCompact ? 23 : 26,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  GestureDetector(
+                    onTap: () => widget.onInspectVerse?.call(rawVerse, swatch),
+                    child: AyahRosette(
+                      label: formatNum(vNum),
+                      strokeColor: p.brandAccent,
+                      fillColor: p.bgSurface,
+                      textColor: p.brandAccent,
+                      size: isCompact ? 23 : 26,
+                    ),
+                  ),
+                  if (widget.bookmarkedVerses.contains(vNum)) ...[
+                    const SizedBox(width: 3),
+                    Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: p.brandPrimary,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: p.bgSurface, width: 1.5),
+                      ),
+                      child: Icon(Icons.bookmark_rounded, size: 12, color: p.brandPrimaryText),
+                    ),
+                  ],
+                ],
               ),
             ),
         ],
@@ -1086,23 +1108,57 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   Positioned(
                     top: -12,
                     left: compact ? 6 : 12,
-                    child: Tooltip(
-                      message: 'اضغط لعرض التفسير والإشارة',
-                      child: GestureDetector(
-                        onTap: () {
-                          final v = _verseMap[vNum];
-                          if (v != null && widget.onInspectVerse != null) {
-                            widget.onInspectVerse!(v, effectiveSwatch);
-                          }
-                        },
-                        child: AyahRosette(
-                          label: formatNum(vNum),
-                          strokeColor: p.brandAccent,
-                          fillColor: p.bgSurface,
-                          textColor: p.brandAccent,
-                          size: rosetteSize,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Tooltip(
+                          message: 'اضغط لعرض التفسير والإشارة',
+                          child: GestureDetector(
+                            onTap: () {
+                              final v = _verseMap[vNum];
+                              if (v != null && widget.onInspectVerse != null) {
+                                widget.onInspectVerse!(v, effectiveSwatch);
+                              }
+                            },
+                            child: AyahRosette(
+                              label: formatNum(vNum),
+                              strokeColor: p.brandAccent,
+                              fillColor: p.bgSurface,
+                              textColor: p.brandAccent,
+                              size: rosetteSize,
+                            ),
+                          ),
                         ),
-                      ),
+                        if (widget.bookmarkedVerses.contains(vNum)) ...[
+                          const SizedBox(width: 3),
+                          Tooltip(
+                            message: 'آية محفوظة في الإشارات المرجعية',
+                            child: Container(
+                              width: compact ? 19 : 22,
+                              height: compact ? 19 : 22,
+                              decoration: BoxDecoration(
+                                color: p.brandPrimary,
+                                shape: BoxShape.circle,
+                                border: Border.all(color: p.bgSurface, width: 1.5),
+                                boxShadow: p.isDark
+                                    ? null
+                                    : [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(alpha: 0.14),
+                                          blurRadius: 4,
+                                          offset: const Offset(0, 1),
+                                        ),
+                                      ],
+                              ),
+                              child: Icon(
+                                Icons.bookmark_rounded,
+                                size: compact ? 11.5 : 13,
+                                color: p.brandPrimaryText,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                   if (showCueInsideCorner && slot.cueKind != null && widget.showStoryIcons)

@@ -637,6 +637,10 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                 revealedVerses: vm.revealedVerses,
                                 revealedClozeWords: vm.revealedClozeWords,
                                 branchProgress: vm.activeSurahBranchProgress,
+                                bookmarkedVerses: vm.activeEditionBookmarks
+                                    .where((b) => b.surahNumber == vm.activeSurah.surahNumber)
+                                    .map((b) => b.verseNumber)
+                                    .toSet(),
                                 focusBranchId: vm.focusBranchId,
                                 jumpBranchId: _jumpBranchId,
                                 jumpVerseNumber: _jumpVerseNumber,
