@@ -83,7 +83,15 @@ class HomeScreen extends StatelessWidget {
         // 1. Minimalist Editorial Masthead
         Row(
           children: [
-            AyahAtlasEmblem(primaryColor: p.brandPrimary, accentColor: p.brandAccent, size: 40),
+            Builder(builder: (_) {
+              final (logoFill, logoAccent, logoTrunk) = ayahAtlasLogoColors(isDark: p.isDark);
+              return AyahAtlasEmblem(
+                primaryColor: logoFill,
+                accentColor: logoAccent,
+                trunkColor: logoTrunk,
+                size: 40,
+              );
+            }),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

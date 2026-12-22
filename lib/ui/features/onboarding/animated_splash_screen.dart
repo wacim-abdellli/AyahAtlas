@@ -163,13 +163,18 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                           ),
                           Transform.scale(
                             scale: 0.86 + 0.14 * t,
-                            child: AyahAtlasEmblem(
-                              primaryColor: p.brandPrimary,
-                              accentColor: p.brandAccent,
-                              size: 120,
-                              drawProgress: t,
-                              showAmbientRing: true,
-                            ),
+                            child: Builder(builder: (_) {
+                              final (logoFill, logoAccent, logoTrunk) =
+                                  ayahAtlasLogoColors(isDark: p.isDark);
+                              return AyahAtlasEmblem(
+                                primaryColor: logoFill,
+                                accentColor: logoAccent,
+                                trunkColor: logoTrunk,
+                                size: 120,
+                                drawProgress: t,
+                                showAmbientRing: true,
+                              );
+                            }),
                           ),
                         ],
                       ),

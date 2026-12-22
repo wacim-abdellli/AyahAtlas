@@ -65,7 +65,8 @@ class AtlasSurfaceCard extends StatelessWidget {
   }
 }
 
-/// Subtle, dignified low-opacity 8-point Islamic star lattice background painter.
+/// Subtle, dignified Islamic rounded arabesque arch-and-quatrefoil lattice background painter.
+/// Uses smooth rounded scallops and concentric circles (zero pointed-star polygons).
 class AtlasGeometricHeaderBg extends StatelessWidget {
   const AtlasGeometricHeaderBg({
     super.key,
@@ -81,16 +82,16 @@ class AtlasGeometricHeaderBg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _StarLatticePainter(
-        color: palette.brandAccent.withValues(alpha: opacity ?? (palette.isDark ? 0.16 : 0.13)),
+      painter: _ArabesqueArchPainter(
+        color: palette.brandAccent.withValues(alpha: opacity ?? (palette.isDark ? 0.14 : 0.12)),
       ),
       child: child,
     );
   }
 }
 
-class _StarLatticePainter extends CustomPainter {
-  _StarLatticePainter({required this.color});
+class _ArabesqueArchPainter extends CustomPainter {
+  _ArabesqueArchPainter({required this.color});
   final Color color;
 
   @override
@@ -98,52 +99,49 @@ class _StarLatticePainter extends CustomPainter {
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1;
+      ..strokeWidth = 1.05;
 
-    final circlePaint = Paint()
-      ..color = color.withValues(alpha: color.a * 0.72)
+    final innerPaint = Paint()
+      ..color = color.withValues(alpha: color.a * 0.65)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.85;
+      ..strokeWidth = 0.8;
 
     const cell = 56.0;
     final cols = (size.width / cell).ceil() + 1;
     final rows = (size.height / cell).ceil() + 1;
-    const r = 16.5;
+    const r = 18.0;
 
     for (var gy = 0; gy < rows; gy++) {
       for (var gx = 0; gx < cols; gx++) {
         final cx = gx * cell + (gy.isOdd ? cell / 2 : 0);
         final cy = gy * cell;
-        _drawOctagram(canvas, Offset(cx, cy), r, paint);
-        canvas.drawCircle(Offset(cx, cy), r * 0.62, circlePaint);
+        // Overlapping Moroccan/Andalusian rounded quatrefoil rosette (zero sharp star points)
+        final path = Path();
+        for (var i = 0; i <= 64; i++) {
+          final theta = (i / 64) * 2 * math.pi;
+          final rr = r * (0.86 + 0.14 * math.cos(4 * theta));
+          final x = cx + math.cos(theta) * rr;
+          final y = cy + math.sin(theta) * rr;
+          if (i == 0) {
+            path.moveTo(x, y);
+          } else {
+            path.lineTo(x, y);
+          }
+        }
+        path.close();
+        canvas.drawPath(path, paint);
+        canvas.drawCircle(Offset(cx, cy), r * 0.44, innerPaint);
+        canvas.drawCircle(
+          Offset(cx + cell / 2, cy + cell / 2),
+          r * 0.22,
+          innerPaint,
+        );
       }
     }
-  }
-
-  void _drawOctagram(Canvas canvas, Offset center, double r, Paint paint) {
-    final p1 = Path();
-    final p2 = Path();
-    for (var i = 0; i < 4; i++) {
-      final a1 = (i * 90 + 45) * math.pi / 180;
-      final a2 = (i * 90) * math.pi / 180;
-      final pt1 = Offset(center.dx + math.cos(a1) * r, center.dy + math.sin(a1) * r);
-      final pt2 = Offset(center.dx + math.cos(a2) * r, center.dy + math.sin(a2) * r);
-      if (i == 0) {
-        p1.moveTo(pt1.dx, pt1.dy);
-        p2.moveTo(pt2.dx, pt2.dy);
-      } else {
-        p1.lineTo(pt1.dx, pt1.dy);
-        p2.lineTo(pt2.dx, pt2.dy);
-      }
-    }
-    p1.close();
-    p2.close();
-    canvas.drawPath(p1, paint);
-    canvas.drawPath(p2, paint);
   }
 
   @override
-  bool shouldRepaint(covariant _StarLatticePainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(covariant _ArabesqueArchPainter oldDelegate) => oldDelegate.color != color;
 }
 
 /// Smooth animated circular mastery ring.

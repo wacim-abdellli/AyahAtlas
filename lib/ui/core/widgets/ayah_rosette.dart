@@ -2,8 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Dignified 8-point Islamic geometric star rosette badge (Rub el Hizb inspired)
-/// anchoring every ayah number in the Surah Mind-Map Tree.
+/// Authentic rounded 12-petal scalloped Mushaf verse medallion badge
+/// (smooth circular petals inspired by Ottoman/Maghribi Quran manuscripts —
+/// zero sharp star polygons) anchoring every ayah number in the tree.
 class AyahRosette extends StatelessWidget {
   const AyahRosette({
     super.key,
@@ -26,7 +27,7 @@ class AyahRosette extends StatelessWidget {
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _OctagramPainter(strokeColor: strokeColor, fillColor: fillColor),
+        painter: _ScallopedSealPainter(strokeColor: strokeColor, fillColor: fillColor),
         child: Center(
           child: Text(
             label,
@@ -43,8 +44,8 @@ class AyahRosette extends StatelessWidget {
   }
 }
 
-class _OctagramPainter extends CustomPainter {
-  _OctagramPainter({required this.strokeColor, required this.fillColor});
+class _ScallopedSealPainter extends CustomPainter {
+  _ScallopedSealPainter({required this.strokeColor, required this.fillColor});
 
   final Color strokeColor;
   final Color fillColor;
@@ -53,40 +54,45 @@ class _OctagramPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final cx = size.width / 2;
     final cy = size.height / 2;
-    final r = size.width * 0.42;
+    final baseR = size.width * 0.40;
+    const petals = 12;
+    const amp = 0.085;
 
-    // Two concentric squares rotated by 0 and 45 degrees -> classic 8-point star
-    final sq1 = Path();
-    final sq2 = Path();
-    for (var i = 0; i < 4; i++) {
-      final a1 = (i * 90 + 45) * math.pi / 180;
-      final a2 = (i * 90) * math.pi / 180;
-      final p1 = Offset(cx + math.cos(a1) * r * 1.08, cy + math.sin(a1) * r * 1.08);
-      final p2 = Offset(cx + math.cos(a2) * r * 1.08, cy + math.sin(a2) * r * 1.08);
+    final path = Path();
+    const steps = 96;
+    for (var i = 0; i <= steps; i++) {
+      final theta = (i / steps) * 2 * math.pi;
+      final r = baseR * (1.0 + amp * math.cos(petals * theta));
+      final x = cx + math.cos(theta) * r;
+      final y = cy + math.sin(theta) * r;
       if (i == 0) {
-        sq1.moveTo(p1.dx, p1.dy);
-        sq2.moveTo(p2.dx, p2.dy);
+        path.moveTo(x, y);
       } else {
-        sq1.lineTo(p1.dx, p1.dy);
-        sq2.lineTo(p2.dx, p2.dy);
+        path.lineTo(x, y);
       }
     }
-    sq1.close();
-    sq2.close();
+    path.close();
 
-    final star = Path.combine(PathOperation.union, sq1, sq2);
-    canvas.drawPath(star, Paint()..color = fillColor);
+    canvas.drawPath(path, Paint()..color = fillColor);
     canvas.drawPath(
-      star,
+      path,
       Paint()
         ..color = strokeColor
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.4
-        ..strokeJoin = StrokeJoin.round,
+        ..strokeWidth = 1.35,
+    );
+    // Subtle inner manuscript ring
+    canvas.drawCircle(
+      Offset(cx, cy),
+      baseR * 0.78,
+      Paint()
+        ..color = strokeColor.withValues(alpha: 0.28)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.75,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _OctagramPainter oldDelegate) =>
+  bool shouldRepaint(covariant _ScallopedSealPainter oldDelegate) =>
       oldDelegate.strokeColor != strokeColor || oldDelegate.fillColor != fillColor;
 }

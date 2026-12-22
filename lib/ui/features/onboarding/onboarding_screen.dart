@@ -106,12 +106,17 @@ class OnboardingScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 10),
-                            AyahAtlasEmblem(
-                              primaryColor: p.brandPrimary,
-                              accentColor: p.brandAccent,
-                              size: 74,
-                              showAmbientRing: true,
-                            ),
+                            Builder(builder: (_) {
+                              final (logoFill, logoAccent, logoTrunk) =
+                                  ayahAtlasLogoColors(isDark: p.isDark);
+                              return AyahAtlasEmblem(
+                                primaryColor: logoFill,
+                                accentColor: logoAccent,
+                                trunkColor: logoTrunk,
+                                size: 74,
+                                showAmbientRing: true,
+                              );
+                            }),
                             const SizedBox(height: 10),
                             Text(
                               'أطلس الآيات',
