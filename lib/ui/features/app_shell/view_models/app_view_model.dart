@@ -721,7 +721,17 @@ class AppViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<SurahTreeSpec?> ensureTreeLoaded(int surahNumber) async {
+    final existing = treeForSurah(surahNumber);
+    if (existing != null) return existing;
+    if (_treePackService == null) return null;
+    final loaded = await _treePackService.loadSurahTree(surahNumber);
+    if (loaded != null) _upsertTreeSpec(loaded);
+    return loaded;
+  }
+
   void setTab(int idx) {
+    flushReadingPosition();
     stopAudio();
     inMap = false;
     focusBranchId = null;
@@ -804,6 +814,7 @@ class AppViewModel extends ChangeNotifier {
   }
 
   void closeMap() {
+    flushReadingPosition();
     stopAudio();
     inMap = false;
     focusBranchId = null;
@@ -1182,7 +1193,19 @@ class AppViewModel extends ChangeNotifier {
             b.verseNumber == verseNumber,
       );
 
-  /// Updates exact last-read ayah in memory immediately and debounces SQLite writes (~450ms).
+  ReadingPosition? _pendingPosition;
+
+  /// Flushes any pending debounced reading position immediately to SQLite so
+  /// exiting a Surah or switching tabs NEVER loses the user's exact last ayah.
+  void flushReadingPosition() {
+    final pos = _pendingPosition;
+    if (pos == null) return;
+    _positionSaveDebounce?.cancel();
+    _pendingPosition = null;
+    unawaited(_storageService.saveReadingPosition(pos).catchError((_) {}));
+  }
+
+  /// Updates exact last-read ayah in memory immediately and debounces SQLite writes (~300ms).
   void recordReadingPosition({
     required int surahNumber,
     required int verseNumber,
@@ -1199,9 +1222,11 @@ class AppViewModel extends ChangeNotifier {
       updatedAt: _clock(),
     );
     readingPositions[readingPositionKey(activeEditionId, surahNumber)] = pos;
+    _pendingPosition = pos;
     _recordLastPosition(surahNumber, branchId);
     _positionSaveDebounce?.cancel();
-    _positionSaveDebounce = Timer(const Duration(milliseconds: 450), () {
+    _positionSaveDebounce = Timer(const Duration(milliseconds: 300), () {
+      _pendingPosition = null;
       unawaited(_storageService.saveReadingPosition(pos).catchError((_) {}));
     });
   }

@@ -2023,10 +2023,44 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       };
 
   int? _lastReportedVerse;
+  bool _userScrolled = false;
 
+  /// Measures the exact topmost visible mounted ayah on screen using live
+  /// RenderBox coordinates — much more accurate than pixel-height guesses!
   void _reportVisibleVerseFromOffset(double offset) {
     final cb = widget.onVisibleVerseChanged;
     if (cb == null || _items.isEmpty) return;
+
+    int? bestVerse;
+    double bestDist = double.infinity;
+    const anchorTopY = 165.0; // Just beneath the study header & toolbar
+
+    for (final entry in _verseKeys.entries) {
+      final ctx = entry.value.currentContext;
+      if (ctx == null || !ctx.mounted) continue;
+      final ro = ctx.findRenderObject();
+      if (ro is! RenderBox || !ro.hasSize || !ro.attached) continue;
+      final y = ro.localToGlobal(Offset.zero).dy;
+      final bottomY = y + ro.size.height;
+      // Ignore cards scrolled completely above the header or way below
+      if (bottomY < anchorTopY - 12 || y > 900) continue;
+      final dist = (y - anchorTopY).abs();
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestVerse = entry.key;
+      }
+    }
+
+    if (bestVerse != null) {
+      if (bestVerse != _lastReportedVerse) {
+        _lastReportedVerse = bestVerse;
+        final bId = _verseBranchId[bestVerse];
+        if (bId != null) cb(bestVerse, bId);
+      }
+      return;
+    }
+
+    // Fallback to height-estimate lookup if no mounted RenderBox matched
     var acc = 0.0;
     _TreeListItem? hit;
     for (final item in _items) {
@@ -2084,9 +2118,11 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
       );
     }
 
-    return NotificationListener<ScrollEndNotification>(
+    return NotificationListener<ScrollNotification>(
       onNotification: (n) {
-        if (n.metrics.pixels > 16) {
+        if (n is UserScrollNotification) {
+          _userScrolled = true;
+        } else if (n is ScrollEndNotification && _userScrolled) {
           _reportVisibleVerseFromOffset(n.metrics.pixels);
         }
         return false;
