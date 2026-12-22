@@ -119,7 +119,7 @@ class AppViewModel extends ChangeNotifier {
   final List<BookmarkEntry> bookmarks = [];
   final List<QuizResult> quizResults = [];
   final Set<int> favoriteReciters = {};
-  bool reviewRemindersEnabled = true;
+  bool reviewRemindersEnabled = false;
   int reminderHour = 20;
   int reminderMinute = 0;
   Timer? _positionSaveDebounce;
@@ -395,7 +395,9 @@ class AppViewModel extends ChangeNotifier {
     unawaited(_loadCatalog());
     unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
-    unawaited(syncReviewNotifications());
+    if (reviewRemindersEnabled) {
+      unawaited(syncReviewNotifications());
+    }
   }
 
   Future<void> syncReviewNotifications() async {
@@ -722,7 +724,9 @@ class AppViewModel extends ChangeNotifier {
     loadActiveSurah();
     unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
-    unawaited(syncReviewNotifications());
+    if (reviewRemindersEnabled) {
+      unawaited(syncReviewNotifications());
+    }
   }
 
   void setRiwaya(QuranRiwaya next) => setEdition(next.editionId);
