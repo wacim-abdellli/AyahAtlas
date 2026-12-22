@@ -410,18 +410,32 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     _verseBranchId = vBranch;
   }
 
-  double _estimateItemHeight(_TreeListItem item) => switch (item) {
-        _ThesisHeaderItem() => 68.0,
-        _BranchHeaderItem() => 138.0,
-        _BranchFooterItem() => 78.0,
-        _TreeBlockItem(:final block) => switch (block) {
-            SingleBlock() => 104.0 * widget.fontScale.clamp(0.85, 1.4),
-            ForkRowBlock(:final leadSlot) => (leadSlot != null ? 248.0 : 148.0) * widget.fontScale.clamp(0.85, 1.4),
-            ContrastColumnsBlock(:final rightVerses, :final leftVerses, :final splitVerse) => splitVerse != null
-                ? 152.0 * widget.fontScale.clamp(0.85, 1.4)
-                : (96.0 + (math.max(rightVerses.length, leftVerses.length) * 86.0)) * widget.fontScale.clamp(0.85, 1.4),
-          },
-      };
+  double _estimateSlotHeight(TreeVerseSlot sl, {required bool compact}) {
+    final wc = _wordCountForSlot(sl);
+    final lines = compact ? (wc / 3.2).ceil().clamp(1, 10) : (wc / 6.0).ceil().clamp(1, 8);
+    return (compact ? 42.0 : 38.0) + (lines * (compact ? 25.0 : 32.0));
+  }
+
+  double _estimateItemHeight(_TreeListItem item) {
+    final scale = widget.fontScale.clamp(0.85, 1.4);
+    return switch (item) {
+      _ThesisHeaderItem() => 68.0,
+      _BranchHeaderItem() => 148.0,
+      _BranchFooterItem() => 78.0,
+      _TreeBlockItem(:final block) => switch (block) {
+          SingleBlock(:final slot) => (_estimateSlotHeight(slot, compact: false) + 22.0) * scale,
+          ForkRowBlock(:final slots, :final leadSlot) => () {
+              final h = (leadSlot != null ? _estimateSlotHeight(leadSlot, compact: false) + 42.0 : 28.0) +
+                  slots.fold<double>(0.0, (acc, s) => acc + _estimateSlotHeight(s, compact: slots.length > 1) * 0.55) +
+                  44.0;
+              return h.clamp(120.0, 720.0) * scale;
+            }(),
+          ContrastColumnsBlock(:final rightVerses, :final leftVerses, :final splitVerse) => splitVerse != null
+              ? 184.0 * scale
+              : (96.0 + (math.max(rightVerses.length, leftVerses.length) * 96.0)) * scale,
+        },
+    };
+  }
 
   double _estimateOffsetForIndex(int targetIndex) {
     var sum = 0.0;
@@ -432,7 +446,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     return sum;
   }
 
-  void _jumpToItemIndex(int targetIndex, {GlobalKey? exactKey, double alignment = 0.14}) {
+  void _jumpToItemIndex(int targetIndex, {GlobalKey? exactKey, double alignment = 0.14, int attemptsLeft = 3}) {
     if (!_scrollCtrl.hasClients) return;
     final exactCtx = exactKey?.currentContext;
     if (exactCtx != null && exactCtx.mounted) {
@@ -447,17 +461,12 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     final est = _estimateOffsetForIndex(targetIndex);
     final maxExtent = _scrollCtrl.position.maxScrollExtent;
     _scrollCtrl.jumpTo((est - 80).clamp(0.0, maxExtent));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ctx = exactKey?.currentContext;
-      if (ctx != null && ctx.mounted) {
-        Scrollable.ensureVisible(
-          ctx,
-          alignment: alignment,
-          duration: const Duration(milliseconds: 240),
-          curve: AtlasMotion.easeOut,
-        );
-      }
-    });
+    if (attemptsLeft > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _jumpToItemIndex(targetIndex, exactKey: exactKey, alignment: alignment, attemptsLeft: attemptsLeft - 1);
+      });
+    }
   }
 
   void _scrollToBranch(String branchId) {
@@ -2127,7 +2136,9 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
     return NotificationListener<ScrollEndNotification>(
       onNotification: (n) {
-        _reportVisibleVerseFromOffset(n.metrics.pixels);
+        if (n.metrics.pixels > 16) {
+          _reportVisibleVerseFromOffset(n.metrics.pixels);
+        }
         return false;
       },
       child: CustomScrollView(
