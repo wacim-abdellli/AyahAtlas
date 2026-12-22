@@ -709,7 +709,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   widget.onRevealClozeWord?.call(verseNum, tok.blankIndex);
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
                   decoration: BoxDecoration(
                     color: p.bgSurface,
                     borderRadius: BorderRadius.circular(8),
@@ -718,7 +718,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   child: Text(
                     '؟',
                     style: TextStyle(
-                      fontSize: compact ? 11 : 12.5,
+                      fontSize: compact ? 10.5 : 12.0,
                       fontWeight: FontWeight.w800,
                       color: p.brandAccent,
                     ),
@@ -739,11 +739,47 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     );
   }
 
+  int _wordCountForSlot(TreeVerseSlot slot) {
+    if (slot.clauses.isNotEmpty) return 99;
+    final vNum = slot.resolvedNumber(widget.isWarsh);
+    final text = _textFor(vNum, skipLeading: slot.skipLeadingWords).trim();
+    if (text.isEmpty) return 0;
+    return text.split(RegExp(r'\s+')).length;
+  }
+
+  /// Splits sibling fork slots into readable visual sub-rows based on canonical
+  /// Arabic word counts so long ayahs never squeeze into skinny vertical towers.
+  List<List<TreeVerseSlot>> _chunkForkSlots(List<TreeVerseSlot> slots, {required bool hasStemHub}) {
+    if (hasStemHub || slots.length <= 1) return [slots];
+    final counts = [for (final s in slots) _wordCountForSlot(s)];
+    final maxWords = counts.reduce(math.max);
+    if (maxWords <= 6) return [slots];
+
+    final rows = <List<TreeVerseSlot>>[];
+    var i = 0;
+    while (i < slots.length) {
+      final w = counts[i];
+      if (w >= 13) {
+        rows.add([slots[i]]);
+        i += 1;
+      } else if (i + 1 < slots.length && counts[i + 1] < 13) {
+        // Group 2 medium/short siblings together (avoiding cramped 3-col towers).
+        rows.add([slots[i], slots[i + 1]]);
+        i += 2;
+      } else {
+        rows.add([slots[i]]);
+        i += 1;
+      }
+    }
+    return rows;
+  }
+
   Widget _buildAyahBubble(
     TreeVerseSlot slot,
     ThematicSwatch swatch, {
     bool compact = false,
     bool showCueInsideCorner = true,
+    bool includeTopPadding = true,
   }) {
     final p = widget.palette;
     final vNum = slot.resolvedNumber(widget.isWarsh);
@@ -767,7 +803,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
     final bubble = Padding(
       key: _keyForVerse(vNum),
-      padding: EdgeInsets.only(top: showNidaRibbon ? 6 : 12),
+      padding: EdgeInsets.only(top: includeTopPadding ? (showNidaRibbon ? 6 : 14) : 0),
       child: AnimatedOpacity(
         duration: AtlasMotion.fast,
         opacity: dimmed ? 0.25 : 1.0,
@@ -776,8 +812,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
           children: [
             if (showNidaRibbon)
               Container(
-                margin: const EdgeInsets.only(bottom: 6),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                margin: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2.5),
                 decoration: BoxDecoration(
                   color: p.swatch(ThematicColorKey.deepGold).fill,
                   borderRadius: BorderRadius.circular(999),
@@ -1151,6 +1187,9 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                 ],
               );
             }
+            final rows = _chunkForkSlots(activeSlots, hasStemHub: stemHub != null);
+            final isLastBranchBlock =
+                index == branch.blocks.length - 1 && branch.branchId == widget.spec.branches.last.branchId;
             return Column(
               children: [
                 if (index > 0) _verticalStem(swatch.stroke, height: 10),
@@ -1186,45 +1225,111 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                       ),
                     ),
                   ),
-                _forkCurves(
-                  activeSlots.length,
-                  swatch.stroke,
-                  height: 22,
-                  activeChildIndex: () {
-                    final pv = widget.playingVerse;
-                    if (pv == null) return null;
-                    for (var si = 0; si < activeSlots.length; si++) {
-                      if (activeSlots[si].resolvedNumber(widget.isWarsh) == pv) {
-                        return activeSlots.length - 1 - si;
-                      }
-                    }
-                    return null;
-                  }(),
-                ),
-                Row(
-                  textDirection: TextDirection.rtl,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (var i = 0; i < activeSlots.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 7),
-                      Expanded(
-                        child: Stack(
-                          alignment: Alignment.topCenter,
+                for (var ri = 0; ri < rows.length; ri++) ...[
+                  if (ri > 0) _verticalStem(swatch.stroke, height: 10),
+                  Builder(
+                    builder: (_) {
+                      final row = rows[ri];
+                      final isLastSubRow = ri == rows.length - 1;
+                      if (row.length == 1) {
+                        return Column(
                           children: [
-                            Container(
-                              width: 2.2,
-                              height: 14,
-                              color: swatch.stroke.withValues(alpha: 0.72),
+                            Stack(
+                              alignment: Alignment.topCenter,
+                              children: [
+                                if (ri > 0 || index > 0 || stemHub != null)
+                                  Container(
+                                    width: 2.2,
+                                    height: 14,
+                                    color: swatch.stroke.withValues(alpha: 0.72),
+                                  ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                                  child: _buildSingleRowWithSideCue(row.first, swatch),
+                                ),
+                              ],
                             ),
-                            _buildAyahBubble(activeSlots[i], swatch, compact: true),
                           ],
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-                if (index < branch.blocks.length - 1 || branch.branchId != widget.spec.branches.last.branchId)
-                  _forkCurves(activeSlots.length, swatch.stroke, height: 18, inverted: true),
+                        );
+                      }
+                      final pv = widget.playingVerse;
+                      int? activeChildIdx;
+                      if (pv != null) {
+                        for (var si = 0; si < row.length; si++) {
+                          if (row[si].resolvedNumber(widget.isWarsh) == pv) {
+                            activeChildIdx = row.length - 1 - si;
+                            break;
+                          }
+                        }
+                      }
+                      return Column(
+                        children: [
+                          _forkCurves(
+                            row.length,
+                            swatch.stroke,
+                            height: 22,
+                            activeChildIndex: activeChildIdx,
+                          ),
+                          IntrinsicHeight(
+                            child: Row(
+                              textDirection: TextDirection.rtl,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (var i = 0; i < row.length; i++) ...[
+                                  if (i > 0) const SizedBox(width: 7),
+                                  Expanded(
+                                    child: Builder(
+                                      builder: (_) {
+                                        final rowSlot = row[i];
+                                        final hasRibbon =
+                                            rowSlot.nidaKind != null || rowSlot.refrainGroup != null;
+                                        return Column(
+                                          children: [
+                                            Container(
+                                              width: 2.2,
+                                              height: hasRibbon ? 6 : 0,
+                                              color: swatch.stroke.withValues(alpha: 0.72),
+                                            ),
+                                            Stack(
+                                              alignment: Alignment.topCenter,
+                                              children: [
+                                                if (!hasRibbon)
+                                                  Container(
+                                                    width: 2.2,
+                                                    height: 14,
+                                                    color: swatch.stroke.withValues(alpha: 0.72),
+                                                  ),
+                                                _buildAyahBubble(
+                                                  rowSlot,
+                                                  swatch,
+                                                  compact: true,
+                                                  includeTopPadding: !hasRibbon,
+                                                ),
+                                              ],
+                                            ),
+                                            if (!isLastSubRow || !isLastBranchBlock)
+                                              Expanded(
+                                                child: Container(
+                                                  width: 2.2,
+                                                  color: swatch.stroke.withValues(alpha: 0.72),
+                                                ),
+                                              ),
+                                          ],
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                          if (!isLastSubRow || !isLastBranchBlock)
+                            _forkCurves(row.length, swatch.stroke, height: 18, inverted: true),
+                        ],
+                      );
+                    },
+                  ),
+                ],
               ],
             );
           },
@@ -1458,15 +1563,15 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   : AtlasShadows.soft(p.isDark, tint: swatch.stroke),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(19),
+              borderRadius: BorderRadius.circular(18.5),
               child: IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Container(width: 5, color: swatch.stroke),
+                    Container(width: 5.5, color: swatch.stroke),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 11, 12, 10),
+                        padding: const EdgeInsets.fromLTRB(14, 13, 14, 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -1475,23 +1580,28 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                               children: [
                                 if (branch.category != null) ...[
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2.5),
                                     decoration: BoxDecoration(
                                       color: swatch.fill,
                                       borderRadius: BorderRadius.circular(999),
                                     ),
                                     child: Text(
                                       branch.category!.labelAr,
-                                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: swatch.text),
+                                      style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: swatch.text),
                                     ),
                                   ),
-                                  const SizedBox(width: 6),
+                                  const SizedBox(width: 8),
                                 ],
+                                Text(
+                                  'آيات',
+                                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: swatch.stroke),
+                                ),
+                                const SizedBox(width: 4),
                                 Directionality(
                                   textDirection: TextDirection.ltr,
                                   child: Text(
                                     '${formatNum(range.$1)}–${formatNum(range.$2)}',
-                                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: swatch.stroke),
+                                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: swatch.stroke),
                                   ),
                                 ),
                                 const Spacer(),
@@ -1505,8 +1615,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                 ],
                               ],
                             ),
-                            const SizedBox(height: 6),
-                            // Full real Arabic thematic title (up to 2 lines, never truncated!)
+                            const SizedBox(height: 8),
+                            // Full real Arabic thematic title (prominent & readable, never truncated!)
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -1514,9 +1624,9 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                   kind: branch.headerCue,
                                   color: swatch.stroke,
                                   backgroundColor: swatch.fill,
-                                  size: 32,
+                                  size: 38,
                                 ),
-                                const SizedBox(width: 10),
+                                const SizedBox(width: 11),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1527,28 +1637,30 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           color: p.textPrimary,
-                                          fontSize: 14.5,
+                                          fontSize: 17.5,
                                           fontWeight: FontWeight.w800,
-                                          height: 1.3,
+                                          height: 1.32,
                                         ),
                                       ),
-                                      if (branch.hintAr.isNotEmpty)
+                                      if (branch.hintAr.isNotEmpty) ...[
+                                        const SizedBox(height: 2),
                                         Text(
                                           branch.hintAr,
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             color: p.textSecondary,
-                                            fontSize: 11.5,
-                                            height: 1.35,
+                                            fontSize: 12.5,
+                                            height: 1.4,
                                           ),
                                         ),
+                                      ],
                                     ],
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 9),
+                            const SizedBox(height: 11),
                             // Unmistakable, roomy labeled action row
                             Row(
                               children: [
@@ -1615,7 +1727,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             widthFactor: 0.92,
             child: Center(child: _buildBranchAnchorStrip(branch, swatch)),
           ),
-        if (!isClosed) const SizedBox(height: 6),
+        if (!isClosed) _verticalStem(swatch.stroke, height: 8),
       ],
     );
   }

@@ -441,6 +441,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                 scrollController: _treeScrollController,
                                 activeCategoryFilter: _categoryFilter,
                                 memorizeMode: _memorizeMode,
+                                padding: EdgeInsets.fromLTRB(10, 8, 10, _memorizeMode ? 96 : 28),
                                 onVisibleVerseChanged: (vNum, bId) => vm.recordReadingPosition(
                                   surahNumber: vm.activeSurah.surahNumber,
                                   verseNumber: vNum,
