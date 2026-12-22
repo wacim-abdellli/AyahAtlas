@@ -123,10 +123,20 @@ class _EmblemPainter extends CustomPainter {
       );
     }
 
-    // 1. Star body fade-in
+    // 1. Star body fade-in with subtle embossed metallic radial gradient
     final fillAlpha = ((drawProgress - 0.1) / 0.55).clamp(0.0, 1.0);
     if (fillAlpha > 0.01) {
-      canvas.drawPath(star, Paint()..color = fill.withValues(alpha: fillAlpha));
+      final highlight = Color.lerp(fill, accent, 0.24)!.withValues(alpha: fillAlpha);
+      final deep = Color.lerp(fill, Colors.black, 0.18)!.withValues(alpha: fillAlpha);
+      canvas.drawPath(
+        star,
+        Paint()
+          ..shader = RadialGradient(
+            center: const Alignment(-0.22, -0.28),
+            radius: 1.05,
+            colors: [highlight, fill.withValues(alpha: fillAlpha), deep],
+          ).createShader(Rect.fromCircle(center: center, radius: outerR)),
+      );
     }
 
     // 2. Outer geometric brass stroke (traces cleanly on entrance)
