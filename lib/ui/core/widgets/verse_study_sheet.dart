@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../data/services/explanation_pack_service.dart';
 import '../../../data/services/tafsir_service.dart';
@@ -13,8 +14,11 @@ final ExplanationPackService _sharedExplanationService = ExplanationPackService(
 final TafsirService _sharedTafsirService = TafsirService();
 
 /// Displays verified canonical verse text (from CanonicalVerse, NEVER hardcoded)
-/// together with authentic Arabic Tafsir (`الميسّر` | `المختصر` | `السعدي` | `الغريب`)
-/// accurately aligned across Hafs, Warsh, and Qalun, bookmark toggle, and audio play.
+/// together with 8 live-verified authentic Arabic Tafsir books (`الميسّر`, `المختصر`,
+/// `السعدي`, `ابن كثير`, `الطبري`, `القرطبي`, `الجلالين`, `الغريب`), rich semantic
+/// typography distinguishing Quranic ayahs (KFGQPC font + brass accent), Hadith/Athar
+/// quotes (emerald callout), and lead-ins, accurate cross-riwaya alignment across
+/// Hafs/Warsh/Qalun, font-size controls, copy button, and ayah-by-ayah navigation.
 Future<void> showVerseStudySheet({
   required BuildContext context,
   required SurahTreeSpec spec,
@@ -30,6 +34,7 @@ Future<void> showVerseStudySheet({
   VoidCallback? onToggleBookmark,
   QuranRiwaya? riwaya,
   TafsirSource initialTafsir = TafsirSource.mukhtasar,
+  List<CanonicalVerse>? allVerses,
 }) {
   final effectiveRiwaya = riwaya ?? (isWarsh ? QuranRiwaya.warsh : QuranRiwaya.hafs);
 
@@ -38,11 +43,12 @@ Future<void> showVerseStudySheet({
     isScrollControlled: true,
     backgroundColor: palette.bgSurface,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
     ),
     builder: (ctx) => _VerseStudySheetBody(
       spec: spec,
-      verse: verse,
+      initialVerse: verse,
+      allVerses: allVerses,
       riwaya: effectiveRiwaya,
       isWarsh: isWarsh,
       palette: palette,
@@ -61,7 +67,7 @@ Future<void> showVerseStudySheet({
 class _VerseStudySheetBody extends StatefulWidget {
   const _VerseStudySheetBody({
     required this.spec,
-    required this.verse,
+    required this.initialVerse,
     required this.riwaya,
     required this.isWarsh,
     required this.palette,
@@ -72,11 +78,13 @@ class _VerseStudySheetBody extends StatefulWidget {
     required this.initialTafsir,
     required this.onPlayToggle,
     required this.onRevealOrFocus,
+    this.allVerses,
     this.onToggleBookmark,
   });
 
   final SurahTreeSpec spec;
-  final CanonicalVerse verse;
+  final CanonicalVerse initialVerse;
+  final List<CanonicalVerse>? allVerses;
   final QuranRiwaya riwaya;
   final bool isWarsh;
   final AtlasPalette palette;
@@ -94,21 +102,52 @@ class _VerseStudySheetBody extends StatefulWidget {
 }
 
 class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
+  late CanonicalVerse _verse = widget.initialVerse;
   late TafsirSource _source = widget.initialTafsir;
-  final Map<TafsirSource, Future<TafsirResult?>> _tafsirFutures = {};
-  late final Future<VerseStudyNote?> _localNoteFuture = _sharedExplanationService.loadNote(
-    surahNumber: widget.spec.surahNumber,
-    isWarsh: widget.isWarsh,
-    verseNumber: widget.verse.verseNumber,
-  );
+  double _tafsirFontSize = 15.5;
+  final Map<String, Future<TafsirResult?>> _tafsirFutures = {};
+  final Map<int, Future<VerseStudyNote?>> _localNoteFutures = {};
 
-  Future<TafsirResult?> _futureFor(TafsirSource s) => _tafsirFutures.putIfAbsent(
-        s,
-        () => _sharedTafsirService.loadVerseTafsir(
-          source: s,
-          riwaya: widget.riwaya,
+  int get _verseIdx {
+    final list = widget.allVerses;
+    if (list == null) return -1;
+    return list.indexWhere((v) => v.verseNumber == _verse.verseNumber);
+  }
+
+  bool get _hasPrev => _verseIdx > 0;
+  bool get _hasNext {
+    final list = widget.allVerses;
+    return list != null && _verseIdx >= 0 && _verseIdx < list.length - 1;
+  }
+
+  void _stepVerse(int delta) {
+    final list = widget.allVerses;
+    if (list == null) return;
+    final nextIdx = _verseIdx + delta;
+    if (nextIdx < 0 || nextIdx >= list.length) return;
+    HapticFeedback.selectionClick();
+    setState(() => _verse = list[nextIdx]);
+  }
+
+  Future<TafsirResult?> _futureFor(TafsirSource s, int verseNum) {
+    final key = '${s.slug}:$verseNum';
+    return _tafsirFutures.putIfAbsent(
+      key,
+      () => _sharedTafsirService.loadVerseTafsir(
+        source: s,
+        riwaya: widget.riwaya,
+        surahNumber: widget.spec.surahNumber,
+        verseNumber: verseNum,
+      ),
+    );
+  }
+
+  Future<VerseStudyNote?> _noteFor(int verseNum) => _localNoteFutures.putIfAbsent(
+        verseNum,
+        () => _sharedExplanationService.loadNote(
           surahNumber: widget.spec.surahNumber,
-          verseNumber: widget.verse.verseNumber,
+          isWarsh: widget.isWarsh,
+          verseNumber: verseNum,
         ),
       );
 
@@ -116,23 +155,24 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
   Widget build(BuildContext context) {
     final palette = widget.palette;
     final swatch = widget.swatch;
-    final displayText = stripTrailingMarkerForDisplay(widget.verse.textUthmani);
+    final displayText = stripTrailingMarkerForDisplay(_verse.textUthmani);
+    final isInitialVerse = _verse.verseNumber == widget.initialVerse.verseNumber;
 
     return Directionality(
       textDirection: TextDirection.rtl,
       child: SafeArea(
         child: DraggableScrollableSheet(
           expand: false,
-          initialChildSize: 0.72,
-          minChildSize: 0.45,
-          maxChildSize: 0.92,
+          initialChildSize: 0.78,
+          minChildSize: 0.48,
+          maxChildSize: 0.94,
           builder: (ctx, scrollCtrl) => ListView(
             controller: scrollCtrl,
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
             children: [
               Center(
                 child: Container(
-                  width: 40,
+                  width: 42,
                   height: 4,
                   decoration: BoxDecoration(
                     color: palette.borderSubtle,
@@ -140,15 +180,17 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
+
+              // Header with Rosette + Surah & Ayah + Prev/Next + Close
               Row(
                 children: [
                   AyahRosette(
-                    label: formatNum(widget.verse.verseNumber),
+                    label: formatNum(_verse.verseNumber),
                     strokeColor: palette.brandAccent,
                     fillColor: palette.bgCanvas,
                     textColor: palette.brandAccent,
-                    size: 32,
+                    size: 34,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -156,65 +198,99 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${widget.spec.nameAr} • آية ${formatNum(widget.verse.verseNumber)}',
-                          style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: palette.textPrimary),
+                          '${widget.spec.nameAr} • آية ${formatNum(_verse.verseNumber)}',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: palette.textPrimary),
                         ),
                         Text(
                           '${widget.riwaya.fullLabelAr} • ${widget.riwaya.countingSystemAr}',
-                          style: TextStyle(fontSize: 11.5, color: palette.textMuted, fontWeight: FontWeight.w600),
+                          style: TextStyle(fontSize: 11, color: palette.textMuted, fontWeight: FontWeight.w600),
                         ),
                       ],
                     ),
                   ),
+                  if (widget.allVerses != null) ...[
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'الآية السابقة',
+                      onPressed: _hasPrev ? () => _stepVerse(-1) : null,
+                      icon: Icon(
+                        Icons.chevron_left_rounded,
+                        color: _hasPrev ? palette.brandPrimary : palette.textMuted.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'الآية التالية',
+                      onPressed: _hasNext ? () => _stepVerse(1) : null,
+                      icon: Icon(
+                        Icons.chevron_right_rounded,
+                        color: _hasNext ? palette.brandPrimary : palette.textMuted.withValues(alpha: 0.35),
+                      ),
+                    ),
+                  ],
                   IconButton(
+                    visualDensity: VisualDensity.compact,
                     onPressed: () => Navigator.pop(ctx),
                     icon: Icon(Icons.close, color: palette.textMuted),
                   ),
                 ],
               ),
               const SizedBox(height: 12),
+
+              // Ornate Ayah Hero Card in exact active KFGQPC font
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
                   color: swatch.fill,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: swatch.stroke.withValues(alpha: 0.65), width: 1.4),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: palette.brandAccent.withValues(alpha: 0.65), width: 1.4),
                 ),
-                child: Text(
-                  displayText,
-                  textAlign: TextAlign.center,
-                  textDirection: TextDirection.rtl,
-                  style: TextStyle(
-                    fontFamily: widget.riwaya.fontFamily,
-                    fontSize: 22.5,
-                    height: 2.0,
-                    color: swatch.text,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                  decoration: BoxDecoration(
+                    color: palette.isDark ? const Color(0xFF201A15) : const Color(0xFFFFFDF7),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: palette.brandAccent.withValues(alpha: 0.28), width: 0.9),
+                  ),
+                  child: Text(
+                    displayText,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    style: TextStyle(
+                      fontFamily: widget.riwaya.fontFamily,
+                      fontSize: 23.5,
+                      height: 2.08,
+                      color: palette.isDark ? const Color(0xFFF5EFE5) : const Color(0xFF1F1711),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(height: 12),
+
+              // Primary Actions Row
               Row(
                 children: [
-                  Expanded(
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: palette.brandPrimary,
-                        foregroundColor: palette.brandPrimaryText,
-                        padding: const EdgeInsets.symmetric(vertical: 11),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      ),
-                      onPressed: () {
-                        Navigator.pop(ctx);
-                        widget.onPlayToggle();
-                      },
-                      icon: Icon(widget.isPlaying ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 20),
-                      label: Text(
-                        widget.isPlaying ? 'إيقاف التلاوة' : 'استمع للآية',
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                  if (isInitialVerse)
+                    Expanded(
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: palette.brandPrimary,
+                          foregroundColor: palette.brandPrimaryText,
+                          padding: const EdgeInsets.symmetric(vertical: 11),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        onPressed: () {
+                          Navigator.pop(ctx);
+                          widget.onPlayToggle();
+                        },
+                        icon: Icon(widget.isPlaying ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 20),
+                        label: Text(
+                          widget.isPlaying ? 'إيقاف التلاوة' : 'استمع للآية',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                       ),
                     ),
-                  ),
-                  if (widget.onToggleBookmark != null) ...[
+                  if (isInitialVerse && widget.onToggleBookmark != null) ...[
                     const SizedBox(width: 8),
                     IconButton.outlined(
                       tooltip: widget.isBookmarked ? 'إزالة الإشارة المرجعية' : 'حفظ إشارة مرجعية',
@@ -235,7 +311,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                       ),
                     ),
                   ],
-                  if (widget.isHiddenInTree) ...[
+                  if (isInitialVerse && widget.isHiddenInTree) ...[
                     const SizedBox(width: 8),
                     OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
@@ -255,7 +331,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
               ),
               const SizedBox(height: 16),
 
-              // 4-Source Authentic Arabic Tafsir Switcher
+              // 8-Book Authentic Arabic Tafsir Carousel
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -266,8 +342,11 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                         selected: _source == s,
                         selectedColor: palette.brandPrimary,
                         backgroundColor: palette.bgElevated,
+                        side: BorderSide(
+                          color: _source == s ? palette.brandPrimary : palette.borderSubtle,
+                        ),
                         labelStyle: TextStyle(
-                          fontSize: 12,
+                          fontSize: 12.5,
                           fontWeight: FontWeight.w700,
                           color: _source == s ? palette.brandPrimaryText : palette.textPrimary,
                         ),
@@ -278,14 +357,52 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
+
+              // Tafsir Book Meta Bar + Typography Controls
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _source.sourceAr,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: palette.brandAccent,
+                      ),
+                    ),
+                  ),
+                  _fontMiniBtn('أ−', () {
+                    setState(() => _tafsirFontSize = (_tafsirFontSize - 1.5).clamp(12.5, 24.0));
+                  }, palette),
+                  const SizedBox(width: 4),
+                  _fontMiniBtn('أ+', () {
+                    setState(() => _tafsirFontSize = (_tafsirFontSize + 1.5).clamp(12.5, 24.0));
+                  }, palette),
+                ],
+              ),
+              const SizedBox(height: 8),
+
+              // Color Legend Hint (helps reader scan Ayah / Hadith / Explanation instantly!)
+              Wrap(
+                spacing: 10,
+                runSpacing: 4,
+                children: [
+                  _legendDot(palette.brandPrimary, 'آية قرآنية'),
+                  _legendDot(palette.isDark ? const Color(0xFF4ADE80) : const Color(0xFF1E6F4E), 'حديث أو أثر'),
+                  _legendDot(palette.brandAccent, 'تنبيه ومقدمة'),
+                ],
+              ),
+              const SizedBox(height: 10),
 
               FutureBuilder<TafsirResult?>(
-                future: _futureFor(_source),
+                future: _futureFor(_source, _verse.verseNumber),
                 builder: (context, snap) {
                   if (snap.connectionState == ConnectionState.waiting) {
                     return const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 18),
+                      padding: EdgeInsets.symmetric(vertical: 28),
                       child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
                     );
                   }
@@ -297,34 +414,72 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                         if (tafsir.isShiftedFromActive)
                           Container(
                             margin: const EdgeInsets.only(bottom: 10),
-                            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             decoration: BoxDecoration(
                               color: palette.swatch(ThematicColorKey.deepGold).fill,
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: palette.brandAccent.withValues(alpha: 0.45)),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: palette.brandAccent.withValues(alpha: 0.48)),
                             ),
-                            child: Text(
-                              'المرجع بالتفسير (العد الكوفي): آية ${tafsir.alignedHafsAyahs.map((a) => formatNum(a)).join('–')}',
-                              style: TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                color: palette.swatch(ThematicColorKey.deepGold).text,
-                              ),
+                            child: Row(
+                              children: [
+                                Icon(Icons.compare_arrows_rounded, size: 16, color: palette.brandAccent),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Text(
+                                    'مواءمة ${widget.riwaya.shortLabelAr} ← المرجع بالتفسير (العد الكوفي): آية ${tafsir.alignedHafsAyahs.map((a) => formatNum(a)).join('–')}',
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: palette.swatch(ThematicColorKey.deepGold).text,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        SelectableText(
-                          tafsir.textAr,
-                          style: TextStyle(
-                            fontFamily: 'IBMPlexSansArabic',
-                            fontSize: 14.5,
-                            height: 1.75,
-                            color: palette.textPrimary,
+                        Container(
+                          padding: const EdgeInsets.fromLTRB(15, 14, 15, 16),
+                          decoration: BoxDecoration(
+                            color: palette.isDark ? const Color(0xFF1D1814) : const Color(0xFFFAF6EE),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: palette.borderSubtle),
+                          ),
+                          child: _RichTafsirBody(
+                            text: tafsir.textAr,
+                            fontSize: _tafsirFontSize,
+                            quranFontFamily: widget.riwaya.fontFamily,
+                            palette: palette,
                           ),
                         ),
                         const SizedBox(height: 12),
-                        Text(
-                          '${_source.sourceAr}${tafsir.isOfflineCached ? ' • محفوظ محليًا بدون إنترنت' : ' • حُفظ محليًا للعمل بدون إنترنت'}',
-                          style: TextStyle(fontSize: 11, color: palette.textMuted, fontWeight: FontWeight.w600),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                tafsir.isOfflineCached
+                                    ? 'محفوظ محليًا بدون إنترنت'
+                                    : 'حُفظ محليًا للعمل بدون إنترنت',
+                                style: TextStyle(fontSize: 11, color: palette.textMuted, fontWeight: FontWeight.w600),
+                              ),
+                            ),
+                            TextButton.icon(
+                              style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                              onPressed: () async {
+                                final payload =
+                                    '${widget.spec.nameAr} (${formatNum(_verse.verseNumber)})\n$displayText\n\n— ${_source.labelAr} (${_source.sourceAr}):\n${tafsir.textAr}';
+                                await Clipboard.setData(ClipboardData(text: payload));
+                                if (!ctx.mounted) return;
+                                ScaffoldMessenger.of(ctx).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('تم نسخ الآية والتفسير'),
+                                    duration: Duration(seconds: 2),
+                                  ),
+                                );
+                              },
+                              icon: Icon(Icons.copy_rounded, size: 16, color: palette.brandPrimary),
+                              label: Text('نسخ', style: TextStyle(color: palette.brandPrimary, fontWeight: FontWeight.w700)),
+                            ),
+                          ],
                         ),
                       ],
                     );
@@ -332,7 +487,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
 
                   // Graceful offline fallback to local curated Gharib pack (never silent wrong ayah!)
                   return FutureBuilder<VerseStudyNote?>(
-                    future: _localNoteFuture,
+                    future: _noteFor(_verse.verseNumber),
                     builder: (context, noteSnap) {
                       final note = noteSnap.data;
                       if (note == null) {
@@ -344,8 +499,8 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                             border: Border.all(color: palette.borderSubtle),
                           ),
                           child: Text(
-                            'يتطلب تحميل ${_source.labelAr} لهذه السورة اتصالًا بالإنترنت مرة واحدة فقط، وبعدها يُحفظ محليًا بالكامل.',
-                            style: TextStyle(fontSize: 12.5, color: palette.textSecondary, height: 1.55),
+                            'يتطلب تحميل ${_source.labelAr} لهذه السورة اتصالًا بالإنترنت مرة واحدة فقط، وبعدها يُحفظ محليًا بالكامل للعمل دون إنترنت.',
+                            style: TextStyle(fontSize: 13, color: palette.textSecondary, height: 1.65),
                           ),
                         );
                       }
@@ -354,7 +509,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                         children: [
                           Text(
                             note.shortMeaningAr,
-                            style: TextStyle(fontSize: 14, height: 1.65, color: palette.textPrimary),
+                            style: TextStyle(fontSize: _tafsirFontSize, height: 1.75, color: palette.textPrimary),
                           ),
                           if (note.gharib.isNotEmpty) ...[
                             const SizedBox(height: 10),
@@ -363,7 +518,7 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
                                 padding: const EdgeInsets.only(bottom: 6),
                                 child: Text(
                                   '• ${g.word}: ${g.meaning}',
-                                  style: TextStyle(fontSize: 13, color: palette.textSecondary, height: 1.5),
+                                  style: TextStyle(fontSize: _tafsirFontSize - 1, color: palette.textSecondary, height: 1.6),
                                 ),
                               ),
                           ],
@@ -383,5 +538,174 @@ class _VerseStudySheetBodyState extends State<_VerseStudySheetBody> {
         ),
       ),
     );
+  }
+
+  Widget _fontMiniBtn(String label, VoidCallback onTap, AtlasPalette p) => InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+          decoration: BoxDecoration(
+            color: p.bgElevated,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: p.borderSubtle),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+          ),
+        ),
+      );
+
+  Widget _legendDot(Color color, String label) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: widget.palette.textMuted),
+          ),
+        ],
+      );
+}
+
+/// Rich scholarly Arabic Tafsir renderer:
+/// - `﴿...﴾` and `{...}` Quranic ayah quotes → active KFGQPC font, larger size, warm cedar/gold highlight
+/// - `«...»` and `"..."` Hadith/Athar quotes → distinct emerald-teal scholarly styling
+/// - Honorifics (`صلى الله عليه وسلم`, `ﷺ`, `رضي الله عنه`, `عليه السلام`) → brass accent
+/// - Classic lead-in phrases (`القول في تأويل قوله تعالى:`, `قال تعالى:`, `تفسير سورة`) → bold headings
+class _RichTafsirBody extends StatelessWidget {
+  const _RichTafsirBody({
+    required this.text,
+    required this.fontSize,
+    required this.quranFontFamily,
+    required this.palette,
+  });
+
+  final String text;
+  final double fontSize;
+  final String quranFontFamily;
+  final AtlasPalette palette;
+
+  static final RegExp _tokenPattern = RegExp(
+    r'(﴿[^﴾]+﴾|\{[^}]+\}|«[^»]+»|"[^"]+"|صلى الله عليه وسلم|ﷺ|عليه السلام|عليهم السلام|رضي الله عنها|رضي الله عنهم|رضي الله عنه|القول في تأويل قوله تعالى:?|قال تعالى:?|قوله تعالى:?|وقوله تعالى:?|تفسير سورة[^\n.]{0,40})',
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette;
+    final hadithColor = p.isDark ? const Color(0xFF6EE7B7) : const Color(0xFF155E43);
+    final hadithBg = (p.isDark ? const Color(0xFF064E3B) : const Color(0xFFE6F4EE)).withValues(alpha: 0.72);
+    final ayahColor = p.isDark ? const Color(0xFFF3D092) : p.brandPrimary;
+    final ayahBg = p.brandAccent.withValues(alpha: p.isDark ? 0.14 : 0.10);
+
+    final paragraphs = text
+        .split(RegExp(r'\n{2,}|\r\n\r\n'))
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var pi = 0; pi < paragraphs.length; pi++) ...[
+          if (pi > 0) const SizedBox(height: 12),
+          SelectableText.rich(
+            _buildParagraphSpan(
+              paragraphs[pi],
+              ayahColor: ayahColor,
+              ayahBg: ayahBg,
+              hadithColor: hadithColor,
+              hadithBg: hadithBg,
+            ),
+            textAlign: TextAlign.right,
+            textDirection: TextDirection.rtl,
+          ),
+        ],
+      ],
+    );
+  }
+
+  TextSpan _buildParagraphSpan(
+    String paragraph, {
+    required Color ayahColor,
+    required Color ayahBg,
+    required Color hadithColor,
+    required Color hadithBg,
+  }) {
+    final p = palette;
+    final baseStyle = TextStyle(
+      fontFamily: 'IBMPlexSansArabic',
+      fontSize: fontSize,
+      height: 1.95,
+      color: p.textPrimary,
+    );
+
+    final children = <TextSpan>[];
+    var cursor = 0;
+    for (final m in _tokenPattern.allMatches(paragraph)) {
+      if (m.start > cursor) {
+        children.add(TextSpan(text: paragraph.substring(cursor, m.start), style: baseStyle));
+      }
+      final seg = m.group(0)!;
+      if (seg.startsWith('﴿') || seg.startsWith('{')) {
+        children.add(
+          TextSpan(
+            text: seg,
+            style: TextStyle(
+              fontFamily: quranFontFamily,
+              fontSize: fontSize + 3.0,
+              height: 2.0,
+              color: ayahColor,
+              backgroundColor: ayahBg,
+            ),
+          ),
+        );
+      } else if (seg.startsWith('«') || seg.startsWith('"')) {
+        children.add(
+          TextSpan(
+            text: seg,
+            style: baseStyle.copyWith(
+              color: hadithColor,
+              fontWeight: FontWeight.w600,
+              backgroundColor: hadithBg,
+            ),
+          ),
+        );
+      } else if (seg.contains('صلى الله') || seg == 'ﷺ' || seg.contains('السلام') || seg.contains('رضي الله')) {
+        children.add(
+          TextSpan(
+            text: seg,
+            style: baseStyle.copyWith(
+              color: p.brandAccent,
+              fontWeight: FontWeight.w700,
+              fontSize: fontSize - 0.5,
+            ),
+          ),
+        );
+      } else {
+        // Section lead-in (`قال تعالى:`, `قوله تعالى:`, `تفسير سورة ...`)
+        children.add(
+          TextSpan(
+            text: seg,
+            style: baseStyle.copyWith(
+              color: p.brandPrimary,
+              fontWeight: FontWeight.w800,
+              fontSize: fontSize + 0.5,
+            ),
+          ),
+        );
+      }
+      cursor = m.end;
+    }
+    if (cursor < paragraph.length) {
+      children.add(TextSpan(text: paragraph.substring(cursor), style: baseStyle));
+    }
+    return TextSpan(children: children, style: baseStyle);
   }
 }

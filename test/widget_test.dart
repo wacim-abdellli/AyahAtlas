@@ -583,7 +583,7 @@ void main() {
     expect(alignJson, contains('"divergentSurahCount":59'));
     expect(alignJson, contains('"1":{"1":[2]'));
     expect(alignJson, contains('"37":[37,38]'));
-    expect(TafsirSource.values.length, 4);
+    expect(TafsirSource.values.length, 8);
   });
 
   testWidgets('V3.5 adaptive ForkRowBlock stacks long ayahs cleanly with zero overflow on 360dp phone', (tester) async {

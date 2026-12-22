@@ -280,10 +280,14 @@ class AudioResolution {
 }
 
 enum TafsirSource {
-  muyassar('ar-tafsir-muyassar', 'الميسّر', 'مجمع الملك فهد'),
-  mukhtasar('ar-tafsir-al-mukhtasar', 'المختصر', 'مركز تفسير'),
-  saadi('ar-tafsir-as-saadi', 'السعدي', 'تيسير الكريم الرحمن'),
-  gharib('al-muyassar-fi-al-gharib', 'الغريب', 'الميسر في غريب القرآن');
+  muyassar('ar-tafsir-muyassar', 'الميسّر', 'مجمع الملك فهد لطباعة المصحف الشريف'),
+  mukhtasar('ar-tafsir-al-mukhtasar', 'المختصر', 'مركز تفسير للدراسات القرآنية'),
+  saadi('ar-tafsir-as-saadi', 'السعدي', 'تيسير الكريم الرحمن — الشيخ عبد الرحمن السعدي'),
+  ibnKathir('ar-tafsir-ibn-kathir', 'ابن كثير', 'تفسير القرآن العظيم — الحافظ ابن كثير'),
+  tabari('ar-tafsir-al-tabari', 'الطبري', 'جامع البيان — الإمام الطبري'),
+  qurtubi('ar-tafseer-al-qurtubi', 'القرطبي', 'الجامع لأحكام القرآن — الإمام القرطبي'),
+  jalalayn('ar-tafsir-al-jalalayn', 'الجلالين', 'تفسير الجلالين — المحلي والسيوطي'),
+  gharib('al-muyassar-fi-al-gharib', 'الغريب', 'الميسر في غريب القرآن الكريم');
 
   const TafsirSource(this.slug, this.labelAr, this.sourceAr);
   final String slug;
