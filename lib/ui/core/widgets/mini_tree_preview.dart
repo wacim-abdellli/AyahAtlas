@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../domain/models/quran_models.dart';
+import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../design_system/atlas_components.dart';
 import '../design_system/atlas_tokens.dart';
 import '../design_system/atlas_typography.dart';
@@ -51,7 +52,11 @@ class _MiniTreePreviewState extends State<MiniTreePreview> with SingleTickerProv
     final s2 = p.swatch(ThematicColorKey.amberOchre);
     final s3 = p.swatch(ThematicColorKey.emeraldEarth);
 
-    final phaseLabels = ['١. افهم البناء', '٢. أخفِ النص', '٣. استرجع بثقة'];
+    final phaseLabels = [
+      '${formatNum(1)}. افهم البناء',
+      '${formatNum(2)}. أخفِ النص',
+      '${formatNum(3)}. استرجع بثقة',
+    ];
     final labels = switch (_phase) {
       1 => ['؟  ؟  ؟', '؟  ؟', '؟  ؟  ؟'],
       2 => ['التساؤل ✓', 'القدرة ✓', 'الجزاء ✓'],

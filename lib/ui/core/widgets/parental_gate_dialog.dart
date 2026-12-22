@@ -135,7 +135,7 @@ Future<bool> showParentalGateDialog({
                         }
                       },
                       child: Text(
-                        toArabicDigits(opt),
+                        formatNum(opt),
                         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                       ),
                     ),

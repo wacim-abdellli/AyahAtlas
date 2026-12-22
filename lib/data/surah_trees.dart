@@ -9,7 +9,7 @@ import '../ui/core/widgets/ayah_visual_cue.dart';
 const SurahTreeSpec kSurah78Tree = SurahTreeSpec(
   surahNumber: 78,
   nameAr: 'سورة النبأ',
-  subtitleAr: 'مرجع التصميم البصري • ٤٠ آية',
+  subtitleAr: 'مرجع التصميم البصري • 40 آية',
   centralThemeAr: 'إثبات البعث والجزاء وبراهين القدرة الإلهية',
   hafsCount: 40,
   warshCount: 40,
@@ -137,7 +137,7 @@ const SurahTreeSpec kSurah78Tree = SurahTreeSpec(
 const SurahTreeSpec kSurah79Tree = SurahTreeSpec(
   surahNumber: 79,
   nameAr: 'سورة النازعات',
-  subtitleAr: 'السورة الرائدة • حفص ٤٦ / ورش ٤٥',
+  subtitleAr: 'السورة الرائدة • حفص 46 / ورش 45',
   centralThemeAr: 'تقرير البعث والجزاء والتحذير من الساعة',
   hafsCount: 46,
   warshCount: 45,
@@ -242,7 +242,7 @@ const SurahTreeSpec kSurah79Tree = SurahTreeSpec(
     TreeBranch(
       branchId: 'naziat-5',
       titleAr: 'الطامة الكبرى ومصير الفريقين',
-      hintAr: 'فرق العدّ الموثق: حفص ٣٧–٣٨ يقابله ورش ٣٧',
+      hintAr: 'فرق العدّ الموثق: حفص 37–38 يقابله ورش 37',
       colorKey: ThematicColorKey.terracotta,
       headerCue: AyahCueKind.scalesJustice,
       hafsRange: (34, 41),
