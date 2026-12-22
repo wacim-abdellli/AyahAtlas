@@ -94,17 +94,23 @@ enum MapViewMode { tree, canvas, overview, linear }
 
 /// Logical semantic relationship expressed visually by a branching tree fork.
 enum TreeBlockRelation {
-  parallel('', 'متوازية'),
-  contrast('⇄', 'مقابلة'),
-  causeEffect('←', 'نتيجة'),
-  dialogue('↵', 'حوار وردّ'),
-  proof('◈', 'دليل وبرهان'),
-  expansion('↳', 'تفصيل'),
-  chronological('↓', 'تتابع');
+  parallel('≡', 'متوازية', 'آيات متناسقة تسير في معنى واحد متكامل'),
+  contrast('⇄', 'مقابلة وتضاد', 'مقارنة واضحة بين فريقين أو حالين متقابلين'),
+  causeEffect('←', 'سبب ونتيجة', 'ترتّب العاقبة أو الجزاء على الفعل السابق'),
+  dialogue('↵', 'حوار وردّ', 'مقولة وجوابها أو محاورة بين طرفين'),
+  proof('◈', 'دليل وبرهان', 'شاهد كوني أو عقلي يؤكد الحقيقة السابقة'),
+  expansion('↳', 'تفصيل', 'توضيح وتفصيل لما أجملته الآية السابقة'),
+  chronological('↓', 'تسلسل القصة', 'تتابع أحداث القصة أو المشهد خطوة بخطوة'),
+  oathResponse('۞', 'قسم وجوابه', 'قسم إلهي عظيم يعقبه المقسم عليه'),
+  questionAnswer('؟', 'سؤال وجواب', 'تساؤل أو استنكار يعقبه البيان والحسم'),
+  parableLesson('≈', 'مَثَل وعِبرة', 'مثال محسوس يقرّب المعنى والعبرة للقلب'),
+  commandReward('✦', 'أمر وجزاء', 'توجيه أو أمر إلهي مقرون بوعد أو وعيد'),
+  refrainAnchor('↻', 'تكرار محوري', 'لازمة تتكرر لتثبيت محور السورة في الذاكرة');
 
-  const TreeBlockRelation(this.symbol, this.labelAr);
+  const TreeBlockRelation(this.symbol, this.labelAr, this.hintAr);
   final String symbol;
   final String labelAr;
+  final String hintAr;
 
   static TreeBlockRelation? tryParse(String? raw) {
     if (raw == null || raw.isEmpty) return null;
@@ -492,14 +498,27 @@ sealed class TreeBlock {
 }
 
 class SingleBlock extends TreeBlock {
-  const SingleBlock({required this.slot});
+  const SingleBlock({
+    required this.slot,
+    this.relation,
+    this.relationLabelAr,
+  });
   final TreeVerseSlot slot;
+  final TreeBlockRelation? relation;
+  final String? relationLabelAr;
 
   @override
-  Map<String, dynamic> toJson() => {'type': 'single', 'slot': slot.toJson()};
+  Map<String, dynamic> toJson() => {
+        'type': 'single',
+        'slot': slot.toJson(),
+        if (relation != null) 'relation': relation!.name,
+        if (relationLabelAr != null) 'relationLabelAr': relationLabelAr,
+      };
 
   factory SingleBlock.fromJson(Map<String, dynamic> json) => SingleBlock(
         slot: TreeVerseSlot.fromJson(json['slot'] as Map<String, dynamic>),
+        relation: TreeBlockRelation.tryParse(json['relation'] as String?),
+        relationLabelAr: json['relationLabelAr'] as String?,
       );
 }
 
