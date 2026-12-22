@@ -202,7 +202,7 @@ class ListenBranchStep extends StatelessWidget {
                     onPressed: focusVerse != null && activeIdx > 0
                         ? () => vm.playVerse(branchVerses[activeIdx - 1].verseNumber)
                         : null,
-                    icon: const Icon(Icons.chevron_right_rounded, size: 22),
+                    icon: const Icon(Icons.chevron_left_rounded, size: 22),
                   ),
                   const SizedBox(width: 12),
                   FilledButton.icon(
@@ -238,7 +238,7 @@ class ListenBranchStep extends StatelessWidget {
                     onPressed: focusVerse != null && activeIdx < branchVerses.length - 1
                         ? () => vm.playVerse(branchVerses[activeIdx + 1].verseNumber)
                         : null,
-                    icon: const Icon(Icons.chevron_left_rounded, size: 22),
+                    icon: const Icon(Icons.chevron_right_rounded, size: 22),
                   ),
                   if (isBranchPlaying) ...[
                     const SizedBox(width: 6),
