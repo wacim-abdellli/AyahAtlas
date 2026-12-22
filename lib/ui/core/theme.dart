@@ -138,73 +138,73 @@ class AtlasPalette {
     },
   );
 
-  /// Obsidian Aurora (Dark Theme — crisp OLED base with alive emerald, amethyst, rose & jade gradients; zero brown/yellow/blue)
+  /// Royal Obsidian Gold (Dark Theme — crisp velvet obsidian, brushed antique gold & warm bronze; zero green!)
   static const dark = AtlasPalette(
     isDark: true,
-    bgCanvas: Color(0xFF050507),
-    bgSurface: Color(0xFF0D0D12),
-    bgElevated: Color(0xFF16161E),
-    borderSubtle: Color(0xFF252530),
-    borderStrong: Color(0xFF383847),
-    textPrimary: Color(0xFFF4F4F6),
-    textSecondary: Color(0xFFA8A8B8),
-    textMuted: Color(0xFF727285),
-    brandPrimary: Color(0xFF34D399),
-    brandPrimaryText: Color(0xFF041710),
-    brandAccent: Color(0xFF5EEAD4),
-    playingGlow: Color(0xFF6EE7B7),
-    success: Color(0xFF34D399),
-    warning: Color(0xFFFB9274),
-    error: Color(0xFFF4728A),
+    bgCanvas: Color(0xFF09090B),
+    bgSurface: Color(0xFF111114),
+    bgElevated: Color(0xFF1A191E),
+    borderSubtle: Color(0xFF282529),
+    borderStrong: Color(0xFF3E3831),
+    textPrimary: Color(0xFFF6F2EA),
+    textSecondary: Color(0xFFB8B0A4),
+    textMuted: Color(0xFF81786C),
+    brandPrimary: Color(0xFFD9A95C),
+    brandPrimaryText: Color(0xFF130E07),
+    brandAccent: Color(0xFFEDCB85),
+    playingGlow: Color(0xFFF6DF9E),
+    success: Color(0xFFC9A66B),
+    warning: Color(0xFFE09F5A),
+    error: Color(0xFFD97C7A),
     swatches: {
-      // Cool Silver-Mint (Opening / narrative branches)
+      // Soft Pewter-Bronze (Opening / narrative branches)
       ThematicColorKey.slateTeal: ThematicSwatch(
-        fill: Color(0xFF10191A),
-        gradientEnd: Color(0xFF162527),
-        stroke: Color(0xFF5EC2C2),
-        text: Color(0xFFE3F5F5),
+        fill: Color(0xFF161517),
+        gradientEnd: Color(0xFF211F22),
+        stroke: Color(0xFFA29B92),
+        text: Color(0xFFEDEAE5),
       ),
-      // Velvet Amethyst (Hereafter / majesty / unseen)
+      // Royal Plum-Mauve (Hereafter / majesty / unseen)
       ThematicColorKey.indigo: ThematicSwatch(
-        fill: Color(0xFF161221),
-        gradientEnd: Color(0xFF211A32),
-        stroke: Color(0xFFA78BFA),
-        text: Color(0xFFEEE8FF),
+        fill: Color(0xFF18131C),
+        gradientEnd: Color(0xFF241C2B),
+        stroke: Color(0xFFB696C8),
+        text: Color(0xFFF0E8F5),
       ),
-      // Warm Coral-Terracotta (Stories / reminders — alive without yellow)
+      // Burnished Copper-Gold (Creation signs / stories / reminders)
       ThematicColorKey.amberOchre: ThematicSwatch(
-        fill: Color(0xFF1E1412),
-        gradientEnd: Color(0xFF2C1D19),
-        stroke: Color(0xFFFB9274),
-        text: Color(0xFFFCEAE4),
+        fill: Color(0xFF1D1711),
+        gradientEnd: Color(0xFF2B2117),
+        stroke: Color(0xFFE0A95B),
+        text: Color(0xFFF9EFE0),
       ),
-      // Luminous Jade (Guidance / legislation / mercy)
+      // Warm Champagne Bronze (Guidance / legislation / mercy)
       ThematicColorKey.emeraldEarth: ThematicSwatch(
-        fill: Color(0xFF0E1D18),
-        gradientEnd: Color(0xFF142B24),
-        stroke: Color(0xFF34D399),
-        text: Color(0xFFDCF9EE),
+        fill: Color(0xFF1A1612),
+        gradientEnd: Color(0xFF27211A),
+        stroke: Color(0xFFCCA470),
+        text: Color(0xFFF7EEE2),
       ),
-      // Botanical Mint-Sage (Paradise / reward / hope)
+      // Muted Sandstone Gold (Reward / hope / steadfastness)
       ThematicColorKey.sageGarden: ThematicSwatch(
-        fill: Color(0xFF111D15),
-        gradientEnd: Color(0xFF182A1E),
-        stroke: Color(0xFF6EE7B7),
-        text: Color(0xFFE2FAEF),
+        fill: Color(0xFF181713),
+        gradientEnd: Color(0xFF25231B),
+        stroke: Color(0xFFC2B284),
+        text: Color(0xFFF4F0E4),
       ),
-      // Crimson Rose (Warning / accountability)
+      // Deep Garnet Rose (Warning / accountability)
       ThematicColorKey.terracotta: ThematicSwatch(
-        fill: Color(0xFF1F1116),
-        gradientEnd: Color(0xFF2F1820),
-        stroke: Color(0xFFF4728A),
-        text: Color(0xFFFCE5EA),
+        fill: Color(0xFF1F1315),
+        gradientEnd: Color(0xFF2E1B1E),
+        stroke: Color(0xFFDB8385),
+        text: Color(0xFFFBE6E6),
       ),
-      // Pearl Orchid-Platinum (Divine calls / elevated honors)
+      // Pure Antique Gold (Divine calls / elevated honors)
       ThematicColorKey.deepGold: ThematicSwatch(
-        fill: Color(0xFF18151D),
-        gradientEnd: Color(0xFF241F2C),
-        stroke: Color(0xFFD8B4FE),
-        text: Color(0xFFF5EDFF),
+        fill: Color(0xFF1C170F),
+        gradientEnd: Color(0xFF2B2316),
+        stroke: Color(0xFFEDCB85),
+        text: Color(0xFFFCF3DC),
       ),
     },
   );

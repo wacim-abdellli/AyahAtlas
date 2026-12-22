@@ -197,12 +197,12 @@ class _ManuscriptBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final barBg = palette.isDark ? const Color(0xFF0A0A0F) : const Color(0xFFFBF7F0);
-    final hairline = palette.isDark ? const Color(0xFF252530) : const Color(0xFFE0D5C2);
-    final activePill = palette.isDark ? const Color(0xFF34D399) : const Color(0xFF3E281C);
-    final activeIcon = palette.isDark ? const Color(0xFF041710) : Colors.white;
-    final activeLabel = palette.isDark ? const Color(0xFF6EE7B7) : const Color(0xFF2B1C14);
-    final inactiveColor = palette.isDark ? const Color(0xFF7A7A90) : const Color(0xFF736557);
+    final barBg = palette.isDark ? const Color(0xFF100F12) : const Color(0xFFFBF7F0);
+    final hairline = palette.isDark ? const Color(0xFF2C2722) : const Color(0xFFE0D5C2);
+    final activePill = palette.isDark ? const Color(0xFFD9A95C) : const Color(0xFF3E281C);
+    final activeIcon = palette.isDark ? const Color(0xFF130E07) : Colors.white;
+    final activeLabel = palette.isDark ? const Color(0xFFEDCB85) : const Color(0xFF2B1C14);
+    final inactiveColor = palette.isDark ? const Color(0xFF8C8274) : const Color(0xFF736557);
 
     const items = [
       (Icons.home_outlined, Icons.home_rounded, 'الرئيسية'),
