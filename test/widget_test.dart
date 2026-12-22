@@ -418,6 +418,41 @@ void main() {
   testWidgets('Milestone 4 renders all 100 multi-color Quranic motifs cleanly in Light & Dark', (tester) async {
     expect(AyahCueKind.values.length, 100);
     expect(kFluentSpriteMotifs.length, 67);
+    for (final st in AyahIconStyle.values) {
+      if (st == AyahIconStyle.off) continue;
+      for (final isDark in [false, true]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: isDark ? ThemeData.dark() : ThemeData.light(),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Wrap(
+                  spacing: 4,
+                  runSpacing: 4,
+                  children: [
+                    for (final kind in const [
+                      AyahCueKind.earthPath,
+                      AyahCueKind.mountains,
+                      AyahCueKind.pairs,
+                      AyahCueKind.sleepRest,
+                      AyahCueKind.nightMoon,
+                      AyahCueKind.dayDawn,
+                      AyahCueKind.heavensLayers,
+                      AyahCueKind.sunLamp,
+                      AyahCueKind.rainCloud,
+                      AyahCueKind.lockedSeal,
+                    ])
+                      QuranMotifIcon(kind: kind, size: 32, isDark: isDark, stickerMode: true, style: st),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: 'Paint exception in style=$st isDark=$isDark');
+      }
+    }
     for (final removed in const [
       'lanternLight',
       'cupPure',

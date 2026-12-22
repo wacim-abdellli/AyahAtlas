@@ -2,8 +2,20 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../domain/models/quran_models.dart' show AyahIconStyle;
+
+export '../../../domain/models/quran_models.dart' show AyahIconStyle;
+
+part 'quran_motif_brass_painter.dart';
 part 'quran_motif_painters_ext.dart';
 part 'quran_motif_storybook_painter.dart';
+
+/// App-wide active icon style (updated by [AppViewModel.setIconStyle] so every
+/// motif respects the user's choice immediately without boilerplate prop drilling).
+class AtlasIconStyle {
+  AtlasIconStyle._();
+  static AyahIconStyle current = AyahIconStyle.brassLine;
+}
 
 /// 60 dignified, symbolic Quranic memory-anchor motifs covering Juz 'Amma and the full Quran.
 /// Strict Islamic visual integrity: zero depictions of Allah, prophets, or human faces.
@@ -389,7 +401,8 @@ const Set<String> kFluentSpriteMotifs = {
   'waterPasture',
 };
 
-/// Multi-color layered vector medallion or frameless 3D storybook illustration for every Quranic motif.
+/// Multi-color layered vector medallion, delicate brass line-art manuscript seal,
+/// or frameless 3D storybook illustration for every Quranic motif.
 /// Pass [monochromeOverride] (e.g., `Colors.white`) when rendered on saturated branch headers.
 class QuranMotifIcon extends StatelessWidget {
   const QuranMotifIcon({
@@ -401,6 +414,7 @@ class QuranMotifIcon extends StatelessWidget {
     this.monochromeOverride,
     this.backgroundColor,
     this.stickerMode = false,
+    this.style,
   });
 
   final AyahCueKind kind;
@@ -410,14 +424,81 @@ class QuranMotifIcon extends StatelessWidget {
   final Color? monochromeOverride;
   final Color? backgroundColor;
 
-  /// When true, renders a frameless, full-color storybook scene illustration
-  /// floating directly over the parchment (no rigid circle cage!).
+  /// When true, renders a frameless floating illustration (for `fluent3d`) or
+  /// the refined manuscript medallion (for `brassLine` / `storybookColor`).
   final bool stickerMode;
+
+  /// Explicit style override (used in live style previews). Defaults to [AtlasIconStyle.current].
+  final AyahIconStyle? style;
 
   @override
   Widget build(BuildContext context) {
+    final effectiveStyle = style ?? AtlasIconStyle.current;
+    if (effectiveStyle == AyahIconStyle.off && monochromeOverride == null && stickerMode) {
+      return const SizedBox.shrink();
+    }
     final dark = isDark ?? Theme.of(context).brightness == Brightness.dark;
     final category = motifCategoryFor(kind);
+    final bg = backgroundColor ?? (dark ? const Color(0xFF131A26) : Colors.white);
+
+    // Style 1: Delicate antique-brass parchment line-art medallion (inspired by founder screenshot!)
+    if (monochromeOverride == null && effectiveStyle == AyahIconStyle.brassLine) {
+      final brassInk = dark ? const Color(0xFFD9BE8A) : const Color(0xFF8C7046);
+      final brassBorder = dark ? const Color(0xFF8C734B) : const Color(0xFFC5AC82);
+      final medallionBg = dark ? const Color(0xFF211C17) : const Color(0xFFFFFCF5);
+      final brassPalette = MotifPalette(
+        primary: brassInk,
+        accent: brassInk.withValues(alpha: dark ? 0.55 : 0.42),
+        halo: medallionBg,
+        border: brassBorder,
+      );
+      final badge = Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: medallionBg,
+          shape: BoxShape.circle,
+          border: Border.all(color: brassBorder, width: size >= 40 ? 1.25 : 1.05),
+          boxShadow: dark
+              ? null
+              : [
+                  BoxShadow(
+                    color: const Color(0xFF6B5335).withValues(alpha: 0.10),
+                    blurRadius: 4,
+                    offset: const Offset(0, 1.5),
+                  ),
+                ],
+        ),
+        padding: EdgeInsets.all(size * 0.18),
+        child: CustomPaint(
+          painter: _QuranMotifPainter(
+            kind: kind,
+            palette: brassPalette,
+            isDark: dark,
+            brassLineMode: true,
+          ),
+        ),
+      );
+      if (caption == null || caption!.isEmpty) return badge;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          badge,
+          const SizedBox(height: 2),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: size + 24),
+            child: Text(
+              caption!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w700, color: brassInk, height: 1.15),
+            ),
+          ),
+        ],
+      );
+    }
+
     final mp = monochromeOverride != null
         ? MotifPalette(
             primary: monochromeOverride!,
@@ -427,72 +508,112 @@ class QuranMotifIcon extends StatelessWidget {
           )
         : MotifPalette.forCategory(category, isDark: dark);
 
-    final bg = backgroundColor ?? (dark ? const Color(0xFF131A26) : Colors.white);
+    // Style 2: Vibrant Microsoft Fluent 3D sprites (only when fluent3d selected)
+    final useFluentSprite = stickerMode &&
+        monochromeOverride == null &&
+        effectiveStyle == AyahIconStyle.fluent3d &&
+        kFluentSpriteMotifs.contains(kind.name);
 
-    final useFluentSprite =
-        stickerMode && monochromeOverride == null && kFluentSpriteMotifs.contains(kind.name);
+    // Style 3: Unified custom shaded vector medallion (`storybookColor`) — zero external emojis!
+    final useStorybookBadge =
+        monochromeOverride == null && effectiveStyle == AyahIconStyle.storybookColor;
 
-    final badge = stickerMode && monochromeOverride == null
+    final badge = useStorybookBadge
         ? Container(
             width: size,
             height: size,
             decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
+              gradient: LinearGradient(
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
                 colors: [
-                  mp.halo.withValues(alpha: dark ? 0.34 : 0.42),
-                  mp.halo.withValues(alpha: 0.0),
+                  dark ? const Color(0xFF1F1B17) : const Color(0xFFFFFDF8),
+                  Color.alphaBlend(mp.halo.withValues(alpha: dark ? 0.5 : 0.72), dark ? const Color(0xFF191512) : Colors.white),
                 ],
               ),
-            ),
-            padding: EdgeInsets.all(useFluentSprite ? size * 0.02 : size * 0.04),
-            child: useFluentSprite
-                ? Image.asset(
-                    'assets/motifs/${kind.name}.webp',
-                    width: size,
-                    height: size,
-                    fit: BoxFit.contain,
-                    filterQuality: FilterQuality.medium,
-                    errorBuilder: (_, _, _) => CustomPaint(
-                      painter: _QuranMotifPainter(
-                        kind: kind,
-                        palette: mp,
-                        stickerMode: true,
-                        isDark: dark,
-                      ),
-                    ),
-                  )
-                : CustomPaint(
-                    painter: _QuranMotifPainter(
-                      kind: kind,
-                      palette: mp,
-                      stickerMode: true,
-                      isDark: dark,
-                    ),
-                  ),
-          )
-        : Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              gradient: monochromeOverride != null
-                  ? null
-                  : LinearGradient(
-                      begin: Alignment.topRight,
-                      end: Alignment.bottomLeft,
-                      colors: [
-                        bg,
-                        Color.alphaBlend(mp.halo, bg),
-                      ],
-                    ),
-              color: monochromeOverride != null ? mp.halo : null,
               shape: BoxShape.circle,
-              border: Border.all(color: mp.border, width: 1.3),
-              boxShadow: dark || monochromeOverride != null
+              border: Border.all(color: mp.border, width: 1.25),
+              boxShadow: dark
                   ? null
                   : [
                       BoxShadow(
-                        color: mp.primary.withValues(alpha: 0.18),
+                        color: mp.primary.withValues(alpha: 0.16),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+            ),
+            padding: EdgeInsets.all(size * 0.16),
+            child: CustomPaint(
+              painter: _QuranMotifPainter(
+                kind: kind,
+                palette: mp,
+                stickerMode: true,
+                isDark: dark,
+              ),
+            ),
+          )
+        : stickerMode && monochromeOverride == null
+            ? Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      mp.halo.withValues(alpha: dark ? 0.34 : 0.42),
+                      mp.halo.withValues(alpha: 0.0),
+                    ],
+                  ),
+                ),
+                padding: EdgeInsets.all(useFluentSprite ? size * 0.02 : size * 0.04),
+                child: useFluentSprite
+                    ? Image.asset(
+                        'assets/motifs/${kind.name}.webp',
+                        width: size,
+                        height: size,
+                        fit: BoxFit.contain,
+                        filterQuality: FilterQuality.medium,
+                        errorBuilder: (_, _, _) => CustomPaint(
+                          painter: _QuranMotifPainter(
+                            kind: kind,
+                            palette: mp,
+                            stickerMode: true,
+                            isDark: dark,
+                          ),
+                        ),
+                      )
+                    : CustomPaint(
+                        painter: _QuranMotifPainter(
+                          kind: kind,
+                          palette: mp,
+                          stickerMode: true,
+                          isDark: dark,
+                        ),
+                      ),
+              )
+            : Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  gradient: monochromeOverride != null
+                      ? null
+                      : LinearGradient(
+                          begin: Alignment.topRight,
+                          end: Alignment.bottomLeft,
+                          colors: [
+                            bg,
+                            Color.alphaBlend(mp.halo, bg),
+                          ],
+                        ),
+                  color: monochromeOverride != null ? mp.halo : null,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: mp.border, width: 1.3),
+                  boxShadow: dark || monochromeOverride != null
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: mp.primary.withValues(alpha: 0.18),
                         blurRadius: 7,
                         offset: const Offset(0, 2),
                       ),
@@ -537,12 +658,14 @@ class _QuranMotifPainter extends CustomPainter {
     required this.palette,
     this.stickerMode = false,
     this.isDark = false,
+    this.brassLineMode = false,
   });
 
   final AyahCueKind kind;
   final MotifPalette palette;
   final bool stickerMode;
   final bool isDark;
+  final bool brassLineMode;
 
   Paint _stroke([double w = 1.55, Color? c]) => Paint()
     ..color = c ?? palette.primary
@@ -563,6 +686,10 @@ class _QuranMotifPainter extends CustomPainter {
     final cy = h / 2;
     final p = palette.primary;
     final a = palette.accent;
+
+    if (brassLineMode && _paintBrassLineGlyph(canvas, size, kind, p)) {
+      return;
+    }
 
     if (stickerMode && _paintStorybookScene(canvas, size, kind, palette, isDark)) {
       return;
@@ -845,6 +972,7 @@ class _QuranMotifPainter extends CustomPainter {
   bool shouldRepaint(covariant _QuranMotifPainter oldDelegate) =>
       oldDelegate.kind != kind ||
       oldDelegate.palette.primary != palette.primary ||
+      oldDelegate.brassLineMode != brassLineMode ||
       oldDelegate.stickerMode != stickerMode ||
       oldDelegate.isDark != isDark;
 }

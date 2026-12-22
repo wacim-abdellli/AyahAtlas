@@ -4,6 +4,26 @@ enum ComplexityLevel { simple, standard, advanced }
 
 enum NumeralStyle { western, eastern }
 
+/// User-selectable visual style for Quranic ayah motifs across the tree, canvas & tables.
+enum AyahIconStyle {
+  brassLine('نقش نحاسي', 'دوائر نحاسية بخطوط هندسية هادئة كالمخطوطات'),
+  fluent3d('ثلاثي الأبعاد', 'أيقونات 3D ملوّنة واضحة ومحبّبة للحفظ البصري'),
+  storybookColor('مخطوطة ملوّنة', 'رموز مرسومة موحّدة بألوان دافئة بدون إيموجي'),
+  off('بدون رموز', 'تركيز كامل على الآيات والتفريع فقط');
+
+  const AyahIconStyle(this.labelAr, this.subtitleAr);
+  final String labelAr;
+  final String subtitleAr;
+
+  static AyahIconStyle fromName(String? raw) {
+    if (raw == null) return AyahIconStyle.brassLine;
+    for (final s in AyahIconStyle.values) {
+      if (s.name == raw) return s;
+    }
+    return AyahIconStyle.brassLine;
+  }
+}
+
 enum QuranRiwaya { hafs, warsh, qalun }
 
 extension QuranRiwayaX on QuranRiwaya {

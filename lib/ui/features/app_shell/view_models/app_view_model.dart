@@ -11,6 +11,7 @@ import '../../../../data/services/tree_pack_service.dart';
 import '../../../../data/surah_trees.dart';
 import '../../../../domain/models/quran_models.dart';
 import '../../../../domain/use_cases/fsrs_and_recall.dart';
+import '../../../core/widgets/quran_motif_icon.dart' show AtlasIconStyle;
 
 class VerseSearchHit {
   const VerseSearchHit({
@@ -66,6 +67,7 @@ class AppViewModel extends ChangeNotifier {
   String activeEditionId = kHafsEditionId;
   ComplexityLevel complexity = ComplexityLevel.standard;
   NumeralStyle numeralStyle = NumeralStyle.western;
+  AyahIconStyle iconStyle = AyahIconStyle.brassLine;
   TafsirSource defaultTafsir = TafsirSource.mukhtasar;
   List<SurahTreeSpec> surahTrees = kAllSurahTrees;
   Set<int> availableTreeSurahs = {for (final s in kAllSurahTrees) s.surahNumber};
@@ -262,6 +264,7 @@ class AppViewModel extends ChangeNotifier {
     _persistSetting('complexity', complexity.name);
     _persistSetting('isDark', isDark.toString());
     _persistSetting('numeralStyle', numeralStyle.name);
+    _persistSetting('iconStyle', iconStyle.name);
     _persistSetting('defaultTafsir', defaultTafsir.name);
     _persistSetting('fontScale', fontScale.toStringAsFixed(2));
     _persistSetting('playbackRate', playbackRate.toStringAsFixed(2));
@@ -300,6 +303,8 @@ class AppViewModel extends ChangeNotifier {
         );
       }
       AtlasDigits.style = numeralStyle;
+      iconStyle = AyahIconStyle.fromName(savedSettings['iconStyle']);
+      AtlasIconStyle.current = iconStyle;
       final savedTafsir = savedSettings['defaultTafsir'];
       if (savedTafsir != null) {
         defaultTafsir = TafsirSource.values.firstWhere(
@@ -679,6 +684,14 @@ class AppViewModel extends ChangeNotifier {
     numeralStyle = style;
     AtlasDigits.style = style;
     _persistSetting('numeralStyle', style.name);
+    notifyListeners();
+  }
+
+  void setIconStyle(AyahIconStyle style) {
+    if (iconStyle == style) return;
+    iconStyle = style;
+    AtlasIconStyle.current = style;
+    _persistSetting('iconStyle', style.name);
     notifyListeners();
   }
 
