@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 78,
@@ -30,31 +31,31 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 1,
               "cueKind": "question",
               "cueLabelAr": "تساؤل المشركين المستنكر",
               "category": "warningHell"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 2,
-              "cueKind": "bookKitab",
-              "cueLabelAr": "النبأ العظيم والبعث",
-              "category": "hereafterUnseen"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 3,
-              "category": "warningHell",
-              "cueKind": "lockedSeal",
-              "cueLabelAr": "اختلاف المكذبين في القرآن"
-            }
+            },
+            "relation": "expansion",
+            "relationLabelAr": "موضوع التساؤل",
+            "slots": [
+              {
+                "verse": 2,
+                "cueKind": "bookKitab",
+                "cueLabelAr": "النبأ العظيم والبعث",
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "النبأ العظيم"
+              },
+              {
+                "verse": 3,
+                "category": "warningHell",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "اختلاف المكذبين في القرآن",
+                "edgeLabelAr": "اختلافهم فيه"
+              }
+            ]
           },
           {
             "type": "fork",
@@ -67,7 +68,7 @@
               },
               {
                 "verse": 5,
-                "cueKind": "warningStop",
+                "cueKind": "emphasisCheck",
                 "cueLabelAr": "تأكيد وعيد المكذبين",
                 "category": "warningHell"
               }
@@ -210,37 +211,36 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 17,
               "cueKind": "clockHour",
               "cueLabelAr": "ميقات يوم الفصل",
               "category": "hereafterUnseen"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 18,
-              "cueKind": "trumpetHour",
-              "cueLabelAr": "النفخ في الصور",
-              "category": "hereafterUnseen"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أهوال الميقات",
             "slots": [
+              {
+                "verse": 18,
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "النفخ في الصور",
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "النفخ في الصور"
+              },
               {
                 "verse": 19,
                 "cueKind": "skyGates",
                 "cueLabelAr": "فتح أبواب السماء",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "تفتح السماء"
               },
               {
                 "verse": 20,
                 "cueKind": "mirageWaves",
                 "cueLabelAr": "تسيير الجبال كالسراب",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "سراب الجبال"
               }
             ]
           }
@@ -331,31 +331,31 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 37,
               "cueKind": "heavensLayers",
               "cueLabelAr": "رب السماوات",
               "category": "hereafterUnseen"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 38,
-              "cueKind": "ranksMajesty",
-              "cueLabelAr": "اصطفاف جبريل والملائكة",
-              "category": "hereafterUnseen"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 39,
-              "cueKind": "pathStraight",
-              "cueLabelAr": "اتخاذ سبيل النجاة",
-              "category": "hereafterUnseen"
-            }
+            },
+            "relation": "expansion",
+            "relationLabelAr": "قيام المآب",
+            "slots": [
+              {
+                "verse": 38,
+                "cueKind": "ranksMajesty",
+                "cueLabelAr": "اصطفاف جبريل والملائكة",
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "اصطفاف للشفاعة"
+              },
+              {
+                "verse": 39,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "اتخاذ سبيل النجاة",
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "اتخاذ سبيل النجاة"
+              }
+            ]
           },
           {
             "type": "single",

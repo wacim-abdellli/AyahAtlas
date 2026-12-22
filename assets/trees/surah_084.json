@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 84,
@@ -48,24 +49,28 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 3,
+              "cueKind": "earthPath",
+              "cueLabelAr": "بسط الأرض ومدها",
+              "category": "hereafterUnseen"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "أحوال الأرض يوم القيامة",
             "slots": [
-              {
-                "verse": 3,
-                "cueKind": "earthPath",
-                "cueLabelAr": "بسط الأرض ومدها",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 4,
                 "category": "hereafterUnseen",
-                "cueKind": "earthPath",
-                "cueLabelAr": "إخراج الأرض ما فيها"
+                "cueKind": "rockSplit",
+                "cueLabelAr": "إلقاء الأرض ما فيها",
+                "edgeLabelAr": "إخراج ما فيها"
               },
               {
                 "verse": 5,
                 "category": "hereafterUnseen",
-                "cueKind": "earthPath",
-                "cueLabelAr": "انقياد الأرض لأمر ربها"
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "استماع الأرض وانقيادها",
+                "edgeLabelAr": "الانقياد لأمر ربها"
               }
             ]
           },
@@ -97,67 +102,65 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 7,
-                "cueKind": "bookKitab",
-                "cueLabelAr": "أخذ الكتاب باليمين",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 8,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "حسابًا يسيرًا",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 9,
-                "category": "contrastPair",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الرجوع إلى أهله مسرورًا"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "أصحاب اليمين والشمال",
+            "rightHeaderAr": "آخذ كتابه بيمينه",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              7,
+              8,
+              9
+            ],
+            "rightWarshVerses": [
+              7,
+              8,
+              9
+            ],
+            "leftHeaderAr": "آخذ كتابه وراء ظهره",
+            "leftColor": "indigo",
+            "leftVerses": [
+              10,
+              11,
+              12
+            ],
+            "leftWarshVerses": [
+              10,
+              11,
+              12
+            ],
+            "verseCues": {
+              "7": "bookKitab",
+              "8": "scalesJustice",
+              "9": "gateParadise",
+              "10": "bookKitab",
+              "11": "echoVoice",
+              "12": "warningFlame"
+            }
           },
           {
             "type": "fork",
-            "slots": [
-              {
-                "verse": 10,
-                "cueKind": "bookKitab",
-                "cueLabelAr": "أخذ الكتاب وراء الظهر",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 11,
-                "category": "contrastPair",
-                "cueKind": "echoVoice",
-                "cueLabelAr": "النداء بالويل والثبور"
-              },
-              {
-                "verse": 12,
-                "category": "contrastPair",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "دخول النار السعير"
-              },
-              {
-                "verse": 13,
-                "category": "contrastPair"
-              }
-            ]
-          },
-          {
-            "type": "fork",
+            "leadSlot": {
+              "verse": 13,
+              "category": "contrastPair",
+              "cueKind": "familyHome",
+              "cueLabelAr": "فرحه المغرور بين أهله"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "سبب الغرور والرد عليه",
             "slots": [
               {
                 "verse": 14,
                 "category": "contrastPair",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "ظن عدم البعث"
+                "cueLabelAr": "ظن عدم البعث",
+                "edgeLabelAr": "ظن عدم الرجوع"
               },
               {
                 "verse": 15,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "lanternLight",
+                "cueLabelAr": "بصر الله وإحاطته به",
+                "edgeLabelAr": "بلى ربه به بصير"
               }
             ]
           }
@@ -182,74 +185,99 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 16,
+              "cueKind": "dawnLight",
+              "cueLabelAr": "القسم بالشفق الأحمر",
+              "category": "hereafterUnseen"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "أقسام آيات الليل والقمر",
             "slots": [
-              {
-                "verse": 16,
-                "cueKind": "dawnLight",
-                "cueLabelAr": "القسم بالشفق الأحمر",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 17,
                 "cueKind": "nightMoon",
                 "cueLabelAr": "القسم بالليل وما جمع",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "الليل وما جمع"
               },
               {
                 "verse": 18,
                 "cueKind": "crescentMonth",
                 "cueLabelAr": "القسم باكتمال القمر",
-                "category": "hereafterUnseen"
-              },
-              {
-                "verse": 19,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "القمر إذا اكتمل"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 19,
+              "category": "hereafterUnseen",
+              "cueKind": "ladderAscend",
+              "cueLabelAr": "تقلب الإنسان حالًا بعد حال"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 20,
+              "cueKind": "question",
+              "cueLabelAr": "فما لهم لا يؤمنون",
+              "category": "hereafterUnseen"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "استنكار إعراضهم وتكذيبهم",
             "slots": [
-              {
-                "verse": 20,
-                "cueKind": "question",
-                "cueLabelAr": "فما لهم لا يؤمنون",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 21,
                 "cueKind": "prayerMat",
                 "cueLabelAr": "ترك السجود للقرآن",
-                "category": "hereafterUnseen"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "ترك السجود للقرآن"
+              },
               {
                 "verse": 22,
                 "category": "hereafterUnseen",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "تكذيب الكفار بالحق"
-              },
-              {
-                "verse": 23,
-                "category": "hereafterUnseen"
-              },
-              {
-                "verse": 24,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "إنذارهم بعذاب أليم"
-              },
-              {
-                "verse": 25,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "أجر غير ممنون",
-                "category": "hereafterUnseen"
+                "cueLabelAr": "تكذيب الكفار بالحق",
+                "edgeLabelAr": "إصرارهم على التكذيب"
               }
             ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 23,
+              "category": "hereafterUnseen",
+              "cueKind": "heartPulse",
+              "cueLabelAr": "علم الله بخفايا الصدور"
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "العذاب والأجر",
+            "rightHeaderAr": "عذاب أليم للمكذبين",
+            "rightColor": "terracotta",
+            "rightVerses": [
+              24
+            ],
+            "rightWarshVerses": [
+              24
+            ],
+            "leftHeaderAr": "أجر المؤمنين غير الممنون",
+            "leftColor": "sageGarden",
+            "leftVerses": [
+              25
+            ],
+            "leftWarshVerses": [
+              25
+            ],
+            "verseCues": {
+              "24": "warningStop",
+              "25": "gateParadise"
+            }
           }
         ],
         "transitionFromPrevAr": "تأكيد البعث",

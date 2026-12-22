@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 12,
@@ -41,30 +42,32 @@
               {
                 "verse": 2,
                 "category": "tawhidCreation",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "إنزال القرآن باللسان العربي"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "إنزال القرآن بلسان عربي مبين"
               },
               {
                 "verse": 3,
                 "category": "tawhidCreation",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "وحي القرآن بأحسن القصص"
+                "cueKind": "penScroll",
+                "cueLabelAr": "أحسن القصص بالوحي الكريم"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 4,
+              "nidaKind": "myFatherOrSon",
+              "category": "nidaCall",
+              "cueKind": "dreamStars",
+              "refrainGroup": "s12-myFatherOrSon",
+              "refrainIndex": 1,
+              "refrainTotal": 5,
+              "cueLabelAr": "رؤيا يوسف بالكواكب والشمس والقمر"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "رؤيا يوسف وتأويل يعقوب",
             "slots": [
-              {
-                "verse": 4,
-                "nidaKind": "myFatherOrSon",
-                "category": "nidaCall",
-                "cueKind": "starNight",
-                "refrainGroup": "s12-myFatherOrSon",
-                "refrainIndex": 1,
-                "refrainTotal": 5,
-                "cueLabelAr": "رؤيا يوسف بالكواكب والشمس"
-              },
               {
                 "verse": 5,
                 "nidaKind": "myFatherOrSon",
@@ -73,78 +76,97 @@
                 "refrainGroup": "s12-myFatherOrSon",
                 "refrainIndex": 2,
                 "refrainTotal": 5,
-                "cueLabelAr": "تحذير يعقوب من الكيد"
+                "cueLabelAr": "تحذير يعقوب من الكيد",
+                "edgeLabelAr": "تحذير يعقوب من الكيد"
               },
               {
                 "verse": 6,
                 "category": "prophetsStory",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "اجتباء يوسف وإتمام النعمة"
+                "cueLabelAr": "اجتباء يوسف وإتمام النعمة",
+                "edgeLabelAr": "بشارة الاجتباء وإتمام النعمة"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 7,
+              "category": "prophetsStory",
+              "cueKind": "question",
+              "cueLabelAr": "آيات وعبر في القصة للسائلين"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 8,
+              "category": "prophetsStory",
+              "cueKind": "shadowDark",
+              "cueLabelAr": "حسد إخوة يوسف واعتراضهم"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "حسد الإخوة ومؤامرتهم",
             "slots": [
-              {
-                "verse": 7,
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 8,
-                "category": "prophetsStory",
-                "cueKind": "shadowDark",
-                "cueLabelAr": "حسد إخوة يوسف واعتراضهم"
-              },
               {
                 "verse": 9,
                 "category": "prophetsStory",
-                "cueKind": "shadowDark",
-                "cueLabelAr": "تآمر الإخوة على يوسف"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueKind": "warningStop",
+                "cueLabelAr": "تآمر الإخوة بقتل يوسف أو إبعاده",
+                "edgeLabelAr": "اقتراح القتل أو الإبعاد"
+              },
               {
                 "verse": 10,
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 11,
                 "category": "prophetsStory",
-                "cueKind": "shadowDark",
-                "cueLabelAr": "احتيال الإخوة على أبيهم"
-              },
-              {
-                "verse": 12,
-                "category": "prophetsStory"
+                "cueKind": "deepWell",
+                "cueLabelAr": "إلقاء يوسف في غيابة الجب",
+                "edgeLabelAr": "اقتراح غيابة الجب"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 11,
+              "category": "prophetsStory",
+              "cueKind": "shadowDark",
+              "cueLabelAr": "احتيال الإخوة على أبيهم"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "حيلة الإخوة ومحاذرة يعقوب",
             "slots": [
               {
+                "verse": 12,
+                "category": "prophetsStory",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "استدراج الإخوة لأبيهم ليوسف",
+                "edgeLabelAr": "طلب إرساله للرتع واللعب"
+              },
+              {
                 "verse": 13,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "warningStop",
+                "cueLabelAr": "حزن يعقوب وخوفه من الذئب",
+                "edgeLabelAr": "خشية يعقوب من الذئب"
               },
               {
                 "verse": 14,
-                "category": "prophetsStory"
-              },
+                "category": "prophetsStory",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "احتجاج الإخوة بكثرة العصبة",
+                "edgeLabelAr": "تطمين الإخوة بالعصبة"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 15,
                 "category": "prophetsStory",
                 "cueKind": "angelStream",
                 "cueLabelAr": "وحي الله ليوسف بالبئر"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 16,
                 "category": "prophetsStory",
@@ -153,15 +175,37 @@
               },
               {
                 "verse": 17,
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 18,
                 "category": "prophetsStory",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "صبر يعقوب واستعانته بالله"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "اختلاق الإخوة قصة الذئب"
               }
             ]
+          },
+          {
+            "type": "contrast",
+            "labelAr": "المكر والصبر الجميل",
+            "rightHeaderAr": "مكر الإخوة بدم كذب",
+            "rightColor": "amberOchre",
+            "rightVerses": [],
+            "rightWarshVerses": [],
+            "leftHeaderAr": "صبر يعقوب واستعانته بالله",
+            "leftColor": "indigo",
+            "leftVerses": [],
+            "leftWarshVerses": [],
+            "splitVerse": 18,
+            "splitWarshVerse": 18,
+            "rightClause": {
+              "startWord": 0,
+              "endWord": 11,
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "مكر الإخوة بدم كذب"
+            },
+            "leftClause": {
+              "startWord": 11,
+              "endWord": 19,
+              "cueKind": "truthMirror",
+              "cueLabelAr": "صبر يعقوب واستعانته بالله"
+            }
           }
         ],
         "category": "prophetsStory"
@@ -183,24 +227,28 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 19,
+              "cueKind": "deepWell",
+              "category": "prophetsStory",
+              "cueLabelAr": "إدلاء الدلو وانتشال يوسف غلاما"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "انتشال يوسف وبيعه وإكرامه",
             "slots": [
-              {
-                "verse": 19,
-                "cueKind": "desertTents",
-                "category": "prophetsStory",
-                "cueLabelAr": "التقاط القافلة ليوسف الغلام"
-              },
               {
                 "verse": 20,
                 "category": "prophetsStory",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "بيع يوسف بدراهم معدودة"
+                "cueLabelAr": "بيع يوسف بدراهم معدودة",
+                "edgeLabelAr": "بيعه بدراهم معدودة"
               },
               {
                 "verse": 21,
                 "category": "prophetsStory",
                 "cueKind": "familyHome",
-                "cueLabelAr": "إكرام مثوى يوسف وتمكينه"
+                "cueLabelAr": "إكرام مثوى يوسف وتمكينه",
+                "edgeLabelAr": "إكرام مثواه في مصر وتمكينه"
               }
             ]
           },
@@ -229,41 +277,35 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 25,
+              "category": "prophetsStory",
+              "cueKind": "shirtGarment",
+              "cueLabelAr": "قد قميص يوسف من دبر"
+            },
+            "relation": "proof",
+            "relationLabelAr": "قد القميص وبراءة يوسف",
             "slots": [
-              {
-                "verse": 25,
-                "category": "prophetsStory"
-              },
               {
                 "verse": 26,
                 "category": "prophetsStory",
                 "cueKind": "truthMirror",
-                "cueLabelAr": "شهادة الشاهد بالقرينة والحق"
+                "cueLabelAr": "شهادة الشاهد بالقرينة والحق",
+                "edgeLabelAr": "شهادة الشاهد بالقميص"
               },
               {
                 "verse": 27,
                 "category": "prophetsStory",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "ظهور صدق يوسف وبراءته"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "ظهور صدق يوسف وبراءته",
+                "edgeLabelAr": "قرينة الدبر تثبت صدقه"
+              },
               {
                 "verse": 28,
                 "category": "prophetsStory",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "انكشاف كيد النساء وبراءته"
-              },
-              {
-                "verse": 29,
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 30,
-                "category": "prophetsStory"
+                "cueLabelAr": "انكشاف كيد النساء وبراءته",
+                "edgeLabelAr": "انكشاف كيد النساء وبراءته"
               }
             ]
           },
@@ -271,20 +313,49 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 31,
-                "category": "prophetsStory"
+                "verse": 29,
+                "category": "prophetsStory",
+                "cueKind": "openDoorMercy",
+                "cueLabelAr": "أمر الإعراض والاستغفار من الذنب"
               },
               {
-                "verse": 32,
+                "verse": 30,
                 "category": "prophetsStory",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "عصمة يوسف وتهديده بالسجن"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "إشاعة نسوة المدينة ومكرهن"
               },
+              {
+                "verse": 31,
+                "category": "prophetsStory",
+                "cueKind": "throneCouch",
+                "cueLabelAr": "مكيدة المتكأ ودهشة النسوة"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 32,
+              "category": "prophetsStory",
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "عصمة يوسف وتهديده بالسجن"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "تهديد بالسجن ودعاء وإجابة",
+            "slots": [
               {
                 "verse": 33,
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
-                "cueLabelAr": "دعاء يوسف لصرف كيدهن"
+                "cueLabelAr": "دعاء يوسف لصرف كيدهن",
+                "edgeLabelAr": "تفضيل السجن وطلب الصرف"
+              },
+              {
+                "verse": 34,
+                "category": "prophetsStory",
+                "cueKind": "shieldRefuge",
+                "cueLabelAr": "استجابة الدعاء وصرف كيدهن",
+                "edgeLabelAr": "استجابة الدعاء وصرف الكيد"
               }
             ]
           },
@@ -292,16 +363,10 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 34,
-                "category": "prophetsStory",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "استجابة الدعاء وصرف كيدهن"
-              },
-              {
                 "verse": 35,
                 "category": "prophetsStory",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "سجن يوسف بعد الآيات"
+                "cueKind": "prisonGate",
+                "cueLabelAr": "سجن يوسف بعد ظهور الآيات"
               },
               {
                 "verse": 36,
@@ -344,125 +409,180 @@
                 "category": "prophetsStory",
                 "cueKind": "crownHonor",
                 "cueLabelAr": "اتباع ملة التوحيد والفضل"
-              },
-              {
-                "verse": 39,
-                "category": "prophetsStory",
-                "cueKind": "question",
-                "cueLabelAr": "دعوة يوسف للواحد القهار"
               }
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 40,
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 41,
-                "category": "prophetsStory",
-                "cueKind": "birdFlock",
-                "cueLabelAr": "تعبير رؤيا صاحبي السجن"
-              },
-              {
-                "verse": 42,
-                "category": "prophetsStory",
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "لبث يوسف بالسجن سنين"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "الشرك والتوحيد",
+            "rightHeaderAr": "أرباب متفرقون",
+            "rightColor": "amberOchre",
+            "rightVerses": [],
+            "rightWarshVerses": [],
+            "leftHeaderAr": "الله الواحد القهار",
+            "leftColor": "indigo",
+            "leftVerses": [],
+            "leftWarshVerses": [],
+            "splitVerse": 39,
+            "splitWarshVerse": 39,
+            "rightClause": {
+              "startWord": 0,
+              "endWord": 5,
+              "cueKind": "question",
+              "cueLabelAr": "أرباب متفرقون"
+            },
+            "leftClause": {
+              "startWord": 5,
+              "endWord": 10,
+              "cueKind": "truthMirror",
+              "cueLabelAr": "الله الواحد القهار"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 40,
+              "category": "prophetsStory"
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "مآل الصاحبين",
+            "rightHeaderAr": "الناجي الساقي",
+            "rightColor": "amberOchre",
+            "rightVerses": [],
+            "rightWarshVerses": [],
+            "leftHeaderAr": "المصلوب الهالك",
+            "leftColor": "indigo",
+            "leftVerses": [],
+            "leftWarshVerses": [],
+            "splitVerse": 41,
+            "splitWarshVerse": 41,
+            "rightClause": {
+              "startWord": 0,
+              "endWord": 7,
+              "cueKind": "birdFlock",
+              "cueLabelAr": "الناجي الساقي"
+            },
+            "leftClause": {
+              "startWord": 7,
+              "endWord": 20,
+              "cueKind": "truthMirror",
+              "cueLabelAr": "المصلوب الهالك"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 42,
+              "category": "prophetsStory",
+              "cueKind": "prisonGate",
+              "cueLabelAr": "لبث يوسف بالسجن سنين"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 43,
+              "category": "prophetsStory",
+              "cueKind": "dreamStars",
+              "cueLabelAr": "رؤيا الملك السبع"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "طلب وتدبير",
             "slots": [
-              {
-                "verse": 43,
-                "category": "prophetsStory",
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "رؤيا الملك وطلب تأويلها"
-              },
               {
                 "verse": 44,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "حيرة الملأ من الرؤيا",
+                "edgeLabelAr": "عجز الملأ"
               },
               {
                 "verse": 45,
                 "category": "prophetsStory",
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "تذكر الساقي بعد مدة"
+                "cueLabelAr": "تذكر الساقي بعد مدة",
+                "edgeLabelAr": "تذكر الساقي"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 46,
+              "category": "prophetsStory",
+              "cueKind": "grainSprout",
+              "cueLabelAr": "استفتاء الساقي ليوسف الصديق"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تعبير الرؤيا",
             "slots": [
-              {
-                "verse": 46,
-                "category": "prophetsStory",
-                "cueKind": "grainSprout",
-                "cueLabelAr": "استفتاء الساقي ليوسف الصديق"
-              },
               {
                 "verse": 47,
                 "category": "prophetsStory",
-                "cueKind": "grainSprout",
-                "cueLabelAr": "زرع سبع سنين وحصادها"
+                "cueKind": "fruitHarvest",
+                "cueLabelAr": "حصاد سبع سنين وادخاره",
+                "edgeLabelAr": "سنوات الخصب"
               },
               {
                 "verse": 48,
                 "category": "prophetsStory",
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "سبع سنين شداد مجدبة"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "سبع سنين شداد مجدبة",
+                "edgeLabelAr": "سنوات الجدب"
+              },
               {
                 "verse": 49,
                 "category": "prophetsStory",
                 "cueKind": "rainCloud",
-                "cueLabelAr": "عام الغيث والخصب للناس"
-              },
-              {
-                "verse": 50,
-                "category": "prophetsStory",
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "طلب التحقيق قبل الخروج"
-              },
-              {
-                "verse": 51,
-                "category": "prophetsStory",
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "حصحصة الحق وإقرارها بصدقه"
+                "cueLabelAr": "عام الغيث والخصب للناس",
+                "edgeLabelAr": "عام الغيث"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 50,
+              "category": "prophetsStory",
+              "cueKind": "crownKingdom",
+              "cueLabelAr": "طلب التحقيق قبل الخروج"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "تحقيق وبراءة",
             "slots": [
+              {
+                "verse": 51,
+                "category": "prophetsStory",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "حصحصة الحق وإقرارها بصدقه",
+                "edgeLabelAr": "اعترافهن"
+              },
               {
                 "verse": 52,
                 "category": "prophetsStory",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "خيبة كيد الخائنين وكذبهم"
+                "cueLabelAr": "خيبة كيد الخائنين وكذبهم",
+                "edgeLabelAr": "صدق الغيب"
               },
               {
                 "verse": 53,
                 "category": "prophetsStory",
                 "cueKind": "mercyDrop",
-                "cueLabelAr": "رحمة الله وعصمة النفس"
-              },
-              {
-                "verse": 54,
-                "category": "prophetsStory",
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "تقريب الملك ليوسف ومكانته"
+                "cueLabelAr": "رحمة الله وعصمة النفس",
+                "edgeLabelAr": "توبة النفس"
               }
             ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 54,
+              "category": "prophetsStory",
+              "cueKind": "crownKingdom",
+              "cueLabelAr": "تقريب الملك ليوسف ومكانته"
+            }
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -484,88 +604,131 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 55,
-                "cueKind": "coinWealth",
-                "category": "prophetsStory",
-                "cueLabelAr": "تولي يوسف خزائن الأرض"
-              },
-              {
-                "verse": 56,
-                "category": "prophetsStory",
-                "cueKind": "mercyDrop",
-                "cueLabelAr": "تمكين يوسف برحمة الله"
-              },
-              {
-                "verse": 57,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "ثواب الآخرة خير للمتقين"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 55,
+              "cueKind": "coinWealth",
+              "category": "prophetsStory",
+              "cueLabelAr": "تولي يوسف خزائن الأرض"
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "الدنيا والآخرة",
+            "rightHeaderAr": "تمكين الدنيا",
+            "rightColor": "terracotta",
+            "rightVerses": [
+              56
+            ],
+            "rightWarshVerses": [
+              56
+            ],
+            "leftHeaderAr": "أجر الآخرة",
+            "leftColor": "sageGarden",
+            "leftVerses": [
+              57
+            ],
+            "leftWarshVerses": [
+              57
+            ],
+            "verseCues": {
+              "56": "mercyDrop",
+              "57": "gateParadise"
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "معرفة وإنكار",
+            "rightHeaderAr": "معرفة يوسف",
+            "rightColor": "amberOchre",
+            "rightVerses": [],
+            "rightWarshVerses": [],
+            "leftHeaderAr": "إنكار الإخوة",
+            "leftColor": "indigo",
+            "leftVerses": [],
+            "leftWarshVerses": [],
+            "splitVerse": 58,
+            "splitWarshVerse": 58,
+            "rightClause": {
+              "startWord": 0,
+              "endWord": 6,
+              "cueKind": "communityCircle",
+              "cueLabelAr": "معرفة يوسف"
+            },
+            "leftClause": {
+              "startWord": 6,
+              "endWord": 10,
+              "cueKind": "truthMirror",
+              "cueLabelAr": "إنكار الإخوة"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 59,
+              "category": "prophetsStory",
+              "cueKind": "measureScale",
+              "cueLabelAr": "إيفاء الكيل وطلب أخيهم"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "شرط ووعد",
             "slots": [
-              {
-                "verse": 58,
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 59,
-                "category": "prophetsStory",
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "إيفاء الكيل وطلب أخيهم"
-              },
               {
                 "verse": 60,
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
-                "cueLabelAr": "منع الكيل بدون أخيهم"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "منع الكيل بدون أخيهم",
+                "edgeLabelAr": "منع الكيل"
+              },
               {
                 "verse": 61,
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 62,
                 "category": "prophetsStory",
-                "cueKind": "coinWealth",
-                "cueLabelAr": "رد بضاعتهم في رحالهم"
-              },
-              {
-                "verse": 63,
-                "category": "prophetsStory"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "وعدهم بإحضار أخيهم",
+                "edgeLabelAr": "وعد الإخوة"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 62,
+              "category": "prophetsStory",
+              "cueKind": "giftChest",
+              "cueLabelAr": "رد بضاعتهم في رحالهم"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 63,
+              "category": "prophetsStory",
+              "cueKind": "measureScale",
+              "cueLabelAr": "طلب أخيهم لنيل الكيل"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "مراجعة وميثاق",
             "slots": [
               {
                 "verse": 64,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "ثقة يعقوب بحفظ الله"
+                "cueLabelAr": "ثقة يعقوب بحفظ الله",
+                "edgeLabelAr": "تذكير بالماضي"
               },
               {
                 "verse": 65,
                 "category": "prophetsStory",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "عثورهم على بضاعتهم المردودة"
+                "cueLabelAr": "عثورهم على بضاعتهم المردودة",
+                "edgeLabelAr": "ظهور البضاعة"
               },
               {
                 "verse": 66,
                 "category": "prophetsStory",
                 "cueKind": "covenantSeal",
-                "cueLabelAr": "العهد والميثاق"
+                "cueLabelAr": "العهد والميثاق",
+                "edgeLabelAr": "أخذ الميثاق"
               }
             ]
           },
@@ -584,7 +747,9 @@
               },
               {
                 "verse": 68,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "fortressWall",
+                "cueLabelAr": "دخولهم من أبواب متفرقة"
               },
               {
                 "verse": 69,
@@ -596,20 +761,28 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 70,
+              "category": "prophetsStory",
+              "cueKind": "echoVoice",
+              "cueLabelAr": "نداء المنادي للقافلة بالسرقة"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "اتهام ورد",
             "slots": [
               {
-                "verse": 70,
-                "category": "prophetsStory",
-                "cueKind": "echoVoice",
-                "cueLabelAr": "نداء المنادي للقافلة بالسرقة"
-              },
-              {
                 "verse": 71,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "question",
+                "cueLabelAr": "تساؤلهم عما فقدوه",
+                "edgeLabelAr": "استفهام الإخوة"
               },
               {
                 "verse": 72,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "measureScale",
+                "cueLabelAr": "فقد صواع الملك وجائزته",
+                "edgeLabelAr": "بيان المفقود"
               }
             ]
           }
@@ -634,20 +807,28 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 73,
+              "category": "prophetsStory",
+              "cueKind": "emphasisCheck",
+              "cueLabelAr": "قسمهم بالبراءة من السرقة"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "براءة وحكم",
             "slots": [
               {
-                "verse": 73,
-                "category": "prophetsStory"
-              },
-              {
                 "verse": 74,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "question",
+                "cueLabelAr": "سؤالهم عن جزاء السارق",
+                "edgeLabelAr": "سؤال الجزاء"
               },
               {
                 "verse": 75,
                 "category": "prophetsStory",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "جزاء السارق في شريعتهم"
+                "cueLabelAr": "جزاء السارق في شريعتهم",
+                "edgeLabelAr": "حكم الشريعة"
               }
             ]
           },
@@ -662,44 +843,59 @@
               },
               {
                 "verse": 77,
-                "category": "prophetsStory"
-              },
+                "category": "prophetsStory",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "اتهامهم ليوسف وكتمه"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 78,
                 "category": "prophetsStory",
                 "cueKind": "familyHome",
                 "cueLabelAr": "التماسهم لأبيهم الشيخ الكبير"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 79,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "معاذ الله من ظلم البريء"
-              },
-              {
-                "verse": 80,
-                "category": "prophetsStory",
-                "cueKind": "covenantSeal",
-                "cueLabelAr": "التذكير بموثق الله للأب"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 80,
+              "category": "prophetsStory",
+              "cueKind": "covenantSeal",
+              "cueLabelAr": "التذكير بموثق الله للأب"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "تدبير العودة",
+            "slots": [
               {
                 "verse": 81,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "تلقينهم قولهم لأبيهم",
+                "edgeLabelAr": "بلاغ السرقة"
+              },
+              {
+                "verse": 82,
+                "category": "prophetsStory",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "استشهادهم بالقرية والعير",
+                "edgeLabelAr": "طلب التثبت"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 82,
-                "category": "prophetsStory"
-              },
               {
                 "verse": 83,
                 "category": "prophetsStory",
@@ -719,7 +915,9 @@
             "slots": [
               {
                 "verse": 85,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "warningStop",
+                "cueLabelAr": "خوفهم من هلاك أبيهم"
               },
               {
                 "verse": 86,
@@ -741,24 +939,28 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 88,
+              "category": "prophetsStory",
+              "cueKind": "handsCharity",
+              "cueLabelAr": "طلب الصدقة وإيفاء الكيل"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "انكشاف الحقيقة",
             "slots": [
-              {
-                "verse": 88,
-                "category": "prophetsStory",
-                "cueKind": "handsCharity",
-                "cueLabelAr": "طلب الصدقة وإيفاء الكيل"
-              },
               {
                 "verse": 89,
                 "category": "prophetsStory",
                 "cueKind": "question",
-                "cueLabelAr": "تذكير يوسف لإخوته بفعلهم"
+                "cueLabelAr": "تذكير يوسف لإخوته بفعلهم",
+                "edgeLabelAr": "سؤال المواجهة"
               },
               {
                 "verse": 90,
                 "category": "prophetsStory",
                 "cueKind": "mercyDrop",
-                "cueLabelAr": "منة الله وأجر الصابرين"
+                "cueLabelAr": "منة الله وأجر الصابرين",
+                "edgeLabelAr": "الاعتراف والمنة"
               }
             ]
           }
@@ -784,43 +986,55 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 91,
+              "cueKind": "crownHonor",
+              "category": "prophetsStory",
+              "cueLabelAr": "إقرارهم بتفضيل الله ليوسف"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "اعتذار وعفو",
             "slots": [
-              {
-                "verse": 91,
-                "cueKind": "crownHonor",
-                "category": "prophetsStory",
-                "cueLabelAr": "إقرارهم بتفضيل الله ليوسف"
-              },
               {
                 "verse": 92,
                 "category": "prophetsStory",
                 "cueKind": "openDoorMercy",
-                "cueLabelAr": "عفو يوسف وطلب المغفرة"
+                "cueLabelAr": "عفو يوسف وطلب المغفرة",
+                "edgeLabelAr": "صفح يوسف"
               },
               {
                 "verse": 93,
                 "category": "prophetsStory",
-                "cueKind": "familyHome",
-                "cueLabelAr": "قميص البشارة ولم الشمل"
+                "cueKind": "shirtGarment",
+                "cueLabelAr": "قميص البشارة ولم الشمل",
+                "edgeLabelAr": "إرسال القميص"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 94,
+              "category": "prophetsStory",
+              "cueKind": "heartPulse",
+              "cueLabelAr": "استشعار يعقوب ريح يوسف"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "بشارة وشفاء",
             "slots": [
               {
-                "verse": 94,
-                "category": "prophetsStory"
-              },
-              {
                 "verse": 95,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "soundWaveBlock",
+                "cueLabelAr": "إنكارهم لبصيرة يعقوب",
+                "edgeLabelAr": "إنكار الأبناء"
               },
               {
                 "verse": 96,
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "بشارة الفرج وعودة البصر"
+                "cueLabelAr": "بشارة الفرج وعودة البصر",
+                "edgeLabelAr": "ارتداد البصر"
               }
             ]
           },
@@ -838,41 +1052,48 @@
                 "category": "prophetsStory",
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "وعد الاستغفار ورحمة الله"
-              },
-              {
-                "verse": 99,
-                "category": "prophetsStory",
-                "cueKind": "familyHome",
-                "cueLabelAr": "لم شمل الوالدين بأمان مصر"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 99,
+              "category": "prophetsStory",
+              "cueKind": "familyHome",
+              "cueLabelAr": "لم شمل الوالدين بأمان مصر"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "تحقق ودعاء",
             "slots": [
               {
                 "verse": 100,
                 "nidaKind": "myFatherOrSon",
                 "category": "nidaCall",
-                "cueKind": "crownKingdom",
+                "cueKind": "dreamStars",
                 "refrainGroup": "s12-myFatherOrSon",
                 "refrainIndex": 5,
                 "refrainTotal": 5,
-                "cueLabelAr": "تأويل الرؤيا ورفع الوالدين"
+                "cueLabelAr": "تأويل الرؤيا ورفع الأبوين",
+                "edgeLabelAr": "تأويل الرؤيا"
               },
               {
                 "verse": 101,
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
-                "cueLabelAr": "دعاء يوسف بالختام الصالح"
-              },
-              {
-                "verse": 102,
-                "category": "prophetsStory",
-                "cueKind": "angelStream",
-                "cueLabelAr": "وحي أنباء الغيب للنبي"
+                "cueLabelAr": "دعاء يوسف بالختام الصالح",
+                "edgeLabelAr": "دعاء الختام"
               }
             ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 102,
+              "category": "prophetsStory",
+              "cueKind": "angelStream",
+              "cueLabelAr": "وحي أنباء الغيب للنبي"
+            }
           }
         ],
         "transitionFromPrevAr": "ختام السورة"
@@ -907,58 +1128,69 @@
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
                 "cueLabelAr": "القرآن ذكر للعالمين بلا أجر"
-              },
-              {
-                "verse": 105,
-                "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "آيات السماوات والأرض وإعراضهم"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 105,
+              "category": "tawhidCreation",
+              "cueKind": "heavensLayers",
+              "cueLabelAr": "آيات السماوات والأرض وإعراضهم"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "غفلة وعاقبة",
             "slots": [
               {
                 "verse": 106,
                 "category": "tawhidCreation",
                 "cueKind": "warningStop",
-                "cueLabelAr": "إشراك أكثر الناس بالله"
+                "cueLabelAr": "إشراك أكثر الناس بالله",
+                "edgeLabelAr": "شرك الأكثرين"
               },
               {
                 "verse": 107,
                 "category": "warningHell",
                 "cueKind": "clockHour",
-                "cueLabelAr": "إتيان العذاب أو الساعة بغتة"
-              },
-              {
-                "verse": 108,
-                "category": "tawhidCreation",
-                "cueKind": "pathStraight",
-                "cueLabelAr": "الدعوة إلى الله على بصيرة"
+                "cueLabelAr": "إتيان العذاب أو الساعة بغتة",
+                "edgeLabelAr": "بغتة العذاب"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 108,
+              "category": "tawhidCreation",
+              "cueKind": "pathStraight",
+              "cueLabelAr": "الدعوة إلى الله على بصيرة"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 109,
+              "category": "prophetsStory",
+              "cueKind": "earthPath",
+              "cueLabelAr": "السير والاعتبار بعاقبة الأمم"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "سنة وعبرة",
             "slots": [
-              {
-                "verse": 109,
-                "category": "prophetsStory",
-                "cueKind": "earthPath",
-                "cueLabelAr": "السير والاعتبار بعاقبة الأمم"
-              },
               {
                 "verse": 110,
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "نصر الرسل ونجاة المؤمنين"
+                "cueLabelAr": "نصر الرسل ونجاة المؤمنين",
+                "edgeLabelAr": "نصر الرسل"
               },
               {
                 "verse": 111,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "عبرة القصص وتصديق الكتاب"
+                "cueLabelAr": "عبرة القصص وتصديق الكتاب",
+                "edgeLabelAr": "عبرة الألباب"
               }
             ]
           }

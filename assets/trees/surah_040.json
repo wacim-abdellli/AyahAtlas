@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 40,
@@ -43,91 +44,122 @@
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
                 "cueLabelAr": "تنزيل الكتاب من العزيز العليم"
-              },
-              {
-                "verse": 3,
-                "warshVerse": 2,
-                "category": "tawhidCreation",
-                "cueKind": "openDoorMercy",
-                "cueLabelAr": "غافر الذنب وقابل التوب"
               }
             ]
           },
           {
+            "type": "contrast",
+            "labelAr": "المغفرة والعقاب",
+            "rightHeaderAr": "رحمة الله ومغفرته",
+            "rightColor": "amberOchre",
+            "rightVerses": [],
+            "rightWarshVerses": [],
+            "leftHeaderAr": "شدة عقابه للمصرين",
+            "leftColor": "indigo",
+            "leftVerses": [],
+            "leftWarshVerses": [],
+            "splitVerse": 3,
+            "splitWarshVerse": 2,
+            "rightClause": {
+              "startWord": 0,
+              "endWord": 4,
+              "cueKind": "openDoorMercy",
+              "cueLabelAr": "رحمة الله ومغفرته"
+            },
+            "leftClause": {
+              "startWord": 4,
+              "endWord": 15,
+              "cueKind": "truthMirror",
+              "cueLabelAr": "شدة عقابه للمصرين"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 4,
+              "warshVerse": 3,
+              "category": "warningHell",
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "جدال الكافرين في آيات الله"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "عاقبة المجادلين في الآيات",
             "slots": [
-              {
-                "verse": 4,
-                "warshVerse": 3,
-                "category": "warningHell",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "جدال الكافرين في آيات الله"
-              },
               {
                 "verse": 5,
                 "warshVerse": 4,
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
-                "cueLabelAr": "تكذيب الأحزاب وعقابهم"
+                "cueLabelAr": "تكذيب الأحزاب وعقابهم",
+                "edgeLabelAr": "مصير الأحزاب المكذبة"
               },
               {
                 "verse": 6,
                 "warshVerse": 5,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "وجوب النار على الكافرين"
+                "cueLabelAr": "وجوب النار على الكافرين",
+                "edgeLabelAr": "وجوب النار للكافرين"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 7,
+              "warshVerse": 6,
+              "category": "paradiseMercy",
+              "cueKind": "duaHands",
+              "cueLabelAr": "استغفار حملة العرش للمؤمنين"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "دعاء حملة العرش",
             "slots": [
-              {
-                "verse": 7,
-                "warshVerse": 6,
-                "category": "paradiseMercy",
-                "cueKind": "duaHands",
-                "cueLabelAr": "استغفار حملة العرش للمؤمنين"
-              },
               {
                 "verse": 8,
                 "warshVerse": 7,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "دعاء الملائكة للمؤمنين بالجنة"
+                "cueLabelAr": "دعاء الملائكة للمؤمنين بالجنة",
+                "edgeLabelAr": "دعاؤهم بجنات عدن"
               },
               {
                 "verse": 9,
                 "warshVerse": 8,
                 "category": "paradiseMercy",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "وقاية المؤمنين من السيئات"
+                "cueLabelAr": "وقاية المؤمنين من السيئات",
+                "edgeLabelAr": "دعاؤهم بالوقاية والرحمة"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 10,
+              "warshVerse": 9,
+              "category": "warningHell",
+              "cueKind": "warningStop",
+              "cueLabelAr": "نداء الكفار بمقت الله لهم"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "نداء الكفار وسببه",
             "slots": [
-              {
-                "verse": 10,
-                "warshVerse": 9,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "نداء الكفار بمقت الله لهم"
-              },
               {
                 "verse": 11,
                 "warshVerse": 10,
                 "category": "warningHell",
                 "cueKind": "question",
-                "cueLabelAr": "اعترافهم وطلب الخروج بلا سبيل"
+                "cueLabelAr": "اعترافهم وطلب الخروج بلا سبيل",
+                "edgeLabelAr": "اعترافهم وطلب الخروج"
               },
               {
                 "verse": 12,
                 "warshVerse": 11,
                 "category": "warningHell",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "سبب العذاب وحكم الله العلي"
+                "cueLabelAr": "سبب العذاب وحكم الله العلي",
+                "edgeLabelAr": "سبب العذاب بالشرك"
               }
             ]
           },
@@ -147,51 +179,53 @@
                 "category": "tawhidCreation",
                 "cueKind": "duaHands",
                 "cueLabelAr": "دعاء الله بإخلاص الدين"
-              },
-              {
-                "verse": 15,
-                "warshVerse": 14,
-                "category": "tawhidCreation",
-                "cueKind": "angelStream",
-                "cueLabelAr": "إنزال الوحي للإنذار بيوم التلاق"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 15,
+              "warshVerse": 14,
+              "category": "tawhidCreation",
+              "cueKind": "angelStream",
+              "cueLabelAr": "إنزال الوحي للإنذار بيوم التلاق"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أهوال يوم التلاق",
             "slots": [
               {
                 "verse": 16,
                 "warshVerse": 15,
                 "category": "hereafterUnseen",
                 "cueKind": "ranksMajesty",
-                "cueLabelAr": "بروز الخلائق والملك لله"
+                "cueLabelAr": "بروز الخلائق والملك لله",
+                "edgeLabelAr": "بروزهم وتفرد الملك"
               },
               {
                 "verse": 17,
                 "warshVerse": 16,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "جزاء كل نفس بلا ظلم"
+                "cueLabelAr": "جزاء كل نفس بلا ظلم",
+                "edgeLabelAr": "العدل بلا ظلم"
               },
               {
                 "verse": 18,
                 "warshVerse": 17,
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
+                "cueLabelAr": "الإنذار بيوم الآزفة القريب",
+                "edgeLabelAr": "هول يوم الآزفة"
+              },
+              {
+                "verse": 18,
+                "editionOnly": "warsh",
+                "category": "hereafterUnseen",
+                "cueKind": "clockHour",
                 "cueLabelAr": "الإنذار بيوم الآزفة القريب"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 18,
-              "editionOnly": "warsh",
-              "category": "hereafterUnseen",
-              "cueKind": "clockHour",
-              "cueLabelAr": "الإنذار بيوم الآزفة القريب"
-            }
           }
         ],
         "category": "paradiseMercy"
@@ -212,123 +246,157 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 19,
+              "category": "tawhidCreation"
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "قضاء الله وعجز الأوثان",
+            "rightHeaderAr": "قضاء الله بالحق",
+            "rightColor": "amberOchre",
+            "rightVerses": [],
+            "rightWarshVerses": [],
+            "leftHeaderAr": "عجز معبوداتهم عن القضاء",
+            "leftColor": "indigo",
+            "leftVerses": [],
+            "leftWarshVerses": [],
+            "splitVerse": 20,
+            "splitWarshVerse": 20,
+            "rightClause": {
+              "startWord": 0,
+              "endWord": 3,
+              "cueKind": "scalesJustice",
+              "cueLabelAr": "قضاء الله بالحق"
+            },
+            "leftClause": {
+              "startWord": 3,
+              "endWord": 16,
+              "cueKind": "truthMirror",
+              "cueLabelAr": "عجز معبوداتهم عن القضاء"
+            }
+          },
+          {
             "type": "fork",
             "slots": [
-              {
-                "verse": 19,
-                "category": "tawhidCreation"
-              },
-              {
-                "verse": 20,
-                "category": "tawhidCreation",
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "قضاء الله بالحق وعجز الأصنام"
-              },
               {
                 "verse": 21,
                 "category": "warningHell",
                 "cueKind": "earthPath",
                 "cueLabelAr": "السير والاعتبار بمصير السابقين"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 22,
                 "category": "warningHell",
                 "cueKind": "warningStop",
                 "cueLabelAr": "كفرهم بالبينات وشدة العقاب"
-              },
-              {
-                "verse": 23,
-                "category": "prophetsStory",
-                "cueKind": "staffSign",
-                "cueLabelAr": "إرسال موسى بالآيات والبرهان"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 23,
+              "category": "prophetsStory",
+              "cueKind": "staffSign",
+              "cueLabelAr": "إرسال موسى بالآيات والبرهان"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "إرسال موسى ورد فرعون",
+            "slots": [
               {
                 "verse": 24,
                 "category": "prophetsStory",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "تكذيب فرعون وملئه لموسى"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "تكذيب فرعون وملئه لموسى",
+                "edgeLabelAr": "تكذيب فرعون وملئه"
+              },
               {
                 "verse": 25,
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
-                "cueLabelAr": "بطش فرعون وضياع كيده"
-              },
-              {
-                "verse": 26,
-                "category": "prophetsStory",
-                "cueKind": "warningStop",
-                "cueLabelAr": "عزم فرعون على قتل موسى"
-              },
+                "cueLabelAr": "بطش فرعون وضياع كيده",
+                "edgeLabelAr": "قتل الأبناء وكيدهم"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 26,
+              "category": "prophetsStory",
+              "cueKind": "echoVoice",
+              "cueLabelAr": "تهديد فرعون بقتل موسى"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "رد التهديد على فرعون",
+            "slots": [
               {
                 "verse": 27,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "استعاذة موسى بربه من المتكبرين"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "استعاذة موسى بربه من المتكبرين",
+                "edgeLabelAr": "استعاذة موسى بربه"
+              },
               {
                 "verse": 28,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "دفاع مؤمن آل فرعون"
-              },
-              {
-                "verse": 29,
-                "nidaKind": "myPeople",
-                "category": "nidaCall",
-                "cueKind": "nidaCallBanner",
-                "refrainGroup": "s40-myPeople",
-                "refrainIndex": 1,
-                "refrainTotal": 4,
-                "cueLabelAr": "التحذير من بأس الله"
-              },
-              {
-                "verse": 30,
-                "nidaKind": "myPeople",
-                "category": "nidaCall",
-                "cueKind": "nidaCallBanner",
-                "refrainGroup": "s40-myPeople",
-                "refrainIndex": 2,
-                "refrainTotal": 4,
-                "cueLabelAr": "التحذير من يوم الأحزاب"
+                "cueLabelAr": "دفاع مؤمن آل فرعون",
+                "edgeLabelAr": "دفاع مؤمن آل فرعون"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 29,
+              "nidaKind": "myPeople",
+              "category": "nidaCall",
+              "cueKind": "nidaCallBanner",
+              "refrainGroup": "s40-myPeople",
+              "refrainIndex": 1,
+              "refrainTotal": 4,
+              "cueLabelAr": "التحذير من بأس الله"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 30,
+              "nidaKind": "myPeople",
+              "category": "nidaCall",
+              "cueKind": "nidaCallBanner",
+              "refrainGroup": "s40-myPeople",
+              "refrainIndex": 2,
+              "refrainTotal": 4,
+              "cueLabelAr": "التحذير من يوم الأحزاب"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تحذير المؤمن قومه",
             "slots": [
               {
                 "verse": 31,
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
-                "cueLabelAr": "مصارع الأمم المكذبة"
+                "cueLabelAr": "مصارع الأمم المكذبة",
+                "edgeLabelAr": "مصارع الأمم السابقة"
               },
               {
                 "verse": 32,
                 "category": "prophetsStory",
                 "cueKind": "clockHour",
-                "cueLabelAr": "الخوف من يوم التناد"
+                "cueLabelAr": "الخوف من يوم التناد",
+                "edgeLabelAr": "الخوف من يوم التناد"
               },
               {
                 "verse": 33,
                 "category": "hereafterUnseen",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "الهرب خوفا من النار"
+                "cueLabelAr": "الهرب خوفا من النار",
+                "edgeLabelAr": "الفرار بلا عاصم"
               }
             ]
           },
@@ -344,8 +412,8 @@
               {
                 "verse": 35,
                 "category": "warningHell",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "الختم على قلب المتكبر"
+                "cueKind": "blindVeil",
+                "cueLabelAr": "الطبع على قلوب المتكبرين"
               },
               {
                 "verse": 36,
@@ -375,24 +443,29 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 37,
+              "cueKind": "shadowDark",
+              "category": "prophetsStory",
+              "cueLabelAr": "تزيين السوء وكيد فرعون"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 38,
+              "nidaKind": "myPeople",
+              "category": "nidaCall",
+              "cueKind": "pathStraight",
+              "refrainGroup": "s40-myPeople",
+              "refrainIndex": 3,
+              "refrainTotal": 4,
+              "cueLabelAr": "الدعوة إلى سبيل الرشاد"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "بيان سبيل الرشاد",
             "slots": [
-              {
-                "verse": 37,
-                "cueKind": "shadowDark",
-                "category": "prophetsStory",
-                "cueLabelAr": "تزيين السوء وكيد فرعون"
-              },
-              {
-                "verse": 38,
-                "nidaKind": "myPeople",
-                "category": "nidaCall",
-                "cueKind": "pathStraight",
-                "refrainGroup": "s40-myPeople",
-                "refrainIndex": 3,
-                "refrainTotal": 4,
-                "cueLabelAr": "الدعوة إلى سبيل الرشاد"
-              },
               {
                 "verse": 39,
                 "nidaKind": "myPeople",
@@ -401,19 +474,21 @@
                 "refrainGroup": "s40-myPeople",
                 "refrainIndex": 4,
                 "refrainTotal": 4,
-                "cueLabelAr": "متاع الدنيا ودار القرار"
+                "cueLabelAr": "متاع الدنيا ودار القرار",
+                "edgeLabelAr": "حقيقة الدارين"
+              },
+              {
+                "verse": 40,
+                "category": "contrastPair",
+                "cueKind": "gateParadise",
+                "cueLabelAr": "جزاء السيئة ودخول الجنة",
+                "edgeLabelAr": "جزاء الأعمال"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 40,
-                "category": "contrastPair",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "جزاء السيئة ودخول الجنة"
-              },
               {
                 "verse": 41,
                 "category": "warningHell",
@@ -425,87 +500,103 @@
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
                 "cueLabelAr": "الدعوة للشرك أم للعزيز"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 43,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
                 "cueLabelAr": "أصحاب النار هم المسرفون"
-              },
-              {
-                "verse": 44,
-                "category": "prophetsStory",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "تفويض الأمر إلى الله"
-              },
-              {
-                "verse": 45,
-                "category": "prophetsStory",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "حفظ المؤمن وهلاك فرعون"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 44,
+              "category": "prophetsStory",
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "تفويض الأمر إلى الله"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "ثمرة التفويض والعاقبة",
             "slots": [
+              {
+                "verse": 45,
+                "category": "prophetsStory",
+                "cueKind": "floodWave",
+                "cueLabelAr": "نجاة المؤمن وغرق فرعون",
+                "edgeLabelAr": "نجاة وغرق فرعون"
+              },
               {
                 "verse": 46,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "عرضهم على النار وعذابهم"
-              },
-              {
-                "verse": 47,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "تخاصم أهل النار بالعذاب"
-              },
-              {
-                "verse": 48,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "اعتراف المستكبرين في النار"
+                "cueLabelAr": "عرضهم على النار وعذابهم",
+                "edgeLabelAr": "عذاب النار والبرزخ"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 47,
+              "category": "warningHell",
+              "cueKind": "echoVoice",
+              "cueLabelAr": "تخاصم الأتباع والمتبوعين"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "محاجة أهل النار",
             "slots": [
+              {
+                "verse": 48,
+                "category": "warningHell",
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "حكم الله بين العباد",
+                "edgeLabelAr": "اعتراف المستكبرين"
+              },
               {
                 "verse": 49,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "طلبهم تخفيف عذاب النار"
+                "cueKind": "prisonGate",
+                "cueLabelAr": "استغاثة أهل النار بالخزنة",
+                "edgeLabelAr": "استغاثة بالخزنة"
               },
               {
                 "verse": 50,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "خيبة دعاء الكافرين"
-              },
-              {
-                "verse": 51,
-                "category": "paradiseMercy",
-                "cueKind": "keyOpening",
-                "cueLabelAr": "نصر الرسل والمؤمنين"
+                "cueLabelAr": "خيبة دعاء الكافرين",
+                "edgeLabelAr": "خيبة دعاء الكافرين"
               }
             ]
           },
           {
+            "type": "contrast",
+            "labelAr": "النصر والخذلان",
+            "rightHeaderAr": "نصر الرسل والمؤمنين",
+            "rightColor": "sageGarden",
+            "rightVerses": [
+              51
+            ],
+            "rightWarshVerses": [
+              51
+            ],
+            "leftHeaderAr": "خذلان الظالمين ولعنتهم",
+            "leftColor": "terracotta",
+            "leftVerses": [
+              52
+            ],
+            "leftWarshVerses": [
+              52
+            ],
+            "verseCues": {
+              "51": "keyOpening",
+              "52": "warningStop"
+            }
+          },
+          {
             "type": "fork",
             "slots": [
-              {
-                "verse": 52,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "لا ينفع الظالمين اعتذارهم"
-              },
               {
                 "verse": 53,
                 "category": "prophetsStory",
@@ -557,13 +648,6 @@
                 "category": "tawhidCreation",
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "الاستعاذة بالله من المجادلين"
-              },
-              {
-                "verse": 57,
-                "warshVerse": 56,
-                "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "خلق السماوات والأرض أعظم"
               }
             ]
           },
@@ -571,12 +655,24 @@
             "type": "fork",
             "slots": [
               {
+                "verse": 57,
+                "warshVerse": 56,
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "خلق السماوات والأرض أعظم"
+              },
+              {
                 "verse": 58,
                 "warshVerse": 57,
                 "category": "contrastPair",
                 "cueKind": "truthMirror",
                 "cueLabelAr": "لا يستوي الأعمى والبصير"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 58,
                 "editionOnly": "warsh",
@@ -589,64 +685,72 @@
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
                 "cueLabelAr": "إتيان الساعة لا ريب"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 60,
                 "category": "warningHell",
                 "cueKind": "duaHands",
                 "cueLabelAr": "الدعاء ووعيد المستكبرين بجهنم"
-              },
-              {
-                "verse": 61,
-                "category": "tawhidCreation",
-                "cueKind": "dayDawn",
-                "cueLabelAr": "تقدير الليل والنهار"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 61,
+              "category": "tawhidCreation",
+              "cueKind": "dayDawn",
+              "cueLabelAr": "تقدير الليل والنهار"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "دلالة الخلق والجحود",
+            "slots": [
               {
                 "verse": 62,
                 "category": "tawhidCreation",
                 "cueKind": "emphasisCheck",
-                "cueLabelAr": "الله خالق كل شيء"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "الله خالق كل شيء",
+                "edgeLabelAr": "وحدانية الخالق"
+              },
               {
                 "verse": 63,
                 "category": "tawhidCreation",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "صرف الجاحدين عن التوحيد"
-              },
-              {
-                "verse": 64,
-                "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "الأرض قرارا والسماء بناء"
-              },
+                "cueLabelAr": "صرف الجاحدين عن التوحيد",
+                "edgeLabelAr": "صرف الجاحدين"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 64,
+              "category": "tawhidCreation",
+              "cueKind": "heavensLayers",
+              "cueLabelAr": "الأرض قرارا والسماء بناء"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "مقتضى الربوبية",
+            "slots": [
               {
                 "verse": 65,
                 "category": "tawhidCreation",
                 "cueKind": "duaHands",
-                "cueLabelAr": "دعاء الله مخلصين الدين"
+                "cueLabelAr": "دعاء الله مخلصين الدين",
+                "edgeLabelAr": "إخلاص الدعاء لله"
+              },
+              {
+                "verse": 66,
+                "category": "tawhidCreation",
+                "cueKind": "warningStop",
+                "cueLabelAr": "النهي عن عبادة الأصنام",
+                "edgeLabelAr": "البراءة من الشرك"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 66,
-                "category": "tawhidCreation",
-                "cueKind": "warningStop",
-                "cueLabelAr": "النهي عن عبادة الأصنام"
-              },
               {
                 "verse": 67,
                 "category": "tawhidCreation",
@@ -655,41 +759,45 @@
               },
               {
                 "verse": 68,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "الإحياء والإماتة بأمر كن"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 69,
+              "category": "tawhidCreation",
+              "cueKind": "question",
+              "cueLabelAr": "عجب من إعراض المجادلين"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "عاقبة المجادلين",
             "slots": [
-              {
-                "verse": 69,
-                "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "عجب من إعراض المجادلين"
-              },
               {
                 "verse": 70,
                 "category": "warningHell",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "عاقبة المكذبين بالكتاب"
+                "cueLabelAr": "عاقبة المكذبين بالكتاب",
+                "edgeLabelAr": "التكذيب بالكتاب"
               },
               {
                 "verse": 71,
                 "category": "warningHell",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "الأغلال والسلاسل في أعناقهم"
+                "cueKind": "prisonGate",
+                "cueLabelAr": "الأغلال والسلاسل في الأعناق",
+                "edgeLabelAr": "السحب بالأغلال"
+              },
+              {
+                "verse": 72,
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "السحب في الحميم والنار",
+                "edgeLabelAr": "الإيقاد بالحميم والنار"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 72,
-              "category": "warningHell",
-              "cueKind": "warningFlame",
-              "cueLabelAr": "السحب في الحميم والنار"
-            }
           }
         ],
         "transitionFromPrevAr": "انتقال متتابع",
@@ -712,40 +820,45 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 73,
+              "cueKind": "question",
+              "category": "warningHell",
+              "cueLabelAr": "أين آلهتكم التي أشركتم"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "تبكيت ومصير",
             "slots": [
-              {
-                "verse": 73,
-                "cueKind": "question",
-                "category": "warningHell",
-                "cueLabelAr": "أين آلهتكم التي أشركتم"
-              },
               {
                 "verse": 74,
                 "warshVerse": 73,
                 "editionOnly": "hafs",
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "غياب الشركاء وإضلال الكافرين"
+                "cueLabelAr": "غياب الشركاء وإضلال الكافرين",
+                "edgeLabelAr": "ضياع الشركاء"
               },
               {
                 "verse": 75,
                 "warshVerse": 74,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "العذاب بسبب المرح بالباطل"
+                "cueLabelAr": "العذاب بسبب المرح بالباطل",
+                "edgeLabelAr": "تعليل العذاب بالمرح"
+              },
+              {
+                "verse": 76,
+                "warshVerse": 75,
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "الخلود في أبواب جهنم",
+                "edgeLabelAr": "الخلود في جهنم"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 76,
-                "warshVerse": 75,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "الخلود في أبواب جهنم"
-              },
               {
                 "verse": 77,
                 "warshVerse": 76,
@@ -756,71 +869,79 @@
               {
                 "verse": 78,
                 "warshVerse": 77,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "قصص الرسل وقضاء الحق"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 79,
+              "warshVerse": 78,
+              "category": "tawhidCreation",
+              "cueKind": "camelDesert",
+              "cueLabelAr": "تسخير الأنعام للركوب والأكل"
+            },
+            "relation": "proof",
+            "relationLabelAr": "آيات التسخير",
             "slots": [
-              {
-                "verse": 79,
-                "warshVerse": 78,
-                "category": "tawhidCreation",
-                "cueKind": "camelDesert",
-                "cueLabelAr": "تسخير الأنعام للركوب والأكل"
-              },
               {
                 "verse": 80,
                 "warshVerse": 79,
                 "category": "tawhidCreation",
                 "cueKind": "shipArk",
-                "cueLabelAr": "منافع الأنعام وحمل الفلك"
+                "cueLabelAr": "منافع الأنعام وحمل الفلك",
+                "edgeLabelAr": "منافع الفلك والأنعام"
               },
               {
                 "verse": 81,
                 "warshVerse": 80,
                 "category": "tawhidCreation",
                 "cueKind": "question",
-                "cueLabelAr": "فأي آيات الله تنكرون"
+                "cueLabelAr": "فأي آيات الله تنكرون",
+                "edgeLabelAr": "استنكار الجحود"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 82,
+              "warshVerse": 81,
+              "category": "prophetsStory",
+              "cueKind": "earthPath",
+              "cueLabelAr": "السير للاعتبار بعاقبة الأمم"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "سنة إهلاك المكذبين",
             "slots": [
-              {
-                "verse": 82,
-                "warshVerse": 81,
-                "category": "prophetsStory",
-                "cueKind": "earthPath",
-                "cueLabelAr": "السير للاعتبار بعاقبة الأمم"
-              },
               {
                 "verse": 83,
                 "warshVerse": 82,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "استهزاء المكذبين ونزول العذاب"
+                "cueLabelAr": "استهزاء المكذبين ونزول العذاب",
+                "edgeLabelAr": "اغترار وتكذيب"
               },
               {
                 "verse": 84,
                 "warshVerse": 83,
                 "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "إقرارهم عند نزول البأس"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "إقرارهم المتأخر عند البأس",
+                "edgeLabelAr": "إيمان عند البأس"
+              },
+              {
+                "verse": 85,
+                "warshVerse": 84,
+                "category": "warningHell",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "سنة الله وفوات الأوان",
+                "edgeLabelAr": "سنة الخسران"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 85,
-              "warshVerse": 84,
-              "category": "warningHell",
-              "cueKind": "warningStop",
-              "cueLabelAr": "خسران الإيمان عند البأس"
-            }
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 82,
@@ -31,28 +32,35 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "skyGates",
+              "cueLabelAr": "انفطار السماء لنزول الملائكة",
+              "category": "hereafterUnseen"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "أهوال يوم القيامة",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "skyGates",
-                "cueLabelAr": "انفطار السماء لنزول الملائكة",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 2,
                 "cueKind": "starNight",
                 "cueLabelAr": "تساقط الكواكب وتناثرها",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "انتثار الكواكب"
               },
               {
                 "verse": 3,
                 "cueKind": "seaWaves",
                 "cueLabelAr": "تفجير البحار واختلاطها",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "تفجير البحار"
               },
               {
                 "verse": 4,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "بعثرة القبور وخروج الموتى",
+                "edgeLabelAr": "بعثرة القبور"
               }
             ]
           },
@@ -67,20 +75,28 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "question",
+              "cueLabelAr": "ما غرّك",
+              "category": "tawhidCreation"
+            },
+            "relation": "proof",
+            "relationLabelAr": "نعم الخلق والتسوية",
             "slots": [
               {
-                "verse": 6,
-                "cueKind": "question",
-                "cueLabelAr": "ما غرّك",
-                "category": "tawhidCreation"
-              },
-              {
                 "verse": 7,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "measureScale",
+                "cueLabelAr": "خلق الإنسان وتعديله",
+                "edgeLabelAr": "الخلق والتعديل"
               },
               {
                 "verse": 8,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "تركيب الصورة البشرية",
+                "edgeLabelAr": "التركيب في أحسن صورة"
               }
             ]
           }
@@ -103,88 +119,95 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 9,
+              "category": "warningHell",
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "التكذيب بيوم الجزاء"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 10,
+              "cueKind": "angelStream",
+              "cueLabelAr": "الملائكة الحافظون للأعمال",
+              "category": "hereafterUnseen"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "مهمة الملائكة الحفظة",
             "slots": [
-              {
-                "verse": 9,
-                "category": "warningHell",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "التكذيب بيوم الجزاء"
-              },
-              {
-                "verse": 10,
-                "cueKind": "angelStream",
-                "cueLabelAr": "الملائكة الحافظون للأعمال",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 11,
                 "cueKind": "penScroll",
                 "cueLabelAr": "ملائكة كرام كاتبون",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "كرام كاتبون"
               },
               {
                 "verse": 12,
                 "category": "hereafterUnseen",
-                "cueKind": "penScroll",
-                "cueLabelAr": "علم الكاتبين بأعمالكم"
+                "cueKind": "truthMirror",
+                "cueLabelAr": "علم الكاتبين بالأفعال",
+                "edgeLabelAr": "علمهم بالأفعال"
               }
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 13,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "نعيم الأبرار الدائم",
-                "category": "paradiseMercy"
-              },
-              {
-                "verse": 14,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "عذاب الفجار في الجحيم",
-                "category": "warningHell"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "الأبرار والفجار",
+            "rightHeaderAr": "نعيم الأبرار الدائم",
+            "rightColor": "sageGarden",
+            "rightVerses": [
+              13
+            ],
+            "rightWarshVerses": [
+              13
+            ],
+            "leftHeaderAr": "عذاب الفجار في الجحيم",
+            "leftColor": "terracotta",
+            "leftVerses": [
+              14,
+              15,
+              16
+            ],
+            "leftWarshVerses": [
+              14,
+              15,
+              16
+            ],
+            "verseCues": {
+              "13": "gateParadise",
+              "14": "warningFlame",
+              "15": "warningStop",
+              "16": "prisonGate"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 17,
+              "cueKind": "question",
+              "cueLabelAr": "ما يوم الدين",
+              "category": "hereafterUnseen"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تفخيم يوم الدين",
             "slots": [
-              {
-                "verse": 15,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "دخول الفجار النار"
-              },
-              {
-                "verse": 16,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "خلود الفجار في الجحيم"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 17,
-                "cueKind": "question",
-                "cueLabelAr": "ما يوم الدين",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 18,
                 "category": "hereafterUnseen",
-                "cueKind": "question",
-                "cueLabelAr": "تهويل يوم الدين"
+                "cueKind": "clockHour",
+                "cueLabelAr": "تهويل شأن يوم الدين",
+                "edgeLabelAr": "تأكيد التهويل"
               },
               {
                 "verse": 19,
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "الأمر يومئذ لله",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "تفرد الله بالأمر"
               }
             ]
           }

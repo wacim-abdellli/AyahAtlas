@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 73,
@@ -45,19 +46,19 @@
                 "category": "legislationEthics",
                 "cueKind": "prayerMat",
                 "cueLabelAr": "قيام الليل للصلاة"
-              },
-              {
-                "verse": 3,
-                "warshVerse": 2,
-                "category": "legislationEthics",
-                "cueKind": "nightMoon",
-                "cueLabelAr": "مقدار قيام الليل"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
+              {
+                "verse": 3,
+                "warshVerse": 2,
+                "category": "legislationEthics",
+                "cueKind": "nightMoon",
+                "cueLabelAr": "مقدار قيام الليل"
+              },
               {
                 "verse": 4,
                 "warshVerse": 3,
@@ -69,86 +70,101 @@
                 "verse": 5,
                 "warshVerse": 4,
                 "category": "legislationEthics",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "القرآن قول ثقيل"
-              },
-              {
-                "verse": 6,
-                "warshVerse": 5,
-                "category": "legislationEthics",
-                "cueKind": "nightMoon",
-                "cueLabelAr": "خشوع القيام في الليل"
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "عظمة القول الثقيل"
               }
             ]
           },
           {
+            "type": "contrast",
+            "labelAr": "الليل والنهار",
+            "rightHeaderAr": "ناشئة الليل وخشوعها",
+            "rightColor": "terracotta",
+            "rightVerses": [
+              6
+            ],
+            "rightWarshVerses": [
+              5
+            ],
+            "leftHeaderAr": "انشغال النهار ومعاشه",
+            "leftColor": "sageGarden",
+            "leftVerses": [
+              7
+            ],
+            "leftWarshVerses": [
+              6
+            ],
+            "verseCues": {
+              "6": "dayDawn",
+              "5": "nightMoon",
+              "7": "dayDawn"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 8,
+              "warshVerse": 7,
+              "cueKind": "heartPulse",
+              "cueLabelAr": "ذكر الله والتبتل إليه",
+              "category": "legislationEthics"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "الزاد الروحي والصبر",
             "slots": [
-              {
-                "verse": 7,
-                "warshVerse": 6,
-                "category": "legislationEthics",
-                "cueKind": "dayDawn",
-                "cueLabelAr": "النهار والمعاش"
-              },
-              {
-                "verse": 8,
-                "warshVerse": 7,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "ذكر الله والتبتل إليه",
-                "category": "legislationEthics"
-              },
               {
                 "verse": 9,
                 "warshVerse": 8,
                 "category": "tawhidCreation",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "اتخاذ الله وكيلًا"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "اتخاذ الله وكيلًا",
+                "edgeLabelAr": "التوكل على الله"
+              },
               {
                 "verse": 10,
                 "warshVerse": 9,
                 "category": "legislationEthics",
                 "cueKind": "oliveBranch",
-                "cueLabelAr": "الصبر والهجر الجميل"
-              },
-              {
-                "verse": 11,
-                "warshVerse": 10,
-                "category": "warningHell",
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "إمهال المكذبين قليلًا"
-              },
-              {
-                "verse": 12,
-                "warshVerse": 11,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "الأنكال والجحيم للمكذبين"
+                "cueLabelAr": "الصبر والهجر الجميل",
+                "edgeLabelAr": "الصبر والهجر الجميل"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 11,
+              "warshVerse": 10,
+              "category": "warningHell",
+              "cueKind": "hourglassTime",
+              "cueLabelAr": "إمهال المكذبين قليلًا"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "مآل المكذبين",
             "slots": [
+              {
+                "verse": 12,
+                "warshVerse": 11,
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "الأنكال والجحيم للمكذبين",
+                "edgeLabelAr": "أنكال وجحيم"
+              },
               {
                 "verse": 13,
                 "warshVerse": 12,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "طعام ذو غصة وعذاب"
+                "cueLabelAr": "طعام ذو غصة وعذاب",
+                "edgeLabelAr": "طعام ذو غصة"
               },
               {
                 "verse": 14,
                 "warshVerse": 13,
                 "category": "hereafterUnseen",
                 "cueKind": "mountains",
-                "cueLabelAr": "رجف الأرض وتفتت الجبال"
+                "cueLabelAr": "رجف الأرض وتفتت الجبال",
+                "edgeLabelAr": "رجف الأرض والجبال"
               }
             ]
           }
@@ -172,27 +188,31 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 15,
+              "warshVerse": 14,
+              "cueKind": "staffSign",
+              "cueLabelAr": "موسى رسولًا إلى فرعون",
+              "category": "prophetsStory"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "عبرة فرعون والوعيد",
             "slots": [
-              {
-                "verse": 15,
-                "warshVerse": 14,
-                "cueKind": "staffSign",
-                "cueLabelAr": "موسى رسولًا إلى فرعون",
-                "category": "prophetsStory"
-              },
               {
                 "verse": 16,
                 "warshVerse": 15,
                 "category": "prophetsStory",
                 "cueKind": "floodWave",
-                "cueLabelAr": "عقاب فرعون لعصيانه"
+                "cueLabelAr": "عقاب فرعون لعصيانه",
+                "edgeLabelAr": "عقاب عصيان فرعون"
               },
               {
                 "verse": 17,
                 "warshVerse": 16,
                 "category": "hereafterUnseen",
                 "cueKind": "question",
-                "cueLabelAr": "هول يوم يشيب الولدان"
+                "cueLabelAr": "هول يوم يشيب الولدان",
+                "edgeLabelAr": "هول يوم يشيب الولدان"
               }
             ]
           },

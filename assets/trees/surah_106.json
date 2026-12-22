@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 106,
@@ -30,49 +31,47 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "camelDesert",
+              "cueLabelAr": "إيلاف قريش وأمنهم",
+              "category": "legislationEthics"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 2,
+              "cueKind": "desertTents",
+              "cueLabelAr": "رحلة الشتاء والصيف",
+              "category": "legislationEthics"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "أثر الإيلاف وذكر النعم",
             "slots": [
               {
-                "verse": 1,
-                "cueKind": "camelDesert",
-                "cueLabelAr": "إيلاف قريش وأمنهم",
-                "category": "legislationEthics"
+                "verse": 3,
+                "cueKind": "kaabaHouse",
+                "cueLabelAr": "رب هذا البيت",
+                "category": "legislationEthics",
+                "edgeLabelAr": "عبادة رب البيت"
               },
               {
-                "verse": 2,
-                "cueKind": "desertTents",
-                "cueLabelAr": "رحلة الشتاء والصيف",
+                "verse": 4,
+                "cueKind": "tableBounty",
+                "cueLabelAr": "الإطعام والأمن من الخوف",
+                "category": "legislationEthics",
+                "edgeLabelAr": "الإطعام والأمن"
+              },
+              {
+                "verse": 5,
+                "cueKind": "tableBounty",
+                "cueLabelAr": "الإطعام والأمن من الخوف",
+                "editionOnly": "warsh",
                 "category": "legislationEthics"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 3,
-              "cueKind": "kaabaHouse",
-              "cueLabelAr": "رب هذا البيت",
-              "category": "legislationEthics"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 4,
-              "cueKind": "tableBounty",
-              "cueLabelAr": "الإطعام والأمن من الخوف",
-              "category": "legislationEthics"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 5,
-              "cueKind": "tableBounty",
-              "cueLabelAr": "الإطعام والأمن من الخوف",
-              "editionOnly": "warsh",
-              "category": "legislationEthics"
-            }
           }
         ],
         "category": "legislationEthics"

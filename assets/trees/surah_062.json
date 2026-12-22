@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 62,
@@ -30,89 +31,102 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "heavensLayers",
+              "category": "tawhidCreation",
+              "cueLabelAr": "تسبيح الخلائق للملك القدوس"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 2,
+              "category": "tawhidCreation",
+              "cueKind": "bookKitab",
+              "cueLabelAr": "بعثة الرسول وتعليم الكتاب"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "شمول البعثة والفضل",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "heavensLayers",
-                "category": "tawhidCreation",
-                "cueLabelAr": "تسبيح الخلائق للملك القدوس"
-              },
-              {
-                "verse": 2,
-                "category": "tawhidCreation",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "بعثة الرسول وتعليم الكتاب"
-              },
               {
                 "verse": 3,
                 "category": "tawhidCreation",
                 "cueKind": "communityCircle",
-                "cueLabelAr": "بعثة الرسول للآتين بعدهم"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "بعثة الرسول للآتين بعدهم",
+                "edgeLabelAr": "عموم الرسالة"
+              },
               {
                 "verse": 4,
                 "category": "tawhidCreation",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "إيتاء الله الفضل لمن يشاء"
-              },
-              {
-                "verse": 5,
-                "category": "warningHell",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "حمل التوراة بلا عمل"
-              },
-              {
-                "verse": 6,
-                "category": "warningHell",
-                "cueKind": "question",
-                "cueLabelAr": "تحدي اليهود بتمني الموت"
+                "cueLabelAr": "إيتاء الله الفضل لمن يشاء",
+                "edgeLabelAr": "فضل الله العظيم"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "category": "warningHell",
+              "cueKind": "bookKitab",
+              "cueLabelAr": "حمل التوراة بلا عمل"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "category": "warningHell",
+              "cueKind": "question",
+              "cueLabelAr": "تحدي اليهود بتمني الموت"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "تحديهم وهروبهم من الموت",
             "slots": [
               {
                 "verse": 7,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "إحجامهم عن تمني الموت"
+                "cueLabelAr": "إحجامهم عن تمني الموت",
+                "edgeLabelAr": "إحجامهم عن التمني"
               },
               {
                 "verse": 8,
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
-                "cueLabelAr": "ملاقاة الموت والرد للحساب"
-              },
-              {
-                "verse": 9,
-                "nidaKind": "believers",
-                "category": "nidaCall",
-                "cueKind": "mosqueDome",
-                "cueLabelAr": "السعي لصلاة الجمعة وترك البيع"
+                "cueLabelAr": "ملاقاة الموت والرد للحساب",
+                "edgeLabelAr": "ملاقاة الموت والحساب"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 9,
+              "nidaKind": "believers",
+              "category": "nidaCall",
+              "cueKind": "mosqueDome",
+              "cueLabelAr": "السعي لصلاة الجمعة وترك البيع"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "آداب الجمعة وما بعدها",
             "slots": [
               {
                 "verse": 10,
                 "category": "legislationEthics",
                 "cueKind": "earthPath",
-                "cueLabelAr": "الانتشار في الأرض لطلب الرزق"
+                "cueLabelAr": "الانتشار في الأرض لطلب الرزق",
+                "edgeLabelAr": "الانتشار للرزق بعدها"
               },
               {
                 "verse": 11,
                 "category": "legislationEthics",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "ثواب الله خير من التجارة"
+                "cueLabelAr": "ثواب الله خير من التجارة",
+                "edgeLabelAr": "تقديم ما عند الله"
               }
             ]
           }

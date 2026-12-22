@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 111,
@@ -31,43 +32,44 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "warningStop",
+              "cueLabelAr": "هلاك أبي لهب وخسرانه",
+              "category": "warningHell"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "خسارة أبي لهب ومصيره",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "warningStop",
-                "cueLabelAr": "هلاك أبي لهب وخسرانه",
-                "category": "warningHell"
-              },
               {
                 "verse": 2,
                 "cueKind": "coinWealth",
                 "cueLabelAr": "لا يغنيه ماله وكسبه",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "لا يغنيه ماله"
+              },
+              {
+                "verse": 3,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "ذات لهب",
+                "category": "warningHell",
+                "edgeLabelAr": "صلي نار ذات لهب"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 3,
-              "cueKind": "warningFlame",
-              "cueLabelAr": "ذات لهب",
-              "category": "warningHell"
-            }
           },
           {
             "type": "fork",
             "slots": [
               {
                 "verse": 4,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "مصير امرأته حمالة الحطب",
+                "cueKind": "fireAsh",
+                "cueLabelAr": "امرأته حمالة الحطب",
                 "category": "warningHell"
               },
               {
                 "verse": 5,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "حبل من مسد للنار",
+                "cueKind": "prisonGate",
+                "cueLabelAr": "حبل من مسد بعنقها",
                 "category": "warningHell"
               }
             ]

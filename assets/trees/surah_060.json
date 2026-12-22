@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 60,
@@ -31,102 +32,124 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "warningStop",
+              "nidaKind": "believers",
+              "category": "nidaCall",
+              "refrainGroup": "s60-believers",
+              "refrainIndex": 1,
+              "refrainTotal": 3,
+              "cueLabelAr": "النهي عن موالاة الأعداء"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "تعليل النهي وعاقبته",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "warningStop",
-                "nidaKind": "believers",
-                "category": "nidaCall",
-                "refrainGroup": "s60-believers",
-                "refrainIndex": 1,
-                "refrainTotal": 3,
-                "cueLabelAr": "النهي عن موالاة الأعداء"
-              },
               {
                 "verse": 2,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "عداوة الكفار وأذاهم"
+                "cueLabelAr": "عداوة الكفار وأذاهم",
+                "edgeLabelAr": "عداوة الكفار"
               },
               {
                 "verse": 3,
                 "category": "hereafterUnseen",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "الفصل بين الناس يوم القيامة"
+                "cueLabelAr": "الفصل بين الناس يوم القيامة",
+                "edgeLabelAr": "لا تنفع القرابة"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 4,
+              "category": "prophetsStory",
+              "cueKind": "crownHonor",
+              "cueLabelAr": "أسوة حسنة في إبراهيم"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تفصيل الأسوة بإبراهيم",
             "slots": [
-              {
-                "verse": 4,
-                "category": "prophetsStory",
-                "cueKind": "crownHonor",
-                "cueLabelAr": "أسوة حسنة في إبراهيم"
-              },
               {
                 "verse": 5,
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
-                "cueLabelAr": "دعاء إبراهيم بالمغفرة والعصمة"
+                "cueLabelAr": "دعاء إبراهيم بالمغفرة والعصمة",
+                "edgeLabelAr": "دعاء التضرع"
               },
               {
                 "verse": 6,
                 "category": "legislationEthics",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "الاقتداء بالأنبياء وطلب الآخرة"
+                "cueLabelAr": "الاقتداء بالأنبياء وطلب الآخرة",
+                "edgeLabelAr": "شروط الاقتداء"
               }
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 7,
-                "category": "legislationEthics",
-                "cueKind": "oliveBranch",
-                "cueLabelAr": "تبديل العداوة مودة وإسلامًا"
-              },
-              {
-                "verse": 8,
-                "category": "legislationEthics",
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "البر والقسط مع المسالمين"
-              },
-              {
-                "verse": 9,
-                "category": "legislationEthics",
-                "cueKind": "warningStop",
-                "cueLabelAr": "النهي عن موالاة المحاربين"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 7,
+              "category": "legislationEthics",
+              "cueKind": "oliveBranch",
+              "cueLabelAr": "تبديل العداوة مودة وإسلامًا"
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "معاملة المسالم والمحارب",
+            "rightHeaderAr": "البر والقسط مع المسالمين",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              8
+            ],
+            "rightWarshVerses": [
+              8
+            ],
+            "leftHeaderAr": "النهي عن موالاة المحاربين",
+            "leftColor": "indigo",
+            "leftVerses": [
+              9
+            ],
+            "leftWarshVerses": [
+              9
+            ],
+            "verseCues": {
+              "8": "scalesJustice",
+              "9": "warningStop"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 10,
+              "nidaKind": "believers",
+              "category": "nidaCall",
+              "cueKind": "familyHome",
+              "refrainGroup": "s60-believers",
+              "refrainIndex": 2,
+              "refrainTotal": 3,
+              "cueLabelAr": "أحكام المهاجرات المؤمنات"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أحكام النساء المؤمنات",
             "slots": [
-              {
-                "verse": 10,
-                "nidaKind": "believers",
-                "category": "nidaCall",
-                "cueKind": "familyHome",
-                "refrainGroup": "s60-believers",
-                "refrainIndex": 2,
-                "refrainTotal": 3,
-                "cueLabelAr": "أحكام المهاجرات المؤمنات"
-              },
               {
                 "verse": 11,
                 "category": "legislationEthics",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "إنصاف الأزواج برد المهور"
+                "cueLabelAr": "إنصاف الأزواج برد المهور",
+                "edgeLabelAr": "إنصاف المهور"
               },
               {
                 "verse": 12,
                 "nidaKind": "prophet",
                 "category": "nidaCall",
                 "cueKind": "covenantSeal",
-                "cueLabelAr": "بيعة النساء المؤمنات للنبي"
+                "cueLabelAr": "بيعة النساء المؤمنات للنبي",
+                "edgeLabelAr": "بيعة المؤمنات"
               }
             ]
           },

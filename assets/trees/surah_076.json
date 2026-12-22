@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 76,
@@ -43,14 +44,34 @@
                 "category": "tawhidCreation",
                 "cueKind": "waterPasture",
                 "cueLabelAr": "الخلق من نطفة أمشاج"
-              },
-              {
-                "verse": 3,
-                "cueKind": "pathStraight",
-                "cueLabelAr": "هديناه السبيل",
-                "category": "tawhidCreation"
               }
             ]
+          },
+          {
+            "type": "contrast",
+            "labelAr": "الشاكر والكفور",
+            "rightHeaderAr": "طريق الشكر والإيمان",
+            "rightColor": "amberOchre",
+            "rightVerses": [],
+            "rightWarshVerses": [],
+            "leftHeaderAr": "طريق الكفر والجحود",
+            "leftColor": "indigo",
+            "leftVerses": [],
+            "leftWarshVerses": [],
+            "splitVerse": 3,
+            "splitWarshVerse": 3,
+            "rightClause": {
+              "startWord": 0,
+              "endWord": 5,
+              "cueKind": "pathStraight",
+              "cueLabelAr": "طريق الشكر والإيمان"
+            },
+            "leftClause": {
+              "startWord": 5,
+              "endWord": 8,
+              "cueKind": "truthMirror",
+              "cueLabelAr": "طريق الكفر والجحود"
+            }
           },
           {
             "type": "fork",
@@ -77,47 +98,55 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 7,
+              "category": "paradiseMercy",
+              "cueKind": "covenantSeal",
+              "cueLabelAr": "الوفاء بالنذر وخوف اليوم"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أعمال الأبرار",
             "slots": [
-              {
-                "verse": 7,
-                "category": "paradiseMercy",
-                "cueKind": "covenantSeal",
-                "cueLabelAr": "الوفاء بالنذر وخوف اليوم"
-              },
               {
                 "verse": 8,
                 "cueKind": "handsCharity",
                 "cueLabelAr": "يطعمون الطعام",
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "edgeLabelAr": "إطعام المحتاجين"
               },
               {
                 "verse": 9,
                 "category": "paradiseMercy",
-                "cueKind": "handsCharity",
-                "cueLabelAr": "الإطعام خالصًا لوجه الله"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "إخلاصهم لوجه الله",
+                "edgeLabelAr": "إخلاص لوجه الله"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 10,
+              "category": "hereafterUnseen",
+              "cueKind": "clockHour",
+              "cueLabelAr": "الخوف من اليوم العبوس"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "ثمرة الخوف",
             "slots": [
-              {
-                "verse": 10,
-                "category": "hereafterUnseen",
-                "cueKind": "clockHour",
-                "cueLabelAr": "الخوف من اليوم العبوس"
-              },
               {
                 "verse": 11,
                 "category": "paradiseMercy",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "وقاية شر اليوم ونضرتهم"
+                "cueLabelAr": "وقاية شر اليوم ونضرتهم",
+                "edgeLabelAr": "وقاية ونضرة"
               },
               {
                 "verse": 12,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "cueLabelAr": "الجنة والنعيم",
+                "edgeLabelAr": "جنة وحرير"
               }
             ]
           }
@@ -145,77 +174,86 @@
               {
                 "verse": 13,
                 "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "cueKind": "throneCouch",
+                "cueLabelAr": "الاتكاء على الأرائك"
               },
               {
                 "verse": 14,
                 "cueKind": "gardenTree",
                 "cueLabelAr": "دنو ظلالها وتذليل قطوفها",
                 "category": "paradiseMercy"
-              },
-              {
-                "verse": 15,
-                "category": "paradiseMercy",
-                "cueKind": "cupPure",
-                "cueLabelAr": "الكأس والشراب الطهور"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 15,
+              "category": "paradiseMercy",
+              "cueKind": "cupPure",
+              "cueLabelAr": "الكأس والشراب الطهور"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أكواب وشراب",
             "slots": [
               {
                 "verse": 16,
                 "category": "paradiseMercy",
-                "cueKind": "cupPure",
-                "cueLabelAr": "قوارير الفضة المقدرة"
+                "cueKind": "measureScale",
+                "cueLabelAr": "قوارير فضة مقدّرة",
+                "edgeLabelAr": "تقدير الفضة"
               },
               {
                 "verse": 17,
                 "category": "paradiseMercy",
-                "cueKind": "cupPure",
-                "cueLabelAr": "الكأس والشراب الطهور"
+                "cueKind": "tableBounty",
+                "cueLabelAr": "شراب بمزاج الزنجبيل",
+                "edgeLabelAr": "مزاج الزنجبيل"
               },
               {
                 "verse": 18,
                 "cueKind": "waterSpring",
                 "cueLabelAr": "عين تسمى سلسبيلًا",
-                "category": "paradiseMercy"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 19,
                 "category": "paradiseMercy",
-                "cueKind": "pearlTreasure",
-                "cueLabelAr": "ولدان كاللؤلؤ المنثور"
-              },
-              {
-                "verse": 20,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
-              },
-              {
-                "verse": 21,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
+                "edgeLabelAr": "عين السلسبيل"
               }
             ]
           },
           {
             "type": "single",
             "slot": {
-              "verse": 22,
+              "verse": 19,
+              "category": "paradiseMercy",
+              "cueKind": "pearlTreasure",
+              "cueLabelAr": "ولدان كاللؤلؤ المنثور"
+            }
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 20,
               "category": "paradiseMercy",
               "cueKind": "gateParadise",
               "cueLabelAr": "الجنة والنعيم"
-            }
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تمام النعيم",
+            "slots": [
+              {
+                "verse": 21,
+                "category": "paradiseMercy",
+                "cueKind": "shirtGarment",
+                "cueLabelAr": "ثياب السندس والإستبرق",
+                "edgeLabelAr": "حلل وأساور"
+              },
+              {
+                "verse": 22,
+                "category": "paradiseMercy",
+                "cueKind": "crownHonor",
+                "cueLabelAr": "جزاء السعي المشكور",
+                "edgeLabelAr": "جزاء السعي"
+              }
+            ]
           }
         ],
         "transitionFromPrevAr": "عطاء الأبرار",
@@ -238,36 +276,41 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 23,
+              "cueKind": "bookKitab",
+              "cueLabelAr": "نزلنا القرآن",
+              "category": "legislationEthics"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "ثبات وعبادة",
             "slots": [
-              {
-                "verse": 23,
-                "cueKind": "bookKitab",
-                "cueLabelAr": "نزلنا القرآن",
-                "category": "legislationEthics"
-              },
               {
                 "verse": 24,
                 "category": "legislationEthics",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "الصبر وعدم طاعة الآثم"
+                "cueLabelAr": "الصبر وعدم طاعة الآثم",
+                "edgeLabelAr": "الصبر والثبات"
               },
               {
                 "verse": 25,
                 "cueKind": "dawnLight",
                 "cueLabelAr": "بكرة وأصيلًا",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "edgeLabelAr": "ذكر البكرة والأصيل"
+              },
+              {
+                "verse": 26,
+                "category": "legislationEthics",
+                "cueKind": "prayerMat",
+                "cueLabelAr": "قيام الليل والتهجد",
+                "edgeLabelAr": "تهجد الليل"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 26,
-                "category": "legislationEthics",
-                "cueKind": "prayerMat",
-                "cueLabelAr": "قيام الليل والتهجد"
-              },
               {
                 "verse": 27,
                 "category": "hereafterUnseen",
@@ -276,7 +319,9 @@
               },
               {
                 "verse": 28,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "إحكام الخلق والإبدال"
               }
             ]
           },
@@ -291,11 +336,15 @@
               },
               {
                 "verse": 30,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "الهداية بمشيئة الله وحكمته"
               },
               {
                 "verse": 31,
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "الرحمة والعذاب للظالمين"
               }
             ]
           }

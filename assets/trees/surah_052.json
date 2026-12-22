@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 52,
@@ -31,27 +32,31 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "mountains",
+              "category": "tawhidCreation",
+              "cueLabelAr": "القسم بجبل الطور"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أقسام الطور والكتاب",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "mountains",
-                "category": "tawhidCreation",
-                "cueLabelAr": "القسم بجبل الطور"
-              },
               {
                 "verse": 2,
                 "warshVerse": 1,
                 "editionOnly": "hafs",
                 "category": "tawhidCreation",
                 "cueKind": "penScroll",
-                "cueLabelAr": "القسم بالكتاب المسطور"
+                "cueLabelAr": "القسم بالكتاب المسطور",
+                "edgeLabelAr": "الكتاب المسطور"
               },
               {
                 "verse": 3,
                 "warshVerse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "في رق منشور مفتوح"
+                "cueLabelAr": "في رق منشور مفتوح",
+                "edgeLabelAr": "في رق منشور"
               }
             ]
           },
@@ -83,40 +88,45 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 7,
+              "warshVerse": 6,
+              "category": "warningHell",
+              "cueKind": "warningStop",
+              "cueLabelAr": "وقوع عذاب الله بالكافرين"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "حتمية العذاب وأهواله",
             "slots": [
-              {
-                "verse": 7,
-                "warshVerse": 6,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "وقوع عذاب الله بالكافرين"
-              },
               {
                 "verse": 8,
                 "warshVerse": 7,
                 "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "عذاب لا دافع له"
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "عذاب محتوم لا دافع له",
+                "edgeLabelAr": "لا دافع له"
               },
               {
                 "verse": 9,
                 "warshVerse": 8,
                 "category": "hereafterUnseen",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "اضطراب السماء يوم القيامة"
+                "cueLabelAr": "اضطراب السماء يوم القيامة",
+                "edgeLabelAr": "موران السماء"
+              },
+              {
+                "verse": 10,
+                "warshVerse": 9,
+                "category": "hereafterUnseen",
+                "cueKind": "mountains",
+                "cueLabelAr": "تسيير الجبال يوم القيامة",
+                "edgeLabelAr": "تسيير الجبال"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 10,
-                "warshVerse": 9,
-                "category": "hereafterUnseen",
-                "cueKind": "mountains",
-                "cueLabelAr": "تسيير الجبال يوم القيامة"
-              },
               {
                 "verse": 11,
                 "warshVerse": 10,
@@ -135,49 +145,60 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 13,
+              "warshVerse": 12,
+              "category": "warningHell",
+              "cueKind": "warningFlame",
+              "cueLabelAr": "دفعهم إلى نار جهنم"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "الدفع إلى النار وتوبيخهم",
             "slots": [
-              {
-                "verse": 13,
-                "warshVerse": 12,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "دفعهم إلى نار جهنم"
-              },
               {
                 "verse": 14,
                 "warshVerse": 12,
                 "editionOnly": "hafs",
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "توبيخهم بنار جهنم"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "توبيخ المكذبين عند النار",
+                "edgeLabelAr": "توبيخهم بالنار"
               },
               {
                 "verse": 15,
                 "warshVerse": 13,
                 "category": "warningHell",
                 "cueKind": "question",
-                "cueLabelAr": "تبكيت المعذبين عند العذاب"
+                "cueLabelAr": "تبكيت المعذبين عند العذاب",
+                "edgeLabelAr": "تبكيت المعذبين"
               }
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 16,
-                "warshVerse": 14,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "دخول النار وجزاء الأعمال"
-              },
-              {
-                "verse": 17,
-                "warshVerse": 15,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "الجحيم ونعيم المتقين",
+            "rightHeaderAr": "عذاب المكذبين بالنار",
+            "rightColor": "terracotta",
+            "rightVerses": [
+              16
+            ],
+            "rightWarshVerses": [
+              14
+            ],
+            "leftHeaderAr": "جنات المتقين ونعيمهم",
+            "leftColor": "sageGarden",
+            "leftVerses": [
+              17
+            ],
+            "leftWarshVerses": [
+              15
+            ],
+            "verseCues": {
+              "16": "warningFlame",
+              "14": "warningFlame",
+              "17": "gateParadise",
+              "15": "gateParadise"
+            }
           }
         ],
         "category": "hereafterUnseen"
@@ -199,27 +220,31 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 18,
+              "warshVerse": 16,
+              "cueKind": "openDoorMercy",
+              "category": "paradiseMercy",
+              "cueLabelAr": "تنعمهم بعطاء الله ووقايته"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "مظاهر نعيم المتقين",
             "slots": [
-              {
-                "verse": 18,
-                "warshVerse": 16,
-                "cueKind": "gateParadise",
-                "category": "paradiseMercy",
-                "cueLabelAr": "نعيمهم والوقاية من الجحيم"
-              },
               {
                 "verse": 19,
                 "warshVerse": 17,
                 "category": "paradiseMercy",
                 "cueKind": "tableBounty",
-                "cueLabelAr": "كلوا واشربوا هنيئًا"
+                "cueLabelAr": "كلوا واشربوا هنيئًا",
+                "edgeLabelAr": "أكل وشرب هنيء"
               },
               {
                 "verse": 20,
                 "warshVerse": 18,
                 "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "سرر مصفوفة وحور عين"
+                "cueKind": "throneCouch",
+                "cueLabelAr": "سرر مصفوفة وحور عين",
+                "edgeLabelAr": "السرر والحور العين"
               }
             ]
           },
@@ -239,97 +264,106 @@
                 "category": "paradiseMercy",
                 "cueKind": "fruitHarvest",
                 "cueLabelAr": "إمدادهم بفاكهة ولحم"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 23,
                 "warshVerse": 21,
                 "category": "paradiseMercy",
                 "cueKind": "cupPure",
                 "cueLabelAr": "الكأس والشراب الطهور"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 24,
                 "warshVerse": 22,
                 "category": "paradiseMercy",
                 "cueKind": "pearlTreasure",
                 "cueLabelAr": "غلمان كاللؤلؤ المكنون"
-              },
-              {
-                "verse": 25,
-                "warshVerse": 23,
-                "category": "paradiseMercy",
-                "cueKind": "echoVoice",
-                "cueLabelAr": "تساؤل أهل الجنة"
-              },
-              {
-                "verse": 26,
-                "warshVerse": 24,
-                "category": "paradiseMercy",
-                "cueKind": "echoVoice",
-                "cueLabelAr": "إشفاقهم من العذاب في الدنيا"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 25,
+              "warshVerse": 23,
+              "category": "paradiseMercy",
+              "cueKind": "echoVoice",
+              "cueLabelAr": "تساؤل أهل الجنة"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "حوار أهل الجنة",
             "slots": [
+              {
+                "verse": 26,
+                "warshVerse": 24,
+                "category": "paradiseMercy",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "تذكر خوفهم وإشفاقهم بالدنيا",
+                "edgeLabelAr": "خوفهم في الدنيا"
+              },
               {
                 "verse": 27,
                 "warshVerse": 25,
                 "category": "paradiseMercy",
                 "cueKind": "mercyDrop",
-                "cueLabelAr": "منة الله والوقاية من العذاب"
+                "cueLabelAr": "منة الله والوقاية من العذاب",
+                "edgeLabelAr": "منة الله ووقايته"
               },
               {
                 "verse": 28,
                 "warshVerse": 26,
                 "category": "paradiseMercy",
                 "cueKind": "duaHands",
-                "cueLabelAr": "دعاؤهم الله البر الرحيم"
-              },
-              {
-                "verse": 29,
-                "warshVerse": 27,
-                "category": "prophetsStory",
-                "cueKind": "lighthouseGuide",
-                "cueLabelAr": "التذكير ونفي الكهانة والجنون"
+                "cueLabelAr": "دعاؤهم الله البر الرحيم",
+                "edgeLabelAr": "دعاؤهم البر الرحيم"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 29,
+              "warshVerse": 27,
+              "category": "prophetsStory",
+              "cueKind": "lighthouseGuide",
+              "cueLabelAr": "التذكير ونفي الكهانة والجنون"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "تبرئة النبي ورد التربص",
             "slots": [
               {
                 "verse": 30,
                 "warshVerse": 28,
                 "category": "prophetsStory",
                 "cueKind": "question",
-                "cueLabelAr": "تربصهم بالرسول الموت"
+                "cueLabelAr": "تربصهم بالرسول الموت",
+                "edgeLabelAr": "دعوى الشعر والتربص"
               },
               {
                 "verse": 31,
                 "warshVerse": 29,
                 "category": "warningHell",
                 "cueKind": "hourglassTime",
-                "cueLabelAr": "انتظار عاقبة المكذبين"
-              },
-              {
-                "verse": 32,
-                "warshVerse": 30,
-                "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "طغيان المكذبين لا عقولهم"
+                "cueLabelAr": "انتظار عاقبة المكذبين",
+                "edgeLabelAr": "الرد بمقابلة التربص"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
+              {
+                "verse": 32,
+                "warshVerse": 30,
+                "category": "tawhidCreation",
+                "cueKind": "question",
+                "cueLabelAr": "طغيان المكذبين لا عقولهم"
+              },
               {
                 "verse": 33,
                 "warshVerse": 31,
@@ -341,8 +375,8 @@
                 "verse": 34,
                 "warshVerse": 32,
                 "category": "tawhidCreation",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "تحدي الإتيان بمثل القرآن"
+                "cueKind": "penScroll",
+                "cueLabelAr": "تحدي الإتيان بحديث مثله"
               }
             ]
           }
@@ -367,27 +401,31 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 35,
+              "warshVerse": 33,
+              "cueKind": "question",
+              "category": "tawhidCreation",
+              "cueLabelAr": "أم خلقوا من غير خالق؟"
+            },
+            "relation": "proof",
+            "relationLabelAr": "براهين الخالقية والملك",
             "slots": [
-              {
-                "verse": 35,
-                "warshVerse": 33,
-                "cueKind": "question",
-                "category": "tawhidCreation",
-                "cueLabelAr": "أم خلقوا من غير خالق؟"
-              },
               {
                 "verse": 36,
                 "warshVerse": 34,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "خالق السماوات والأرض"
+                "cueLabelAr": "خالق السماوات والأرض",
+                "edgeLabelAr": "خلق السماوات والأرض"
               },
               {
                 "verse": 37,
                 "warshVerse": 35,
                 "category": "tawhidCreation",
                 "cueKind": "question",
-                "cueLabelAr": "أم عندهم خزائن الرزق؟"
+                "cueLabelAr": "أم عندهم خزائن الرزق؟",
+                "edgeLabelAr": "خزائن الرزق والنبوة"
               }
             ]
           },
@@ -398,22 +436,15 @@
                 "verse": 38,
                 "warshVerse": 36,
                 "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "أم لهم سلم للسماء؟"
+                "cueKind": "ladderAscend",
+                "cueLabelAr": "أم لهم سلم للسماء"
               },
               {
                 "verse": 39,
                 "warshVerse": 37,
                 "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "إبطال نسبة البنات لله"
-              },
-              {
-                "verse": 40,
-                "warshVerse": 38,
-                "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "أم تسألهم أجر التبليغ؟"
+                "cueKind": "pairs",
+                "cueLabelAr": "نسبة البنات لله والبنون لهم"
               }
             ]
           },
@@ -421,12 +452,24 @@
             "type": "fork",
             "slots": [
               {
+                "verse": 40,
+                "warshVerse": 38,
+                "category": "tawhidCreation",
+                "cueKind": "coinWealth",
+                "cueLabelAr": "أجر التبليغ والمغرم المثقل"
+              },
+              {
                 "verse": 41,
                 "warshVerse": 39,
                 "category": "tawhidCreation",
                 "cueKind": "penScroll",
                 "cueLabelAr": "أم عندهم الغيب يكتبون؟"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 42,
                 "warshVerse": 40,
@@ -440,45 +483,49 @@
                 "category": "tawhidCreation",
                 "cueKind": "question",
                 "cueLabelAr": "تنزيه الله عن الشرك"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 44,
                 "warshVerse": 42,
                 "category": "warningHell",
                 "cueKind": "rainCloud",
                 "cueLabelAr": "سقوط كسف السماء وعنادهم"
-              },
-              {
-                "verse": 45,
-                "warshVerse": 43,
-                "category": "hereafterUnseen",
-                "cueKind": "clockHour",
-                "cueLabelAr": "ملاقاة يومهم الذي يصعقون"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 45,
+              "warshVerse": 43,
+              "category": "hereafterUnseen",
+              "cueKind": "clockHour",
+              "cueLabelAr": "ملاقاة يومهم الذي يصعقون"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "وعيد يوم الصعق",
+            "slots": [
               {
                 "verse": 46,
                 "warshVerse": 44,
                 "category": "hereafterUnseen",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "بطلان كيدهم ولا ينصرون"
+                "cueLabelAr": "بطلان كيدهم ولا ينصرون",
+                "edgeLabelAr": "بطلان الكيد والنصرة"
+              },
+              {
+                "verse": 47,
+                "warshVerse": 45,
+                "category": "warningHell",
+                "cueKind": "warningStop",
+                "cueLabelAr": "عذاب الظالمين قبل الآخرة",
+                "edgeLabelAr": "عذاب دون الآخرة"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 47,
-                "warshVerse": 45,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "عذاب الظالمين قبل الآخرة"
-              },
               {
                 "verse": 48,
                 "warshVerse": 46,

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 113,
@@ -40,35 +41,35 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 2,
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "الاستعاذة من الشر",
+              "category": "warningHell"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "الشرور المستعاذ منها",
             "slots": [
-              {
-                "verse": 2,
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "الاستعاذة من الشر",
-                "category": "warningHell"
-              },
               {
                 "verse": 3,
                 "cueKind": "eclipseShadow",
                 "cueLabelAr": "غاسق إذا وقب",
-                "category": "warningHell"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "warningHell",
+                "edgeLabelAr": "شر الغاسق ليلًا"
+              },
               {
                 "verse": 4,
                 "cueKind": "shadowDark",
                 "cueLabelAr": "الاستعاذة من شر السحر",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "شر النفاثات في العقد"
               },
               {
                 "verse": 5,
                 "cueKind": "shieldRefuge",
                 "cueLabelAr": "الاستعاذة من شر الحاسد",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "شر الحاسد"
               }
             ]
           }

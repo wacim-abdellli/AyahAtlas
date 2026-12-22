@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 80,
@@ -31,31 +32,35 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "category": "prophetsStory",
+              "cueKind": "shadowDark",
+              "cueLabelAr": "عبوس الوجه والإعراض"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "سبب العتاب",
             "slots": [
-              {
-                "verse": 1,
-                "category": "prophetsStory"
-              },
               {
                 "verse": 2,
-                "category": "prophetsStory"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "prophetsStory",
+                "cueKind": "blindVeil",
+                "cueLabelAr": "مجيء ابن أم مكتوم الأعمى",
+                "edgeLabelAr": "مجيء الأعمى"
+              },
               {
                 "verse": 3,
                 "cueKind": "lanternLight",
                 "cueLabelAr": "تزكي الأعمى وتطهره",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "لعله يتزكى"
               },
               {
                 "verse": 4,
                 "cueKind": "echoVoice",
                 "cueLabelAr": "انتفاعه بالموعظة والذكرى",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "ينتفع بالذكرى"
               }
             ]
           },
@@ -70,10 +75,25 @@
               },
               {
                 "verse": 6,
-                "category": "prophetsStory"
-              },
+                "category": "prophetsStory",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "الإقبال على المستغني بالقول"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 7,
+                "category": "prophetsStory",
+                "cueKind": "question",
+                "cueLabelAr": "لا تبعة عليك في كفره"
+              },
+              {
+                "verse": 8,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "السعي في طلب الخير",
                 "category": "prophetsStory"
               }
             ]
@@ -82,12 +102,6 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 8,
-                "cueKind": "pathStraight",
-                "cueLabelAr": "السعي في طلب الخير",
-                "category": "prophetsStory"
-              },
-              {
                 "verse": 9,
                 "category": "prophetsStory",
                 "cueKind": "heartPulse",
@@ -95,7 +109,9 @@
               },
               {
                 "verse": 10,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "soundWaveBlock",
+                "cueLabelAr": "التشاغل عن طالب الحق"
               }
             ]
           },
@@ -111,37 +127,42 @@
               {
                 "verse": 12,
                 "category": "legislationEthics",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "الاتعاظ بالقرآن وذكر الله"
+                "cueKind": "lighthouseGuide",
+                "cueLabelAr": "الاتعاظ والاهتداء بالقرآن"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 13,
+              "cueKind": "penScroll",
+              "cueLabelAr": "صحف مكرمة عند الملائكة",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أوصاف الصحف",
             "slots": [
-              {
-                "verse": 13,
-                "cueKind": "penScroll",
-                "cueLabelAr": "صحف مكرمة عند الملائكة",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 14,
                 "category": "tawhidCreation",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "صحف مرفوعة مطهرة"
+                "cueLabelAr": "صحف مرفوعة مطهرة",
+                "edgeLabelAr": "مرفوعة مطهرة"
               },
               {
                 "verse": 15,
                 "cueKind": "angelStream",
                 "cueLabelAr": "بأيدي الملائكة السفرة",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "بأيدي سفرة"
               },
               {
                 "verse": 16,
                 "category": "tawhidCreation",
-                "cueKind": "angelStream",
-                "cueLabelAr": "ملائكة كرام بررة"
+                "cueKind": "crownHonor",
+                "cueLabelAr": "ملائكة كرام بررة",
+                "edgeLabelAr": "كرام بررة"
               }
             ]
           }
@@ -177,75 +198,89 @@
                 "category": "tawhidCreation",
                 "cueKind": "question",
                 "cueLabelAr": "أصل خلق الإنسان"
-              },
-              {
-                "verse": 19,
-                "cueKind": "waterPasture",
-                "cueLabelAr": "تقدير خلق الإنسان",
-                "category": "tawhidCreation"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 19,
+              "cueKind": "waterPasture",
+              "cueLabelAr": "تقدير خلق الإنسان",
+              "category": "tawhidCreation"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "أطوار الإنسان",
             "slots": [
               {
                 "verse": 20,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "pathStraight",
+                "cueLabelAr": "تيسير سبيل الخروج والهداية",
+                "edgeLabelAr": "تيسير السبيل"
               },
               {
                 "verse": 21,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "الموت وإكرام القبر",
+                "edgeLabelAr": "الموت والقبر"
               },
               {
                 "verse": 22,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "البعث والنشور بعد الموت",
+                "edgeLabelAr": "البعث والنشور"
               }
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 23,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "تقصير الكافر في الفرائض"
-              },
-              {
-                "verse": 24,
-                "cueKind": "tableBounty",
-                "cueLabelAr": "التأمل في أصل الطعام",
-                "category": "tawhidCreation"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 23,
+              "category": "warningHell",
+              "cueKind": "warningStop",
+              "cueLabelAr": "تقصير الكافر في الفرائض"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 24,
+              "cueKind": "tableBounty",
+              "cueLabelAr": "التأمل في أصل الطعام",
+              "category": "tawhidCreation"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "مراحل الطعام",
             "slots": [
               {
                 "verse": 25,
                 "cueKind": "rainCloud",
                 "cueLabelAr": "صببنا الماء",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "صبّ الماء"
               },
               {
                 "verse": 26,
                 "cueKind": "seedGrowth",
                 "cueLabelAr": "تشقق الأرض بالنبات",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "شقّ الأرض"
+              },
+              {
+                "verse": 27,
+                "cueKind": "grainSprout",
+                "cueLabelAr": "إنبات الحبوب في الأرض",
+                "category": "tawhidCreation",
+                "edgeLabelAr": "إنبات الحَبّ"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 27,
-                "cueKind": "grainSprout",
-                "cueLabelAr": "إنبات الحبوب في الأرض",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 28,
                 "category": "tawhidCreation",
@@ -304,24 +339,35 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 33,
+              "cueKind": "trumpetHour",
+              "cueLabelAr": "الصاخة والنفخة الثانية",
+              "category": "hereafterUnseen"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "أثر الصاخة",
             "slots": [
               {
-                "verse": 33,
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "الصاخة والنفخة الثانية",
-                "category": "hereafterUnseen"
-              },
-              {
                 "verse": 34,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "فرار المرء من أخيه",
+                "edgeLabelAr": "الفرار من الأخ"
               },
               {
                 "verse": 35,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "familyHome",
+                "cueLabelAr": "فراره من أمه وأبيه",
+                "edgeLabelAr": "الفرار من الوالدين"
               },
               {
                 "verse": 36,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "pairs",
+                "cueLabelAr": "فراره من زوجته وبنيه",
+                "edgeLabelAr": "الفرار من الزوجة والبنين"
               }
             ]
           },
@@ -335,44 +381,37 @@
             }
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 38,
-                "cueKind": "dawnLight",
-                "cueLabelAr": "وجوه السعداء المسفرة",
-                "category": "hereafterUnseen"
-              },
-              {
-                "verse": 39,
-                "category": "paradiseMercy",
-                "cueKind": "mercyDrop",
-                "cueLabelAr": "وجوه ضاحكة مستبشرة"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 40,
-                "cueKind": "shadowDark",
-                "cueLabelAr": "وجوه الأشقياء المغبرة",
-                "category": "warningHell"
-              },
-              {
-                "verse": 41,
-                "category": "warningHell",
-                "cueKind": "shadowDark",
-                "cueLabelAr": "ظلمة تغشى الأشقياء"
-              },
-              {
-                "verse": 42,
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "وصف الكفرة الفجرة",
-                "category": "warningHell"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "وجوه السعداء والأشقياء",
+            "rightHeaderAr": "وجوه السعداء المسفرة المستبشرة",
+            "rightColor": "sageGarden",
+            "rightVerses": [
+              38,
+              39
+            ],
+            "rightWarshVerses": [
+              38,
+              39
+            ],
+            "leftHeaderAr": "وجوه الأشقياء المغبرة المظلمة",
+            "leftColor": "terracotta",
+            "leftVerses": [
+              40,
+              41,
+              42
+            ],
+            "leftWarshVerses": [
+              40,
+              41,
+              42
+            ],
+            "verseCues": {
+              "38": "dawnLight",
+              "39": "mercyDrop",
+              "40": "shadowDark",
+              "41": "eclipseShadow",
+              "42": "lockedSeal"
+            }
           }
         ],
         "transitionFromPrevAr": "مشاهد يوم الحساب",

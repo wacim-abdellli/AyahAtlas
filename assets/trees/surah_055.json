@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 55,
@@ -32,39 +33,46 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "mercyDrop",
+              "cueLabelAr": "ذو الرحمة الواسعة",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "آلاء التعليم والخلق",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "mercyDrop",
-                "cueLabelAr": "ذو الرحمة الواسعة",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 2,
                 "warshVerse": 1,
                 "editionOnly": "hafs",
                 "cueKind": "bookKitab",
                 "cueLabelAr": "علّم القرآن",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "تعليم القرآن"
               },
               {
                 "verse": 3,
                 "warshVerse": 2,
-                "category": "tawhidCreation"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "tawhidCreation",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "خلق الإنسان وتصويره",
+                "edgeLabelAr": "خلق الإنسان"
+              },
               {
                 "verse": 4,
                 "warshVerse": 2,
                 "editionOnly": "hafs",
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "تعليم الإنسان البيان"
-              },
+                "cueLabelAr": "تعليم الإنسان البيان",
+                "edgeLabelAr": "تعليمه البيان"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 5,
                 "warshVerse": 3,
@@ -83,53 +91,61 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 7,
+              "warshVerse": 5,
+              "cueKind": "scalesJustice",
+              "cueLabelAr": "وضع الميزان والعدل",
+              "category": "tawhidCreation"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "تشريع العدل بالميزان",
             "slots": [
-              {
-                "verse": 7,
-                "warshVerse": 5,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "وضع الميزان والعدل",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 8,
                 "warshVerse": 6,
                 "category": "legislationEthics",
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "النهي عن الطغيان بالميزان"
+                "cueKind": "warningStop",
+                "cueLabelAr": "النهي عن الطغيان بالميزان",
+                "edgeLabelAr": "النهي عن الطغيان"
               },
               {
                 "verse": 9,
                 "warshVerse": 7,
                 "category": "legislationEthics",
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "إقامة الوزن بالقسط"
+                "cueKind": "measureScale",
+                "cueLabelAr": "إقامة الوزن بالقسط",
+                "edgeLabelAr": "الأمر بالوزن بالقسط"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 10,
+              "warshVerse": 8,
+              "category": "tawhidCreation",
+              "cueKind": "earthPath",
+              "cueLabelAr": "الأرض وتمهيدها"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "خيرات الأرض للأنام",
             "slots": [
-              {
-                "verse": 10,
-                "warshVerse": 8,
-                "category": "tawhidCreation",
-                "cueKind": "earthPath",
-                "cueLabelAr": "الأرض وتمهيدها"
-              },
               {
                 "verse": 11,
                 "warshVerse": 9,
                 "category": "tawhidCreation",
                 "cueKind": "palmDate",
-                "cueLabelAr": "النخيل والرطب"
+                "cueLabelAr": "النخيل والرطب",
+                "edgeLabelAr": "الفاكهة والنخل"
               },
               {
                 "verse": 12,
                 "warshVerse": 10,
                 "category": "tawhidCreation",
                 "cueKind": "grainSprout",
-                "cueLabelAr": "الحب والزرع والريحان"
+                "cueLabelAr": "الحب والزرع والريحان",
+                "edgeLabelAr": "الحب والريحان"
               }
             ]
           }
@@ -152,29 +168,43 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 13,
-                "warshVerse": 11,
-                "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "التساؤل والتدبر",
-                "refrainGroup": "s55-fabiayy",
-                "refrainIndex": 1,
-                "refrainTotal": 31
-              },
-              {
-                "verse": 14,
-                "warshVerse": 12,
-                "category": "tawhidCreation"
-              },
-              {
-                "verse": 15,
-                "warshVerse": 13,
-                "category": "tawhidCreation"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 13,
+              "warshVerse": 11,
+              "category": "tawhidCreation",
+              "cueKind": "question",
+              "cueLabelAr": "التساؤل والتدبر",
+              "refrainGroup": "s55-fabiayy",
+              "refrainIndex": 1,
+              "refrainTotal": 31
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "خلق الإنس والجان",
+            "rightHeaderAr": "خلق الإنسان من صلصال",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              14
+            ],
+            "rightWarshVerses": [
+              12
+            ],
+            "leftHeaderAr": "خلق الجان من نار",
+            "leftColor": "indigo",
+            "leftVerses": [
+              15
+            ],
+            "leftWarshVerses": [
+              13
+            ],
+            "verseCues": {
+              "14": "earthPath",
+              "12": "earthPath",
+              "15": "fireAsh",
+              "13": "fireAsh"
+            }
           },
           {
             "type": "fork",
@@ -195,36 +225,45 @@
                 "category": "tawhidCreation",
                 "cueKind": "sunLamp",
                 "cueLabelAr": "رب المشرقين والمغربين"
-              },
-              {
-                "verse": 18,
-                "warshVerse": 16,
-                "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "التساؤل والتدبر",
-                "refrainGroup": "s55-fabiayy",
-                "refrainIndex": 3,
-                "refrainTotal": 31
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 18,
+              "warshVerse": 16,
+              "category": "tawhidCreation",
+              "cueKind": "question",
+              "cueLabelAr": "التساؤل والتدبر",
+              "refrainGroup": "s55-fabiayy",
+              "refrainIndex": 3,
+              "refrainTotal": 31
+            },
+            "relation": "proof",
+            "relationLabelAr": "آية مرج البحرين",
             "slots": [
               {
                 "verse": 19,
                 "warshVerse": 17,
                 "cueKind": "seaWaves",
                 "cueLabelAr": "مرج البحرين",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "التقاء البحرين"
               },
               {
                 "verse": 20,
                 "warshVerse": 18,
                 "category": "tawhidCreation",
-                "cueKind": "seaWaves",
-                "cueLabelAr": "برزخ بين البحرين"
-              },
+                "cueKind": "fortressWall",
+                "cueLabelAr": "برزخ فاصل بين البحرين",
+                "edgeLabelAr": "البرزخ الفاصل بينهما"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 21,
                 "warshVerse": 19,
@@ -234,19 +273,19 @@
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 4,
                 "refrainTotal": 31
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 22,
                 "warshVerse": 20,
                 "category": "tawhidCreation",
                 "cueKind": "pearlTreasure",
                 "cueLabelAr": "اللؤلؤ والمرجان"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 23,
                 "warshVerse": 21,
@@ -263,21 +302,18 @@
                 "category": "tawhidCreation",
                 "cueKind": "shipArk",
                 "cueLabelAr": "السفن الجارية كالأعلام"
+              },
+              {
+                "verse": 25,
+                "warshVerse": 23,
+                "category": "tawhidCreation",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر",
+                "refrainGroup": "s55-fabiayy",
+                "refrainIndex": 6,
+                "refrainTotal": 31
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 25,
-              "warshVerse": 23,
-              "category": "tawhidCreation",
-              "cueKind": "question",
-              "cueLabelAr": "التساؤل والتدبر",
-              "refrainGroup": "s55-fabiayy",
-              "refrainIndex": 6,
-              "refrainTotal": 31
-            }
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى مرج البحرين"
@@ -312,7 +348,12 @@
                 "verse": 27,
                 "warshVerse": 25,
                 "category": "tawhidCreation"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 28,
                 "warshVerse": 26,
@@ -322,19 +363,19 @@
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 7,
                 "refrainTotal": 31
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 29,
                 "warshVerse": 27,
                 "category": "tawhidCreation",
                 "cueKind": "duaHands",
                 "cueLabelAr": "سؤال الخلائق لربهم"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 30,
                 "warshVerse": 28,
@@ -373,7 +414,12 @@
                 "category": "hereafterUnseen",
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "أقطار السماوات والأرض"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 34,
                 "warshVerse": 32,
@@ -383,19 +429,19 @@
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 10,
                 "refrainTotal": 31
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 35,
                 "warshVerse": 33,
                 "cueKind": "warningFlame",
                 "cueLabelAr": "شواظ من نار ونحاس",
                 "category": "warningHell"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 35,
                 "warshVerse": 34,
@@ -418,14 +464,16 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 37,
+              "warshVerse": 36,
+              "category": "hereafterUnseen",
+              "cueKind": "heavensLayers",
+              "cueLabelAr": "انشقاق السماء كالدهان"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "أهوال يوم الانشقاق",
             "slots": [
-              {
-                "verse": 37,
-                "warshVerse": 36,
-                "category": "hereafterUnseen",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "انشقاق السماء كالدهان"
-              },
               {
                 "verse": 38,
                 "warshVerse": 37,
@@ -434,14 +482,16 @@
                 "cueLabelAr": "التساؤل والتدبر",
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 12,
-                "refrainTotal": 31
+                "refrainTotal": 31,
+                "edgeLabelAr": "نداء الآلاء"
               },
               {
                 "verse": 39,
                 "warshVerse": 38,
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
-                "cueLabelAr": "لا يُسأل عن ذنبه"
+                "cueLabelAr": "لا يُسأل عن ذنبه",
+                "edgeLabelAr": "لا يُسأل عن ذنبه"
               }
             ]
           }
@@ -465,25 +515,30 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 40,
+              "warshVerse": 39,
+              "category": "hereafterUnseen",
+              "cueKind": "question",
+              "cueLabelAr": "التساؤل والتدبر",
+              "refrainGroup": "s55-fabiayy",
+              "refrainIndex": 13,
+              "refrainTotal": 31
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 41,
+              "warshVerse": 40,
+              "category": "warningHell",
+              "cueKind": "warningFlame",
+              "cueLabelAr": "أخذ المجرمين إلى جهنم"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "سوق المجرمين لجهنم",
             "slots": [
-              {
-                "verse": 40,
-                "warshVerse": 39,
-                "category": "hereafterUnseen",
-                "cueKind": "question",
-                "cueLabelAr": "التساؤل والتدبر",
-                "refrainGroup": "s55-fabiayy",
-                "refrainIndex": 13,
-                "refrainTotal": 31
-              },
-              {
-                "verse": 41,
-                "warshVerse": 40,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "أخذ المجرمين إلى جهنم"
-              },
               {
                 "verse": 42,
                 "warshVerse": 41,
@@ -492,38 +547,39 @@
                 "cueLabelAr": "التساؤل والتدبر",
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 14,
-                "refrainTotal": 31
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "refrainTotal": 31,
+                "edgeLabelAr": "نداء الآلاء"
+              },
               {
                 "verse": 43,
                 "warshVerse": 42,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "هذه جهنم للمجرمين"
+                "cueLabelAr": "هذه جهنم للمجرمين",
+                "edgeLabelAr": "معاينة جهنم"
               },
               {
                 "verse": 44,
                 "warshVerse": 43,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "بين جهنم والحميم"
-              },
-              {
-                "verse": 45,
-                "warshVerse": 44,
-                "category": "warningHell",
-                "cueKind": "question",
-                "cueLabelAr": "التساؤل والتدبر",
-                "refrainGroup": "s55-fabiayy",
-                "refrainIndex": 15,
-                "refrainTotal": 31
+                "cueKind": "warningStop",
+                "cueLabelAr": "ترددهم بين جهنم والحميم",
+                "edgeLabelAr": "الطواف بالحميم الآن"
               }
             ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 45,
+              "warshVerse": 44,
+              "category": "warningHell",
+              "cueKind": "question",
+              "cueLabelAr": "التساؤل والتدبر",
+              "refrainGroup": "s55-fabiayy",
+              "refrainIndex": 15,
+              "refrainTotal": 31
+            }
           }
         ],
         "transitionFromPrevAr": "الانتقال إلى ذل المجرمين"
@@ -545,14 +601,16 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 46,
+              "warshVerse": 45,
+              "cueKind": "gateParadise",
+              "cueLabelAr": "جنتان للخائف ربه",
+              "category": "paradiseMercy"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أولى صفات الجنتين",
             "slots": [
-              {
-                "verse": 46,
-                "warshVerse": 45,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "جنتان للخائف ربه",
-                "category": "paradiseMercy"
-              },
               {
                 "verse": 47,
                 "warshVerse": 46,
@@ -561,14 +619,16 @@
                 "cueLabelAr": "التساؤل والتدبر",
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 16,
-                "refrainTotal": 31
+                "refrainTotal": 31,
+                "edgeLabelAr": "نداء الآلاء"
               },
               {
                 "verse": 48,
                 "warshVerse": 47,
                 "category": "paradiseMercy",
                 "cueKind": "gardenTree",
-                "cueLabelAr": "الجنات والأشجار"
+                "cueLabelAr": "الجنات والأشجار",
+                "edgeLabelAr": "ذواتا أفنان نضرة"
               }
             ]
           },
@@ -591,7 +651,12 @@
                 "cueKind": "waterSpring",
                 "cueLabelAr": "عينان تجريان",
                 "category": "paradiseMercy"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 51,
                 "warshVerse": 50,
@@ -601,19 +666,19 @@
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 18,
                 "refrainTotal": 31
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 52,
                 "warshVerse": 51,
                 "category": "paradiseMercy",
                 "cueKind": "fruitHarvest",
                 "cueLabelAr": "من كل فاكهة زوجان"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 53,
                 "warshVerse": 52,
@@ -628,14 +693,9 @@
                 "verse": 54,
                 "warshVerse": 53,
                 "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الجنة والنعيم"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueKind": "throneCouch",
+                "cueLabelAr": "فرش الجنة واستبرقها"
+              },
               {
                 "verse": 55,
                 "warshVerse": 54,
@@ -645,14 +705,21 @@
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 20,
                 "refrainTotal": 31
-              },
-              {
-                "verse": 56,
-                "warshVerse": 55,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "قاصرات الطرف في الجنة"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 56,
+              "warshVerse": 55,
+              "category": "paradiseMercy",
+              "cueKind": "gateParadise",
+              "cueLabelAr": "قاصرات الطرف في الجنة"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تشبيه قاصرات الطرف",
+            "slots": [
               {
                 "verse": 57,
                 "warshVerse": 56,
@@ -661,20 +728,22 @@
                 "cueLabelAr": "التساؤل والتدبر",
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 21,
-                "refrainTotal": 31
+                "refrainTotal": 31,
+                "edgeLabelAr": "نداء الآلاء"
+              },
+              {
+                "verse": 58,
+                "warshVerse": 57,
+                "category": "paradiseMercy",
+                "cueKind": "pearlTreasure",
+                "cueLabelAr": "كأنهن الياقوت والمرجان",
+                "edgeLabelAr": "كالياقوت والمرجان"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 58,
-                "warshVerse": 57,
-                "category": "paradiseMercy",
-                "cueKind": "pearlTreasure",
-                "cueLabelAr": "كأنهن الياقوت والمرجان"
-              },
               {
                 "verse": 59,
                 "warshVerse": 58,
@@ -689,23 +758,20 @@
                 "verse": 60,
                 "warshVerse": 59,
                 "category": "paradiseMercy",
-                "cueKind": "question",
+                "cueKind": "emphasisCheck",
                 "cueLabelAr": "جزاء الإحسان بالإحسان"
+              },
+              {
+                "verse": 61,
+                "warshVerse": 60,
+                "category": "paradiseMercy",
+                "cueKind": "question",
+                "cueLabelAr": "التساؤل والتدبر",
+                "refrainGroup": "s55-fabiayy",
+                "refrainIndex": 23,
+                "refrainTotal": 31
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 61,
-              "warshVerse": 60,
-              "category": "paradiseMercy",
-              "cueKind": "question",
-              "cueLabelAr": "التساؤل والتدبر",
-              "refrainGroup": "s55-fabiayy",
-              "refrainIndex": 23,
-              "refrainTotal": 31
-            }
           }
         ],
         "transitionFromPrevAr": "نعيم المقربين",
@@ -728,14 +794,16 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 62,
+              "warshVerse": 61,
+              "category": "paradiseMercy",
+              "cueKind": "gateParadise",
+              "cueLabelAr": "جنتان أخريان في النعيم"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "وصف الجنتين الأخريين",
             "slots": [
-              {
-                "verse": 62,
-                "warshVerse": 61,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "جنتان أخريان في النعيم"
-              },
               {
                 "verse": 63,
                 "warshVerse": 62,
@@ -744,14 +812,16 @@
                 "cueLabelAr": "التساؤل والتدبر",
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 24,
-                "refrainTotal": 31
+                "refrainTotal": 31,
+                "edgeLabelAr": "نداء الآلاء"
               },
               {
                 "verse": 64,
                 "warshVerse": 63,
                 "category": "paradiseMercy",
                 "cueKind": "gardenTree",
-                "cueLabelAr": "جنتان شديدتا الخضرة"
+                "cueLabelAr": "جنتان شديدتا الخضرة",
+                "edgeLabelAr": "مدهامتان بالخضرة"
               }
             ]
           },
@@ -774,7 +844,12 @@
                 "category": "paradiseMercy",
                 "cueKind": "waterSpring",
                 "cueLabelAr": "عينان نضاختان بالماء"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 67,
                 "warshVerse": 66,
@@ -784,12 +859,7 @@
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 26,
                 "refrainTotal": 31
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 68,
                 "warshVerse": 67,
@@ -806,18 +876,20 @@
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 27,
                 "refrainTotal": 31
-              },
-              {
-                "verse": 70,
-                "warshVerse": 69,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "خيرات حسان في الجنان"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 70,
+              "warshVerse": 69,
+              "category": "paradiseMercy",
+              "cueKind": "gateParadise",
+              "cueLabelAr": "خيرات حسان في الجنان"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "وصف خيرات حسان",
             "slots": [
               {
                 "verse": 71,
@@ -827,15 +899,22 @@
                 "cueLabelAr": "التساؤل والتدبر",
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 28,
-                "refrainTotal": 31
+                "refrainTotal": 31,
+                "edgeLabelAr": "نداء الآلاء"
               },
               {
                 "verse": 72,
                 "warshVerse": 71,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
-                "cueLabelAr": "حور مقصورات بالخيام"
-              },
+                "cueLabelAr": "حور مقصورات بالخيام",
+                "edgeLabelAr": "حور مقصورات بالخيام"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 73,
                 "warshVerse": 72,
@@ -845,19 +924,19 @@
                 "refrainGroup": "s55-fabiayy",
                 "refrainIndex": 29,
                 "refrainTotal": 31
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 74,
                 "warshVerse": 73,
                 "category": "paradiseMercy",
                 "cueKind": "gateParadise",
                 "cueLabelAr": "حور لم يطمثهن أحد"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 75,
                 "warshVerse": 74,
@@ -872,7 +951,7 @@
                 "verse": 76,
                 "warshVerse": 75,
                 "category": "paradiseMercy",
-                "cueKind": "gateParadise",
+                "cueKind": "throneCouch",
                 "cueLabelAr": "رفرف خضر وفرش حسان"
               }
             ]

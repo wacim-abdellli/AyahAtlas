@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 72,
@@ -31,22 +32,28 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "bookKitab",
+              "cueLabelAr": "قرآنًا عجبًا",
+              "category": "hereafterUnseen"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أثر سماع القرآن",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "bookKitab",
-                "cueLabelAr": "قرآنًا عجبًا",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "الهداية للرشد والتوحيد"
+                "cueLabelAr": "الهداية للرشد والتوحيد",
+                "edgeLabelAr": "الهداية والتوحيد"
               },
               {
                 "verse": 3,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "تنزيه الرب عن الولد",
+                "edgeLabelAr": "تنزيه الرب"
               }
             ]
           },
@@ -61,48 +68,59 @@
               },
               {
                 "verse": 5,
-                "category": "hereafterUnseen"
-              },
+                "category": "hereafterUnseen",
+                "cueKind": "blindVeil",
+                "cueLabelAr": "الاغترار بقول الكذب"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 6,
                 "category": "hereafterUnseen",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "استعاذة الإنس بالجن"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 7,
                 "category": "hereafterUnseen",
                 "cueKind": "lockedSeal",
                 "cueLabelAr": "إنكار البعث بعد الموت"
-              },
-              {
-                "verse": 8,
-                "cueKind": "dawnStar",
-                "cueLabelAr": "حراسة السماء بالشهب",
-                "category": "hereafterUnseen"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 8,
+              "cueKind": "dawnStar",
+              "cueLabelAr": "حراسة السماء بالشهب",
+              "category": "hereafterUnseen"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "حراسة السماء",
+            "slots": [
               {
                 "verse": 9,
                 "category": "hereafterUnseen",
-                "cueKind": "dawnStar",
-                "cueLabelAr": "رصد الشهاب لمسترق السمع"
+                "cueKind": "soundWaveBlock",
+                "cueLabelAr": "منع استراق السمع",
+                "edgeLabelAr": "منع استراق السمع"
+              },
+              {
+                "verse": 10,
+                "category": "hereafterUnseen",
+                "cueKind": "question",
+                "cueLabelAr": "جهل الجن بمراد الله",
+                "edgeLabelAr": "الحيرة في مراد الله"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 10,
-                "category": "hereafterUnseen",
-                "cueKind": "question",
-                "cueLabelAr": "جهل الجن بمراد الله"
-              },
               {
                 "verse": 11,
                 "category": "hereafterUnseen",
@@ -111,32 +129,41 @@
               },
               {
                 "verse": 12,
-                "category": "hereafterUnseen"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "hereafterUnseen",
+                "cueKind": "earthPath",
+                "cueLabelAr": "لا مفر من الله في الأرض"
+              },
               {
                 "verse": 13,
                 "category": "hereafterUnseen",
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "الهدى والرشاد"
-              },
-              {
-                "verse": 14,
-                "category": "hereafterUnseen",
-                "cueKind": "lighthouseGuide",
-                "cueLabelAr": "الهدى والرشاد"
-              },
-              {
-                "verse": 15,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "القاسطون حطب جهنم"
               }
             ]
+          },
+          {
+            "type": "contrast",
+            "labelAr": "المسلمون والقاسطون",
+            "rightHeaderAr": "المسلمون الراشدون",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              14
+            ],
+            "rightWarshVerses": [
+              14
+            ],
+            "leftHeaderAr": "القاسطون حطب جهنم",
+            "leftColor": "indigo",
+            "leftVerses": [
+              15
+            ],
+            "leftWarshVerses": [
+              15
+            ],
+            "verseCues": {
+              "14": "pathStraight",
+              "15": "warningFlame"
+            }
           },
           {
             "type": "fork",
@@ -187,39 +214,45 @@
                 "category": "prophetsStory",
                 "cueKind": "prayerMat",
                 "cueLabelAr": "قيام النبي وتزاحم الجن"
-              },
-              {
-                "verse": 20,
-                "category": "tawhidCreation",
-                "cueKind": "duaHands",
-                "cueLabelAr": "إفراد الله بالعبادة والدعاء"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 20,
+              "category": "tawhidCreation",
+              "cueKind": "duaHands",
+              "cueLabelAr": "إفراد الله بالعبادة والدعاء"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "إفراد الله وحده",
             "slots": [
               {
                 "verse": 21,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "تبليغ العجز عن الضر والنفع",
+                "edgeLabelAr": "لا أملك ضرا ولا نفعا"
               },
               {
                 "verse": 22,
                 "category": "tawhidCreation",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "لا ملجأ إلا الله"
-              },
-              {
-                "verse": 23,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "نار جهنم للعاصين"
+                "cueLabelAr": "لا ملجأ إلا الله",
+                "edgeLabelAr": "لا ملجأ إلا الله"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
+              {
+                "verse": 23,
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "نار جهنم للعاصين"
+              },
               {
                 "verse": 24,
                 "category": "warningHell",
@@ -231,29 +264,33 @@
                 "category": "hereafterUnseen",
                 "cueKind": "hourglassTime",
                 "cueLabelAr": "أجل العذاب وعلمه"
-              },
-              {
-                "verse": 26,
-                "cueKind": "lanternLight",
-                "cueLabelAr": "اختصاص الله بعلم الغيب",
-                "category": "hereafterUnseen"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 26,
+              "cueKind": "lanternLight",
+              "cueLabelAr": "اختصاص الله بعلم الغيب",
+              "category": "hereafterUnseen"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "حفظ الوحي وتبليغه",
             "slots": [
               {
                 "verse": 27,
                 "category": "hereafterUnseen",
                 "cueKind": "angelStream",
-                "cueLabelAr": "حفظ الرسل بالملائكة"
+                "cueLabelAr": "حفظ الرسل بالملائكة",
+                "edgeLabelAr": "حراسة الرسل"
               },
               {
                 "verse": 28,
                 "category": "hereafterUnseen",
-                "cueKind": "angelStream",
-                "cueLabelAr": "تبليغ الرسالات وإحاطة الله"
+                "cueKind": "measureScale",
+                "cueLabelAr": "تبليغ الرسالات وإحصاء الله",
+                "edgeLabelAr": "تحقق التبليغ والإحصاء"
               }
             ]
           }

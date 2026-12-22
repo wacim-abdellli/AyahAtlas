@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 48,
@@ -31,105 +32,128 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "keyOpening",
+              "category": "paradiseMercy",
+              "cueLabelAr": "الفتح والنصر"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "ثمرات الفتح المبين",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "keyOpening",
-                "category": "paradiseMercy",
-                "cueLabelAr": "الفتح والنصر"
-              },
               {
                 "verse": 2,
                 "category": "paradiseMercy",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "الصراط المستقيم"
+                "cueLabelAr": "الصراط المستقيم",
+                "edgeLabelAr": "المغفرة والهداية"
               },
               {
                 "verse": 3,
                 "category": "paradiseMercy",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "الفتح والنصر"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "الفتح والنصر",
+                "edgeLabelAr": "النصر العزيز"
+              },
               {
                 "verse": 4,
                 "category": "paradiseMercy",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "السكينة في القلوب"
-              },
-              {
-                "verse": 5,
-                "category": "paradiseMercy",
-                "cueKind": "waterSpring",
-                "cueLabelAr": "العيون والأنهار"
-              },
-              {
-                "verse": 6,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "عذاب المنافقين والمشركين"
+                "cueLabelAr": "السكينة في القلوب",
+                "edgeLabelAr": "إنزال السكينة"
               }
             ]
           },
           {
+            "type": "contrast",
+            "labelAr": "المؤمنون والمنافقون",
+            "rightHeaderAr": "جنات المؤمنين والمغفرة",
+            "rightColor": "sageGarden",
+            "rightVerses": [
+              5
+            ],
+            "rightWarshVerses": [
+              5
+            ],
+            "leftHeaderAr": "عذاب المنافقين والمشركين",
+            "leftColor": "terracotta",
+            "leftVerses": [
+              6
+            ],
+            "leftWarshVerses": [
+              6
+            ],
+            "verseCues": {
+              "5": "waterSpring",
+              "6": "warningFlame"
+            }
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 7,
+              "category": "tawhidCreation",
+              "cueKind": "heavensLayers",
+              "cueLabelAr": "جنود السماوات والأرض"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 8,
+              "category": "prophetsStory",
+              "cueKind": "lighthouseGuide",
+              "cueLabelAr": "شاهدًا ومبشرًا ونذيرًا"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "مقتضى الإيمان والبيعة",
             "slots": [
-              {
-                "verse": 7,
-                "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "جنود السماوات والأرض"
-              },
-              {
-                "verse": 8,
-                "category": "prophetsStory",
-                "cueKind": "lighthouseGuide",
-                "cueLabelAr": "شاهدًا ومبشرًا ونذيرًا"
-              },
               {
                 "verse": 9,
                 "category": "tawhidCreation",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "الإيمان والتسبيح بكرة"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "الإيمان والتسبيح بكرة",
+                "edgeLabelAr": "التعزير والتسبيح"
+              },
               {
                 "verse": 10,
                 "category": "paradiseMercy",
                 "cueKind": "covenantSeal",
-                "cueLabelAr": "العهد والميثاق"
-              },
-              {
-                "verse": 11,
-                "category": "prophetsStory",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "نفاق المخلفين واعتذارهم"
-              },
+                "cueLabelAr": "العهد والميثاق",
+                "edgeLabelAr": "بيعة الرضوان"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 11,
+              "category": "prophetsStory",
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "نفاق المخلفين واعتذارهم"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "كشف نفاقهم وعقابه",
+            "slots": [
               {
                 "verse": 12,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "ظن السوء والهلاك"
+                "cueLabelAr": "ظن السوء والهلاك",
+                "edgeLabelAr": "ظن السوء بالله"
+              },
+              {
+                "verse": 13,
+                "category": "warningHell",
+                "cueKind": "warningFlame",
+                "cueLabelAr": "سعير الكافرين بالله",
+                "edgeLabelAr": "السعير للكافرين"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 13,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "سعير الكافرين بالله"
-              },
               {
                 "verse": 14,
                 "category": "tawhidCreation",
@@ -176,98 +200,110 @@
                 "category": "legislationEthics",
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "رفع الحرج عن المعذورين"
-              },
-              {
-                "verse": 18,
-                "category": "prophetsStory",
-                "cueKind": "covenantSeal",
-                "cueLabelAr": "العهد والميثاق"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 18,
+              "category": "prophetsStory",
+              "cueKind": "covenantSeal",
+              "cueLabelAr": "العهد والميثاق"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "بركات بيعة الرضوان",
             "slots": [
               {
                 "verse": 19,
                 "category": "prophetsStory",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "مغانم خيبر الكثيرة"
+                "cueLabelAr": "مغانم خيبر الكثيرة",
+                "edgeLabelAr": "مغانم خيبر"
               },
               {
                 "verse": 20,
                 "category": "prophetsStory",
-                "cueKind": "coinWealth",
-                "cueLabelAr": "المغانم المعجلة والحفظ"
+                "cueKind": "giftChest",
+                "cueLabelAr": "المغانم المعجلة والحفظ",
+                "edgeLabelAr": "مغانم معجلة وآمنة"
               },
               {
                 "verse": 21,
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "مغانم موعودة بالفتح"
+                "cueLabelAr": "مغانم موعودة بالفتح",
+                "edgeLabelAr": "مغانم موعودة بالفتح"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 22,
+              "category": "prophetsStory",
+              "cueKind": "ironForge",
+              "cueLabelAr": "هزيمة الكفار المحاربين"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "سنة النصر وكف الأيدي",
             "slots": [
-              {
-                "verse": 22,
-                "category": "prophetsStory",
-                "cueKind": "ironForge",
-                "cueLabelAr": "هزيمة الكفار المحاربين"
-              },
               {
                 "verse": 23,
                 "category": "prophetsStory",
                 "cueKind": "keyOpening",
-                "cueLabelAr": "الفتح والنصر"
+                "cueLabelAr": "الفتح والنصر",
+                "edgeLabelAr": "سنة الله الثابتة"
               },
               {
                 "verse": 24,
                 "category": "prophetsStory",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "كف الأيدي بالحديبية"
+                "cueLabelAr": "كف الأيدي بالحديبية",
+                "edgeLabelAr": "كف الأيدي بمكة"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 25,
+              "category": "prophetsStory",
+              "cueKind": "kaabaHouse",
+              "cueLabelAr": "الصد عن المسجد الحرام"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 26,
+              "category": "prophetsStory",
+              "cueKind": "heartPulse",
+              "cueLabelAr": "السكينة وكلمة التقوى"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "تحقيق الرؤيا ونعت الصحابة",
             "slots": [
-              {
-                "verse": 25,
-                "category": "prophetsStory",
-                "cueKind": "kaabaHouse",
-                "cueLabelAr": "الصد عن المسجد الحرام"
-              },
-              {
-                "verse": 26,
-                "category": "prophetsStory",
-                "cueKind": "heartPulse",
-                "cueLabelAr": "السكينة وكلمة التقوى"
-              },
               {
                 "verse": 27,
                 "category": "prophetsStory",
                 "cueKind": "kaabaHouse",
-                "cueLabelAr": "تحقيق الرؤيا بدخول الحرم"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "تحقيق الرؤيا بدخول الحرم",
+                "edgeLabelAr": "دخول الحرم آمنين"
+              },
               {
                 "verse": 28,
                 "category": "tawhidCreation",
                 "cueKind": "lanternLight",
-                "cueLabelAr": "الهدى ودين الحق"
+                "cueLabelAr": "الهدى ودين الحق",
+                "edgeLabelAr": "إظهار دين الحق"
               },
               {
                 "verse": 29,
                 "category": "paradiseMercy",
                 "cueKind": "prayerMat",
-                "cueLabelAr": "ركعًا سجدًا يبتغون الفضل"
+                "cueLabelAr": "ركعًا سجدًا يبتغون الفضل",
+                "edgeLabelAr": "أوصاف الصحابة"
               }
             ]
           }

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 94,
@@ -31,33 +32,35 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "heartPulse",
+              "cueLabelAr": "نشرح صدرك",
+              "category": "prophetsStory"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "منن الله على رسوله",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "نشرح صدرك",
-                "category": "prophetsStory"
-              },
               {
                 "verse": 2,
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "حطّ الوزر والمغفرة",
-                "category": "prophetsStory"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "prophetsStory",
+                "edgeLabelAr": "حطّ الوزر"
+              },
               {
                 "verse": 3,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "shadowDark",
+                "cueLabelAr": "ثقل العبء والوزر",
+                "edgeLabelAr": "رفع العبء الثقيل"
               },
               {
                 "verse": 4,
                 "cueKind": "crownHonor",
                 "cueLabelAr": "رفع ذكر النبي",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "إعلاء الذكر"
               }
             ]
           }
@@ -80,36 +83,38 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 5,
-                "cueKind": "dawnLight",
-                "cueLabelAr": "مع العسر يسرًا",
-                "category": "paradiseMercy"
-              },
-              {
-                "verse": 6,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "تأكيد اليسر والفرج",
-                "category": "paradiseMercy"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "cueKind": "dawnLight",
+              "cueLabelAr": "مع العسر يسرًا",
+              "category": "paradiseMercy"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "emphasisCheck",
+              "cueLabelAr": "تأكيد اليسر والفرج",
+              "category": "paradiseMercy"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "الاجتهاد بعد اليقين باليسر",
             "slots": [
               {
                 "verse": 7,
                 "cueKind": "prayerMat",
                 "cueLabelAr": "الاجتهاد في العبادة",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "edgeLabelAr": "النصب في العبادة"
               },
               {
                 "verse": 8,
                 "cueKind": "duaHands",
                 "cueLabelAr": "الرغبة إلى الله",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "edgeLabelAr": "الرغبة إلى الله"
               }
             ]
           }

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 70,
@@ -31,59 +32,74 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "category": "warningHell",
+              "cueKind": "trumpetHour",
+              "cueLabelAr": "سؤال الكافر بعذاب واقع"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "حقيقة العذاب",
             "slots": [
-              {
-                "verse": 1,
-                "category": "warningHell",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "سؤال الكافر بعذاب واقع"
-              },
               {
                 "verse": 2,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "عذاب واقع لا يُدفع"
+                "cueLabelAr": "عذاب واقع لا يُدفع",
+                "edgeLabelAr": "لا دافع له"
               },
               {
                 "verse": 3,
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "من الله ذي المعارج",
-                "category": "tawhidCreation"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueKind": "ladderAscend",
+                "cueLabelAr": "ذي المعارج والدرجات",
+                "category": "tawhidCreation",
+                "edgeLabelAr": "من ذي المعارج"
+              },
               {
                 "verse": 4,
                 "category": "hereafterUnseen",
                 "cueKind": "angelStream",
-                "cueLabelAr": "عروج الملائكة يوم القيامة"
-              },
-              {
-                "verse": 5,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "فاصبر صبرًا جميلًا",
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 6,
-                "category": "hereafterUnseen",
-                "cueKind": "clockHour",
-                "cueLabelAr": "استبعادهم يوم العذاب"
+                "cueLabelAr": "عروج الملائكة يوم القيامة",
+                "edgeLabelAr": "عروج الملائكة"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "cueKind": "heartPulse",
+              "cueLabelAr": "فاصبر صبرًا جميلًا",
+              "category": "prophetsStory"
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "بعيدًا وقريبًا",
+            "rightHeaderAr": "استبعاد الكفار للعذاب",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              6
+            ],
+            "rightWarshVerses": [
+              6
+            ],
+            "leftHeaderAr": "يقين القرب الإلهي",
+            "leftColor": "indigo",
+            "leftVerses": [
+              7
+            ],
+            "leftWarshVerses": [
+              7
+            ],
+            "verseCues": {
+              "6": "clockHour",
+              "7": "hourglassTime"
+            }
+          },
+          {
             "type": "fork",
             "slots": [
-              {
-                "verse": 7,
-                "category": "hereafterUnseen",
-                "cueKind": "clockHour",
-                "cueLabelAr": "قرب وقوع العذاب"
-              },
               {
                 "verse": 8,
                 "category": "hereafterUnseen",
@@ -95,71 +111,80 @@
                 "cueKind": "mountains",
                 "cueLabelAr": "الجبال كالصوف المنفوش",
                 "category": "hereafterUnseen"
+              },
+              {
+                "verse": 10,
+                "category": "hereafterUnseen",
+                "cueKind": "soundWaveBlock",
+                "cueLabelAr": "انقطاع السؤال بين الأحبة"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 11,
+              "category": "warningHell",
+              "cueKind": "warningFlame",
+              "cueLabelAr": "افتداء المجرم ببنيه"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "مراتب الافتداء",
             "slots": [
-              {
-                "verse": 10,
-                "category": "hereafterUnseen"
-              },
-              {
-                "verse": 11,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "افتداء المجرم ببنيه"
-              },
               {
                 "verse": 12,
                 "category": "warningHell",
                 "cueKind": "familyHome",
-                "cueLabelAr": "الافتداء بالزوجة والأخ"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "الافتداء بالزوجة والأخ",
+                "edgeLabelAr": "الزوجة والأخ"
+              },
               {
                 "verse": 13,
                 "category": "warningHell",
                 "cueKind": "communityCircle",
-                "cueLabelAr": "الافتداء بعشيرته"
+                "cueLabelAr": "الافتداء بعشيرته",
+                "edgeLabelAr": "العشيرة القريبة"
               },
               {
                 "verse": 14,
-                "category": "warningHell"
-              },
-              {
-                "verse": 15,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "نار لظى المشتعلة"
+                "cueKind": "earthPath",
+                "cueLabelAr": "الافتداء بأهل الأرض جميعا",
+                "edgeLabelAr": "أهل الأرض جميعا"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 15,
+              "category": "warningHell",
+              "cueKind": "warningFlame",
+              "cueLabelAr": "نار لظى المشتعلة"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "وصف لظى وأهلها",
             "slots": [
               {
                 "verse": 16,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "سلخ لظى لجلدة الرأس"
+                "cueKind": "fireAsh",
+                "cueLabelAr": "سلخ لظى لجلدة الرأس",
+                "edgeLabelAr": "نزاعة للشوى"
               },
               {
                 "verse": 17,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "مناداة النار للمعرضين"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "نداء النار للمعرضين",
+                "edgeLabelAr": "تنادي المعرضين"
               },
               {
                 "verse": 18,
                 "category": "warningHell",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "جمع المال ومنع إنفاقه"
+                "cueLabelAr": "جمع المال ومنع إنفاقه",
+                "edgeLabelAr": "جمع المال ومنعه"
               }
             ]
           }
@@ -182,102 +207,129 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 19,
-                "category": "legislationEthics"
-              },
-              {
-                "verse": 20,
-                "category": "legislationEthics"
-              },
-              {
-                "verse": 21,
-                "category": "legislationEthics",
-                "cueKind": "coinWealth",
-                "cueLabelAr": "منع الخير عند الغنى"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 19,
+              "category": "legislationEthics",
+              "cueKind": "heartPulse",
+              "cueLabelAr": "طبع الهلع والجزع"
+            }
+          },
+          {
+            "type": "contrast",
+            "labelAr": "الشر والخير",
+            "rightHeaderAr": "مس الشر وجزعه",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              20
+            ],
+            "rightWarshVerses": [
+              20
+            ],
+            "leftHeaderAr": "مس الخير ومنعه",
+            "leftColor": "indigo",
+            "leftVerses": [
+              21
+            ],
+            "leftWarshVerses": [
+              21
+            ],
+            "verseCues": {
+              "20": "shadowDark",
+              "21": "coinWealth"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 22,
+              "cueKind": "prayerMat",
+              "cueLabelAr": "استثناء المصلين المخلصين",
+              "category": "legislationEthics"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "صفات المصلين",
             "slots": [
-              {
-                "verse": 22,
-                "cueKind": "prayerMat",
-                "cueLabelAr": "استثناء المصلين المخلصين",
-                "category": "legislationEthics"
-              },
               {
                 "verse": 23,
                 "category": "legislationEthics",
-                "cueKind": "prayerMat",
-                "cueLabelAr": "المداومة على الصلاة"
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "المداومة على الصلاة",
+                "edgeLabelAr": "المداومة على الصلاة"
               },
               {
                 "verse": 24,
                 "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "حق معلوم في أموالهم"
+                "cueLabelAr": "حق معلوم في أموالهم",
+                "edgeLabelAr": "حق معلوم"
+              },
+              {
+                "verse": 25,
+                "category": "legislationEthics",
+                "cueKind": "giftChest",
+                "cueLabelAr": "عطاء السائل والمحروم",
+                "edgeLabelAr": "السائل والمحروم"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 26,
+              "category": "legislationEthics",
+              "cueKind": "emphasisCheck",
+              "cueLabelAr": "التصديق بيوم الدين"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "أثر التصديق بالجزاء",
             "slots": [
-              {
-                "verse": 25,
-                "category": "legislationEthics",
-                "cueKind": "handsCharity",
-                "cueLabelAr": "الإنفاق للسائل والمحروم"
-              },
-              {
-                "verse": 26,
-                "category": "legislationEthics",
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "التصديق بيوم الدين"
-              },
               {
                 "verse": 27,
                 "category": "legislationEthics",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "الإشفاق من عذاب ربهم"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "الإشفاق من عذاب ربهم",
+                "edgeLabelAr": "الإشفاق من العذاب"
+              },
               {
                 "verse": 28,
                 "category": "legislationEthics",
                 "cueKind": "warningStop",
-                "cueLabelAr": "عذاب الله غير مأمون"
-              },
-              {
-                "verse": 29,
-                "category": "legislationEthics",
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "حفظ الفروج عن الفواحش"
-              },
+                "cueLabelAr": "عذاب الله غير مأمون",
+                "edgeLabelAr": "عذاب غير مأمون"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 29,
+              "category": "legislationEthics",
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "حفظ الفروج عن الفواحش"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "ضوابط العفة",
+            "slots": [
               {
                 "verse": 30,
                 "category": "legislationEthics",
                 "cueKind": "familyHome",
-                "cueLabelAr": "العفاف مع الأزواج"
+                "cueLabelAr": "العفاف مع الأزواج",
+                "edgeLabelAr": "الحلال من الأزواج"
+              },
+              {
+                "verse": 31,
+                "category": "legislationEthics",
+                "cueKind": "warningStop",
+                "cueLabelAr": "تحريم تعدي حدود العفة",
+                "edgeLabelAr": "إثم المتجاوزين"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 31,
-                "category": "legislationEthics",
-                "cueKind": "warningStop",
-                "cueLabelAr": "تحريم تعدي حدود العفة"
-              },
               {
                 "verse": 32,
                 "category": "legislationEthics",
@@ -330,22 +382,28 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 36,
+              "category": "warningHell",
+              "cueKind": "question",
+              "cueLabelAr": "استنكار تسارع المكذبين"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "وصف المكذبين",
             "slots": [
               {
-                "verse": 36,
-                "category": "warningHell",
-                "cueKind": "question",
-                "cueLabelAr": "استنكار تسارع المكذبين"
-              },
-              {
                 "verse": 37,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "communityCircle",
+                "cueLabelAr": "تجمعهم حلقات متفرقة",
+                "edgeLabelAr": "اجتماعهم فرقا"
               },
               {
                 "verse": 38,
                 "category": "warningHell",
                 "cueKind": "question",
-                "cueLabelAr": "أيطمعون في الجنة"
+                "cueLabelAr": "أيطمعون في الجنة",
+                "edgeLabelAr": "طمعهم بالجنة"
               }
             ]
           },
@@ -366,30 +424,36 @@
               },
               {
                 "verse": 41,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "القدرة على التبديل"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 42,
+              "category": "warningHell",
+              "cueKind": "hourglassTime",
+              "cueLabelAr": "إمهالهم ليوم الوعيد"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "مآل الخوض واللعب",
             "slots": [
-              {
-                "verse": 42,
-                "category": "warningHell",
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "إمهالهم ليوم الوعيد"
-              },
               {
                 "verse": 43,
                 "category": "hereafterUnseen",
                 "cueKind": "trumpetHour",
-                "cueLabelAr": "الخروج من القبور سراعًا"
+                "cueLabelAr": "الخروج من القبور سراعًا",
+                "edgeLabelAr": "الخروج من القبور"
               },
               {
                 "verse": 44,
                 "category": "warningHell",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "ذلة الكافرين يوم الوعيد"
+                "cueLabelAr": "ذلة الكافرين يوم الوعيد",
+                "edgeLabelAr": "الذلة والخشوع"
               }
             ]
           }

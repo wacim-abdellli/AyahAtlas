@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 104,
@@ -31,35 +32,37 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "warningStop",
+              "cueLabelAr": "الوعيد للهمزة اللمزة",
+              "category": "warningHell"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "أسباب الوعيد ومصيره",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "warningStop",
-                "cueLabelAr": "الوعيد للهمزة اللمزة",
-                "category": "warningHell"
-              },
               {
                 "verse": 2,
                 "cueKind": "coinWealth",
                 "cueLabelAr": "جمع المال وإحصاؤه",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "جمع المال وإحصاؤه"
               },
               {
                 "verse": 3,
                 "cueKind": "hourglassTime",
                 "cueLabelAr": "ظن الخلود بالمال",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "ظن الخلود بالمال"
+              },
+              {
+                "verse": 4,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "الطرح في نار الحطمة",
+                "category": "warningHell",
+                "edgeLabelAr": "الطرح في الحطمة"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 4,
-              "cueKind": "warningFlame",
-              "cueLabelAr": "الطرح في نار الحطمة",
-              "category": "warningHell"
-            }
           }
         ],
         "category": "tawhidCreation"
@@ -81,30 +84,34 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 5,
+              "cueKind": "question",
+              "cueLabelAr": "ما الحطمة",
+              "category": "warningHell"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "بيان حقيقة الحطمة",
             "slots": [
-              {
-                "verse": 5,
-                "cueKind": "question",
-                "cueLabelAr": "ما الحطمة",
-                "category": "warningHell"
-              },
               {
                 "verse": 6,
                 "cueKind": "warningFlame",
                 "cueLabelAr": "نار الله",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "نار الله الموقدة"
+              },
+              {
+                "verse": 7,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "نفاذ النار إلى الأفئدة",
+                "category": "warningHell",
+                "edgeLabelAr": "تطلع على الأفئدة"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 7,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "نار تطلع على الأفئدة",
-                "category": "warningHell"
-              },
               {
                 "verse": 8,
                 "cueKind": "lockedSeal",
@@ -113,8 +120,8 @@
               },
               {
                 "verse": 9,
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "توثيقهم بعمد ممددة",
+                "cueKind": "prisonGate",
+                "cueLabelAr": "عمد ممددة لإغلاقها",
                 "category": "warningHell"
               }
             ]

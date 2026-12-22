@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 107,
@@ -30,28 +31,29 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 1,
               "cueKind": "question",
               "cueLabelAr": "يكذب بالدين",
               "category": "warningHell"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "expansion",
+            "relationLabelAr": "علامات المكذب بالدين",
             "slots": [
               {
                 "verse": 2,
                 "cueKind": "warningStop",
                 "cueLabelAr": "دفع اليتيم بغلظة",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "دفع اليتيم"
               },
               {
                 "verse": 3,
                 "cueKind": "handsCharity",
                 "cueLabelAr": "ترك إطعام المسكين",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "ترك إطعام المسكين"
               }
             ]
           }
@@ -75,39 +77,38 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 4,
+              "cueKind": "warningStop",
+              "cueLabelAr": "الويل للساهين عن صلاتهم",
+              "category": "warningHell"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أوصاف المصلين المتوعدين",
             "slots": [
-              {
-                "verse": 4,
-                "cueKind": "warningStop",
-                "cueLabelAr": "الويل للساهين عن صلاتهم",
-                "category": "warningHell"
-              },
               {
                 "verse": 5,
                 "cueKind": "prayerMat",
                 "cueLabelAr": "الساهون عن صلاتهم",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "السهو عن الصلاة"
+              },
+              {
+                "verse": 6,
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "المراءاة في الأعمال",
+                "category": "warningHell",
+                "edgeLabelAr": "المراءاة بالعمل"
+              },
+              {
+                "verse": 7,
+                "cueKind": "handsCharity",
+                "cueLabelAr": "منع الماعون والإعانة",
+                "editionOnly": "hafs",
+                "category": "warningHell",
+                "edgeLabelAr": "منع الماعون"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 6,
-              "cueKind": "lockedSeal",
-              "cueLabelAr": "المراءاة في الأعمال",
-              "category": "warningHell"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 7,
-              "cueKind": "handsCharity",
-              "cueLabelAr": "منع الماعون والإعانة",
-              "editionOnly": "hafs",
-              "category": "warningHell"
-            }
           }
         ],
         "transitionFromPrevAr": "من القسوة إلى الرياء",

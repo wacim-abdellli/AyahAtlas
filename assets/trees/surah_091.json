@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 91,
@@ -31,30 +32,35 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "sunLamp",
+              "cueLabelAr": "القسم بالشمس وضحاها",
+              "category": "tawhidCreation"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "آيات الشمس والليل",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "sunLamp",
-                "cueLabelAr": "القسم بالشمس وضحاها",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 2,
                 "cueKind": "crescentMonth",
                 "cueLabelAr": "القسم بالقمر وتبعه",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "تلاوة القمر"
               },
               {
                 "verse": 3,
                 "cueKind": "dayDawn",
                 "cueLabelAr": "القسم بالنهار وضوئه",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "جلاء النهار"
               },
               {
                 "verse": 4,
                 "cueKind": "nightMoon",
                 "cueLabelAr": "القسم بغشيان الليل",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "غشيان الليل"
               }
             ]
           },
@@ -93,21 +99,28 @@
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 9,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "فلاح من زكى نفسه",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 10,
-                "cueKind": "shadowDark",
-                "cueLabelAr": "خسران من دسّ نفسه",
-                "category": "contrastPair"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "التزكية والتدسية",
+            "rightHeaderAr": "فلاح المزكي",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              9
+            ],
+            "rightWarshVerses": [
+              9
+            ],
+            "leftHeaderAr": "خسران المدسّي",
+            "leftColor": "indigo",
+            "leftVerses": [
+              10
+            ],
+            "leftWarshVerses": [
+              10
+            ],
+            "verseCues": {
+              "9": "emphasisCheck",
+              "10": "shadowDark"
+            }
           }
         ],
         "category": "tawhidCreation"
@@ -138,28 +151,36 @@
               },
               {
                 "verse": 12,
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 13,
-                "cueKind": "camelDesert",
-                "cueLabelAr": "ناقة الله وسقياها",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "shadowDark",
+                "cueLabelAr": "انبعاث أشقى ثمود"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 13,
+              "cueKind": "camelDesert",
+              "cueLabelAr": "ناقة الله وسقياها",
+              "category": "prophetsStory"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "العصيان والدمار",
             "slots": [
               {
                 "verse": 14,
                 "cueKind": "warningStop",
                 "cueLabelAr": "عقر الناقة وهلاكهم",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "العقر والتدمير"
               },
               {
                 "verse": 15,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "نفوذ عدل الله",
+                "edgeLabelAr": "نفوذ العقاب بلا خوف"
               }
             ]
           }

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 96,
@@ -40,33 +41,36 @@
               },
               {
                 "verse": 2,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "خلق الإنسان من علق"
               }
             ]
           },
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 3,
               "cueKind": "crownHonor",
               "cueLabelAr": "اقرأ وربك الأكرم",
               "category": "tawhidCreation"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "expansion",
+            "relationLabelAr": "مظاهر كرم الرب",
             "slots": [
               {
                 "verse": 4,
                 "cueKind": "penScroll",
                 "cueLabelAr": "التعليم بالقلم",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "التعليم بالقلم"
               },
               {
                 "verse": 5,
                 "cueKind": "lanternLight",
                 "cueLabelAr": "تعليم الإنسان العلم",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "تعليم ما لم يعلم"
               }
             ]
           }
@@ -90,58 +94,62 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "warningStop",
+              "cueLabelAr": "طغيان الإنسان الجاحد",
+              "category": "warningHell"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "سبب الطغيان ومآله",
             "slots": [
-              {
-                "verse": 6,
-                "cueKind": "warningStop",
-                "cueLabelAr": "طغيان الإنسان الجاحد",
-                "category": "warningHell"
-              },
               {
                 "verse": 7,
                 "cueKind": "coinWealth",
                 "cueLabelAr": "الاغترار بالمال والجاه",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "الاغترار بالاستغناء"
               },
               {
                 "verse": 8,
                 "cueKind": "clockHour",
                 "cueLabelAr": "الرجوع إلى الله",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "المرجع إلى الله"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 9,
+              "cueKind": "question",
+              "cueLabelAr": "نهي الظالم عن الصلاة",
+              "category": "warningHell"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تفصيل حال العبد المنهي",
             "slots": [
-              {
-                "verse": 9,
-                "cueKind": "question",
-                "cueLabelAr": "نهي الظالم عن الصلاة",
-                "category": "warningHell"
-              },
               {
                 "verse": 10,
                 "cueKind": "prayerMat",
                 "cueLabelAr": "صلاة النبي عند الكعبة",
-                "category": "prophetsStory"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "prophetsStory",
+                "edgeLabelAr": "صلاته عند الكعبة"
+              },
               {
                 "verse": 11,
                 "cueKind": "pathStraight",
                 "cueLabelAr": "على الهدى والبصيرة",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "كونه على الهدى"
               },
               {
                 "verse": 12,
                 "cueKind": "lighthouseGuide",
                 "cueLabelAr": "الأمر بتقوى الله",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "edgeLabelAr": "أمره بالتقوى"
               }
             ]
           },
@@ -156,8 +164,8 @@
               },
               {
                 "verse": 14,
-                "cueKind": "question",
-                "cueLabelAr": "ألم يعلم أن الله يرى",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "علم الله ورؤيته",
                 "category": "warningHell"
               }
             ]
@@ -182,47 +190,46 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 15,
               "cueKind": "warningFlame",
               "cueLabelAr": "الجر بالناصية إلى النار",
               "category": "warningHell"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 16,
-              "cueKind": "warningFlame",
-              "cueLabelAr": "الجر بالناصية إلى النار",
-              "editionOnly": "warsh",
-              "category": "warningHell"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تفصيل الوعيد والتحدي",
             "slots": [
+              {
+                "verse": 16,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "الجر بالناصية إلى النار",
+                "editionOnly": "warsh",
+                "category": "warningHell"
+              },
               {
                 "verse": 16,
                 "warshVerse": 17,
                 "cueKind": "warningStop",
                 "cueLabelAr": "ناصية كاذبة خاطئة",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "ناصية كاذبة خاطئة"
               },
               {
                 "verse": 17,
                 "warshVerse": 18,
                 "cueKind": "echoVoice",
                 "cueLabelAr": "دعوة عشيرته ومجلسه",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "استدعاء ناديه"
               },
               {
                 "verse": 18,
                 "warshVerse": 19,
                 "cueKind": "ranksMajesty",
                 "cueLabelAr": "استدعاء ملائكة الزبانية",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "استدعاء الزبانية"
               }
             ]
           },

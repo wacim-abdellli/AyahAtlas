@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 71,
@@ -31,61 +32,72 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "echoVoice",
+              "cueLabelAr": "إنذار نوح لقومه",
+              "category": "prophetsStory"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 2,
+              "nidaKind": "myPeople",
+              "category": "nidaCall",
+              "cueKind": "nidaCallBanner",
+              "cueLabelAr": "نداء نوح لقومه"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "أمر ووعد",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "echoVoice",
-                "cueLabelAr": "إنذار نوح لقومه",
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 2,
-                "nidaKind": "myPeople",
-                "category": "nidaCall",
-                "cueKind": "nidaCallBanner",
-                "cueLabelAr": "نداء نوح لقومه"
-              },
               {
                 "verse": 3,
                 "category": "prophetsStory",
                 "cueKind": "pathStraight",
-                "cueLabelAr": "عبادة الله وتقواه"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "عبادة الله وتقواه",
+                "edgeLabelAr": "العبادة والتقوى"
+              },
               {
                 "verse": 4,
                 "category": "prophetsStory",
                 "cueKind": "openDoorMercy",
-                "cueLabelAr": "غفران الذنوب والإمهال"
-              },
-              {
-                "verse": 5,
-                "category": "prophetsStory",
-                "cueKind": "duaHands",
-                "cueLabelAr": "مناجاة نوح ودعوته"
-              },
+                "cueLabelAr": "غفران الذنوب والإمهال",
+                "edgeLabelAr": "المغفرة والإمهال"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 5,
+              "category": "prophetsStory",
+              "cueKind": "duaHands",
+              "cueLabelAr": "مناجاة نوح ودعوته"
+            },
+            "relation": "contrast",
+            "relationLabelAr": "دعوة وإعراض",
+            "slots": [
               {
                 "verse": 6,
                 "category": "prophetsStory",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "إعراض القوم ونفورهم"
+                "cueLabelAr": "إعراض القوم ونفورهم",
+                "edgeLabelAr": "ازدياد النفور"
+              },
+              {
+                "verse": 7,
+                "category": "prophetsStory",
+                "cueKind": "soundWaveBlock",
+                "cueLabelAr": "سد الآذان واستغشاء الثياب",
+                "edgeLabelAr": "سد الآذان"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 7,
-                "category": "prophetsStory",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "إصرارهم واستكبارهم عن الحق"
-              },
               {
                 "verse": 8,
                 "category": "prophetsStory",
@@ -95,31 +107,35 @@
               {
                 "verse": 9,
                 "category": "prophetsStory",
-                "cueKind": "echoVoice",
-                "cueLabelAr": "الدعوة سرًا وعلنًا"
+                "cueKind": "pairs",
+                "cueLabelAr": "الجهر والإسرار بالدعوة"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 10,
+              "cueKind": "openDoorMercy",
+              "cueLabelAr": "الاستغفار وسعة المغفرة",
+              "category": "prophetsStory"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "ثمار الاستغفار",
             "slots": [
-              {
-                "verse": 10,
-                "cueKind": "openDoorMercy",
-                "cueLabelAr": "الاستغفار وسعة المغفرة",
-                "category": "prophetsStory"
-              },
               {
                 "verse": 11,
                 "cueKind": "rainCloud",
                 "cueLabelAr": "إرسال المطر مدرارًا",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "مطر مدرار"
               },
               {
                 "verse": 12,
                 "cueKind": "gardenTree",
                 "cueLabelAr": "جنات وأنهارًا",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "أموال وجنات"
               }
             ]
           }
@@ -143,64 +159,69 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 13,
+              "category": "tawhidCreation",
+              "cueKind": "question",
+              "cueLabelAr": "ألا تخافون عظمة الله"
+            },
+            "relation": "proof",
+            "relationLabelAr": "براهين العظمة",
             "slots": [
-              {
-                "verse": 13,
-                "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "ألا تخافون عظمة الله"
-              },
               {
                 "verse": 14,
                 "category": "tawhidCreation",
                 "cueKind": "seedGrowth",
-                "cueLabelAr": "الخلق والأطوار"
+                "cueLabelAr": "الخلق والأطوار",
+                "edgeLabelAr": "أطوار الخلق"
               },
               {
                 "verse": 15,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "السماوات السبع"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "السماوات السبع",
+                "edgeLabelAr": "السماوات السبع"
+              },
               {
                 "verse": 16,
                 "cueKind": "sunLamp",
                 "cueLabelAr": "القمر نورًا والشمس سراجًا",
-                "category": "tawhidCreation"
-              },
-              {
-                "verse": 17,
                 "category": "tawhidCreation",
-                "cueKind": "seedGrowth",
-                "cueLabelAr": "الإنبات من الأرض"
-              },
-              {
-                "verse": 18,
-                "category": "tawhidCreation",
-                "cueKind": "earthPath",
-                "cueLabelAr": "الدفن والإخراج للبعث"
+                "edgeLabelAr": "القمر والشمس"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 17,
+              "category": "tawhidCreation",
+              "cueKind": "seedGrowth",
+              "cueLabelAr": "الإنبات من الأرض"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "آية الأرض والإنسان",
             "slots": [
+              {
+                "verse": 18,
+                "category": "tawhidCreation",
+                "cueKind": "earthPath",
+                "cueLabelAr": "الدفن والإخراج للبعث",
+                "edgeLabelAr": "الإعادة والإخراج"
+              },
               {
                 "verse": 19,
                 "category": "tawhidCreation",
-                "cueKind": "earthPath",
-                "cueLabelAr": "الأرض وتمهيدها"
+                "cueKind": "waterPasture",
+                "cueLabelAr": "الأرض بساطا ممهدا",
+                "edgeLabelAr": "الأرض بساطا"
               },
               {
                 "verse": 20,
                 "category": "tawhidCreation",
                 "cueKind": "earthPath",
-                "cueLabelAr": "سلوك طرق الأرض الواسعة"
+                "cueLabelAr": "سلوك طرق الأرض الواسعة",
+                "edgeLabelAr": "السبل الفجاج"
               }
             ]
           }
@@ -224,30 +245,29 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 21,
+              "category": "prophetsStory",
+              "cueKind": "duaHands",
+              "cueLabelAr": "مناجاة نوح لربه"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "شكوى نوح",
             "slots": [
-              {
-                "verse": 21,
-                "category": "prophetsStory",
-                "cueKind": "duaHands",
-                "cueLabelAr": "مناجاة نوح لربه"
-              },
               {
                 "verse": 22,
                 "category": "prophetsStory",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "مكر الأكابر العظيم"
+                "cueLabelAr": "مكر الأكابر العظيم",
+                "edgeLabelAr": "مكر الأكابر"
               },
               {
                 "verse": 23,
                 "category": "prophetsStory",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "التمسك بعبادة الأوثان"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "التمسك بعبادة الأوثان",
+                "edgeLabelAr": "عبادة الأصنام"
+              },
               {
                 "verse": 23,
                 "warshVerse": 24,
@@ -261,14 +281,8 @@
                 "warshVerse": 25,
                 "category": "prophetsStory",
                 "cueKind": "duaHands",
-                "cueLabelAr": "دعاء نوح على الظالمين"
-              },
-              {
-                "verse": 25,
-                "warshVerse": 26,
-                "cueKind": "floodWave",
-                "cueLabelAr": "إغراقهم بالطوفان والنار",
-                "category": "prophetsStory"
+                "cueLabelAr": "دعاء نوح على الظالمين",
+                "edgeLabelAr": "الدعاء على الظالمين"
               }
             ]
           },
@@ -277,37 +291,50 @@
             "slots": [
               {
                 "verse": 25,
+                "warshVerse": 26,
+                "cueKind": "floodWave",
+                "cueLabelAr": "إغراقهم بالطوفان والنار",
+                "category": "prophetsStory"
+              },
+              {
+                "verse": 25,
                 "warshVerse": 27,
                 "editionOnly": "warsh",
                 "category": "prophetsStory",
                 "cueKind": "floodWave",
                 "cueLabelAr": "إغراقهم بالطوفان والنار"
-              },
-              {
-                "verse": 26,
-                "warshVerse": 28,
-                "category": "prophetsStory",
-                "cueKind": "duaHands",
-                "cueLabelAr": "دعاء نوح بهلاك الكافرين"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 26,
+              "warshVerse": 28,
+              "category": "prophetsStory",
+              "cueKind": "duaHands",
+              "cueLabelAr": "دعاء نوح بهلاك الكافرين"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "دعاء نوح الختامي",
+            "slots": [
               {
                 "verse": 27,
                 "warshVerse": 29,
                 "category": "prophetsStory",
                 "cueKind": "shadowDark",
-                "cueLabelAr": "خشية إضلالهم للعباد"
+                "cueLabelAr": "خشية إضلالهم للعباد",
+                "edgeLabelAr": "تعليل الاستئصال"
+              },
+              {
+                "verse": 28,
+                "warshVerse": 30,
+                "cueKind": "duaHands",
+                "cueLabelAr": "دعاء نوح بالمغفرة",
+                "category": "prophetsStory",
+                "edgeLabelAr": "طلب المغفرة"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 28,
-              "warshVerse": 30,
-              "cueKind": "duaHands",
-              "cueLabelAr": "دعاء نوح بالمغفرة",
-              "category": "prophetsStory"
-            }
           }
         ],
         "transitionFromPrevAr": "عاقبة العناد والنجاة",

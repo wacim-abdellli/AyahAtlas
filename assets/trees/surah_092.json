@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 92,
@@ -31,84 +32,78 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "nightMoon",
+              "cueLabelAr": "والليل إذا يغشى",
+              "category": "tawhidCreation"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "تقابل الليل والنهار والخلق",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "nightMoon",
-                "cueLabelAr": "والليل إذا يغشى",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 2,
                 "cueKind": "dayDawn",
                 "cueLabelAr": "والنهار إذا تجلى",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "تجلي النهار"
               },
               {
                 "verse": 3,
                 "cueKind": "pairs",
                 "cueLabelAr": "خلق الذكر والأنثى",
-                "category": "tawhidCreation"
-              },
-              {
-                "verse": 4,
-                "cueKind": "pathStraight",
-                "cueLabelAr": "اختلاف سعي الناس",
-                "category": "contrastPair"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "خلق الزوجين"
               }
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 5,
-                "cueKind": "handsCharity",
-                "cueLabelAr": "من أعطى واتقى",
-                "category": "legislationEthics"
-              },
-              {
-                "verse": 6,
-                "category": "paradiseMercy",
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "التصديق بالوعد الحسن"
-              },
-              {
-                "verse": 7,
-                "cueKind": "keyOpening",
-                "cueLabelAr": "تيسير العمل الصالح",
-                "category": "paradiseMercy"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 4,
+              "cueKind": "pathStraight",
+              "cueLabelAr": "اختلاف سعي الناس",
+              "category": "contrastPair"
+            }
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 8,
-                "cueKind": "warningStop",
-                "cueLabelAr": "البخل والاستغناء بالمال",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 9,
-                "category": "warningHell",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "التكذيب بالثواب والوعد"
-              },
-              {
-                "verse": 10,
-                "cueKind": "shadowDark",
-                "cueLabelAr": "تسهيل الشر وتعسير الخير",
-                "category": "warningHell"
-              },
-              {
-                "verse": 11,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "لا يغنيه ماله بالنار"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "طريق اليسرى والعسرى",
+            "rightHeaderAr": "المعطي المتقي لليسرى",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              5,
+              6,
+              7
+            ],
+            "rightWarshVerses": [
+              5,
+              6,
+              7
+            ],
+            "leftHeaderAr": "البخيل المستغني للعسرى",
+            "leftColor": "indigo",
+            "leftVerses": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "leftWarshVerses": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "verseCues": {
+              "5": "handsCharity",
+              "6": "emphasisCheck",
+              "7": "keyOpening",
+              "8": "warningStop",
+              "9": "lockedSeal",
+              "10": "shadowDark",
+              "11": "warningFlame"
+            }
           }
         ],
         "category": "hereafterUnseen"
@@ -130,16 +125,26 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 12,
+              "cueKind": "pathStraight",
+              "cueLabelAr": "بيان طريق الهدى",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "بيان الهداية والإنذار",
             "slots": [
               {
-                "verse": 12,
-                "cueKind": "pathStraight",
-                "cueLabelAr": "بيان طريق الهدى",
-                "category": "tawhidCreation"
+                "verse": 13,
+                "category": "tawhidCreation",
+                "edgeLabelAr": "ملك الدارين"
               },
               {
-                "verse": 13,
-                "category": "tawhidCreation"
+                "verse": 14,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "نارًا تلظى",
+                "category": "warningHell",
+                "edgeLabelAr": "إنذار نار تلظى"
               }
             ]
           },
@@ -147,16 +152,10 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 14,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "نارًا تلظى",
-                "category": "warningHell"
-              },
-              {
                 "verse": 15,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "يصلاها الكافر الأشقى"
+                "cueKind": "shadowDark",
+                "cueLabelAr": "مصير الكافر الأشقى"
               },
               {
                 "verse": 16,
@@ -189,8 +188,8 @@
               {
                 "verse": 19,
                 "category": "legislationEthics",
-                "cueKind": "handsCharity",
-                "cueLabelAr": "بذل لا لمكافأة أحد"
+                "cueKind": "giftChest",
+                "cueLabelAr": "بذل بلا انتظار مكافأة"
               },
               {
                 "verse": 20,

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 59,
@@ -30,37 +31,44 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "heavensLayers",
+              "category": "tawhidCreation",
+              "cueLabelAr": "تسبيح السماوات والأرض لله"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 2,
+              "category": "prophetsStory",
+              "cueKind": "fortressWall",
+              "cueLabelAr": "إجلاء بني النضير من حصونهم"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "سبب الجلاء وعقابه",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "heavensLayers",
-                "category": "tawhidCreation",
-                "cueLabelAr": "تسبيح السماوات والأرض لله"
-              },
-              {
-                "verse": 2,
-                "category": "prophetsStory",
-                "cueKind": "fortressWall",
-                "cueLabelAr": "إجلاء بني النضير من حصونهم"
-              },
               {
                 "verse": 3,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "إجلاء الدنيا وعذاب النار"
+                "cueLabelAr": "إجلاء الدنيا وعذاب النار",
+                "edgeLabelAr": "الجلاء وعذاب النار"
+              },
+              {
+                "verse": 4,
+                "category": "warningHell",
+                "cueKind": "warningStop",
+                "cueLabelAr": "عقاب من يشاق الله",
+                "edgeLabelAr": "عاقبة المشاقة"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 4,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "عقاب من يشاق الله"
-              },
               {
                 "verse": 5,
                 "category": "legislationEthics",
@@ -77,36 +85,41 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 7,
+              "category": "legislationEthics",
+              "cueKind": "measureScale",
+              "cueLabelAr": "عدالة توزيع مصارف الفيء"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أصناف المستحقين",
             "slots": [
-              {
-                "verse": 7,
-                "category": "legislationEthics",
-                "cueKind": "coinWealth",
-                "cueLabelAr": "مصارف الفيء وتوزيع الثروة"
-              },
               {
                 "verse": 8,
                 "category": "legislationEthics",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "فضل المهاجرين الصادقين"
+                "cueLabelAr": "فضل المهاجرين الصادقين",
+                "edgeLabelAr": "المهاجرون الصادقون"
               },
               {
                 "verse": 9,
                 "category": "legislationEthics",
                 "cueKind": "communityCircle",
-                "cueLabelAr": "محبة الأنصار وإيثارهم للمهاجرين"
+                "cueLabelAr": "محبة الأنصار وإيثارهم للمهاجرين",
+                "edgeLabelAr": "الأنصار المؤثرون"
+              },
+              {
+                "verse": 10,
+                "category": "legislationEthics",
+                "cueKind": "duaHands",
+                "cueLabelAr": "دعاء المؤمنين لإخوانهم بالمغفرة",
+                "edgeLabelAr": "التابعون المستغفرون"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 10,
-                "category": "legislationEthics",
-                "cueKind": "duaHands",
-                "cueLabelAr": "دعاء المؤمنين لإخوانهم بالمغفرة"
-              },
               {
                 "verse": 11,
                 "category": "warningHell",
@@ -153,48 +166,57 @@
                 "category": "warningHell",
                 "cueKind": "fortressWall",
                 "cueLabelAr": "تحصنهم وشتات قلوبهم"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 15,
+              "category": "warningHell",
+              "cueKind": "warningStop",
+              "cueLabelAr": "ذوق وبال الكفر وعذابه"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "مثل الشيطان وعاقبته",
+            "slots": [
+              {
+                "verse": 16,
+                "category": "warningHell",
+                "cueKind": "shadowDark",
+                "cueLabelAr": "تبرؤ الشيطان ممن أغواه",
+                "edgeLabelAr": "تبرؤ الشيطان"
               },
               {
-                "verse": 15,
+                "verse": 17,
                 "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "ذوق وبال الكفر وعذابه"
+                "cueKind": "warningFlame",
+                "cueLabelAr": "خلود الشيطان وأتباعه بالنار",
+                "edgeLabelAr": "خلودهما في النار"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 16,
-                "category": "warningHell",
-                "cueKind": "shadowDark",
-                "cueLabelAr": "تبرؤ الشيطان ممن أغواه"
-              },
-              {
-                "verse": 17,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "خلود الشيطان وأتباعه بالنار"
-              },
               {
                 "verse": 18,
                 "nidaKind": "believers",
                 "category": "nidaCall",
                 "cueKind": "clockHour",
                 "cueLabelAr": "التقوى والنظر ليوم القيامة"
+              },
+              {
+                "verse": 19,
+                "category": "legislationEthics",
+                "cueKind": "warningStop",
+                "cueLabelAr": "التحذير من نسيان الله"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 19,
-                "category": "legislationEthics",
-                "cueKind": "warningStop",
-                "cueLabelAr": "التحذير من نسيان الله"
-              },
               {
                 "verse": 20,
                 "category": "contrastPair",
@@ -211,20 +233,24 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 22,
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "الأسماء الحسنى والصفات",
             "slots": [
               {
-                "verse": 22,
-                "category": "tawhidCreation"
-              },
-              {
                 "verse": 23,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "القدوس السلام المهيمن"
               },
               {
                 "verse": 24,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "أسماء الله وتسبيح الكون"
+                "cueLabelAr": "أسماء الله وتسبيح الكون",
+                "edgeLabelAr": "الخالق البارئ المصور"
               }
             ]
           }

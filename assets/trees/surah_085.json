@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 85,
@@ -31,51 +32,62 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "starNight",
+              "cueLabelAr": "السماء ذات البروج",
+              "category": "tawhidCreation"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "أقسام عظيمة على الجزاء",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "starNight",
-                "cueLabelAr": "السماء ذات البروج",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 2,
                 "category": "hereafterUnseen",
                 "cueKind": "clockHour",
-                "cueLabelAr": "القسم باليوم الموعود"
+                "cueLabelAr": "القسم باليوم الموعود",
+                "edgeLabelAr": "اليوم الموعود"
               },
               {
                 "verse": 3,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "pairs",
+                "cueLabelAr": "القسم بالشاهد والمشهود",
+                "edgeLabelAr": "الشاهد والمشهود"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 4,
+              "cueKind": "warningStop",
+              "cueLabelAr": "لعن أصحاب الأخدود",
+              "category": "warningHell"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تفصيل جريمة الأخدود",
             "slots": [
-              {
-                "verse": 4,
-                "cueKind": "warningStop",
-                "cueLabelAr": "لعن أصحاب الأخدود",
-                "category": "warningHell"
-              },
               {
                 "verse": 5,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "النار ذات الوقود"
+                "cueLabelAr": "النار ذات الوقود",
+                "edgeLabelAr": "نار ذات وقود"
               },
               {
                 "verse": 6,
                 "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "جلوسهم حول النار"
+                "cueKind": "shadowDark",
+                "cueLabelAr": "جلوسهم حول نار الأخدود",
+                "edgeLabelAr": "جلوسهم عليها"
               },
               {
                 "verse": 7,
                 "category": "warningHell",
                 "cueKind": "warningStop",
-                "cueLabelAr": "شهودهم تعذيب المؤمنين"
+                "cueLabelAr": "شهودهم تعذيب المؤمنين",
+                "edgeLabelAr": "شهودهم التعذيب"
               }
             ]
           },
@@ -97,21 +109,28 @@
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 10,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "عذاب جهنم والحريق",
-                "category": "warningHell"
-              },
-              {
-                "verse": 11,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الفوز الكبير",
-                "category": "paradiseMercy"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "عذاب الفاتنين وفوز المؤمنين",
+            "rightHeaderAr": "عذاب جهنم للفاتنين",
+            "rightColor": "terracotta",
+            "rightVerses": [
+              10
+            ],
+            "rightWarshVerses": [
+              10
+            ],
+            "leftHeaderAr": "فوز المؤمنين بالجنات",
+            "leftColor": "sageGarden",
+            "leftVerses": [
+              11
+            ],
+            "leftWarshVerses": [
+              11
+            ],
+            "verseCues": {
+              "10": "warningFlame",
+              "11": "gateParadise"
+            }
           }
         ],
         "category": "warningHell"
@@ -133,20 +152,28 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 12,
+              "category": "tawhidCreation",
+              "cueKind": "thunderSign",
+              "cueLabelAr": "شدة بطش الله بالظالمين"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "قدرة الله ورحمته",
             "slots": [
               {
-                "verse": 12,
-                "category": "tawhidCreation"
-              },
-              {
                 "verse": 13,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "إبداء الخلق وإعادته",
+                "edgeLabelAr": "يبدئ ويعيد"
               },
               {
                 "verse": 14,
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "مغفرة التائبين ومحبتهم",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "الغفور الودود"
               }
             ]
           },
@@ -165,28 +192,35 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 17,
+              "cueKind": "question",
+              "cueLabelAr": "خبر جنود الباطل",
+              "category": "prophetsStory"
+            },
+            "relation": "proof",
+            "relationLabelAr": "عبرة الهالكين وإحاطة الله",
             "slots": [
-              {
-                "verse": 17,
-                "cueKind": "question",
-                "cueLabelAr": "خبر جنود الباطل",
-                "category": "prophetsStory"
-              },
               {
                 "verse": 18,
                 "category": "prophetsStory",
                 "cueKind": "crownKingdom",
-                "cueLabelAr": "طغيان فرعون وثمود"
+                "cueLabelAr": "طغيان فرعون وثمود",
+                "edgeLabelAr": "فرعون وثمود"
               },
               {
                 "verse": 19,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "عناد الكفار وتكذيبهم"
+                "cueLabelAr": "عناد الكفار وتكذيبهم",
+                "edgeLabelAr": "إصرار المكذبين"
               },
               {
                 "verse": 20,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "إحاطة الله بالظالمين",
+                "edgeLabelAr": "إحاطة الله بهم"
               }
             ]
           },

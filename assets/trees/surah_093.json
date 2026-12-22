@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 93,
@@ -47,28 +48,29 @@
             ]
           },
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 3,
               "cueKind": "mercyDrop",
               "cueLabelAr": "رعاية الله لنبيه",
               "category": "prophetsStory"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تثبيت النبي وبشارته",
             "slots": [
               {
                 "verse": 4,
                 "cueKind": "gateParadise",
                 "cueLabelAr": "الآخرة خير من الأولى",
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "edgeLabelAr": "خيرية الآخرة"
               },
               {
                 "verse": 5,
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "عطاء الله لترضى",
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "edgeLabelAr": "العطاء حتى الرضا"
               }
             ]
           }
@@ -92,52 +94,57 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "familyHome",
+              "cueLabelAr": "إيواء الله لنبيه يتيمًا",
+              "category": "prophetsStory"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "منن الله على نبيه",
             "slots": [
-              {
-                "verse": 6,
-                "cueKind": "familyHome",
-                "cueLabelAr": "إيواء الله لنبيه يتيمًا",
-                "category": "prophetsStory"
-              },
               {
                 "verse": 7,
                 "cueKind": "pathStraight",
                 "cueLabelAr": "هداية الله لنبيه",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "الهداية بعد الحيرة"
               },
               {
                 "verse": 8,
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "إغناء الله لنبيه",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "الإغناء بعد العيلة"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 9,
+              "cueKind": "heartPulse",
+              "cueLabelAr": "لا تقهر اليتيم",
+              "category": "legislationEthics"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "وصايا رعاية النعم",
             "slots": [
-              {
-                "verse": 9,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "لا تقهر اليتيم",
-                "category": "legislationEthics"
-              },
               {
                 "verse": 10,
                 "cueKind": "handsCharity",
                 "cueLabelAr": "لا تنهر السائل",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "edgeLabelAr": "عدم نهر السائل"
+              },
+              {
+                "verse": 11,
+                "cueKind": "echoVoice",
+                "cueLabelAr": "التحدث بنعم الله",
+                "category": "legislationEthics",
+                "edgeLabelAr": "التحدث بنعمة الله"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 11,
-              "cueKind": "echoVoice",
-              "cueLabelAr": "التحدث بنعم الله",
-              "category": "legislationEthics"
-            }
           }
         ],
         "transitionFromPrevAr": "شكر النعمة بالعمل",

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 87,
@@ -31,62 +32,78 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "heartPulse",
+              "cueLabelAr": "تسبيح الله وتعظيمه",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "دلائل ربوبية الله الأعلى",
             "slots": [
               {
-                "verse": 1,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "تسبيح الله وتعظيمه",
-                "category": "tawhidCreation"
-              },
-              {
                 "verse": 2,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "measureScale",
+                "cueLabelAr": "إتقان الخلق وتسويته",
+                "edgeLabelAr": "الخلق والتسوية"
               },
               {
                 "verse": 3,
-                "category": "tawhidCreation"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "tawhidCreation",
+                "cueKind": "pathStraight",
+                "cueLabelAr": "التقدير والهداية للمخلوقات",
+                "edgeLabelAr": "التقدير والهداية"
+              },
               {
                 "verse": 4,
                 "cueKind": "grainSprout",
                 "cueLabelAr": "إخراج المرعى والنبات",
-                "category": "tawhidCreation"
-              },
-              {
-                "verse": 5,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "إخراج المرعى"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 5,
+              "category": "tawhidCreation",
+              "cueKind": "dustScatter",
+              "cueLabelAr": "تحول النبات هشيمًا يابسًا"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "bookKitab",
+              "cueLabelAr": "حفظ القرآن في صدرك",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "منن الله على نبيه بالوحي",
             "slots": [
               {
-                "verse": 6,
-                "cueKind": "bookKitab",
-                "cueLabelAr": "حفظ القرآن في صدرك",
-                "category": "tawhidCreation"
-              },
-              {
                 "verse": 7,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "lanternLight",
+                "cueLabelAr": "علم الله بالظاهر والخفي",
+                "edgeLabelAr": "استثناء المشيئة وعلمه"
               },
               {
                 "verse": 8,
                 "cueKind": "pathStraight",
                 "cueLabelAr": "التيسير لطريق اليسرى",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "التيسير لليسرى"
               },
               {
                 "verse": 9,
                 "cueKind": "echoVoice",
                 "cueLabelAr": "الوعظ والتذكير بالقرآن",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "edgeLabelAr": "الأمر بالتذكير"
               }
             ]
           }
@@ -109,31 +126,38 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 10,
+              "cueKind": "heartPulse",
+              "cueLabelAr": "اتعاظ من يخشى الله",
+              "category": "contrastPair"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 11,
+              "category": "contrastPair",
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "نفور الأشقى من الذكرى"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "عاقبة نفور الأشقى",
             "slots": [
-              {
-                "verse": 10,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "اتعاظ من يخشى الله",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 11,
-                "category": "contrastPair",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "نفور الأشقى من الذكرى"
-              },
               {
                 "verse": 12,
                 "cueKind": "warningFlame",
                 "cueLabelAr": "النار الكبرى",
-                "category": "contrastPair"
+                "category": "contrastPair",
+                "edgeLabelAr": "صلي النار الكبرى"
               },
               {
                 "verse": 13,
                 "category": "contrastPair",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "الخلود في عذاب النار"
+                "cueKind": "prisonGate",
+                "cueLabelAr": "عذاب مقيد بلا موت ولا راحة",
+                "edgeLabelAr": "لا يموت ولا يحيى"
               }
             ]
           },
@@ -155,21 +179,28 @@
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 16,
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "إيثار الحياة الدنيا",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 17,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "الآخرة خير",
-                "category": "contrastPair"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "الدنيا والآخرة",
+            "rightHeaderAr": "إيثار الحياة الدنيا",
+            "rightColor": "terracotta",
+            "rightVerses": [
+              16
+            ],
+            "rightWarshVerses": [
+              16
+            ],
+            "leftHeaderAr": "الآخرة خير وأبقى",
+            "leftColor": "sageGarden",
+            "leftVerses": [
+              17
+            ],
+            "leftWarshVerses": [
+              17
+            ],
+            "verseCues": {
+              "16": "hourglassTime",
+              "17": "gateParadise"
+            }
           },
           {
             "type": "fork",
@@ -183,7 +214,7 @@
               {
                 "verse": 19,
                 "category": "prophetsStory",
-                "cueKind": "penScroll",
+                "cueKind": "scrollOpen",
                 "cueLabelAr": "صحف إبراهيم وموسى"
               }
             ]

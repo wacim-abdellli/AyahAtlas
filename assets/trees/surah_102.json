@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 102,
@@ -31,18 +32,28 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "coinWealth",
+              "cueLabelAr": "الإلهاء بالتكاثر والمال",
+              "category": "warningHell"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "عاقبة الإلهاء بالتكاثر",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "coinWealth",
-                "cueLabelAr": "الإلهاء بالتكاثر والمال",
-                "category": "warningHell"
-              },
               {
                 "verse": 2,
                 "cueKind": "hourglassTime",
                 "cueLabelAr": "الموت وزيارة المقابر",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "حتى الموت والمقابر"
+              },
+              {
+                "verse": 3,
+                "cueKind": "warningStop",
+                "cueLabelAr": "وعيد: كلا سوف تعلمون",
+                "category": "warningHell",
+                "edgeLabelAr": "الوعيد بسوف تعلمون"
               }
             ]
           },
@@ -50,27 +61,18 @@
             "type": "fork",
             "slots": [
               {
-                "verse": 3,
-                "cueKind": "warningStop",
-                "cueLabelAr": "وعيد: كلا سوف تعلمون",
+                "verse": 4,
+                "cueKind": "shadowDark",
+                "cueLabelAr": "تأكيد الوعيد والتحذير",
                 "category": "warningHell"
               },
               {
-                "verse": 4,
-                "cueKind": "warningStop",
-                "cueLabelAr": "تأكيد الوعيد والتحذير",
-                "category": "warningHell"
+                "verse": 5,
+                "cueKind": "lanternLight",
+                "cueLabelAr": "علم اليقين بالبعث",
+                "category": "hereafterUnseen"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 5,
-              "cueKind": "lanternLight",
-              "cueLabelAr": "علم اليقين بالبعث",
-              "category": "hereafterUnseen"
-            }
           }
         ],
         "category": "tawhidCreation"
@@ -92,29 +94,30 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "warningFlame",
+              "cueLabelAr": "رؤية الجحيم يقينًا",
+              "category": "warningHell"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "تدرج الرؤية والسؤال",
             "slots": [
               {
-                "verse": 6,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "رؤية الجحيم يقينًا",
-                "category": "warningHell"
+                "verse": 7,
+                "cueKind": "truthMirror",
+                "cueLabelAr": "رؤية النار عين اليقين",
+                "category": "warningHell",
+                "edgeLabelAr": "رؤيتها عين اليقين"
               },
               {
-                "verse": 7,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "رؤية النار عين اليقين",
-                "category": "warningHell"
+                "verse": 8,
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "السؤال عن النعيم",
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "السؤال عن النعيم"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 8,
-              "cueKind": "scalesJustice",
-              "cueLabelAr": "السؤال عن النعيم",
-              "category": "hereafterUnseen"
-            }
           }
         ],
         "transitionFromPrevAr": "السؤال الحاسم",

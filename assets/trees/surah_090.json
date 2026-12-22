@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 90,
@@ -31,74 +32,89 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "kaabaHouse",
+              "cueLabelAr": "هذا البلد",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "القسم وجوابه في كبد الإنسان",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "kaabaHouse",
-                "cueLabelAr": "هذا البلد",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 2,
                 "category": "tawhidCreation",
-                "cueKind": "kaabaHouse",
-                "cueLabelAr": "إحلال مكة للرسول"
+                "cueKind": "crownHonor",
+                "cueLabelAr": "تشريف مكة بحلول النبي بها",
+                "edgeLabelAr": "حلول النبي بالبلد"
               },
               {
                 "verse": 3,
                 "cueKind": "pairs",
                 "cueLabelAr": "والد وما ولد",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "والد وما ولد"
               },
               {
                 "verse": 4,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "hourglassTime",
+                "cueLabelAr": "مكابدة الإنسان مشقة الحياة",
+                "edgeLabelAr": "خلق الإنسان في كبد"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 5,
+              "cueKind": "question",
+              "category": "tawhidCreation",
+              "cueLabelAr": "أيحسب ألا يقدر عليه"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "غرور الإنسان بماله وجهله",
             "slots": [
-              {
-                "verse": 5,
-                "cueKind": "question",
-                "category": "tawhidCreation",
-                "cueLabelAr": "أيحسب ألا يقدر عليه"
-              },
               {
                 "verse": 6,
                 "category": "legislationEthics",
                 "cueKind": "coinWealth",
-                "cueLabelAr": "تباهيه بإنفاق المال"
+                "cueLabelAr": "تباهيه بإنفاق المال",
+                "edgeLabelAr": "تباهيه بإنفاق المال"
               },
               {
                 "verse": 7,
                 "category": "legislationEthics",
                 "cueKind": "question",
-                "cueLabelAr": "أيحسب ألا يراه الله"
+                "cueLabelAr": "أيحسب ألا يراه الله",
+                "edgeLabelAr": "ظنه ألا يراه الله"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 8,
+              "cueKind": "lanternLight",
+              "cueLabelAr": "نعمة العينين والإبصار",
+              "category": "tawhidCreation"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "تذكير بنعم الله والهداية",
             "slots": [
-              {
-                "verse": 8,
-                "cueKind": "question",
-                "cueLabelAr": "نعمة البصر والعينين",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 9,
                 "cueKind": "echoVoice",
                 "cueLabelAr": "نعمة اللسان والشفتين",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "نعمة اللسان والشفتين"
               },
               {
                 "verse": 10,
                 "cueKind": "pathStraight",
                 "cueLabelAr": "بيان طريقي الخير والشر",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "بيان طريقي الخير والشر"
               }
             ]
           }
@@ -121,84 +137,90 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 11,
-                "cueKind": "mountains",
-                "cueLabelAr": "اقتحام العقبة للجنة",
-                "category": "paradiseMercy"
-              },
-              {
-                "verse": 12,
-                "cueKind": "question",
-                "category": "paradiseMercy",
-                "cueLabelAr": "ما هي العقبة؟"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 11,
+              "cueKind": "mountains",
+              "cueLabelAr": "اقتحام العقبة للجنة",
+              "category": "paradiseMercy"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 12,
+              "cueKind": "question",
+              "category": "paradiseMercy",
+              "cueLabelAr": "ما هي العقبة؟"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تفسير العقبة",
             "slots": [
               {
                 "verse": 13,
                 "cueKind": "keyOpening",
                 "cueLabelAr": "فك رقبة وإعتاقها",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "edgeLabelAr": "فك رقبة"
               },
               {
                 "verse": 14,
                 "cueKind": "handsCharity",
                 "cueLabelAr": "الإطعام يوم المجاعة",
-                "category": "legislationEthics"
-              },
+                "category": "legislationEthics",
+                "edgeLabelAr": "إطعام ذي مسغبة"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 15,
                 "category": "legislationEthics",
-                "cueKind": "handsCharity",
+                "cueKind": "familyHome",
                 "cueLabelAr": "إطعام يتيم ذي قرابة"
               },
               {
                 "verse": 16,
                 "category": "legislationEthics",
-                "cueKind": "handsCharity",
+                "cueKind": "tableBounty",
                 "cueLabelAr": "إطعام مسكين فقير"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 17,
                 "cueKind": "communityCircle",
                 "cueLabelAr": "التواصي بالصبر والمرحمة",
                 "category": "legislationEthics"
-              },
-              {
-                "verse": 18,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "أصحاب الميمنة",
-                "category": "paradiseMercy"
               }
             ]
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 19,
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "الكافرون أصحاب الشمال",
-                "category": "warningHell"
-              },
-              {
-                "verse": 20,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "نار مغلقة عليهم",
-                "category": "warningHell"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "أصحاب اليمين والشمال",
+            "rightHeaderAr": "أصحاب الميمنة",
+            "rightColor": "sageGarden",
+            "rightVerses": [
+              18
+            ],
+            "rightWarshVerses": [
+              18
+            ],
+            "leftHeaderAr": "أصحاب المشأمة",
+            "leftColor": "terracotta",
+            "leftVerses": [
+              19,
+              20
+            ],
+            "leftWarshVerses": [
+              19,
+              20
+            ],
+            "verseCues": {
+              "18": "gateParadise",
+              "19": "lockedSeal",
+              "20": "warningFlame"
+            }
           }
         ],
         "transitionFromPrevAr": "طريق الميمنة",

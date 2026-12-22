@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 101,
@@ -30,48 +31,50 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
-              "verse": 1,
-              "cueKind": "trumpetHour",
-              "cueLabelAr": "القارعة وهول الساعة",
-              "category": "hereafterUnseen"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 2,
-              "cueKind": "question",
-              "cueLabelAr": "ما القارعة",
-              "editionOnly": "hafs",
-              "category": "hereafterUnseen"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 3,
-              "warshVerse": 2,
-              "cueKind": "question",
-              "cueLabelAr": "وما أدراك",
-              "category": "hereafterUnseen"
-            }
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 1,
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "القارعة وهول الساعة",
+                "category": "hereafterUnseen"
+              },
+              {
+                "verse": 2,
+                "cueKind": "question",
+                "cueLabelAr": "ما القارعة",
+                "editionOnly": "hafs",
+                "category": "hereafterUnseen"
+              }
+            ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 3,
+              "warshVerse": 2,
+              "cueKind": "emphasisCheck",
+              "cueLabelAr": "تهويل شأن القارعة",
+              "category": "hereafterUnseen"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أهوال يوم القارعة",
             "slots": [
               {
                 "verse": 4,
                 "warshVerse": 3,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "dustScatter",
+                "cueLabelAr": "الناس كالفراش المبثوث",
+                "edgeLabelAr": "الناس كالفراش المبثوث"
               },
               {
                 "verse": 5,
                 "warshVerse": 4,
                 "cueKind": "mountains",
                 "cueLabelAr": "الجبال كالعهن المنفوش",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "الجبال كالعهن المنفوش"
               }
             ]
           }
@@ -94,61 +97,41 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 6,
-                "warshVerse": 5,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "من ثقلت موازينه",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 7,
-                "warshVerse": 6,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "عيشة راضية بالجنة",
-                "category": "paradiseMercy"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 8,
-                "warshVerse": 7,
-                "cueKind": "scalesJustice",
-                "cueLabelAr": "من خفت موازينه",
-                "category": "contrastPair"
-              },
-              {
-                "verse": 9,
-                "warshVerse": 8,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "مأواه نار هاوية",
-                "category": "warningHell"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 10,
-                "warshVerse": 9,
-                "cueKind": "question",
-                "cueLabelAr": "ما هيه",
-                "category": "warningHell"
-              },
-              {
-                "verse": 11,
-                "warshVerse": 10,
-                "cueKind": "warningFlame",
-                "cueLabelAr": "نار حامية",
-                "category": "warningHell"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "ثقل الموازين وخفتها",
+            "rightHeaderAr": "ثقل الموازين وعيشة راضية",
+            "rightColor": "amberOchre",
+            "rightVerses": [
+              6,
+              7
+            ],
+            "rightWarshVerses": [
+              5,
+              6
+            ],
+            "leftHeaderAr": "خفة الموازين والنار الحامية",
+            "leftColor": "indigo",
+            "leftVerses": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "leftWarshVerses": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "verseCues": {
+              "6": "gateParadise",
+              "5": "scalesJustice",
+              "7": "scalesJustice",
+              "8": "warningFlame",
+              "9": "question",
+              "10": "warningFlame",
+              "11": "warningFlame"
+            }
           }
         ],
         "transitionFromPrevAr": "انقسام الموازين",

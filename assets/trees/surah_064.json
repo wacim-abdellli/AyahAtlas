@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 64,
@@ -31,57 +32,68 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "heavensLayers",
+              "category": "tawhidCreation",
+              "cueLabelAr": "تسبيح السماوات والأرض لله"
+            },
+            "relation": "proof",
+            "relationLabelAr": "مظاهر الملك والقدرة",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "heavensLayers",
-                "category": "tawhidCreation",
-                "cueLabelAr": "تسبيح السماوات والأرض لله"
-              },
               {
                 "verse": 2,
                 "category": "contrastPair",
                 "cueKind": "pairs",
-                "cueLabelAr": "كافر ومؤمن"
+                "cueLabelAr": "كافر ومؤمن",
+                "edgeLabelAr": "خلق الناس واختيارهم"
               },
               {
                 "verse": 3,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "خلق السماوات والتصوير"
+                "cueLabelAr": "خلق السماوات والتصوير",
+                "edgeLabelAr": "إتقان الخلق والتصوير"
+              },
+              {
+                "verse": 4,
+                "category": "tawhidCreation",
+                "cueKind": "truthMirror",
+                "cueLabelAr": "علم السر والعلن والصدور",
+                "edgeLabelAr": "إحاطة العلم بالخفايا"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 5,
+              "category": "warningHell",
+              "cueKind": "warningStop",
+              "cueLabelAr": "عاقبة الأمم المكذبة"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "سبب العذاب وإنكار البعث",
             "slots": [
-              {
-                "verse": 4,
-                "category": "tawhidCreation"
-              },
-              {
-                "verse": 5,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "عاقبة الأمم المكذبة"
-              },
               {
                 "verse": 6,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "كفرهم وتوليهم عن الرسل"
+                "cueLabelAr": "كفرهم وتوليهم عن الرسل",
+                "edgeLabelAr": "رد البينات بالكفر"
+              },
+              {
+                "verse": 7,
+                "category": "hereafterUnseen",
+                "cueKind": "trumpetHour",
+                "cueLabelAr": "البعث حق لا ريب",
+                "edgeLabelAr": "تكذيبهم بالبعث والرد"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 7,
-                "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "البعث حق لا ريب"
-              },
               {
                 "verse": 8,
                 "category": "tawhidCreation",
@@ -115,72 +127,82 @@
         ],
         "blocks": [
           {
+            "type": "single",
+            "slot": {
+              "verse": 10,
+              "cueKind": "warningFlame",
+              "category": "warningHell",
+              "cueLabelAr": "أصحاب النار وبئس المصير"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 11,
+              "category": "tawhidCreation",
+              "cueKind": "heartPulse",
+              "cueLabelAr": "هداية القلب بالتسليم"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "أركان التسليم والطاعة",
             "slots": [
-              {
-                "verse": 10,
-                "cueKind": "warningFlame",
-                "category": "warningHell",
-                "cueLabelAr": "أصحاب النار وبئس المصير"
-              },
-              {
-                "verse": 11,
-                "category": "tawhidCreation",
-                "cueKind": "heartPulse",
-                "cueLabelAr": "هداية القلب بالتسليم"
-              },
               {
                 "verse": 12,
                 "category": "legislationEthics",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "طاعة الله والبلاغ المبين"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueLabelAr": "طاعة الله والبلاغ المبين",
+                "edgeLabelAr": "طاعة الله والرسول"
+              },
               {
                 "verse": 13,
                 "category": "tawhidCreation",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "التوحيد والتوكل على الله"
-              },
-              {
-                "verse": 14,
-                "nidaKind": "believers",
-                "category": "nidaCall",
-                "cueKind": "familyHome",
-                "cueLabelAr": "الحذر والعفو عن الأهل"
-              },
-              {
-                "verse": 15,
-                "category": "legislationEthics",
-                "cueKind": "familyHome",
-                "cueLabelAr": "الأموال والأولاد فتنة"
+                "cueLabelAr": "التوحيد والتوكل على الله",
+                "edgeLabelAr": "التوحيد والتوكل"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 14,
+              "nidaKind": "believers",
+              "category": "nidaCall",
+              "cueKind": "familyHome",
+              "cueLabelAr": "الحذر والعفو عن الأهل"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "توجيه في فتنة الأهل والمال",
             "slots": [
+              {
+                "verse": 15,
+                "category": "legislationEthics",
+                "cueKind": "coinWealth",
+                "cueLabelAr": "الأموال والأولاد فتنة وابتلاء",
+                "edgeLabelAr": "فتنة المال والولد"
+              },
               {
                 "verse": 16,
                 "category": "legislationEthics",
                 "cueKind": "handsCharity",
-                "cueLabelAr": "التقوى والإنفاق والفلاح"
+                "cueLabelAr": "التقوى والإنفاق والفلاح",
+                "edgeLabelAr": "التقوى والطاعة والإنفاق"
               },
               {
                 "verse": 17,
                 "category": "legislationEthics",
-                "cueKind": "handsCharity",
-                "cueLabelAr": "مضاعفة القرض الحسن"
-              },
-              {
-                "verse": 18,
-                "category": "tawhidCreation"
+                "cueKind": "giftChest",
+                "cueLabelAr": "مضاعفة القرض الحسن ومغفرته",
+                "edgeLabelAr": "مضاعفة القرض الحسن"
               }
             ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 18,
+              "category": "tawhidCreation"
+            }
           }
         ],
         "transitionFromPrevAr": "ختام السورة",

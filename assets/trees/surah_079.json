@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 79,
@@ -30,45 +31,46 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
-              "verse": 1,
-              "cueKind": "angelStream",
-              "cueLabelAr": "نزع الملائكة أرواح الكفار",
-              "category": "tawhidCreation"
-            }
-          },
-          {
             "type": "fork",
             "slots": [
               {
-                "verse": 2,
-                "category": "tawhidCreation",
+                "verse": 1,
                 "cueKind": "angelStream",
-                "cueLabelAr": "سل أرواح المؤمنين"
+                "cueLabelAr": "نزع الملائكة أرواح الكفار",
+                "category": "tawhidCreation"
               },
               {
-                "verse": 3,
+                "verse": 2,
                 "category": "tawhidCreation",
-                "cueKind": "angelStream",
-                "cueLabelAr": "نزول الملائكة بأمر الله"
+                "cueKind": "mercyDrop",
+                "cueLabelAr": "سلّ أرواح المؤمنين بيسر"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 3,
+              "category": "tawhidCreation",
+              "cueKind": "skyGates",
+              "cueLabelAr": "نزول الملائكة من السماء"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "تتابع الأمر",
             "slots": [
               {
                 "verse": 4,
                 "category": "tawhidCreation",
-                "cueKind": "angelStream",
-                "cueLabelAr": "مبادرة الملائكة لأمر الله"
+                "cueKind": "ranksMajesty",
+                "cueLabelAr": "مسارعة الملائكة لأمر الله",
+                "edgeLabelAr": "المبادرة للطاعة"
               },
               {
                 "verse": 5,
                 "category": "tawhidCreation",
-                "cueKind": "angelStream",
-                "cueLabelAr": "تنفيذ الملائكة أمر الله"
+                "cueKind": "covenantSeal",
+                "cueLabelAr": "تنفيذ الملائكة أمر الله",
+                "edgeLabelAr": "تدبير الأمر"
               }
             ]
           }
@@ -92,60 +94,64 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "trumpetHour",
+              "cueLabelAr": "اهتزاز الأرض بالنفخة الأولى",
+              "category": "hereafterUnseen"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "أثر النفختين",
             "slots": [
-              {
-                "verse": 6,
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "اهتزاز الأرض بالنفخة الأولى",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 7,
                 "category": "hereafterUnseen",
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "النفخة الثانية الرادفة"
+                "cueKind": "echoVoice",
+                "cueLabelAr": "النفخة الثانية الرادفة",
+                "edgeLabelAr": "النفخة الرادفة"
+              },
+              {
+                "verse": 8,
+                "cueKind": "heartPulse",
+                "cueLabelAr": "وجيف قلوب الكافرين",
+                "category": "warningHell",
+                "edgeLabelAr": "وجيف القلوب"
+              },
+              {
+                "verse": 9,
+                "category": "warningHell",
+                "cueKind": "blindVeil",
+                "cueLabelAr": "ذل الأبصار وانكسارها",
+                "edgeLabelAr": "خشوع الأبصار"
               }
             ]
           },
           {
             "type": "fork",
-            "slots": [
-              {
-                "verse": 8,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "وجيف قلوب الكافرين",
-                "category": "warningHell"
-              },
-              {
-                "verse": 9,
-                "category": "warningHell"
-              }
-            ]
-          },
-          {
-            "type": "single",
-            "slot": {
+            "leadSlot": {
               "verse": 10,
               "cueKind": "question",
               "cueLabelAr": "إنكارهم الرجوع للحياة",
               "category": "warningHell"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 11,
-              "cueKind": "question",
-              "category": "warningHell",
-              "cueLabelAr": "استبعاد البعث بعد البلى"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 12,
-              "category": "warningHell"
-            }
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "إنكار واستبعاد",
+            "slots": [
+              {
+                "verse": 11,
+                "cueKind": "dustScatter",
+                "category": "warningHell",
+                "cueLabelAr": "عظام بالية متفتتة",
+                "edgeLabelAr": "استبعاد العظام البالية"
+              },
+              {
+                "verse": 12,
+                "category": "warningHell",
+                "cueKind": "echoVoice",
+                "cueLabelAr": "زعمهم الخسارة عند البعث",
+                "edgeLabelAr": "زعم الخسارة"
+              }
+            ]
           },
           {
             "type": "fork",
@@ -184,88 +190,87 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
-              "verse": 15,
-              "cueKind": "question",
-              "cueLabelAr": "خبر موسى وفرعون",
-              "category": "prophetsStory"
-            }
-          },
-          {
             "type": "fork",
             "slots": [
+              {
+                "verse": 15,
+                "cueKind": "question",
+                "cueLabelAr": "خبر موسى وفرعون",
+                "category": "prophetsStory"
+              },
               {
                 "verse": 16,
                 "cueKind": "echoVoice",
                 "cueLabelAr": "نداء الله لموسى بطوى",
                 "category": "prophetsStory"
-              },
-              {
-                "verse": 17,
-                "category": "prophetsStory",
-                "cueKind": "crownKingdom",
-                "cueLabelAr": "إرسال موسى لطغيان فرعون"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 17,
+              "category": "prophetsStory",
+              "cueKind": "crownKingdom",
+              "cueLabelAr": "إرسال موسى لطغيان فرعون"
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "مهمة الرسالة",
             "slots": [
               {
                 "verse": 18,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "دعوة فرعون إلى التزكي"
+                "cueLabelAr": "دعوة فرعون إلى التزكي",
+                "edgeLabelAr": "الدعوة للتزكي"
               },
               {
                 "verse": 19,
                 "category": "prophetsStory",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "الهدى والرشاد"
+                "cueLabelAr": "الهدى والرشاد",
+                "edgeLabelAr": "الهداية للخشية"
+              },
+              {
+                "verse": 20,
+                "cueKind": "staffSign",
+                "cueLabelAr": "الآية الكبرى",
+                "category": "prophetsStory",
+                "edgeLabelAr": "إظهار الآية الكبرى"
               }
             ]
           },
           {
-            "type": "single",
-            "slot": {
-              "verse": 20,
-              "cueKind": "staffSign",
-              "cueLabelAr": "الآية الكبرى",
-              "category": "prophetsStory"
-            }
-          },
-          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 21,
+              "category": "prophetsStory",
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "تكذيب فرعون وعصيانه"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "طغيان فرعون",
             "slots": [
-              {
-                "verse": 21,
-                "category": "prophetsStory",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "تكذيب فرعون وعصيانه"
-              },
               {
                 "verse": 22,
                 "category": "prophetsStory",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "إعراض فرعون ومعارضته الحق"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "cueKind": "soundWaveBlock",
+                "cueLabelAr": "إعراض فرعون ومعارضته",
+                "edgeLabelAr": "إدبار وسعي بالباطل"
+              },
               {
                 "verse": 23,
                 "category": "prophetsStory",
                 "cueKind": "echoVoice",
-                "cueLabelAr": "حشد فرعون قومه وندائه"
+                "cueLabelAr": "حشد فرعون قومه وندائه",
+                "edgeLabelAr": "حشد ونداء"
               },
               {
                 "verse": 24,
                 "category": "prophetsStory",
                 "cueKind": "warningStop",
-                "cueLabelAr": "ادعاء فرعون الربوبية"
+                "cueLabelAr": "ادعاء فرعون الربوبية",
+                "edgeLabelAr": "ادعاء الربوبية"
               }
             ]
           },
@@ -274,8 +279,8 @@
             "slots": [
               {
                 "verse": 25,
-                "cueKind": "warningStop",
-                "cueLabelAr": "نكال الله بفرعون",
+                "cueKind": "floodWave",
+                "cueLabelAr": "إغراق فرعون وعقابه",
                 "category": "prophetsStory"
               },
               {
@@ -306,62 +311,63 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 27,
               "cueKind": "heavensLayers",
               "cueLabelAr": "بناء السماء وإعجاز الخلق",
               "category": "tawhidCreation"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "expansion",
+            "relationLabelAr": "بناء السماء",
             "slots": [
               {
                 "verse": 28,
                 "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "رفع السماء وتسويتها"
+                "cueKind": "ladderAscend",
+                "cueLabelAr": "رفع السماء وتسويتها",
+                "edgeLabelAr": "رفعها وتسويتها"
               },
               {
                 "verse": 29,
                 "cueKind": "nightMoon",
                 "cueLabelAr": "ليلها وضحاها",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "الليل والضحى"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 30,
+              "cueKind": "earthPath",
+              "cueLabelAr": "بسط الأرض وإيداع منافعها",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "منافع الأرض",
             "slots": [
-              {
-                "verse": 30,
-                "cueKind": "earthPath",
-                "cueLabelAr": "بسط الأرض وإيداع منافعها",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 31,
                 "cueKind": "waterSpring",
                 "cueLabelAr": "ماءها ومرعاها",
-                "category": "tawhidCreation"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "tawhidCreation",
+                "edgeLabelAr": "الماء والمرعى"
+              },
               {
                 "verse": 32,
                 "cueKind": "mountains",
                 "cueLabelAr": "إرساء الجبال وتثبيتها",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "إرساء الجبال"
               },
               {
                 "verse": 33,
                 "cueKind": "grainSprout",
                 "cueLabelAr": "متاع الناس والأنعام",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "متاع للأنعام والناس"
               }
             ]
           }
@@ -455,48 +461,52 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 42,
               "warshVerse": 41,
               "cueKind": "clockHour",
               "cueLabelAr": "السؤال عن وقت الساعة",
               "category": "hereafterUnseen"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "dialogue",
+            "relationLabelAr": "جواب السؤال",
             "slots": [
               {
                 "verse": 43,
                 "warshVerse": 42,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "question",
+                "cueLabelAr": "نفي علم النبي بوقتها",
+                "edgeLabelAr": "انتفاء علمك بها"
               },
               {
                 "verse": 44,
                 "warshVerse": 43,
-                "category": "hereafterUnseen"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "hereafterUnseen",
+                "cueKind": "lockedSeal",
+                "cueLabelAr": "انفراد الله بعلم الساعة",
+                "edgeLabelAr": "علمها عند الله"
+              },
               {
                 "verse": 45,
                 "warshVerse": 44,
                 "cueKind": "echoVoice",
                 "cueLabelAr": "إنذار من يخشى الساعة",
-                "category": "warningHell"
-              },
-              {
-                "verse": 46,
-                "warshVerse": 45,
-                "cueKind": "hourglassTime",
-                "cueLabelAr": "قصر مدة الدنيا عند الساعة",
-                "category": "hereafterUnseen"
+                "category": "warningHell",
+                "edgeLabelAr": "مهمتك الإنذار"
               }
             ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 46,
+              "warshVerse": 45,
+              "cueKind": "hourglassTime",
+              "cueLabelAr": "قصر مدة الدنيا عند الساعة",
+              "category": "hereafterUnseen"
+            }
           }
         ],
         "transitionFromPrevAr": "ختام يعود لذكر البعث",

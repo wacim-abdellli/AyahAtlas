@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 86,
@@ -31,75 +32,89 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "starNight",
+              "cueLabelAr": "السماء والنجم الطارق",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "التعريف بالطارق وجواب القسم",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "starNight",
-                "cueLabelAr": "السماء والنجم الطارق",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 2,
                 "category": "tawhidCreation",
                 "cueKind": "question",
-                "cueLabelAr": "ما شأن الطارق"
+                "cueLabelAr": "ما شأن الطارق",
+                "edgeLabelAr": "تفخيم الطارق"
               },
               {
                 "verse": 3,
                 "cueKind": "dawnStar",
                 "cueLabelAr": "النجم الثاقب المضيء",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "النجم الثاقب"
+              },
+              {
+                "verse": 4,
+                "cueKind": "angelStream",
+                "cueLabelAr": "حفظ الملائكة للأعمال",
+                "category": "tawhidCreation",
+                "edgeLabelAr": "رقيب على كل نفس"
               }
             ]
           },
           {
-            "type": "single",
-            "slot": {
-              "verse": 4,
-              "cueKind": "angelStream",
-              "cueLabelAr": "حفظ الملائكة للأعمال",
-              "category": "tawhidCreation"
-            }
-          },
-          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 5,
+              "cueKind": "question",
+              "cueLabelAr": "مم خُلق",
+              "category": "tawhidCreation"
+            },
+            "relation": "proof",
+            "relationLabelAr": "تذكير بأصل خلق الإنسان",
             "slots": [
-              {
-                "verse": 5,
-                "cueKind": "question",
-                "cueLabelAr": "مم خُلق",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 6,
                 "cueKind": "waterPasture",
                 "cueLabelAr": "الخلق من ماء دافق",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "ماء دافق"
               },
               {
                 "verse": 7,
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "مخرج الماء من الجسد",
+                "edgeLabelAr": "من الصلب والترائب"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 8,
+              "cueKind": "emphasisCheck",
+              "cueLabelAr": "لرجعه لقادر",
+              "category": "tawhidCreation"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "زمن البعث وكشف السرائر",
             "slots": [
-              {
-                "verse": 8,
-                "cueKind": "emphasisCheck",
-                "cueLabelAr": "لرجعه لقادر",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 9,
                 "cueKind": "lanternLight",
                 "cueLabelAr": "كشف السرائر والنيات",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "اختبار السرائر"
               },
               {
                 "verse": 10,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "warningStop",
+                "cueLabelAr": "فقدان القوة والنصير",
+                "edgeLabelAr": "عجزه بلا نصير"
               }
             ]
           }
@@ -123,58 +138,62 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 11,
+              "cueKind": "rainCloud",
+              "cueLabelAr": "السماء ذات المطر",
+              "category": "tawhidCreation"
+            },
+            "relation": "proof",
+            "relationLabelAr": "القسم بالكون على صدق القرآن",
             "slots": [
-              {
-                "verse": 11,
-                "cueKind": "rainCloud",
-                "cueLabelAr": "السماء ذات المطر",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 12,
                 "cueKind": "seedGrowth",
                 "cueLabelAr": "الأرض المتشققة بالنبات",
-                "category": "tawhidCreation"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "tawhidCreation",
+                "edgeLabelAr": "الأرض ذات الصدع"
+              },
               {
                 "verse": 13,
                 "cueKind": "bookKitab",
                 "cueLabelAr": "القرآن قول فصل",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "إنه لقول فصل"
               },
               {
                 "verse": 14,
                 "category": "tawhidCreation",
                 "cueKind": "truthMirror",
-                "cueLabelAr": "القرآن جد لا هزل"
+                "cueLabelAr": "القرآن جد لا هزل",
+                "edgeLabelAr": "وما هو بالهزل"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 15,
+              "category": "warningHell",
+              "cueKind": "shadowDark",
+              "cueLabelAr": "كيد المكذبين للدعوة"
+            },
+            "relation": "contrast",
+            "relationLabelAr": "مقابلة كيدهم بإمهالهم",
             "slots": [
-              {
-                "verse": 15,
-                "category": "warningHell",
-                "cueKind": "shadowDark",
-                "cueLabelAr": "كيد المكذبين للدعوة"
-              },
               {
                 "verse": 16,
                 "category": "warningHell",
                 "cueKind": "scalesJustice",
-                "cueLabelAr": "تدبير الله وعدله"
+                "cueLabelAr": "تدبير الله وعدله",
+                "edgeLabelAr": "تدبير الله لإبطال كيدهم"
               },
               {
                 "verse": 17,
                 "cueKind": "hourglassTime",
                 "cueLabelAr": "إمهال الكافرين قليلًا",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "الأمر بإمهالهم قليلًا"
               }
             ]
           }

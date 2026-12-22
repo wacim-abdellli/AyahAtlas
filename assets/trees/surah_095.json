@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 95,
@@ -31,24 +32,28 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "oliveFig",
+              "cueLabelAr": "التين والزيتون",
+              "category": "tawhidCreation"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "القسم بالبقاع المباركة",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "oliveFig",
-                "cueLabelAr": "التين والزيتون",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 2,
                 "cueKind": "mountains",
                 "cueLabelAr": "طور سينين",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "طور سينين"
               },
               {
                 "verse": 3,
                 "cueKind": "kaabaHouse",
                 "cueLabelAr": "البلد الأمين",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "البلد الأمين"
               }
             ]
           }
@@ -71,34 +76,31 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
-              "verse": 4,
-              "cueKind": "crownHonor",
-              "cueLabelAr": "خلق الإنسان وتكريمه",
-              "category": "tawhidCreation"
-            }
-          },
-          {
             "type": "fork",
             "slots": [
+              {
+                "verse": 4,
+                "cueKind": "crownHonor",
+                "cueLabelAr": "خلق الإنسان وتكريمه",
+                "category": "tawhidCreation"
+              },
               {
                 "verse": 5,
                 "cueKind": "warningFlame",
                 "cueLabelAr": "الرد إلى أسفل سافلين",
                 "category": "warningHell"
-              },
-              {
-                "verse": 6,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "أجر غير ممنون",
-                "category": "paradiseMercy"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
+              {
+                "verse": 6,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "أجر غير ممنون",
+                "category": "paradiseMercy"
+              },
               {
                 "verse": 7,
                 "cueKind": "question",

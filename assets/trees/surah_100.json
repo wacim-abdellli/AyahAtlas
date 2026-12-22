@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 100,
@@ -43,29 +44,33 @@
                 "cueKind": "rockSplit",
                 "cueLabelAr": "قدح الحوافر بالصخر",
                 "category": "tawhidCreation"
-              },
-              {
-                "verse": 3,
-                "cueKind": "dawnLight",
-                "cueLabelAr": "المغيرات وقت الصباح",
-                "category": "tawhidCreation"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 3,
+              "cueKind": "dawnLight",
+              "cueLabelAr": "المغيرات وقت الصباح",
+              "category": "tawhidCreation"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "تتابع إغارة الخيل",
             "slots": [
               {
                 "verse": 4,
                 "cueKind": "stormWind",
                 "cueLabelAr": "إثارة الغبار والنقع",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "إثارة النقع"
               },
               {
                 "verse": 5,
                 "cueKind": "ranksMajesty",
                 "cueLabelAr": "توسط جمع الأعداء",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "توسط جمع الأعداء"
               }
             ]
           }
@@ -89,47 +94,55 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "جحود الإنسان ومنعه الخير",
+              "category": "warningHell"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "شواهد كنود الإنسان",
             "slots": [
-              {
-                "verse": 6,
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "جحود الإنسان ومنعه الخير",
-                "category": "warningHell"
-              },
               {
                 "verse": 7,
                 "cueKind": "emphasisCheck",
                 "cueLabelAr": "شهادة الإنسان على جحوده",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "شهادته على جحوده"
               },
               {
                 "verse": 8,
                 "cueKind": "coinWealth",
                 "cueLabelAr": "شدة حبه للمال وبخله",
-                "category": "warningHell"
+                "category": "warningHell",
+                "edgeLabelAr": "شدة حبه للمال"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 9,
+              "cueKind": "trumpetHour",
+              "cueLabelAr": "بعث ما في القبور",
+              "category": "hereafterUnseen"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "مشاهد البعث والحساب",
             "slots": [
-              {
-                "verse": 9,
-                "cueKind": "trumpetHour",
-                "cueLabelAr": "بعث ما في القبور",
-                "category": "hereafterUnseen"
-              },
               {
                 "verse": 10,
                 "cueKind": "heartPulse",
                 "cueLabelAr": "كشف ما في الصدور",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "كشف ما في الصدور"
               },
               {
                 "verse": 11,
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "علم الله وجزاؤه يومئذ",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "خبرة الله وجزاؤه"
               }
             ]
           }

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 89,
@@ -31,30 +32,35 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "dawnLight",
+              "cueLabelAr": "القسم بوقت الفجر",
+              "category": "tawhidCreation"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "أقسام الفجر والليالي",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "dawnLight",
-                "cueLabelAr": "القسم بوقت الفجر",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 2,
                 "cueKind": "crescentMonth",
                 "cueLabelAr": "القسم بالليالي العشر",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "ليال عشر"
               },
               {
                 "verse": 3,
                 "cueKind": "pairs",
                 "cueLabelAr": "الشفع والوتر",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "الشفع والوتر"
               },
               {
                 "verse": 4,
                 "cueKind": "nightMoon",
                 "cueLabelAr": "القسم بسريان الليل",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "سريان الليل"
               }
             ]
           },
@@ -69,20 +75,28 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "cueKind": "stormWind",
+              "cueLabelAr": "إهلاك عاد قوم هود",
+              "category": "prophetsStory"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "وصف عظمة قبيلة عاد",
             "slots": [
               {
-                "verse": 6,
-                "cueKind": "question",
-                "cueLabelAr": "مصير عاد قوم هود",
-                "category": "prophetsStory"
-              },
-              {
                 "verse": 7,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "fortressWall",
+                "cueLabelAr": "إرم ذات الأعمدة والبطش",
+                "edgeLabelAr": "إرم ذات العماد"
               },
               {
                 "verse": 8,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "emphasisCheck",
+                "cueLabelAr": "تفردهم في القوة والبلاد",
+                "edgeLabelAr": "لم يُخلق مثلها"
               }
             ]
           },
@@ -105,28 +119,35 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 11,
+              "category": "prophetsStory",
+              "cueKind": "warningStop",
+              "cueLabelAr": "طغيانهم في البلاد"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "طغيانهم وصب العذاب عليهم",
             "slots": [
-              {
-                "verse": 11,
-                "category": "prophetsStory",
-                "cueKind": "warningStop",
-                "cueLabelAr": "طغيانهم في البلاد"
-              },
               {
                 "verse": 12,
                 "category": "prophetsStory",
-                "cueKind": "warningStop",
-                "cueLabelAr": "إكثارهم الفساد بالبلاد"
+                "cueKind": "shadowDark",
+                "cueLabelAr": "إكثار الفساد والظلم بالبلاد",
+                "edgeLabelAr": "إكثار الفساد"
               },
               {
                 "verse": 13,
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "cueKind": "thunderSign",
+                "cueLabelAr": "صب العذاب المهلك عليهم",
+                "edgeLabelAr": "صب سوط العذاب"
               },
               {
                 "verse": 14,
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "رصد الأعمال ومجازاتها",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "الرب بالمرصاد"
               }
             ]
           }
@@ -149,56 +170,20 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
-              "verse": 15,
-              "cueKind": "coinWealth",
-              "cueLabelAr": "ابتلاء الإنسان بالنعم",
-              "category": "contrastPair"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 16,
-              "cueKind": "coinWealth",
-              "cueLabelAr": "ابتلاء الإنسان بالنعم",
-              "editionOnly": "warsh",
-              "category": "contrastPair"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 16,
-              "warshVerse": 17,
-              "category": "contrastPair"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 18,
-              "editionOnly": "warsh",
-              "category": "contrastPair"
-            }
-          },
-          {
             "type": "fork",
             "slots": [
               {
-                "verse": 17,
-                "warshVerse": 19,
-                "cueKind": "handsCharity",
-                "cueLabelAr": "عدم إكرام اليتيم",
-                "category": "legislationEthics"
+                "verse": 15,
+                "cueKind": "coinWealth",
+                "cueLabelAr": "ابتلاء الإنسان بالنعم",
+                "category": "contrastPair"
               },
               {
-                "verse": 18,
-                "warshVerse": 20,
-                "cueKind": "handsCharity",
-                "cueLabelAr": "التخلف عن إطعام المسكين",
-                "category": "legislationEthics"
+                "verse": 16,
+                "cueKind": "coinWealth",
+                "cueLabelAr": "ابتلاء الإنسان بالنعم",
+                "editionOnly": "warsh",
+                "category": "contrastPair"
               }
             ]
           },
@@ -206,18 +191,56 @@
             "type": "fork",
             "slots": [
               {
+                "verse": 16,
+                "warshVerse": 17,
+                "category": "contrastPair",
+                "cueKind": "measureScale",
+                "cueLabelAr": "تقدير الرزق وتضييقه ابتلاءً"
+              },
+              {
+                "verse": 18,
+                "editionOnly": "warsh",
+                "category": "contrastPair",
+                "cueKind": "measureScale",
+                "cueLabelAr": "تقدير الرزق وتضييقه ابتلاءً"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 17,
+              "warshVerse": 19,
+              "cueKind": "handsCharity",
+              "cueLabelAr": "عدم إكرام اليتيم",
+              "category": "legislationEthics"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "مظاهر جحود حقوق الضعفاء",
+            "slots": [
+              {
+                "verse": 18,
+                "warshVerse": 20,
+                "cueKind": "tableBounty",
+                "cueLabelAr": "ترك الحض على إطعام المسكين",
+                "category": "legislationEthics",
+                "edgeLabelAr": "ترك إطعام المسكين"
+              },
+              {
                 "verse": 19,
                 "warshVerse": 21,
                 "cueKind": "coinWealth",
                 "cueLabelAr": "أكل الميراث بالباطل",
-                "category": "legislationEthics"
+                "category": "legislationEthics",
+                "edgeLabelAr": "أكل الميراث بالباطل"
               },
               {
                 "verse": 20,
                 "warshVerse": 22,
-                "cueKind": "coinWealth",
-                "cueLabelAr": "حب المال والبخل",
-                "category": "legislationEthics"
+                "cueKind": "giftChest",
+                "cueLabelAr": "تعلق القلب بكنز المال",
+                "category": "legislationEthics",
+                "edgeLabelAr": "حب المال جمًّا"
               }
             ]
           }
@@ -260,85 +283,87 @@
             ]
           },
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 23,
               "warshVerse": 25,
               "cueKind": "warningFlame",
               "cueLabelAr": "مجيء جهنم والتذكر",
               "category": "warningHell"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 26,
-              "cueKind": "warningFlame",
-              "cueLabelAr": "مجيء جهنم والتذكر",
-              "editionOnly": "warsh",
-              "category": "warningHell"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "chronological",
+            "relationLabelAr": "حسرة الإنسان وشدة العذاب",
             "slots": [
+              {
+                "verse": 26,
+                "cueKind": "warningFlame",
+                "cueLabelAr": "مجيء جهنم والتذكر",
+                "editionOnly": "warsh",
+                "category": "warningHell"
+              },
               {
                 "verse": 24,
                 "warshVerse": 27,
                 "cueKind": "echoVoice",
                 "cueLabelAr": "ندم الإنسان يوم القيامة",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "ندامه على التفريط"
               },
               {
                 "verse": 25,
                 "warshVerse": 28,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "warningStop",
+                "cueLabelAr": "عذاب الله الشديد المتفرد",
+                "edgeLabelAr": "عذاب لا مثيل له"
               },
               {
                 "verse": 26,
                 "warshVerse": 29,
-                "category": "warningHell"
+                "category": "warningHell",
+                "cueKind": "prisonGate",
+                "cueLabelAr": "الوثاق بالسلاسل في جهنم",
+                "edgeLabelAr": "وثاق لا مثيل له"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 27,
+              "warshVerse": 30,
+              "cueKind": "heartPulse",
+              "cueLabelAr": "يا أيتها النفس المطمئنة",
+              "category": "paradiseMercy"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "نداء النفس المطمئنة وبشارتها",
             "slots": [
-              {
-                "verse": 27,
-                "warshVerse": 30,
-                "cueKind": "heartPulse",
-                "cueLabelAr": "يا أيتها النفس المطمئنة",
-                "category": "paradiseMercy"
-              },
               {
                 "verse": 28,
                 "warshVerse": 31,
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "الرجوع راضية مرضية",
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "edgeLabelAr": "الرجوع راضية مرضية"
+              },
+              {
+                "verse": 29,
+                "warshVerse": 32,
+                "cueKind": "communityCircle",
+                "cueLabelAr": "الدخول في عباد الله",
+                "category": "paradiseMercy",
+                "edgeLabelAr": "في زمرة العباد"
+              },
+              {
+                "verse": 30,
+                "cueKind": "gateParadise",
+                "cueLabelAr": "الدخول في جنة الله",
+                "editionOnly": "hafs",
+                "category": "paradiseMercy",
+                "edgeLabelAr": "دخول الجنة"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 29,
-              "warshVerse": 32,
-              "cueKind": "communityCircle",
-              "cueLabelAr": "الدخول في عباد الله",
-              "category": "paradiseMercy"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 30,
-              "cueKind": "gateParadise",
-              "cueLabelAr": "الدخول في جنة الله",
-              "editionOnly": "hafs",
-              "category": "paradiseMercy"
-            }
           }
         ],
         "transitionFromPrevAr": "خاتمة السكينة",

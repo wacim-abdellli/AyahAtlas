@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 88,
@@ -39,101 +40,67 @@
             }
           },
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 2,
-                "cueKind": "shadowDark",
-                "cueLabelAr": "ذل وجوه الأشقياء",
-                "category": "warningHell"
-              },
-              {
-                "verse": 3,
-                "category": "warningHell"
-              },
-              {
-                "verse": 4,
-                "category": "warningHell",
-                "cueKind": "warningFlame",
-                "cueLabelAr": "دخول نار حامية"
-              },
-              {
-                "verse": 5,
-                "category": "warningHell"
-              },
-              {
-                "verse": 6,
-                "category": "warningHell"
-              },
-              {
-                "verse": 7,
-                "category": "warningHell"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 8,
-                "cueKind": "mercyDrop",
-                "cueLabelAr": "نعمة وجوه السعداء",
-                "category": "paradiseMercy"
-              },
-              {
-                "verse": 9,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "رضاها بثواب عملها"
-              },
-              {
-                "verse": 10,
-                "cueKind": "gateParadise",
-                "cueLabelAr": "جنة عالية",
-                "category": "paradiseMercy"
-              },
-              {
-                "verse": 11,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "تنزه الجنة عن اللغو"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 12,
-                "cueKind": "waterSpring",
-                "cueLabelAr": "عين جارية",
-                "category": "paradiseMercy"
-              },
-              {
-                "verse": 13,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "سرر مرفوعة بالجنة"
-              },
-              {
-                "verse": 14,
-                "cueKind": "cupPure",
-                "cueLabelAr": "أكواب مهيأة للشرب",
-                "category": "paradiseMercy"
-              },
-              {
-                "verse": 15,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "وسائد الجنة المصفوفة"
-              },
-              {
-                "verse": 16,
-                "category": "paradiseMercy",
-                "cueKind": "gateParadise",
-                "cueLabelAr": "بسط الجنة المفروشة"
-              }
-            ]
+            "type": "contrast",
+            "labelAr": "وجوه الأشقياء والسعداء",
+            "rightHeaderAr": "ذل وجوه الأشقياء في النار",
+            "rightColor": "terracotta",
+            "rightVerses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "rightWarshVerses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "leftHeaderAr": "نعيم وجوه السعداء في الجنة",
+            "leftColor": "sageGarden",
+            "leftVerses": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "leftWarshVerses": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "verseCues": {
+              "2": "shadowDark",
+              "3": "prisonGate",
+              "4": "warningFlame",
+              "5": "waterSpring",
+              "6": "warningStop",
+              "7": "dustScatter",
+              "8": "mercyDrop",
+              "9": "gateParadise",
+              "10": "gardenTree",
+              "11": "shieldRefuge",
+              "12": "waterSpring",
+              "13": "gateParadise",
+              "14": "cupPure",
+              "15": "gateParadise",
+              "16": "throneCouch"
+            }
           }
         ],
         "category": "paradiseMercy"
@@ -155,62 +122,71 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 17,
+              "cueKind": "camelDesert",
+              "cueLabelAr": "التأمل في خلق الإبل",
+              "category": "tawhidCreation"
+            },
+            "relation": "parallel",
+            "relationLabelAr": "آيات الخلق للنظر والاعتبار",
             "slots": [
-              {
-                "verse": 17,
-                "cueKind": "camelDesert",
-                "cueLabelAr": "التأمل في خلق الإبل",
-                "category": "tawhidCreation"
-              },
               {
                 "verse": 18,
                 "cueKind": "heavensLayers",
                 "cueLabelAr": "رفع السماء سقفًا",
-                "category": "tawhidCreation"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+                "category": "tawhidCreation",
+                "edgeLabelAr": "رفع السماء"
+              },
               {
                 "verse": 19,
                 "cueKind": "mountains",
                 "cueLabelAr": "نصب الجبال وتثبيتها",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "نصب الجبال"
               },
               {
                 "verse": 20,
                 "cueKind": "earthPath",
                 "cueLabelAr": "بسط الأرض وتمهيدها",
-                "category": "tawhidCreation"
+                "category": "tawhidCreation",
+                "edgeLabelAr": "تسطيح الأرض"
               }
             ]
           },
           {
+            "type": "single",
+            "slot": {
+              "verse": 21,
+              "cueKind": "echoVoice",
+              "cueLabelAr": "التذكير والوعظ للناس",
+              "category": "legislationEthics"
+            }
+          },
+          {
             "type": "fork",
+            "leadSlot": {
+              "verse": 22,
+              "category": "legislationEthics",
+              "cueKind": "warningStop",
+              "cueLabelAr": "نفي التسلط والإكراه"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "حدود التذكير وعاقبة الكفر",
             "slots": [
-              {
-                "verse": 21,
-                "cueKind": "echoVoice",
-                "cueLabelAr": "التذكير والوعظ للناس",
-                "category": "legislationEthics"
-              },
-              {
-                "verse": 22,
-                "category": "legislationEthics"
-              },
               {
                 "verse": 23,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "التولي والكفر بالله"
+                "cueLabelAr": "التولي والكفر بالله",
+                "edgeLabelAr": "إعراض الكافر وكفره"
               },
               {
                 "verse": 24,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "عذاب جهنم الأكبر"
+                "cueLabelAr": "عذاب جهنم الأكبر",
+                "edgeLabelAr": "العذاب الأكبر في جهنم"
               }
             ]
           },
@@ -219,7 +195,9 @@
             "slots": [
               {
                 "verse": 25,
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "cueKind": "clockHour",
+                "cueLabelAr": "موعد الرجوع إلى الله"
               },
               {
                 "verse": 26,

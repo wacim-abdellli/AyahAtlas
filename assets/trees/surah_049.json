@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 49,
@@ -51,18 +52,18 @@
                 "refrainIndex": 2,
                 "refrainTotal": 5,
                 "cueLabelAr": "النهي عن رفع الصوت"
-              },
-              {
-                "verse": 3,
-                "category": "paradiseMercy",
-                "cueKind": "heartPulse",
-                "cueLabelAr": "امتحان القلوب للتقوى"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
+              {
+                "verse": 3,
+                "category": "paradiseMercy",
+                "cueKind": "heartPulse",
+                "cueLabelAr": "امتحان القلوب للتقوى"
+              },
               {
                 "verse": 4,
                 "category": "legislationEthics",
@@ -74,41 +75,48 @@
                 "category": "legislationEthics",
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "الرحمة والمغفرة"
-              },
-              {
-                "verse": 6,
-                "nidaKind": "believers",
-                "category": "nidaCall",
-                "cueKind": "truthMirror",
-                "refrainGroup": "s49-believers",
-                "refrainIndex": 3,
-                "refrainTotal": 5,
-                "cueLabelAr": "التثبت من خبر الفاسق"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 6,
+              "nidaKind": "believers",
+              "category": "nidaCall",
+              "cueKind": "truthMirror",
+              "refrainGroup": "s49-believers",
+              "refrainIndex": 3,
+              "refrainTotal": 5,
+              "cueLabelAr": "التثبت من خبر الفاسق"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "نعمة الوحي والإيمان",
             "slots": [
               {
                 "verse": 7,
                 "category": "legislationEthics",
                 "cueKind": "heartPulse",
-                "cueLabelAr": "تحبيب الإيمان في القلوب"
+                "cueLabelAr": "تحبيب الإيمان في القلوب",
+                "edgeLabelAr": "تحبيب الإيمان في القلوب"
               },
               {
                 "verse": 8,
                 "category": "legislationEthics",
                 "cueKind": "crownHonor",
-                "cueLabelAr": "التكريم والفضل"
-              },
-              {
-                "verse": 9,
-                "category": "legislationEthics",
-                "cueKind": "oliveBranch",
-                "cueLabelAr": "الإصلاح بين الطائفتين"
+                "cueLabelAr": "التكريم والفضل",
+                "edgeLabelAr": "فضل الله ونعمته"
               }
             ]
+          },
+          {
+            "type": "single",
+            "slot": {
+              "verse": 9,
+              "category": "legislationEthics",
+              "cueKind": "oliveBranch",
+              "cueLabelAr": "الإصلاح بين الطائفتين"
+            }
           }
         ],
         "category": "legislationEthics"
@@ -130,13 +138,15 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 10,
+              "cueKind": "communityCircle",
+              "category": "legislationEthics",
+              "cueLabelAr": "الأخوة والإصلاح بين المؤمنين"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "حقوق الأخوة الإيمانية",
             "slots": [
-              {
-                "verse": 10,
-                "cueKind": "communityCircle",
-                "category": "legislationEthics",
-                "cueLabelAr": "الأخوة والإصلاح بين المؤمنين"
-              },
               {
                 "verse": 11,
                 "nidaKind": "believers",
@@ -145,7 +155,8 @@
                 "refrainGroup": "s49-believers",
                 "refrainIndex": 4,
                 "refrainTotal": 5,
-                "cueLabelAr": "النهي عن السخرية واللمز"
+                "cueLabelAr": "النهي عن السخرية واللمز",
+                "edgeLabelAr": "النهي عن السخرية واللمز"
               },
               {
                 "verse": 12,
@@ -155,7 +166,8 @@
                 "refrainGroup": "s49-believers",
                 "refrainIndex": 5,
                 "refrainTotal": 5,
-                "cueLabelAr": "النهي عن الظن والغيبة"
+                "cueLabelAr": "النهي عن الظن والغيبة",
+                "edgeLabelAr": "اجتناب الظن والغيبة"
               }
             ]
           },
@@ -185,24 +197,28 @@
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 16,
+              "category": "tawhidCreation",
+              "cueKind": "question",
+              "cueLabelAr": "أتعلمون الله بدينكم"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "إبطال المنّة وإحاطة العلم",
             "slots": [
-              {
-                "verse": 16,
-                "category": "tawhidCreation",
-                "cueKind": "question",
-                "cueLabelAr": "أتعلمون الله بدينكم"
-              },
               {
                 "verse": 17,
                 "category": "tawhidCreation",
                 "cueKind": "lighthouseGuide",
-                "cueLabelAr": "منة الله بالهداية"
+                "cueLabelAr": "منة الله بالهداية",
+                "edgeLabelAr": "منة الله بالهداية"
               },
               {
                 "verse": 18,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "علم غيب السماوات والأرض"
+                "cueLabelAr": "علم غيب السماوات والأرض",
+                "edgeLabelAr": "علم غيب السماوات والأرض"
               }
             ]
           }

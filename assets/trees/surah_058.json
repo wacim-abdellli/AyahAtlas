@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 58,
@@ -30,60 +31,71 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 1,
-                "cueKind": "echoVoice",
-                "category": "legislationEthics",
-                "cueLabelAr": "سماع الله شكوى المجادلة"
-              },
-              {
-                "verse": 2,
-                "category": "legislationEthics",
-                "cueKind": "familyHome",
-                "cueLabelAr": "تحريم الظهار في الأسرة"
-              },
-              {
-                "verse": 3,
-                "category": "legislationEthics",
-                "cueKind": "familyHome",
-                "cueLabelAr": "كفارة الظهار عتق رقبة"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "echoVoice",
+              "category": "legislationEthics",
+              "cueLabelAr": "سماع الله شكوى المجادلة"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 2,
+              "category": "legislationEthics",
+              "cueKind": "familyHome",
+              "cueLabelAr": "تحريم الظهار في الأسرة"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تشريع الكفارة",
             "slots": [
+              {
+                "verse": 3,
+                "category": "legislationEthics",
+                "cueKind": "scalesJustice",
+                "cueLabelAr": "كفارة الظهار بعتق رقبة",
+                "edgeLabelAr": "عتق رقبة"
+              },
               {
                 "verse": 4,
                 "category": "legislationEthics",
                 "cueKind": "crescentMonth",
-                "cueLabelAr": "كفارة الصيام أو الإطعام"
-              },
-              {
-                "verse": 5,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "إذلال المعادين لله ورسوله"
-              },
+                "cueLabelAr": "كفارة الصيام أو الإطعام",
+                "edgeLabelAr": "الصيام أو الإطعام"
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 5,
+              "category": "warningHell",
+              "cueKind": "warningStop",
+              "cueLabelAr": "إذلال المعادين لله ورسوله"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "البعث وإحاطة العلم",
+            "slots": [
               {
                 "verse": 6,
                 "category": "hereafterUnseen",
                 "cueKind": "penScroll",
-                "cueLabelAr": "إحصاء الأعمال يوم البعث"
+                "cueLabelAr": "إحصاء الأعمال يوم البعث",
+                "edgeLabelAr": "إحصاء الأعمال"
+              },
+              {
+                "verse": 7,
+                "category": "tawhidCreation",
+                "cueKind": "heavensLayers",
+                "cueLabelAr": "إحاطة علم الله بالنجوى",
+                "edgeLabelAr": "علم النجوى"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 7,
-                "category": "tawhidCreation",
-                "cueKind": "heavensLayers",
-                "cueLabelAr": "إحاطة علم الله بالنجوى"
-              },
               {
                 "verse": 8,
                 "category": "warningHell",
@@ -157,37 +169,42 @@
               {
                 "verse": 13,
                 "category": "legislationEthics",
-                "cueKind": "handsCharity",
+                "cueKind": "prayerMat",
                 "cueLabelAr": "إقامة الصلاة وإيتاء الزكاة"
-              },
-              {
-                "verse": 14,
-                "category": "warningHell",
-                "cueKind": "lockedSeal",
-                "cueLabelAr": "نفاق وموالاة وحلف كاذب"
               }
             ]
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 14,
+              "category": "warningHell",
+              "cueKind": "lockedSeal",
+              "cueLabelAr": "نفاق وموالاة وحلف كاذب"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "عاقبة النفاق والحلف",
             "slots": [
               {
                 "verse": 15,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "عذاب المنافقين في النار"
+                "cueLabelAr": "عذاب المنافقين في النار",
+                "edgeLabelAr": "عذاب شديد"
               },
               {
                 "verse": 16,
                 "category": "warningHell",
                 "cueKind": "lockedSeal",
-                "cueLabelAr": "اتخاذ الأيمان الكاذبة جُنّة"
+                "cueLabelAr": "اتخاذ الأيمان الكاذبة جُنّة",
+                "edgeLabelAr": "صد وعذاب مهين"
               },
               {
                 "verse": 17,
                 "category": "warningHell",
                 "cueKind": "warningFlame",
-                "cueLabelAr": "خلودهم في النار بلا فداء"
+                "cueLabelAr": "خلودهم في النار بلا فداء",
+                "edgeLabelAr": "لا فداء من النار"
               }
             ]
           },
@@ -205,18 +222,18 @@
                 "category": "warningHell",
                 "cueKind": "shadowDark",
                 "cueLabelAr": "استحواذ الشيطان وخسران حزبه"
-              },
-              {
-                "verse": 20,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "ذلة المعادين لله ورسوله"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
+              {
+                "verse": 20,
+                "category": "warningHell",
+                "cueKind": "warningStop",
+                "cueLabelAr": "ذلة المعادين لله ورسوله"
+              },
               {
                 "verse": 21,
                 "warshVerse": 20,

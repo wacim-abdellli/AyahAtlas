@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 1,
@@ -40,29 +41,30 @@
             }
           },
           {
-            "type": "single",
-            "slot": {
+            "type": "fork",
+            "leadSlot": {
               "verse": 2,
               "warshVerse": 1,
               "category": "tawhidCreation"
-            }
-          },
-          {
-            "type": "fork",
+            },
+            "relation": "expansion",
+            "relationLabelAr": "تفصيل الثناء",
             "slots": [
               {
                 "verse": 3,
                 "warshVerse": 2,
                 "cueKind": "mercyDrop",
                 "cueLabelAr": "الرحمة الواسعة",
-                "category": "paradiseMercy"
+                "category": "paradiseMercy",
+                "edgeLabelAr": "وصف الرحمة"
               },
               {
                 "verse": 4,
                 "warshVerse": 3,
                 "cueKind": "scalesJustice",
                 "cueLabelAr": "مالك يوم الدين",
-                "category": "hereafterUnseen"
+                "category": "hereafterUnseen",
+                "edgeLabelAr": "ملك يوم الدين"
               }
             ]
           }
@@ -114,35 +116,31 @@
         ],
         "blocks": [
           {
-            "type": "single",
-            "slot": {
-              "verse": 6,
-              "warshVerse": 5,
-              "cueKind": "pathStraight",
-              "cueLabelAr": "الصراط المستقيم",
-              "category": "paradiseMercy"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 7,
-              "warshVerse": 6,
-              "cueKind": "truthMirror",
-              "cueLabelAr": "طريق الهدى والضلال",
-              "category": "contrastPair"
-            }
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 7,
-              "warshVerse": 7,
-              "cueKind": "truthMirror",
-              "cueLabelAr": "طريق الهدى والضلال",
-              "editionOnly": "warsh",
-              "category": "contrastPair"
-            }
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 6,
+                "warshVerse": 5,
+                "cueKind": "pathStraight",
+                "cueLabelAr": "الصراط المستقيم",
+                "category": "paradiseMercy"
+              },
+              {
+                "verse": 7,
+                "warshVerse": 6,
+                "cueKind": "truthMirror",
+                "cueLabelAr": "طريق الهدى والضلال",
+                "category": "contrastPair"
+              },
+              {
+                "verse": 7,
+                "warshVerse": 7,
+                "cueKind": "truthMirror",
+                "cueLabelAr": "طريق الهدى والضلال",
+                "editionOnly": "warsh",
+                "category": "contrastPair"
+              }
+            ]
           }
         ],
         "transitionFromPrevAr": "أعظم مطلوب في الدعاء",

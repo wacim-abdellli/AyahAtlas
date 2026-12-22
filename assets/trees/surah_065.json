@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 65,
@@ -31,25 +32,29 @@
         "blocks": [
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 1,
+              "cueKind": "familyHome",
+              "nidaKind": "prophet",
+              "category": "nidaCall",
+              "cueLabelAr": "أحكام الطلاق والعدة"
+            },
+            "relation": "chronological",
+            "relationLabelAr": "مراحل الطلاق وثمرة التقوى",
             "slots": [
-              {
-                "verse": 1,
-                "cueKind": "familyHome",
-                "nidaKind": "prophet",
-                "category": "nidaCall",
-                "cueLabelAr": "أحكام الطلاق والعدة"
-              },
               {
                 "verse": 2,
                 "category": "legislationEthics",
                 "cueKind": "contractScroll",
-                "cueLabelAr": "الإشهاد في الرجعة والفراق"
+                "cueLabelAr": "الإشهاد في الرجعة والفراق",
+                "edgeLabelAr": "الإمساك أو الفراق والإشهاد"
               },
               {
                 "verse": 3,
                 "category": "legislationEthics",
                 "cueKind": "shieldRefuge",
-                "cueLabelAr": "التوكل على الله وكفايته"
+                "cueLabelAr": "التوكل على الله وكفايته",
+                "edgeLabelAr": "الرزق والكفاية بالله"
               }
             ]
           },
@@ -67,47 +72,56 @@
                 "category": "legislationEthics",
                 "cueKind": "openDoorMercy",
                 "cueLabelAr": "التقوى وتكفير السيئات"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "slots": [
               {
                 "verse": 6,
                 "category": "legislationEthics",
                 "cueKind": "familyHome",
                 "cueLabelAr": "سكنى المطلقات والنفقة"
-              }
-            ]
-          },
-          {
-            "type": "fork",
-            "slots": [
+              },
               {
                 "verse": 7,
                 "category": "legislationEthics",
                 "cueKind": "keyOpening",
                 "cueLabelAr": "النفقة واليسر بعد العسر"
-              },
-              {
-                "verse": 8,
-                "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "عذاب القرى العاتية"
-              },
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "leadSlot": {
+              "verse": 8,
+              "category": "warningHell",
+              "cueKind": "warningStop",
+              "cueLabelAr": "عذاب القرى العاتية"
+            },
+            "relation": "causeEffect",
+            "relationLabelAr": "عاقبة العتو والعبرة منه",
+            "slots": [
               {
                 "verse": 9,
                 "category": "warningHell",
-                "cueKind": "warningStop",
-                "cueLabelAr": "خسارة القرى المكذبة"
+                "cueKind": "fireAsh",
+                "cueLabelAr": "وبال أمر القرى وخسرانها",
+                "edgeLabelAr": "ذوق وبال الخسار"
+              },
+              {
+                "verse": 10,
+                "category": "legislationEthics",
+                "cueKind": "bookKitab",
+                "cueLabelAr": "اتقاء العذاب بالذكر",
+                "edgeLabelAr": "عذاب الآخرة والذكر"
               }
             ]
           },
           {
             "type": "fork",
             "slots": [
-              {
-                "verse": 10,
-                "category": "legislationEthics",
-                "cueKind": "bookKitab",
-                "cueLabelAr": "اتقاء العذاب بالذكر"
-              },
               {
                 "verse": 11,
                 "category": "paradiseMercy",

@@ -1,10 +1,11 @@
 {
   "schemaVersion": 2,
-  "reviewStatus": "tafsir_audited_v5",
+  "reviewStatus": "semantic_tree_v6",
   "sources": [
     "KFGQPC Hafs Kufi v18, Warsh Madani II v10 & Qalun Madani II v10",
     "Thematic structure & Nida' categorization grounded in Al-Mukhtasar fi Tafsir al-Qur'an",
-    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)"
+    "Ayah-by-ayah Tafsir visual motif & Islamic sensitivity audit (V5)",
+    "V6 Semantic Tree (lead-child forks, contrast pairs & 100-motif anti-repetition)"
   ],
   "surah": {
     "surahNumber": 105,
@@ -30,47 +31,47 @@
         ],
         "blocks": [
           {
-            "type": "fork",
-            "slots": [
-              {
-                "verse": 1,
-                "cueKind": "kaabaHouse",
-                "cueLabelAr": "قصة أصحاب الفيل",
-                "category": "prophetsStory"
-              },
-              {
-                "verse": 2,
-                "cueKind": "shieldRefuge",
-                "cueLabelAr": "إبطال كيد أصحاب الفيل",
-                "category": "prophetsStory"
-              }
-            ]
+            "type": "single",
+            "slot": {
+              "verse": 1,
+              "cueKind": "kaabaHouse",
+              "cueLabelAr": "قصة أصحاب الفيل",
+              "category": "prophetsStory"
+            }
           },
           {
             "type": "fork",
+            "leadSlot": {
+              "verse": 2,
+              "cueKind": "shieldRefuge",
+              "cueLabelAr": "إبطال كيد أصحاب الفيل",
+              "category": "prophetsStory"
+            },
+            "relation": "expansion",
+            "relationLabelAr": "كيف ضلّل الله كيدهم",
             "slots": [
               {
                 "verse": 3,
                 "cueKind": "birdFlock",
                 "cueLabelAr": "طيرًا أبابيل",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "طيرًا أبابيل"
               },
               {
                 "verse": 4,
                 "cueKind": "stonePebble",
                 "cueLabelAr": "حجارة من سجيل",
-                "category": "prophetsStory"
+                "category": "prophetsStory",
+                "edgeLabelAr": "حجارة من سجيل"
+              },
+              {
+                "verse": 5,
+                "cueKind": "grainSprout",
+                "cueLabelAr": "كعصف مأكول",
+                "category": "prophetsStory",
+                "edgeLabelAr": "عصفًا مأكولًا"
               }
             ]
-          },
-          {
-            "type": "single",
-            "slot": {
-              "verse": 5,
-              "cueKind": "grainSprout",
-              "cueLabelAr": "كعصف مأكول",
-              "category": "prophetsStory"
-            }
           }
         ],
         "category": "prophetsStory"
