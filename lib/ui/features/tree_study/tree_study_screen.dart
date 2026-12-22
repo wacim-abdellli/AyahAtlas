@@ -7,6 +7,7 @@ import '../../core/design_system/atlas_typography.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/ayah_visual_cue.dart';
 import '../../core/widgets/go_to_ayah_sheet.dart';
+import '../../core/widgets/icon_style_picker_sheet.dart';
 import '../../core/widgets/pure_mushaf_view.dart';
 import '../../core/widgets/surah_mind_map_tree.dart';
 import '../../core/widgets/verse_study_sheet.dart';
@@ -37,7 +38,6 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
   int _jumpNonce = 0;
   bool _resumeBannerDismissed = false;
   bool _memorizeMode = false;
-  bool _showStoryIcons = true;
   AyahCategory? _categoryFilter;
   int _lastSurahSeen = -1;
 
@@ -213,15 +213,20 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
               children: [
                 Text('إعدادات العرض والألوان', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
                 const SizedBox(height: 12),
-                SwitchListTile.adaptive(
+                ListTile(
                   contentPadding: EdgeInsets.zero,
-                  activeThumbColor: p.brandPrimary,
-                  title: Text('رموز القصة بجانب الآيات', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.textPrimary)),
-                  subtitle: Text('إظهار أو إخفاء الأيقونات التوضيحية في الشجرة واللوحة', style: TextStyle(fontSize: 11.5, color: p.textMuted)),
-                  value: _showStoryIcons,
-                  onChanged: (v) {
-                    setState(() => _showStoryIcons = v);
-                    setSheetState(() {});
+                  leading: Icon(Icons.auto_awesome_rounded, color: p.brandPrimary),
+                  title: Text('نمط رموز الآيات', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                  subtitle: Text(
+                    '${vm.iconStyle.labelAr} • ${vm.iconStyle.subtitleAr}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11.5, color: p.textMuted),
+                  ),
+                  trailing: Icon(Icons.chevron_left_rounded, color: p.textMuted),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    showIconStylePickerSheet(context: context, vm: vm, palette: p);
                   },
                 ),
                 SwitchListTile.adaptive(
@@ -422,10 +427,12 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                         const Spacer(),
                         if (vm.viewMode == MapViewMode.tree || vm.viewMode == MapViewMode.canvas) ...[
                           _iconToggleChip(
-                            icon: _showStoryIcons ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined,
-                            tooltip: 'رموز القصة',
-                            active: _showStoryIcons,
-                            onTap: () => setState(() => _showStoryIcons = !_showStoryIcons),
+                            icon: vm.iconStyle == AyahIconStyle.off
+                                ? Icons.auto_awesome_outlined
+                                : Icons.auto_awesome_rounded,
+                            tooltip: 'نمط رموز الآيات (${vm.iconStyle.labelAr})',
+                            active: vm.iconStyle != AyahIconStyle.off,
+                            onTap: () => showIconStylePickerSheet(context: context, vm: vm, palette: p),
                           ),
                           const SizedBox(width: 6),
                           _iconToggleChip(
@@ -551,7 +558,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                               playingVerse: vm.playingVerse,
                               highlightedVerse: _highlightedVerse,
                               revealedVerses: vm.revealedVerses,
-                              showStoryIcons: _showStoryIcons,
+                              showStoryIcons: vm.iconStyle != AyahIconStyle.off,
                               initialBranchId: _jumpBranchId ?? vm.focusBranchId,
                               onBranchChanged: (branch) {
                                 final r = vm.isWarsh ? branch.warshRange : branch.hafsRange;
@@ -625,7 +632,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                 scrollController: _treeScrollController,
                                 activeCategoryFilter: _categoryFilter,
                                 memorizeMode: _memorizeMode,
-                                showStoryIcons: _showStoryIcons,
+                                showStoryIcons: vm.iconStyle != AyahIconStyle.off,
                                 padding: EdgeInsets.fromLTRB(10, 8, 10, _memorizeMode ? 96 : 28),
                                 onVisibleVerseChanged: (vNum, bId) => vm.recordReadingPosition(
                                   surahNumber: vm.activeSurah.surahNumber,

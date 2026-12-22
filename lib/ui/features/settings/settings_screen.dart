@@ -6,7 +6,9 @@ import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../../core/design_system/atlas_tokens.dart';
 import '../../core/design_system/atlas_typography.dart';
 import '../../core/theme.dart';
+import '../../core/widgets/icon_style_picker_sheet.dart';
 import '../../core/widgets/parental_gate_dialog.dart';
+import '../../core/widgets/quran_motif_icon.dart';
 import '../../core/widgets/reciter_picker_sheet.dart';
 import '../app_shell/view_models/app_view_model.dart';
 
@@ -63,6 +65,31 @@ class SettingsScreen extends StatelessWidget {
               style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.brandPrimary),
             ),
             onTap: () => _openTafsirSheet(context),
+          ),
+          _divider(),
+          _rowTile(
+            icon: Icons.auto_awesome_rounded,
+            title: 'نمط رموز الآيات',
+            subtitle: vm.iconStyle.labelAr,
+            trailing: vm.iconStyle == AyahIconStyle.off
+                ? Text('إيقاف', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.textMuted))
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final m in const [AyahCueKind.mountains, AyahCueKind.nightMoon, AyahCueKind.sunLamp])
+                        Padding(
+                          padding: const EdgeInsets.only(right: 2),
+                          child: QuranMotifIcon(
+                            kind: m,
+                            size: 22,
+                            isDark: p.isDark,
+                            stickerMode: true,
+                            style: vm.iconStyle,
+                          ),
+                        ),
+                    ],
+                  ),
+            onTap: () => showIconStylePickerSheet(context: context, vm: vm, palette: p),
           ),
           _divider(),
           _rowTile(
