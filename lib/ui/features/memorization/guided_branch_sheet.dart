@@ -39,6 +39,8 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
   SessionRecallMetrics _recallMetrics = const SessionRecallMetrics();
   String? _step3AdvanceLabel;
   VoidCallback? _step3AdvanceAction;
+  String? _step4AdvanceLabel;
+  VoidCallback? _step4AdvanceAction;
   final ScrollController _scrollCtrl = ScrollController();
 
   AppViewModel get vm => widget.vm;
@@ -93,6 +95,10 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
         _step3AdvanceLabel = null;
         _step3AdvanceAction = null;
       }
+      if (_step != 3) {
+        _step4AdvanceLabel = null;
+        _step4AdvanceAction = null;
+      }
     });
     if (_scrollCtrl.hasClients) {
       _scrollCtrl.jumpTo(0);
@@ -115,6 +121,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
     final hasNext = nextIdx < vm.activeSurah.branches.length;
     final days = scheduleNextFsrs(vm.fsrsCardForBranch(branch), rating, DateTime.now()).$2;
 
+    final nav = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     messenger.clearSnackBars();
     messenger.showSnackBar(
@@ -138,7 +145,6 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                 label: 'المقطع التالي',
                 textColor: p.isDark ? const Color(0xFF000000) : const Color(0xFFE0C07A),
                 onPressed: () {
-                  final nav = Navigator.of(context);
                   nav.push(
                     MaterialPageRoute<void>(
                       builder: (_) => GuidedBranchSessionScreen(
@@ -153,7 +159,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
             : null,
       ),
     );
-    Navigator.pop(context);
+    nav.pop();
   }
 
   Widget _buildInlineAudioBar() {
@@ -372,6 +378,16 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                             swatch: swatch,
                             recallMetrics: _recallMetrics,
                             onSubmitRating: _submitRating,
+                            onAdvanceStateChanged: (label, action) {
+                              if (!mounted) return;
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                if (!mounted) return;
+                                setState(() {
+                                  _step4AdvanceLabel = label;
+                                  _step4AdvanceAction = action;
+                                });
+                              });
+                            },
                           ),
                       },
                     ),
@@ -424,6 +440,25 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                                         ? 'أجب على سؤال الآية للمتابعة'
                                         : 'التالي: ${steps[_step + 1]}'),
                                 style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          )
+                        else if (_step4AdvanceAction != null && _step4AdvanceLabel != null)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: FilledButton(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: p.brandPrimary,
+                                  foregroundColor: p.brandPrimaryText,
+                                  padding: const EdgeInsets.symmetric(vertical: 13),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                ),
+                                onPressed: _step4AdvanceAction,
+                                child: Text(
+                                  _step4AdvanceLabel!,
+                                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                                ),
                               ),
                             ),
                           )
