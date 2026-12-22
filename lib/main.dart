@@ -6,7 +6,6 @@ import 'data/services/audio_playback_service.dart';
 import 'data/services/canonical_asset_service.dart';
 import 'data/services/local_storage_service.dart';
 import 'data/services/tree_pack_service.dart';
-import 'domain/models/quran_models.dart';
 import 'domain/use_cases/fsrs_and_recall.dart';
 import 'ui/core/theme.dart';
 import 'ui/core/widgets/immersive_quran_player.dart';
@@ -147,18 +146,112 @@ class _RootShell extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        backgroundColor: palette.bgSurface,
-        indicatorColor: palette.swatch(ThematicColorKey.deepGold).fill,
+      bottomNavigationBar: _ManuscriptBottomNav(
+        palette: palette,
         selectedIndex: vm.inMap ? 1 : vm.tabIndex,
-        onDestinationSelected: vm.setTab,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'الرئيسية'),
-          NavigationDestination(icon: Icon(Icons.account_tree_outlined), selectedIcon: Icon(Icons.account_tree), label: 'السور'),
-          NavigationDestination(icon: Icon(Icons.bookmark_border), selectedIcon: Icon(Icons.bookmark), label: 'حفظي'),
-          NavigationDestination(icon: Icon(Icons.refresh), label: 'المراجعة'),
-          NavigationDestination(icon: Icon(Icons.tune), label: 'المزيد'),
-        ],
+        onSelected: vm.setTab,
+      ),
+    );
+  }
+}
+
+/// Refined manuscript bottom navigation bar inspired by the Kairouan parchment
+/// design: warm cream surface, delicate hairline border, dark-espresso pill
+/// behind the active white icon, and calm taupe inactive icons.
+class _ManuscriptBottomNav extends StatelessWidget {
+  const _ManuscriptBottomNav({
+    required this.palette,
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final AtlasPalette palette;
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final barBg = palette.isDark ? const Color(0xFF1A1612) : const Color(0xFFFBF7F0);
+    final hairline = palette.isDark ? const Color(0xFF332B23) : const Color(0xFFE0D5C2);
+    final activePill = palette.isDark ? const Color(0xFFC9A96E) : const Color(0xFF3E281C);
+    final activeIcon = palette.isDark ? const Color(0xFF1A140F) : Colors.white;
+    final activeLabel = palette.isDark ? const Color(0xFFEBD8B2) : const Color(0xFF2B1C14);
+    final inactiveColor = palette.isDark ? const Color(0xFFA29382) : const Color(0xFF736557);
+
+    const items = [
+      (Icons.home_outlined, Icons.home_rounded, 'الرئيسية'),
+      (Icons.menu_book_outlined, Icons.menu_book_rounded, 'السور'),
+      (Icons.bookmark_outline_rounded, Icons.bookmark_rounded, 'حفظي'),
+      (Icons.sync_rounded, Icons.sync_rounded, 'المراجعة'),
+      (Icons.menu_rounded, Icons.menu_rounded, 'المزيد'),
+    ];
+
+    return Container(
+      decoration: BoxDecoration(
+        color: barBg,
+        border: Border(top: BorderSide(color: hairline, width: 1.0)),
+        boxShadow: palette.isDark
+            ? null
+            : [
+                BoxShadow(
+                  color: const Color(0xFF3E281C).withValues(alpha: 0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, -2),
+                ),
+              ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(6, 7, 6, 7),
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => onSelected(i),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutCubic,
+                            width: 54,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              color: selectedIndex == i ? activePill : Colors.transparent,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              selectedIndex == i ? items[i].$2 : items[i].$1,
+                              size: 21,
+                              color: selectedIndex == i ? activeIcon : inactiveColor,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            items[i].$3,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: selectedIndex == i ? FontWeight.w800 : FontWeight.w600,
+                              color: selectedIndex == i ? activeLabel : inactiveColor,
+                              height: 1.1,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }

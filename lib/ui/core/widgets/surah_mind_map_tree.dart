@@ -134,34 +134,11 @@ class _TreeForkPainter extends CustomPainter {
       canvas.drawPath(path, paint);
 
       if (!inverted) {
-        // Subtle stepping-stone dots along the journey curve
-        final metrics = path.computeMetrics().toList();
-        if (metrics.isNotEmpty) {
-          final m = metrics.first;
-          for (final fracDot in const [0.30, 0.62]) {
-            final tan = m.getTangentForOffset(m.length * fracDot);
-            if (tan != null) {
-              canvas.drawCircle(
-                tan.position,
-                1.8,
-                Paint()..color = color.withValues(alpha: 0.55),
-              );
-            }
-          }
-        }
-        // Crisp tiny downward chevron tip inviting the eye into each ayah stop
-        final arrow = Path()
-          ..moveTo(branchX - 4.0, endY - 5.2)
-          ..lineTo(branchX, endY - 0.8)
-          ..lineTo(branchX + 4.0, endY - 5.2);
-        canvas.drawPath(
-          arrow,
-          Paint()
-            ..color = color.withValues(alpha: 0.92)
-            ..strokeWidth = 2.0
-            ..style = PaintingStyle.stroke
-            ..strokeCap = StrokeCap.round
-            ..strokeJoin = StrokeJoin.round,
+        // Delicate manuscript anchor dot where each Bezier curve meets the ayah card
+        canvas.drawCircle(
+          Offset(branchX, endY - 1.5),
+          2.6,
+          Paint()..color = color.withValues(alpha: 0.90),
         );
       }
 
