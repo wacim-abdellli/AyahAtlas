@@ -134,10 +134,34 @@ class _TreeForkPainter extends CustomPainter {
       canvas.drawPath(path, paint);
 
       if (!inverted) {
-        canvas.drawCircle(
-          Offset(branchX, endY - 1.5),
-          2.6,
-          Paint()..color = color.withValues(alpha: 0.92),
+        // Subtle stepping-stone dots along the journey curve
+        final metrics = path.computeMetrics().toList();
+        if (metrics.isNotEmpty) {
+          final m = metrics.first;
+          for (final fracDot in const [0.30, 0.62]) {
+            final tan = m.getTangentForOffset(m.length * fracDot);
+            if (tan != null) {
+              canvas.drawCircle(
+                tan.position,
+                1.8,
+                Paint()..color = color.withValues(alpha: 0.55),
+              );
+            }
+          }
+        }
+        // Crisp tiny downward chevron tip inviting the eye into each ayah stop
+        final arrow = Path()
+          ..moveTo(branchX - 4.0, endY - 5.2)
+          ..lineTo(branchX, endY - 0.8)
+          ..lineTo(branchX + 4.0, endY - 5.2);
+        canvas.drawPath(
+          arrow,
+          Paint()
+            ..color = color.withValues(alpha: 0.92)
+            ..strokeWidth = 2.0
+            ..style = PaintingStyle.stroke
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round,
         );
       }
 
@@ -803,7 +827,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
 
     final bubble = Padding(
       key: _keyForVerse(vNum),
-      padding: EdgeInsets.only(top: includeTopPadding ? (showNidaRibbon ? 6 : 14) : 0),
+      padding: EdgeInsets.only(top: includeTopPadding ? (showNidaRibbon ? 6 : (showCueInsideCorner && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced ? 22 : 14)) : 0),
       child: AnimatedOpacity(
         duration: AtlasMotion.fast,
         opacity: dimmed ? 0.25 : 1.0,
@@ -819,19 +843,36 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(color: p.brandAccent, width: 1.1),
                 ),
-                child: Text(
-                  slot.nidaKind != null
-                      ? (slot.refrainIndex != null && slot.refrainTotal != null
-                          ? '${slot.nidaKind!.labelAr} • ${formatNum(slot.refrainIndex!)}/${formatNum(slot.refrainTotal!)}'
-                          : slot.nidaKind!.labelAr)
-                      : 'تكرار ${formatNum(slot.refrainIndex ?? 1)}/${formatNum(slot.refrainTotal ?? 1)}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w800,
-                    color: p.swatch(ThematicColorKey.deepGold).text,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (slot.nidaKind != null && widget.complexity != ComplexityLevel.advanced) ...[
+                      AyahVisualCue(
+                        kind: AyahCueKind.nidaCallBanner,
+                        color: p.brandAccent,
+                        backgroundColor: Colors.transparent,
+                        size: 16,
+                        stickerMode: true,
+                      ),
+                      const SizedBox(width: 4),
+                    ],
+                    Flexible(
+                      child: Text(
+                        slot.nidaKind != null
+                            ? (slot.refrainIndex != null && slot.refrainTotal != null
+                                ? '${slot.nidaKind!.labelAr} • ${formatNum(slot.refrainIndex!)}/${formatNum(slot.refrainTotal!)}'
+                                : slot.nidaKind!.labelAr)
+                            : 'تكرار ${formatNum(slot.refrainIndex ?? 1)}/${formatNum(slot.refrainTotal ?? 1)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          color: p.swatch(ThematicColorKey.deepGold).text,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             AnimatedScale(
@@ -906,19 +947,20 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                       ),
                     ),
                   ),
-                  if (showCueInsideCorner && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
+                  if (showCueInsideCorner && !showNidaRibbon && slot.cueKind != null && widget.complexity != ComplexityLevel.advanced)
                     Positioned(
-                      top: -12,
-                      right: compact ? 6 : 12,
+                      top: compact ? -21 : -20,
+                      right: compact ? 4 : 10,
                       child: Tooltip(
                         message: slot.cueLabelAr ?? '',
                         child: AyahVisualCue(
                           kind: slot.cueKind!,
                           color: effectiveSwatch.stroke,
                           backgroundColor: p.bgSurface,
+                          stickerMode: true,
                           size: compact
-                              ? (widget.complexity == ComplexityLevel.simple ? 26 : 24)
-                              : 28,
+                              ? (widget.complexity == ComplexityLevel.simple ? 38 : 34)
+                              : 40,
                         ),
                       ),
                     ),
@@ -964,7 +1006,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
   Widget _buildSingleRowWithSideCue(TreeVerseSlot slot, ThematicSwatch swatch) {
     final p = widget.palette;
     final showSideCue = slot.cueKind != null && widget.complexity != ComplexityLevel.advanced;
-    final showCaption = widget.complexity == ComplexityLevel.simple && slot.cueLabelAr != null;
+    final showCaption = slot.cueLabelAr != null && slot.cueLabelAr!.isNotEmpty;
 
     if (!showSideCue) {
       return _buildAyahBubble(slot, swatch, showCueInsideCorner: false);
@@ -979,14 +1021,15 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
         Flexible(child: _buildAyahBubble(slot, swatch, showCueInsideCorner: false)),
         const SizedBox(width: 10),
         Padding(
-          padding: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.only(top: 12),
           child: Tooltip(
             message: slot.cueLabelAr ?? '',
             child: AyahVisualCue(
               kind: slot.cueKind!,
               color: swatch.stroke,
               backgroundColor: p.bgSurface,
-              size: widget.complexity == ComplexityLevel.simple ? 40 : 34,
+              stickerMode: true,
+              size: widget.complexity == ComplexityLevel.simple ? 60 : 50,
               caption: showCaption ? slot.cueLabelAr : null,
             ),
           ),
@@ -1298,7 +1341,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                                 if (!hasRibbon)
                                                   Container(
                                                     width: 2.2,
-                                                    height: 14,
+                                                    height: (rowSlot.cueKind != null && widget.complexity != ComplexityLevel.advanced) ? 22 : 14,
                                                     color: swatch.stroke.withValues(alpha: 0.72),
                                                   ),
                                                 _buildAyahBubble(
@@ -1488,6 +1531,12 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
             ],
           ),
         ),
+        const SizedBox(height: 6),
+        Text(
+          'رحلة السورة • ${formatNum(widget.spec.branches.length)} محاور • ${formatNum(widget.isWarsh ? widget.spec.warshCount : widget.spec.hafsCount)} آية مصوّرة',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: p.brandPrimary.withValues(alpha: 0.85)),
+        ),
         if (widget.spec.isDraftStructural)
           Padding(
             padding: const EdgeInsets.only(top: 6, left: 16, right: 16),
@@ -1630,7 +1679,8 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                                   kind: branch.headerCue,
                                   color: swatch.stroke,
                                   backgroundColor: swatch.fill,
-                                  size: 38,
+                                  stickerMode: true,
+                                  size: 46,
                                 ),
                                 const SizedBox(width: 11),
                                 Expanded(
