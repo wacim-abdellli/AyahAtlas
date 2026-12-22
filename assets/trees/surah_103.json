@@ -43,17 +43,30 @@
               "verse": 2,
               "cueKind": "warningFlame",
               "cueLabelAr": "في خسر",
-              "category": "tawhidCreation"
+              "category": "tawhidCreation",
+              "editionOnly": "hafs",
+              "warshVerse": 1
             }
           },
           {
-            "type": "single",
-            "slot": {
-              "verse": 3,
-              "cueKind": "ropeHold",
-              "cueLabelAr": "إلا الذين آمنوا",
-              "category": "prophetsStory"
-            }
+            "type": "fork",
+            "slots": [
+              {
+                "verse": 3,
+                "cueKind": "ropeHold",
+                "cueLabelAr": "إلا الذين آمنوا",
+                "category": "prophetsStory",
+                "warshVerse": 2
+              },
+              {
+                "verse": 3,
+                "warshVerse": 3,
+                "editionOnly": "warsh",
+                "category": "prophetsStory",
+                "cueKind": "ropeHold",
+                "cueLabelAr": "إلا الذين آمنوا"
+              }
+            ]
           }
         ],
         "category": "nidaCall"

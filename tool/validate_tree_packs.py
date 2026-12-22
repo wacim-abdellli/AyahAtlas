@@ -169,6 +169,9 @@ def main():
     assert index["schemaVersion"] == 1
     packs = index["packs"]
 
+    with open("assets/trees/riwaya_alignment.json", "r", encoding="utf-8") as f:
+        align_m2h = json.load(f).get("madani2ToHafs", {})
+
     db_file = "assets/data/quran_canonical_v3.db"
     conn = sqlite3.connect(db_file)
     errors = []
@@ -206,6 +209,20 @@ def main():
                 span = b["hafsRange"][1] - b["hafsRange"][0] + 1
                 if span > 18 and not b.get("narrativeUnit"):
                     errors.append(f"Surah {s_no:03d}: oversized branch ({span} ayahs) '{t}'")
+                # Hard cross-riwaya slot-vs-riwaya_alignment.json verification!
+                if str(s_no) in align_m2h:
+                    amap = align_m2h[str(s_no)]
+                    for blk in b["blocks"]:
+                        if blk["type"] == "contrast":
+                            continue
+                        for sl in ([blk["slot"]] if blk["type"] == "single" else blk["slots"]):
+                            if sl.get("editionOnly") in ("hafs", "warsh"):
+                                continue
+                            hv = sl["verse"]
+                            wv = sl.get("warshVerse", hv)
+                            mapped_h = amap.get(str(wv), [])
+                            if hv not in mapped_h:
+                                errors.append(f"Surah {s_no:03d} {b['branchId']}: misaligned shared slot H{hv}->W{wv} (alignment expects W{wv}->{mapped_h})")
 
         for ed_id, is_warsh, label in [
             ("kfgqpc-hafs-kufi-v1", False, "HAFS"),
