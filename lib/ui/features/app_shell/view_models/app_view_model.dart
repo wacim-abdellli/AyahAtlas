@@ -122,8 +122,6 @@ class AppViewModel extends ChangeNotifier {
   final Set<int> favoriteReciters = {};
   bool reviewRemindersEnabled = false;
   bool _welcomeNotifShown = false;
-  int reminderHour = 20;
-  int reminderMinute = 0;
   Timer? _positionSaveDebounce;
   final Map<String, AudioPackStatus> audioPacks = {};
   String? downloadingPackKey;
@@ -280,8 +278,6 @@ class AppViewModel extends ChangeNotifier {
     _persistSetting('lastSurahNumber', lastSurahNumber.toString());
       if (lastBranchId != null) _persistSetting('lastBranchId', lastBranchId!);
     _persistSetting('reviewRemindersEnabled', reviewRemindersEnabled.toString());
-    _persistSetting('reminderHour', reminderHour.toString());
-    _persistSetting('reminderMinute', reminderMinute.toString());
   }
 
   Future<void> init() async {
@@ -342,10 +338,6 @@ class AppViewModel extends ChangeNotifier {
       if (savedSettings.containsKey('reviewRemindersEnabled')) {
         reviewRemindersEnabled = savedSettings['reviewRemindersEnabled'] == 'true';
       }
-      final savedHour = int.tryParse(savedSettings['reminderHour'] ?? '');
-      if (savedHour != null && savedHour >= 0 && savedHour <= 23) reminderHour = savedHour;
-      final savedMin = int.tryParse(savedSettings['reminderMinute'] ?? '');
-      if (savedMin != null && savedMin >= 0 && savedMin <= 59) reminderMinute = savedMin;
       _welcomeNotifShown = savedSettings['welcomeNotificationShown'] == 'true';
 
       progress
@@ -441,8 +433,6 @@ class AppViewModel extends ChangeNotifier {
     await ReviewNotificationService.instance.syncSchedules(
       allCards: schedules.values.toList(),
       enabled: reviewRemindersEnabled,
-      hour: reminderHour,
-      minute: reminderMinute,
       now: _clock(),
       surahNameLookup: _surahNameForNotif,
       shortAyahLookup: _shortCanonicalAyahForSurah,
@@ -461,21 +451,14 @@ class AppViewModel extends ChangeNotifier {
     return allowed;
   }
 
-  Future<void> setReminderTime(int hour, int minute) async {
-    reminderHour = hour.clamp(0, 23);
-    reminderMinute = minute.clamp(0, 59);
-    _persistSetting('reminderHour', reminderHour.toString());
-    _persistSetting('reminderMinute', reminderMinute.toString());
-    notifyListeners();
-    await syncReviewNotifications();
-  }
-
   Future<void> sendTestReviewNotification() async {
     await ReviewNotificationService.instance.requestPermission();
-    final ayah = await _shortCanonicalAyahForSurah(activeSurah.surahNumber);
+    final hasStarted = schedules.isNotEmpty;
+    final ayah = hasStarted ? await _shortCanonicalAyahForSurah(activeSurah.surahNumber) : null;
     await ReviewNotificationService.instance.showTestNotification(
-      surahNameAr: activeSurah.nameAr,
+      surahNameAr: hasStarted ? activeSurah.nameAr : null,
       shortAyah: ayah,
+      hasStarted: hasStarted,
     );
   }
 

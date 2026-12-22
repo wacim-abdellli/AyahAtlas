@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
@@ -29,12 +28,6 @@ String _formatFullDateAr(DateTime dt) {
 String _formatShortDateAr(DateTime dt) {
   final mo = _kMonthsAr[(dt.month - 1).clamp(0, 11)];
   return '${formatNum(dt.day)} $mo';
-}
-
-String _formatTimeAr(int hour, int minute) {
-  final h = hour.toString().padLeft(2, '0');
-  final m = minute.toString().padLeft(2, '0');
-  return '$h:$m';
 }
 
 /// Real, calm Revision (`المراجعة`) screen featuring:
@@ -74,20 +67,6 @@ class RevisionScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _pickTime(BuildContext context) async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: vm.reminderHour, minute: vm.reminderMinute),
-      helpText: 'اختر وقت التذكير اليومي',
-      cancelText: 'إلغاء',
-      confirmText: 'حفظ',
-    );
-    if (picked != null) {
-      HapticFeedback.selectionClick();
-      await vm.setReminderTime(picked.hour, picked.minute);
-    }
   }
 
   @override
@@ -318,7 +297,6 @@ class RevisionScreen extends StatelessWidget {
 
   Widget _buildReminderCard(BuildContext context) {
     final enabled = vm.reviewRemindersEnabled;
-    final timeStr = _formatTimeAr(vm.reminderHour, vm.reminderMinute);
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
       decoration: BoxDecoration(
@@ -352,13 +330,13 @@ class RevisionScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'تذكيرات الهاتف التلقائية',
+                      'التذكيرات الذكية التلقائية',
                       style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w800),
                     ),
                     Text(
                       enabled
-                          ? 'مفعّلة يوميًا الساعة $timeStr حتى عند إغلاق التطبيق'
-                          : 'أوقف التذكيرات التلقائية مؤقتًا',
+                          ? 'يختار مَثاني أفضل الأوقات تلقائيًا للمراجعة والتحفيز على طلب العلم'
+                          : 'فعّلها لتصلك رسائل العلم الشرعي ومواعيد المراجعة تلقائيًا',
                       style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500),
                     ),
                   ],
@@ -385,49 +363,51 @@ class RevisionScreen extends StatelessWidget {
           ),
           if (enabled) ...[
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => _pickTime(context),
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      side: BorderSide(color: p.borderStrong),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+              decoration: BoxDecoration(
+                color: p.bgElevated.withValues(alpha: 0.72),
+                borderRadius: BorderRadius.circular(11),
+                border: Border.all(color: p.borderSubtle),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.wb_twilight_rounded, size: 15, color: p.brandAccent),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'الصباح: تحفيز على طلب العلم • المساء: مراجعة السور المستحقة بهدوء',
+                      style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w600)
+                          .copyWith(fontSize: 11),
                     ),
-                    icon: Icon(Icons.access_time_rounded, size: 16, color: p.brandPrimary),
-                    label: Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: Text(
-                        timeStr,
-                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: p.textPrimary),
-                      ),
-                    ),
                   ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: OutlinedButton.icon(
+                onPressed: () async {
+                  await vm.sendTestReviewNotification();
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context)
+                    ..clearSnackBars()
+                    ..showSnackBar(
+                      const SnackBar(content: Text('أُرسل إشعار تجريبي إلى هاتفك.')),
+                    );
+                },
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  side: BorderSide(color: p.borderSubtle),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
                 ),
-                const SizedBox(width: 8),
-                OutlinedButton.icon(
-                  onPressed: () async {
-                    await vm.sendTestReviewNotification();
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context)
-                      ..clearSnackBars()
-                      ..showSnackBar(
-                        const SnackBar(content: Text('أُرسل إشعار تجريبي إلى هاتفك.')),
-                      );
-                  },
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    side: BorderSide(color: p.borderSubtle),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
-                  ),
-                  icon: Icon(Icons.send_rounded, size: 15, color: p.brandAccent),
-                  label: Text(
-                    'تجربة التنبيه',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.textSecondary),
-                  ),
+                icon: Icon(Icons.send_rounded, size: 15, color: p.brandAccent),
+                label: Text(
+                  'تجربة التنبيه',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.textSecondary),
                 ),
-              ],
+              ),
             ),
           ],
         ],
