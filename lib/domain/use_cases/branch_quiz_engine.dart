@@ -209,13 +209,142 @@ String _shortEnding(CanonicalVerse v, {int words = 3}) {
   return '… ${sliceTrailingWords(clean, words)}';
 }
 
-/// Builds Step 3 Quick Hook items (pick canonical opening words for each verse).
+final RegExp _stripMarksRe = RegExp(r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]');
+
+String _skeleton(String s) {
+  return s
+      .replaceAll(_stripMarksRe, '')
+      .replaceAll('\u0671', 'ا')
+      .replaceAll('أ', 'ا')
+      .replaceAll('إ', 'ا')
+      .replaceAll('آ', 'ا')
+      .replaceAll('ة', 'ه')
+      .replaceAll('ى', 'ي')
+      .trim();
+}
+
+/// Picks hard, realistic word distractors matching Arabic fasila/ending,
+/// prefix/verb pattern, and word length so cloze quizzes genuinely test Hifz.
+List<String> pickHardWordDistractors({
+  required String target,
+  required List<String> poolWords,
+  int count = 3,
+  int seed = 0,
+}) {
+  final tSk = _skeleton(target);
+  final tLen = tSk.length;
+  final tEnd2 = tLen >= 2 ? tSk.substring(tLen - 2) : tSk;
+  final tEnd1 = tLen >= 1 ? tSk.substring(tLen - 1) : '';
+  final tStart = tLen >= 1 ? tSk.substring(0, 1) : '';
+  final tHasAl = tSk.startsWith('ال');
+
+  final scored = <({String word, int score})>[];
+  final seenSk = <String>{tSk};
+  for (final w in poolWords) {
+    final clean = w.trim();
+    if (clean.length < 3) continue;
+    final sk = _skeleton(clean);
+    if (sk.isEmpty || !seenSk.add(sk)) continue;
+
+    var score = 0;
+    final len = sk.length;
+    if (tEnd2.length == 2 && sk.endsWith(tEnd2)) {
+      score += 55; // Same Arabic fasila / plural / suffix (-ون, -ين, -هم, -دا)
+    } else if (tEnd1.isNotEmpty && sk.endsWith(tEnd1)) {
+      score += 22;
+    }
+    if (tHasAl && sk.startsWith('ال')) {
+      score += 30;
+    } else if (!tHasAl && tStart.isNotEmpty && sk.startsWith(tStart)) {
+      score += 28; // Same verb prefix (ي/ت/ن/و/ف)
+    }
+    final dLen = (len - tLen).abs();
+    if (dLen <= 1) {
+      score += 24;
+    } else if (dLen <= 2) {
+      score += 14;
+    }
+    scored.add((word: clean, score: score));
+  }
+
+  // Deterministic tie-breaking within the top matching bucket.
+  final rng = math.Random(seed);
+  scored.sort((a, b) {
+    final diff = b.score.compareTo(a.score);
+    if (diff != 0) return diff;
+    return rng.nextInt(3) - 1;
+  });
+
+  final bestScore = scored.isNotEmpty ? scored.first.score : 0;
+  final highTier = scored.where((e) => e.score >= bestScore - 20).toList();
+  final topBand = highTier.length >= count
+      ? highTier.take(math.max(count * 2, count)).toList()
+      : scored.take(count).toList();
+  final shuffledTop = _deterministicShuffle(topBand, seed + 7);
+  return shuffledTop.take(count).map((e) => e.word).toList();
+}
+
+/// Picks hard, realistic verse distractors favoring same-branch proximity,
+/// shared openings (*mutashabihat*), similar length, and matching fasila ending.
+List<CanonicalVerse> pickHardVerseDistractors({
+  required CanonicalVerse target,
+  required List<CanonicalVerse> poolVerses,
+  Set<int> excludeVerseNumbers = const {},
+  int count = 3,
+  int seed = 0,
+}) {
+  final tClean = stripTrailingMarkerForDisplay(target.textUthmani);
+  final tSk = _skeleton(tClean);
+  final tWords = tSk.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+  final tFirst = tWords.isNotEmpty ? tWords.first : '';
+  final tEnd2 = tSk.length >= 2 ? tSk.substring(tSk.length - 2) : tSk;
+
+  final scored = <({CanonicalVerse v, int score})>[];
+  final seenText = <String>{tSk};
+  for (final cand in poolVerses) {
+    if (cand.verseNumber == target.verseNumber || excludeVerseNumbers.contains(cand.verseNumber)) {
+      continue;
+    }
+    final cClean = stripTrailingMarkerForDisplay(cand.textUthmani);
+    final cSk = _skeleton(cClean);
+    if (cSk.isEmpty || !seenText.add(cSk)) continue;
+    final cWords = cSk.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+
+    var score = 0;
+    final dist = (cand.verseNumber - target.verseNumber).abs();
+    if (dist <= 5) {
+      score += 42;
+    } else if (dist <= 12) {
+      score += 24;
+    }
+    if (tFirst.isNotEmpty && cWords.isNotEmpty) {
+      if (cWords.first == tFirst) {
+        score += 55; // True mutashabihat!
+      } else if (cWords.first.substring(0, 1) == tFirst.substring(0, 1)) {
+        score += 18;
+      }
+    }
+    if ((cWords.length - tWords.length).abs() <= 3) score += 20;
+    if (tEnd2.length == 2 && cSk.endsWith(tEnd2)) score += 28;
+    scored.add((v: cand, score: score));
+  }
+
+  scored.sort((a, b) => b.score.compareTo(a.score));
+  final bestScore = scored.isNotEmpty ? scored.first.score : 0;
+  final highTier = scored.where((e) => e.score >= bestScore - 20).toList();
+  final topBand = highTier.length >= count
+      ? highTier.take(math.max(count * 2, count)).toList()
+      : scored.take(count).toList();
+  return _deterministicShuffle(topBand, seed + 13).take(count).map((e) => e.v).toList();
+}
+
+/// Builds Step 3 Quick Hook items (4 hard mutashabihat-aware opening choices).
 List<QuickHookItem> buildQuickHookItems({
   required List<CanonicalVerse> branchVerses,
   required List<CanonicalVerse> allSurahVerses,
   required Map<int, AyahCueKind> cueMap,
 }) {
-  final pool = allSurahVerses.length >= 3 ? allSurahVerses : branchVerses;
+  final pool = allSurahVerses.length >= 4 ? allSurahVerses : branchVerses;
   final items = <QuickHookItem>[];
   for (final v in branchVerses) {
     final clean = stripTrailingMarkerForDisplay(v.textUthmani);
@@ -223,12 +352,14 @@ List<QuickHookItem> buildQuickHookItems({
     final correctId = 'v_${v.verseNumber}';
     final distractors = <QuizChoice>[];
     final seenLabels = <String>{correctLabel};
-    final candidates = _deterministicShuffle(
-      pool.where((c) => c.verseNumber != v.verseNumber).toList(),
-      v.surahNumber * 997 + v.verseNumber * 31,
+    final candidates = pickHardVerseDistractors(
+      target: v,
+      poolVerses: pool,
+      count: 6,
+      seed: v.surahNumber * 997 + v.verseNumber * 31,
     );
     for (final c in candidates) {
-      if (distractors.length >= 2) break;
+      if (distractors.length >= 3) break;
       final label = _shortOpening(c, words: 4);
       if (seenLabels.add(label)) {
         distractors.add(QuizChoice(id: 'v_${c.verseNumber}', label: label));
@@ -251,7 +382,7 @@ List<QuickHookItem> buildQuickHookItems({
   return items;
 }
 
-/// Builds Step 3 Smart Fill items (1 key blanked word + 3 big canonical word chips).
+/// Builds Step 3 Smart Fill items (1 key content word + 4 morphologically matched choices).
 List<SmartFillItem> buildSmartFillItems({
   required List<CanonicalVerse> branchVerses,
   required List<CanonicalVerse> allSurahVerses,
@@ -274,9 +405,19 @@ List<SmartFillItem> buildSmartFillItems({
     final clean = stripTrailingMarkerForDisplay(v.textUthmani);
     final words = clean.split(RegExp(r'\s+')).where((w) => w.trim().isNotEmpty).toList();
     if (words.isEmpty) continue;
-    // Choose a memorable non-trivial target word near the end/middle of the verse.
+    // Choose a high-value anchor word near the end or middle (length >= 4 when possible).
     var targetIdx = words.length - 1;
-    if (words.length >= 3) {
+    if (words.length >= 4) {
+      final preferred = (v.verseNumber.isEven) ? words.length - 1 : (words.length * 2 ~/ 3);
+      var picked = -1;
+      for (var i = preferred; i >= 1; i--) {
+        if (words[i].length >= 4) {
+          picked = i;
+          break;
+        }
+      }
+      if (picked != -1) targetIdx = picked;
+    } else if (words.length >= 2) {
       for (var i = words.length - 1; i >= 1; i--) {
         if (words[i].length >= 4) {
           targetIdx = i;
@@ -288,18 +429,16 @@ List<SmartFillItem> buildSmartFillItems({
     final before = words.take(targetIdx).join(' ');
     final after = words.skip(targetIdx + 1).join(' ');
     final correctId = 'ok_${v.verseNumber}';
-    final distractors = <QuizChoice>[];
-    final seenLabels = <String>{missing};
-    final shuffledPool = _deterministicShuffle(
-      poolWords.where((w) => w != missing).toList(),
-      v.surahNumber * 499 + v.verseNumber * 29,
+    final hardWords = pickHardWordDistractors(
+      target: missing,
+      poolWords: poolWords,
+      count: 3,
+      seed: v.surahNumber * 499 + v.verseNumber * 29,
     );
-    for (final w in shuffledPool) {
-      if (distractors.length >= 2) break;
-      if (seenLabels.add(w)) {
-        distractors.add(QuizChoice(id: 'd_${distractors.length}_${v.verseNumber}', label: w));
-      }
-    }
+    final distractors = <QuizChoice>[
+      for (var i = 0; i < hardWords.length; i++)
+        QuizChoice(id: 'd_${i}_${v.verseNumber}', label: hardWords[i]),
+    ];
     final choices = _deterministicShuffle(
       [QuizChoice(id: correctId, label: missing), ...distractors],
       v.surahNumber * 193 + v.verseNumber * 11,
@@ -342,11 +481,14 @@ List<BranchExamQuestion> buildBranchExam({
     final correctLabel = _shortOpening(next, words: 5);
     final seen = <String>{correctLabel};
     final dist = <QuizChoice>[];
-    for (final c in _deterministicShuffle(
-      pool.where((v) => v.verseNumber != next.verseNumber && v.verseNumber != anchor.verseNumber).toList(),
-      seedBase + 1,
+    for (final c in pickHardVerseDistractors(
+      target: next,
+      poolVerses: pool,
+      excludeVerseNumbers: {anchor.verseNumber},
+      count: 6,
+      seed: seedBase + 1,
     )) {
-      if (dist.length >= 2) break;
+      if (dist.length >= 3) break;
       final label = _shortOpening(c, words: 5);
       if (seen.add(label)) {
         dist.add(QuizChoice(id: 'seq_${c.verseNumber}', label: label));
@@ -383,11 +525,13 @@ List<BranchExamQuestion> buildBranchExam({
     final correctEnd = _shortEnding(compVerse, words: 3);
     final seen = <String>{correctEnd};
     final dist = <QuizChoice>[];
-    for (final c in _deterministicShuffle(
-      pool.where((v) => v.verseNumber != compVerse.verseNumber).toList(),
-      seedBase + 3,
+    for (final c in pickHardVerseDistractors(
+      target: compVerse,
+      poolVerses: pool,
+      count: 6,
+      seed: seedBase + 3,
     )) {
-      if (dist.length >= 2) break;
+      if (dist.length >= 3) break;
       final label = _shortEnding(c, words: 3);
       if (seen.add(label)) {
         dist.add(QuizChoice(id: 'end_${c.verseNumber}', label: label));

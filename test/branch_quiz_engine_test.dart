@@ -87,19 +87,30 @@ void main() {
     final hooks = buildQuickHookItems(branchVerses: b1, allSurahVerses: verses, cueMap: cueMap);
     expect(hooks.length, 5);
     for (final h in hooks) {
-      expect(h.choices.length, 3);
-      expect(h.choices.map((c) => c.id).toSet().length, 3);
+      expect(h.choices.length, 4);
+      expect(h.choices.map((c) => c.id).toSet().length, 4);
       expect(h.choices.any((c) => c.id == h.correctChoiceId), isTrue);
     }
 
     final fills = buildSmartFillItems(branchVerses: b1, allSurahVerses: verses, cueMap: cueMap);
     expect(fills.length, 5);
     for (final f in fills) {
-      expect(f.choices.length, 3);
+      expect(f.choices.length, 4);
       expect(f.choices.any((c) => c.id == f.correctChoiceId && c.label == f.missingWord), isTrue);
       final rebuilt = [f.beforeBlank, f.missingWord, f.afterBlank].where((p) => p.isNotEmpty).join(' ');
       expect(rebuilt, f.fullCleanText);
     }
+  });
+
+  test('pickHardWordDistractors favors same Arabic fasila ending & length', () {
+    final hard = pickHardWordDistractors(
+      target: 'يُوقِنُونَ',
+      poolWords: const ['مِنْ', 'الْأَرْضِ', 'يُؤْمِنُونَ', 'يَعْلَمُونَ', 'يَشْعُرُونَ', 'فِي', 'قَلِيلًا'],
+      count: 3,
+      seed: 42,
+    );
+    expect(hard.length, 3);
+    expect(hard, containsAll(['يُؤْمِنُونَ', 'يَعْلَمُونَ', 'يَشْعُرُونَ']));
   });
 
   test('buildBranchExam builds multi-question canonical Quran exam incl. real Rabt', () {
@@ -115,7 +126,7 @@ void main() {
     expect(qs.any((q) => q.kind == ExamQuestionKind.nextAyah), isTrue);
     expect(qs.any((q) => q.kind == ExamQuestionKind.realRabt), isTrue);
     for (final q in qs) {
-      expect(q.choices.length, 3);
+      expect(q.choices.length, inInclusiveRange(3, 4));
       expect(q.choices.any((c) => c.id == q.correctChoiceId), isTrue);
     }
   });
