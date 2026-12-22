@@ -344,6 +344,27 @@ enum TafsirSource {
   final String sourceAr;
 }
 
+/// Four clear, dignified Islamic connector types rendered on stems between ayahs
+/// and between clause cards of a long ayah so learners grasp rules, wisdom, and flow.
+enum ConnectorKind {
+  rule('حكم', 'قاعدة / حكم'),
+  insight('عبرة', 'فائدة / عبرة'),
+  link('ربط', 'ربط / انتقال'),
+  sign('آية', 'علامة / أصل');
+
+  const ConnectorKind(this.shortAr, this.labelAr);
+  final String shortAr;
+  final String labelAr;
+
+  static ConnectorKind? tryParse(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    for (final v in ConnectorKind.values) {
+      if (v.name == raw) return v;
+    }
+    return null;
+  }
+}
+
 /// Non-destructive sub-ayah semantic clause range backed by exact word offsets
 /// into canonical KFGQPC `text_uthmani` bytes (`join(slices) == text_uthmani`).
 class VerseClauseSegment {
@@ -352,27 +373,39 @@ class VerseClauseSegment {
     required this.endWord,
     this.cueKind,
     this.cueLabelAr,
+    this.edgeFromPrevAr,
+    this.linkKind,
   });
 
   final int startWord;
   final int endWord; // exclusive
   final AyahCueKind? cueKind;
   final String? cueLabelAr;
+  /// Short 2-3 word connector shown on the stem between the previous clause and this one.
+  final String? edgeFromPrevAr;
+  final ConnectorKind? linkKind;
 
   Map<String, dynamic> toJson() => {
         'startWord': startWord,
         'endWord': endWord,
         if (cueKind != null) 'cueKind': cueKind!.name,
         if (cueLabelAr != null) 'cueLabelAr': cueLabelAr,
+        if (edgeFromPrevAr != null) 'edgeFromPrevAr': edgeFromPrevAr,
+        if (linkKind != null) 'linkKind': linkKind!.name,
       };
 
   factory VerseClauseSegment.fromJson(Map<String, dynamic> json) => VerseClauseSegment(
         startWord: (json['startWord'] as num).toInt(),
         endWord: (json['endWord'] as num).toInt(),
         cueKind: json['cueKind'] != null
-            ? AyahCueKind.values.firstWhere((c) => c.name == json['cueKind'])
+            ? AyahCueKind.values.firstWhere(
+                (c) => c.name == json['cueKind'],
+                orElse: () => AyahCueKind.bookKitab,
+              )
             : null,
         cueLabelAr: json['cueLabelAr'] as String?,
+        edgeFromPrevAr: json['edgeFromPrevAr'] as String?,
+        linkKind: ConnectorKind.tryParse(json['linkKind'] as String?),
       );
 }
 
@@ -384,8 +417,11 @@ class TreeVerseSlot {
     this.cueKind,
     this.cueLabelAr,
     this.edgeLabelAr,
+    this.linkKind,
+    this.linkHintAr,
     this.editionOnly,
     this.clauses = const [],
+    this.warshClauses = const [],
     this.category,
     this.nidaKind,
     this.refrainGroup,
@@ -398,18 +434,27 @@ class TreeVerseSlot {
   final int skipLeadingWords;
   final AyahCueKind? cueKind;
   final String? cueLabelAr;
-  /// Short semantic connector text shown on the Bezier stem leading into this node (e.g. "نتيجة", "ردّ", "مثال").
+  /// Short semantic connector text shown on the Bezier stem leading into this node.
   final String? edgeLabelAr;
+  /// Optional 4-type Islamic connector classification (`rule`, `insight`, `link`, `sign`).
+  final ConnectorKind? linkKind;
+  /// Optional brief plain-Arabic explanation shown when tapping the connector pill.
+  final String? linkHintAr;
   /// When set (`'hafs'` or `'warsh'`), renders this slot only in that edition
   /// to handle exact 1:N / N:1 verse-count divergences without gaps or duplicates.
   final String? editionOnly;
-  /// Optional non-destructive sub-ayah semantic clause divisions (validated byte-for-byte!).
+  /// Non-destructive sub-ayah semantic clause divisions (validated byte-for-byte for Hafs!).
   final List<VerseClauseSegment> clauses;
+  /// Edition-specific clause divisions when Warsh/Qalun word counts differ from Hafs (CD-02!).
+  final List<VerseClauseSegment> warshClauses;
   final AyahCategory? category;
   final NidaKind? nidaKind;
   final String? refrainGroup;
   final int? refrainIndex;
   final int? refrainTotal;
+
+  List<VerseClauseSegment> clausesFor(bool isWarsh) =>
+      (isWarsh && warshClauses.isNotEmpty) ? warshClauses : clauses;
 
   bool appliesTo(bool isWarsh) =>
       editionOnly == null ||
@@ -425,8 +470,11 @@ class TreeVerseSlot {
         if (cueKind != null) 'cueKind': cueKind!.name,
         if (cueLabelAr != null) 'cueLabelAr': cueLabelAr,
         if (edgeLabelAr != null) 'edgeLabelAr': edgeLabelAr,
+        if (linkKind != null) 'linkKind': linkKind!.name,
+        if (linkHintAr != null) 'linkHintAr': linkHintAr,
         if (editionOnly != null) 'editionOnly': editionOnly,
         if (clauses.isNotEmpty) 'clauses': [for (final c in clauses) c.toJson()],
+        if (warshClauses.isNotEmpty) 'warshClauses': [for (final c in warshClauses) c.toJson()],
         if (category != null) 'category': category!.name,
         if (nidaKind != null) 'nidaKind': nidaKind!.name,
         if (refrainGroup != null) 'refrainGroup': refrainGroup,
@@ -446,8 +494,13 @@ class TreeVerseSlot {
             : null,
         cueLabelAr: json['cueLabelAr'] as String?,
         edgeLabelAr: json['edgeLabelAr'] as String?,
+        linkKind: ConnectorKind.tryParse(json['linkKind'] as String?),
+        linkHintAr: json['linkHintAr'] as String?,
         editionOnly: json['editionOnly'] as String?,
         clauses: ((json['clauses'] as List<dynamic>?) ?? const [])
+            .map((e) => VerseClauseSegment.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        warshClauses: ((json['warshClauses'] as List<dynamic>?) ?? const [])
             .map((e) => VerseClauseSegment.fromJson(e as Map<String, dynamic>))
             .toList(),
         category: AyahCategory.tryParse(json['category'] as String?),
