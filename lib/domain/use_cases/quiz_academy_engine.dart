@@ -5,9 +5,9 @@ import 'fsrs_and_recall.dart';
 
 /// 3 progressive difficulty levels across all 6 Quiz Academy modes.
 enum QuizDifficulty {
-  beginner(1, 'تمهيدي', 'تثبيت البداية', 6, 4),
-  intermediate(2, 'متقن', 'ربط وتفريق', 8, 5),
-  hafiz(3, 'حافظ', 'متشابهات وتحدٍّ', 10, 6);
+  beginner(1, 'تمهيدي', 'تثبيت البداية', 10, 4),
+  intermediate(2, 'متقن', 'ربط وتفريق', 15, 5),
+  hafiz(3, 'حافظ', 'متشابهات وتحدٍّ', 20, 6);
 
   const QuizDifficulty(
     this.level,
@@ -22,6 +22,13 @@ enum QuizDifficulty {
   final String subtitleAr;
   final int questionCount;
   final int orderingSpan;
+
+  /// Number of consecutive ayah-ordering rounds for this level.
+  int get orderingRounds => switch (this) {
+        QuizDifficulty.beginner => 2,
+        QuizDifficulty.intermediate => 3,
+        QuizDifficulty.hafiz => 4,
+      };
 }
 
 /// Summary of one recently studied/read Surah for the Home screen shelf.

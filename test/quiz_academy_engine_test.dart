@@ -48,4 +48,13 @@ void main() {
     final labels = allV7CategoryLabels();
     expect(labels.length, greaterThanOrEqualTo(8));
   });
+
+  test('QuizDifficulty scales question counts & ordering rounds steeply', () {
+    expect(QuizDifficulty.beginner.questionCount, 10);
+    expect(QuizDifficulty.intermediate.questionCount, 15);
+    expect(QuizDifficulty.hafiz.questionCount, 20);
+    expect(QuizDifficulty.beginner.orderingRounds, 2);
+    expect(QuizDifficulty.intermediate.orderingRounds, 3);
+    expect(QuizDifficulty.hafiz.orderingRounds, 4);
+  });
 }
