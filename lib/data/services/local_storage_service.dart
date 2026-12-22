@@ -23,6 +23,19 @@ abstract class LocalStorageService {
     required DateTime createdAt,
   });
 
+  Future<Map<String, ReadingPosition>> loadAllReadingPositions();
+  Future<void> saveReadingPosition(ReadingPosition position);
+
+  Future<List<BookmarkEntry>> loadAllBookmarks();
+  Future<void> saveBookmark(BookmarkEntry bookmark);
+  Future<void> deleteBookmark(String id);
+
+  Future<List<QuizResult>> loadAllQuizResults();
+  Future<void> saveQuizResult(QuizResult result);
+
+  Future<Set<int>> loadFavoriteReciters();
+  Future<void> setFavoriteReciters(Set<int> readIds);
+
   Future<void> clearAllLearnerData();
 }
 
@@ -31,12 +44,73 @@ class SqliteLocalStorageService implements LocalStorageService {
   static const _dbName = 'ayahatlas_local_v1.db';
   Database? _db;
 
+  Future<void> _createV2Tables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS reading_positions (
+        edition_id TEXT NOT NULL,
+        surah_number INTEGER NOT NULL,
+        verse_number INTEGER NOT NULL,
+        branch_id TEXT,
+        view_mode TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (edition_id, surah_number)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS bookmarks (
+        id TEXT PRIMARY KEY,
+        edition_id TEXT NOT NULL,
+        surah_number INTEGER NOT NULL,
+        verse_number INTEGER NOT NULL,
+        branch_id TEXT,
+        label_ar TEXT,
+        color_key TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    ''');
+  }
+
+  Future<void> _createV3TafsirTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS tafsir_cache (
+        source_slug TEXT NOT NULL,
+        surah_number INTEGER NOT NULL,
+        hafs_ayah INTEGER NOT NULL,
+        text_ar TEXT NOT NULL,
+        fetched_at TEXT NOT NULL,
+        PRIMARY KEY (source_slug, surah_number, hafs_ayah)
+      )
+    ''');
+  }
+
+  Future<void> _createV4Tables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS quiz_results (
+        id TEXT PRIMARY KEY,
+        mode TEXT NOT NULL,
+        edition_id TEXT NOT NULL,
+        surah_number INTEGER NOT NULL,
+        branch_id TEXT,
+        correct_count INTEGER NOT NULL,
+        total_questions INTEGER NOT NULL,
+        missed_verses TEXT NOT NULL,
+        duration_seconds INTEGER NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS favorite_reciters (
+        read_id INTEGER PRIMARY KEY
+      )
+    ''');
+  }
+
   Future<Database> _open() async {
     if (_db != null) return _db!;
     final dbPath = p.join(await getDatabasesPath(), _dbName);
     _db = await openDatabase(
       dbPath,
-      version: 1,
+      version: 4,
       onCreate: (db, _) async {
         await db.execute('''
           CREATE TABLE app_settings (
@@ -85,6 +159,20 @@ class SqliteLocalStorageService implements LocalStorageService {
             created_at TEXT NOT NULL
           )
         ''');
+        await _createV2Tables(db);
+        await _createV3TafsirTable(db);
+        await _createV4Tables(db);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await _createV2Tables(db);
+        }
+        if (oldVersion < 3) {
+          await _createV3TafsirTable(db);
+        }
+        if (oldVersion < 4) {
+          await _createV4Tables(db);
+        }
       },
     );
     return _db!;
@@ -225,12 +313,170 @@ class SqliteLocalStorageService implements LocalStorageService {
   }
 
   @override
+  Future<Map<String, ReadingPosition>> loadAllReadingPositions() async {
+    final db = await _open();
+    final rows = await db.query('reading_positions');
+    final out = <String, ReadingPosition>{};
+    for (final r in rows) {
+      final ed = r['edition_id'] as String;
+      final sNo = r['surah_number'] as int;
+      final vmName = r['view_mode'] as String;
+      out['$ed:$sNo'] = ReadingPosition(
+        editionId: ed,
+        surahNumber: sNo,
+        verseNumber: r['verse_number'] as int,
+        branchId: r['branch_id'] as String?,
+        viewMode: MapViewMode.values.firstWhere(
+          (m) => m.name == vmName,
+          orElse: () => MapViewMode.tree,
+        ),
+        updatedAt: DateTime.parse(r['updated_at'] as String),
+      );
+    }
+    return out;
+  }
+
+  @override
+  Future<void> saveReadingPosition(ReadingPosition position) async {
+    final db = await _open();
+    await db.insert(
+      'reading_positions',
+      {
+        'edition_id': position.editionId,
+        'surah_number': position.surahNumber,
+        'verse_number': position.verseNumber,
+        'branch_id': position.branchId,
+        'view_mode': position.viewMode.name,
+        'updated_at': position.updatedAt.toUtc().toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  @override
+  Future<List<BookmarkEntry>> loadAllBookmarks() async {
+    final db = await _open();
+    final rows = await db.query('bookmarks', orderBy: 'created_at DESC');
+    return [
+      for (final r in rows)
+        BookmarkEntry(
+          id: r['id'] as String,
+          editionId: r['edition_id'] as String,
+          surahNumber: r['surah_number'] as int,
+          verseNumber: r['verse_number'] as int,
+          branchId: r['branch_id'] as String?,
+          labelAr: r['label_ar'] as String?,
+          colorKey: ThematicColorKey.values.firstWhere(
+            (c) => c.name == (r['color_key'] as String?),
+            orElse: () => ThematicColorKey.deepGold,
+          ),
+          createdAt: DateTime.parse(r['created_at'] as String),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> saveBookmark(BookmarkEntry bookmark) async {
+    final db = await _open();
+    await db.insert(
+      'bookmarks',
+      {
+        'id': bookmark.id,
+        'edition_id': bookmark.editionId,
+        'surah_number': bookmark.surahNumber,
+        'verse_number': bookmark.verseNumber,
+        'branch_id': bookmark.branchId,
+        'label_ar': bookmark.labelAr,
+        'color_key': bookmark.colorKey.name,
+        'created_at': bookmark.createdAt.toUtc().toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  @override
+  Future<void> deleteBookmark(String id) async {
+    final db = await _open();
+    await db.delete('bookmarks', where: 'id = ?', whereArgs: [id]);
+  }
+
+  @override
+  Future<List<QuizResult>> loadAllQuizResults() async {
+    final db = await _open();
+    final rows = await db.query('quiz_results', orderBy: 'created_at DESC', limit: 200);
+    return [
+      for (final r in rows)
+        QuizResult(
+          id: r['id'] as String,
+          mode: QuizMode.values.firstWhere(
+            (m) => m.name == r['mode'],
+            orElse: () => QuizMode.cloze,
+          ),
+          editionId: r['edition_id'] as String,
+          surahNumber: r['surah_number'] as int,
+          branchId: r['branch_id'] as String?,
+          correctCount: r['correct_count'] as int,
+          totalQuestions: r['total_questions'] as int,
+          missedVerses: ((r['missed_verses'] as String?) ?? '')
+              .split(',')
+              .where((s) => s.isNotEmpty)
+              .map(int.parse)
+              .toList(),
+          durationSeconds: r['duration_seconds'] as int,
+          createdAt: DateTime.parse(r['created_at'] as String),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> saveQuizResult(QuizResult result) async {
+    final db = await _open();
+    await db.insert(
+      'quiz_results',
+      {
+        'id': result.id,
+        'mode': result.mode.name,
+        'edition_id': result.editionId,
+        'surah_number': result.surahNumber,
+        'branch_id': result.branchId,
+        'correct_count': result.correctCount,
+        'total_questions': result.totalQuestions,
+        'missed_verses': result.missedVerses.join(','),
+        'duration_seconds': result.durationSeconds,
+        'created_at': result.createdAt.toUtc().toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  @override
+  Future<Set<int>> loadFavoriteReciters() async {
+    final db = await _open();
+    final rows = await db.query('favorite_reciters');
+    return {for (final r in rows) r['read_id'] as int};
+  }
+
+  @override
+  Future<void> setFavoriteReciters(Set<int> readIds) async {
+    final db = await _open();
+    await db.transaction((tx) async {
+      await tx.delete('favorite_reciters');
+      for (final id in readIds) {
+        await tx.insert('favorite_reciters', {'read_id': id});
+      }
+    });
+  }
+
+  @override
   Future<void> clearAllLearnerData() async {
     final db = await _open();
     await db.transaction((tx) async {
       await tx.delete('branch_progress');
       await tx.delete('fsrs_schedules');
       await tx.delete('recall_history');
+      await tx.delete('reading_positions');
+      await tx.delete('bookmarks');
+      await tx.delete('quiz_results');
       await tx.delete('app_settings');
     });
   }
@@ -242,6 +488,10 @@ class InMemoryLocalStorageService implements LocalStorageService {
   final Map<String, SectionProgress> progress = {};
   final Map<String, FsrsCardState> schedules = {};
   final List<Map<String, dynamic>> history = [];
+  final Map<String, ReadingPosition> readingPositions = {};
+  final Map<String, BookmarkEntry> bookmarks = {};
+  final List<QuizResult> quizResults = [];
+  final Set<int> favoriteReciters = {};
 
   @override
   Future<Map<String, String>> loadAllSettings() async => Map.of(settings);
@@ -284,10 +534,51 @@ class InMemoryLocalStorageService implements LocalStorageService {
   }
 
   @override
+  Future<Map<String, ReadingPosition>> loadAllReadingPositions() async => Map.of(readingPositions);
+
+  @override
+  Future<void> saveReadingPosition(ReadingPosition position) async =>
+      readingPositions['${position.editionId}:${position.surahNumber}'] = position;
+
+  @override
+  Future<List<BookmarkEntry>> loadAllBookmarks() async {
+    final list = bookmarks.values.toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return list;
+  }
+
+  @override
+  Future<void> saveBookmark(BookmarkEntry bookmark) async => bookmarks[bookmark.id] = bookmark;
+
+  @override
+  Future<void> deleteBookmark(String id) async => bookmarks.remove(id);
+
+  @override
+  Future<List<QuizResult>> loadAllQuizResults() async => List.of(quizResults);
+
+  @override
+  Future<void> saveQuizResult(QuizResult result) async {
+    quizResults.removeWhere((q) => q.id == result.id);
+    quizResults.insert(0, result);
+  }
+
+  @override
+  Future<Set<int>> loadFavoriteReciters() async => Set.of(favoriteReciters);
+
+  @override
+  Future<void> setFavoriteReciters(Set<int> readIds) async {
+    favoriteReciters
+      ..clear()
+      ..addAll(readIds);
+  }
+
+  @override
   Future<void> clearAllLearnerData() async {
     settings.clear();
     progress.clear();
     schedules.clear();
     history.clear();
+    readingPositions.clear();
+    bookmarks.clear();
+    quizResults.clear();
   }
 }

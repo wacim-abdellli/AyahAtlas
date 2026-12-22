@@ -4,6 +4,74 @@ import '../models/quran_models.dart';
 
 const String kHafsEditionId = 'kfgqpc-hafs-kufi-v1';
 const String kWarshEditionId = 'kfgqpc-warsh-madani2-v1';
+const String kQalunEditionId = 'kfgqpc-qalun-madani2-v1';
+
+/// 43 live-verified continuous full-Surah reciters from `mp3quran.net/api/v3/ayat_timing/reads`
+/// (20 Hafs Murattal/Mujawwad/Mu'allim + ALL 11 Warsh + ALL 12 Qalun, 114/114 Surahs each).
+/// Strict riwaya separation enforces CD-02 (zero silent cross-riwaya substitution).
+const List<ReciterInfo> kReciterCatalog = [
+  // === HAFS 'AN ASIM (20: 15 Murattal + 3 Mujawwad + 2 Mu'allim) ===
+  ReciterInfo(readId: 123, riwaya: QuranRiwaya.hafs, nameAr: 'مشاري العفاسي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/'),
+  ReciterInfo(readId: 118, riwaya: QuranRiwaya.hafs, nameAr: 'محمود خليل الحصري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/'),
+  ReciterInfo(readId: 112, riwaya: QuranRiwaya.hafs, nameAr: 'محمد صديق المنشاوي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/'),
+  ReciterInfo(readId: 53, riwaya: QuranRiwaya.hafs, nameAr: 'عبدالباسط عبدالصمد', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/'),
+  ReciterInfo(readId: 102, riwaya: QuranRiwaya.hafs, nameAr: 'ماهر المعيقلي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/'),
+  ReciterInfo(readId: 92, riwaya: QuranRiwaya.hafs, nameAr: 'ياسر الدوسري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/'),
+  ReciterInfo(readId: 86, riwaya: QuranRiwaya.hafs, nameAr: 'ناصر القطامي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/nasser-qatami/r1/'),
+  ReciterInfo(readId: 30, riwaya: QuranRiwaya.hafs, nameAr: 'سعد الغامدي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/'),
+  ReciterInfo(readId: 31, riwaya: QuranRiwaya.hafs, nameAr: 'سعود الشريم', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/saud-shuraim/r1/'),
+  ReciterInfo(readId: 54, riwaya: QuranRiwaya.hafs, nameAr: 'عبدالرحمن السديس', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/'),
+  ReciterInfo(readId: 74, riwaya: QuranRiwaya.hafs, nameAr: 'علي بن عبدالرحمن الحذيفي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/'),
+  ReciterInfo(readId: 109, riwaya: QuranRiwaya.hafs, nameAr: 'محمد أيوب', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/'),
+  ReciterInfo(readId: 81, riwaya: QuranRiwaya.hafs, nameAr: 'فارس عباد', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/fares-abbad/r1/'),
+  ReciterInfo(readId: 4, riwaya: QuranRiwaya.hafs, nameAr: 'أبو بكر الشاطري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abubakr-shatri/r1/'),
+  ReciterInfo(readId: 24, riwaya: QuranRiwaya.hafs, nameAr: 'خليفة الطنيجي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/'),
+  ReciterInfo(readId: 51, riwaya: QuranRiwaya.hafs, nameAr: 'عبدالباسط عبدالصمد', styleAr: 'مجود', serverUrl: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/'),
+  ReciterInfo(readId: 113, riwaya: QuranRiwaya.hafs, nameAr: 'محمد صديق المنشاوي', styleAr: 'مجود', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/'),
+  ReciterInfo(readId: 119, riwaya: QuranRiwaya.hafs, nameAr: 'محمود خليل الحصري', styleAr: 'مجود', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r2/'),
+  ReciterInfo(readId: 114, riwaya: QuranRiwaya.hafs, nameAr: 'محمد صديق المنشاوي', styleAr: 'معلم', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/'),
+  ReciterInfo(readId: 332, riwaya: QuranRiwaya.hafs, nameAr: 'محمود خليل الحصري', styleAr: 'معلم', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r6/'),
+
+  // === WARSH 'AN NAFI' (ALL 11 live-verified timed reciters) ===
+  ReciterInfo(readId: 14, riwaya: QuranRiwaya.warsh, nameAr: 'القارئ ياسين الجزائري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/yassen-jazairi/r1/'),
+  ReciterInfo(readId: 120, riwaya: QuranRiwaya.warsh, nameAr: 'محمود خليل الحصري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r3/'),
+  ReciterInfo(readId: 52, riwaya: QuranRiwaya.warsh, nameAr: 'عبدالباسط عبدالصمد', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/'),
+  ReciterInfo(readId: 80, riwaya: QuranRiwaya.warsh, nameAr: 'عمر القزابري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/omar-kazabri/r1/'),
+  ReciterInfo(readId: 16, riwaya: QuranRiwaya.warsh, nameAr: 'العيون الكوشي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/'),
+  ReciterInfo(readId: 27, riwaya: QuranRiwaya.warsh, nameAr: 'رشيد بلعالية', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/rachid-belalia/r1/'),
+  ReciterInfo(readId: 178, riwaya: QuranRiwaya.warsh, nameAr: 'إبراهيم الدوسري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/'),
+  ReciterInfo(readId: 134, riwaya: QuranRiwaya.warsh, nameAr: 'محمد سايد', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-saayed/r1/'),
+  ReciterInfo(readId: 301, riwaya: QuranRiwaya.warsh, nameAr: 'أحمد ديبان (الأزرق)', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ahmad-deeban/r7/'),
+  ReciterInfo(readId: 10920, riwaya: QuranRiwaya.warsh, nameAr: 'عبد المجيب بنكيران', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/'),
+  ReciterInfo(readId: 10926, riwaya: QuranRiwaya.warsh, nameAr: 'مصطفى غربي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mustapha-gharbi/r1/'),
+
+  // === QALUN 'AN NAFI' (ALL 12 live-verified timed reciters) ===
+  ReciterInfo(readId: 270, riwaya: QuranRiwaya.qalun, nameAr: 'محمود خليل الحصري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r5/'),
+  ReciterInfo(readId: 75, riwaya: QuranRiwaya.qalun, nameAr: 'علي بن عبدالرحمن الحذيفي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ali-hudhaifi/r2/'),
+  ReciterInfo(readId: 199, riwaya: QuranRiwaya.qalun, nameAr: 'أحمد الطرابلسي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r1/'),
+  ReciterInfo(readId: 208, riwaya: QuranRiwaya.qalun, nameAr: 'الدوكالي محمد العالم', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/dokali-alim/r1/'),
+  ReciterInfo(readId: 212, riwaya: QuranRiwaya.qalun, nameAr: 'طارق عبدالغني دعوب', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/tareq-daawob/r1/'),
+  ReciterInfo(readId: 91, riwaya: QuranRiwaya.qalun, nameAr: 'وليد النائحي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/waleed-naehi/r1/'),
+  ReciterInfo(readId: 274, riwaya: QuranRiwaya.qalun, nameAr: 'محمد أبو سنينة', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-abusnaina/r1/'),
+  ReciterInfo(readId: 275, riwaya: QuranRiwaya.qalun, nameAr: 'محمد الأمين قنيوة', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/muhammad-qeniwa/r1/'),
+  ReciterInfo(readId: 280, riwaya: QuranRiwaya.qalun, nameAr: 'أحمد ديبان', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ahmad-deeban/r5/'),
+  ReciterInfo(readId: 287, riwaya: QuranRiwaya.qalun, nameAr: 'مروان العكري', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/marwan-akri/r1/'),
+  ReciterInfo(readId: 291, riwaya: QuranRiwaya.qalun, nameAr: 'إبراهيم كشيدان', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/ibrahim-kshidan/r1/'),
+  ReciterInfo(readId: 10927, riwaya: QuranRiwaya.qalun, nameAr: 'نور الدين المسلاتي', styleAr: 'مرتل', serverUrl: 'https://cdn.mp3quran.net/audio/nour-al-din-al-maslati/r1/'),
+];
+
+List<ReciterInfo> recitersForRiwaya(QuranRiwaya riwaya) =>
+    kReciterCatalog.where((r) => r.riwaya == riwaya).toList();
+
+ReciterInfo resolveReciterForRiwaya(QuranRiwaya riwaya, {int? preferredReadId}) {
+  final list = recitersForRiwaya(riwaya);
+  if (preferredReadId != null) {
+    for (final r in list) {
+      if (r.readId == preferredReadId) return r;
+    }
+  }
+  return list.first;
+}
 
 const List<AudioEdition> kAudioRegistry = [
   AudioEdition(
@@ -73,6 +141,12 @@ String normalizeArabicForSearch(String input) {
   return s;
 }
 
+/// Active UI numeral preference (`western` = `1, 2, 3` default; `eastern` = `١, ٢, ٣`).
+/// Never applied to canonical KFGQPC Quranic text bytes.
+abstract final class AtlasDigits {
+  static NumeralStyle style = NumeralStyle.western;
+}
+
 String toArabicDigits(Object value) {
   const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
   final s = value.toString();
@@ -88,7 +162,59 @@ String toArabicDigits(Object value) {
   return buf.toString();
 }
 
-String formatRangeAr(int start, int end) => '\u2066${toArabicDigits(start)}–${toArabicDigits(end)}\u2069';
+/// Formats numbers for UI display using the selected [NumeralStyle] (defaults to `AtlasDigits.style`,
+/// which defaults to Western Arabic numerals `1, 2, 3`).
+String formatNum(Object value, {NumeralStyle? style}) {
+  final effective = style ?? AtlasDigits.style;
+  return effective == NumeralStyle.eastern ? toArabicDigits(value) : value.toString();
+}
+
+String formatRangeAr(int start, int end, {NumeralStyle? style}) =>
+    '\u2066${formatNum(start, style: style)}–${formatNum(end, style: style)}\u2069';
+
+String formatDurationMmSs(Duration d, {NumeralStyle? style}) {
+  final totalSeconds = d.inSeconds < 0 ? 0 : d.inSeconds;
+  final mins = (totalSeconds ~/ 60).toString().padLeft(2, '0');
+  final secs = (totalSeconds % 60).toString().padLeft(2, '0');
+  return formatNum('$mins:$secs', style: style);
+}
+
+/// Computes exact character offsets for every whitespace-delimited word token
+/// in canonical `text` so `sliceWordRange` preserves EVERY diacritic, NBSP (`\u00A0`),
+/// waqf mark, and trailing ayah marker byte-for-byte.
+List<int> _wordStartOffsets(String text) {
+  final starts = <int>[];
+  var i = 0;
+  final n = text.length;
+  final ws = RegExp(r'\s');
+  while (i < n) {
+    while (i < n && ws.hasMatch(text[i])) {
+      i++;
+    }
+    if (i < n) {
+      starts.add(i);
+      while (i < n && !ws.hasMatch(text[i])) {
+        i++;
+      }
+    }
+  }
+  return starts;
+}
+
+/// Non-destructive word-range slice `[startWord, endWord)` preserving exact bytes.
+/// Concatenating contiguous slices covering `[0, wordCount)` ALWAYS equals `text`!
+String sliceWordRange(String text, int startWord, int endWord) {
+  final starts = _wordStartOffsets(text);
+  if (starts.isEmpty) return '';
+  final clampedStart = startWord.clamp(0, starts.length);
+  final clampedEnd = endWord.clamp(clampedStart, starts.length);
+  if (clampedStart >= clampedEnd) return '';
+  final from = clampedStart == 0 ? 0 : starts[clampedStart];
+  final to = clampedEnd >= starts.length ? text.length : starts[clampedEnd];
+  return text.substring(from, to);
+}
+
+int countCanonicalWords(String text) => _wordStartOffsets(text).length;
 
 /// Non-destructive character-offset split preserving EVERY whitespace & diacritic byte (incl. \u00A0).
 (String, String) splitAtLeadingWords(String text, int count) {

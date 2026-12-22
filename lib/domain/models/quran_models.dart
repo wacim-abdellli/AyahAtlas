@@ -2,6 +2,70 @@ import '../../ui/core/widgets/ayah_visual_cue.dart';
 
 enum ComplexityLevel { simple, standard, advanced }
 
+enum NumeralStyle { western, eastern }
+
+enum QuranRiwaya { hafs, warsh, qalun }
+
+extension QuranRiwayaX on QuranRiwaya {
+  String get editionId => switch (this) {
+        QuranRiwaya.hafs => 'kfgqpc-hafs-kufi-v1',
+        QuranRiwaya.warsh => 'kfgqpc-warsh-madani2-v1',
+        QuranRiwaya.qalun => 'kfgqpc-qalun-madani2-v1',
+      };
+
+  String get shortLabelAr => switch (this) {
+        QuranRiwaya.hafs => 'حفص',
+        QuranRiwaya.warsh => 'ورش',
+        QuranRiwaya.qalun => 'قالون',
+      };
+
+  String get fullLabelAr => switch (this) {
+        QuranRiwaya.hafs => 'حفص عن عاصم',
+        QuranRiwaya.warsh => 'ورش عن نافع',
+        QuranRiwaya.qalun => 'قالون عن نافع',
+      };
+
+  String get countingSystemAr => switch (this) {
+        QuranRiwaya.hafs => 'العد الكوفي',
+        QuranRiwaya.warsh => 'العد المدني الأخير',
+        QuranRiwaya.qalun => 'العد المدني الأخير',
+      };
+
+  String get fontFamily => switch (this) {
+        QuranRiwaya.hafs => 'KFGQPCHafs',
+        QuranRiwaya.warsh => 'KFGQPCWarsh',
+        QuranRiwaya.qalun => 'KFGQPCQaloon',
+      };
+
+  /// Warsh and Qalun share Madani II (6,214 verses) numbering.
+  bool get usesMadani2 => this != QuranRiwaya.hafs;
+
+  static QuranRiwaya fromEditionId(String id) => switch (id) {
+        'kfgqpc-warsh-madani2-v1' => QuranRiwaya.warsh,
+        'kfgqpc-qalun-madani2-v1' => QuranRiwaya.qalun,
+        _ => QuranRiwaya.hafs,
+      };
+}
+
+class ReciterInfo {
+  const ReciterInfo({
+    required this.readId,
+    required this.riwaya,
+    required this.nameAr,
+    required this.serverUrl,
+    this.styleAr = 'مرتل',
+  });
+
+  final int readId;
+  final QuranRiwaya riwaya;
+  final String nameAr;
+  final String serverUrl; // Ends with '/'
+  final String styleAr;
+
+  String surahMp3Url(int surahNumber) =>
+      '$serverUrl${surahNumber.toString().padLeft(3, '0')}.mp3';
+}
+
 enum RecallRating { again, hard, good, easy }
 
 enum TreeHideMode { full, firstWords, cloze, hidden }
@@ -27,6 +91,99 @@ enum ThematicColorKey {
   deepGold,
 }
 
+/// Universal 8-category semantic grammar applied consistently from Surah 1 to 114.
+/// Every category maps deterministically to a meaningful Kairouan Vellum color swatch
+/// so users immediately recognize Nida' calls, Creation signs, Paradise, Warnings,
+/// Contrasts, Prophets' Stories, Legislation, and Hereafter/Du'a.
+enum AyahCategory {
+  nidaCall('نداء مباشر', ThematicColorKey.deepGold),
+  tawhidCreation('آيات الكون والخلق', ThematicColorKey.amberOchre),
+  paradiseMercy('الجنة والنعيم', ThematicColorKey.sageGarden),
+  warningHell('الإنذار والنار', ThematicColorKey.terracotta),
+  contrastPair('مقابلة وموازنة', ThematicColorKey.deepGold),
+  prophetsStory('قصص الأنبياء والأمم', ThematicColorKey.slateTeal),
+  legislationEthics('أحكام وتشريع وأخلاق', ThematicColorKey.emeraldEarth),
+  hereafterUnseen('القيامة والغيب والدعاء', ThematicColorKey.indigo);
+
+  const AyahCategory(this.labelAr, this.colorKey);
+  final String labelAr;
+  final ThematicColorKey colorKey;
+
+  static AyahCategory? tryParse(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    for (final v in AyahCategory.values) {
+      if (v.name == raw) return v;
+    }
+    return null;
+  }
+}
+
+/// Specific Quranic direct-address (`النداء`) classification for Nida' chains & Atlas explorer.
+enum NidaKind {
+  believers('يا أيها الذين آمنوا'),
+  mankind('يا أيها الناس'),
+  baniAdam('يا بني آدم'),
+  baniIsrael('يا بني إسرائيل'),
+  peopleOfBook('يا أهل الكتاب'),
+  prophet('يا أيها النبي'),
+  messenger('يا أيها الرسول'),
+  myPeople('يا قوم'),
+  myServants('يا عبادي'),
+  myFatherOrSon('يا أبت / يا بنيّ'),
+  disbelievers('يا أيها الذين كفروا');
+
+  const NidaKind(this.labelAr);
+  final String labelAr;
+
+  static NidaKind? tryParse(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    for (final v in NidaKind.values) {
+      if (v.name == raw) return v;
+    }
+    return null;
+  }
+}
+
+enum QuizMode {
+  cloze('أكمل الآية'),
+  nextAyah('ما الآية التالية؟'),
+  thematicLink('ربط المقاطع والمقاصد'),
+  nidaCategory('تحدي النداءات والمواضيع'),
+  audioRecall('اختبار الاستماع'),
+  ayahOrdering('رتّب الآيات');
+
+  const QuizMode(this.labelAr);
+  final String labelAr;
+}
+
+class QuizResult {
+  const QuizResult({
+    required this.id,
+    required this.mode,
+    required this.editionId,
+    required this.surahNumber,
+    this.branchId,
+    required this.correctCount,
+    required this.totalQuestions,
+    required this.missedVerses,
+    required this.durationSeconds,
+    required this.createdAt,
+  });
+
+  final String id;
+  final QuizMode mode;
+  final String editionId;
+  final int surahNumber;
+  final String? branchId;
+  final int correctCount;
+  final int totalQuestions;
+  final List<int> missedVerses;
+  final int durationSeconds;
+  final DateTime createdAt;
+
+  double get accuracy => totalQuestions == 0 ? 0.0 : correctCount / totalQuestions;
+}
+
 class SurahCatalogEntry {
   const SurahCatalogEntry({
     required this.surahNumber,
@@ -35,6 +192,7 @@ class SurahCatalogEntry {
     required this.revelationPlace,
     required this.hafsCount,
     required this.warshCount,
+    this.qalunCount,
     required this.juzStart,
     required this.pageStart,
   });
@@ -45,10 +203,16 @@ class SurahCatalogEntry {
   final String revelationPlace; // 'makki' or 'madani'
   final int hafsCount;
   final int warshCount;
+  final int? qalunCount;
   final int juzStart;
   final int pageStart;
 
   int verseCount(bool isWarsh) => isWarsh ? warshCount : hafsCount;
+  int verseCountFor(QuranRiwaya riwaya) => switch (riwaya) {
+        QuranRiwaya.hafs => hafsCount,
+        QuranRiwaya.warsh => warshCount,
+        QuranRiwaya.qalun => qalunCount ?? warshCount,
+      };
   bool get isMadani => revelationPlace == 'madani';
 }
 
@@ -115,6 +279,50 @@ class AudioResolution {
   final String reasonAr;
 }
 
+enum TafsirSource {
+  muyassar('ar-tafsir-muyassar', 'الميسّر', 'مجمع الملك فهد'),
+  mukhtasar('ar-tafsir-al-mukhtasar', 'المختصر', 'مركز تفسير'),
+  saadi('ar-tafsir-as-saadi', 'السعدي', 'تيسير الكريم الرحمن'),
+  gharib('al-muyassar-fi-al-gharib', 'الغريب', 'الميسر في غريب القرآن');
+
+  const TafsirSource(this.slug, this.labelAr, this.sourceAr);
+  final String slug;
+  final String labelAr;
+  final String sourceAr;
+}
+
+/// Non-destructive sub-ayah semantic clause range backed by exact word offsets
+/// into canonical KFGQPC `text_uthmani` bytes (`join(slices) == text_uthmani`).
+class VerseClauseSegment {
+  const VerseClauseSegment({
+    required this.startWord,
+    required this.endWord,
+    this.cueKind,
+    this.cueLabelAr,
+  });
+
+  final int startWord;
+  final int endWord; // exclusive
+  final AyahCueKind? cueKind;
+  final String? cueLabelAr;
+
+  Map<String, dynamic> toJson() => {
+        'startWord': startWord,
+        'endWord': endWord,
+        if (cueKind != null) 'cueKind': cueKind!.name,
+        if (cueLabelAr != null) 'cueLabelAr': cueLabelAr,
+      };
+
+  factory VerseClauseSegment.fromJson(Map<String, dynamic> json) => VerseClauseSegment(
+        startWord: (json['startWord'] as num).toInt(),
+        endWord: (json['endWord'] as num).toInt(),
+        cueKind: json['cueKind'] != null
+            ? AyahCueKind.values.firstWhere((c) => c.name == json['cueKind'])
+            : null,
+        cueLabelAr: json['cueLabelAr'] as String?,
+      );
+}
+
 class TreeVerseSlot {
   const TreeVerseSlot({
     required this.verse,
@@ -123,6 +331,12 @@ class TreeVerseSlot {
     this.cueKind,
     this.cueLabelAr,
     this.editionOnly,
+    this.clauses = const [],
+    this.category,
+    this.nidaKind,
+    this.refrainGroup,
+    this.refrainIndex,
+    this.refrainTotal,
   });
 
   final int verse;
@@ -133,6 +347,13 @@ class TreeVerseSlot {
   /// When set (`'hafs'` or `'warsh'`), renders this slot only in that edition
   /// to handle exact 1:N / N:1 verse-count divergences without gaps or duplicates.
   final String? editionOnly;
+  /// Optional non-destructive sub-ayah semantic clause divisions (validated byte-for-byte!).
+  final List<VerseClauseSegment> clauses;
+  final AyahCategory? category;
+  final NidaKind? nidaKind;
+  final String? refrainGroup;
+  final int? refrainIndex;
+  final int? refrainTotal;
 
   bool appliesTo(bool isWarsh) =>
       editionOnly == null ||
@@ -148,6 +369,12 @@ class TreeVerseSlot {
         if (cueKind != null) 'cueKind': cueKind!.name,
         if (cueLabelAr != null) 'cueLabelAr': cueLabelAr,
         if (editionOnly != null) 'editionOnly': editionOnly,
+        if (clauses.isNotEmpty) 'clauses': [for (final c in clauses) c.toJson()],
+        if (category != null) 'category': category!.name,
+        if (nidaKind != null) 'nidaKind': nidaKind!.name,
+        if (refrainGroup != null) 'refrainGroup': refrainGroup,
+        if (refrainIndex != null) 'refrainIndex': refrainIndex,
+        if (refrainTotal != null) 'refrainTotal': refrainTotal,
       };
 
   factory TreeVerseSlot.fromJson(Map<String, dynamic> json) => TreeVerseSlot(
@@ -155,10 +382,21 @@ class TreeVerseSlot {
         warshVerse: (json['warshVerse'] as num?)?.toInt(),
         skipLeadingWords: (json['skipLeadingWords'] as num?)?.toInt() ?? 0,
         cueKind: json['cueKind'] != null
-            ? AyahCueKind.values.firstWhere((c) => c.name == json['cueKind'])
+            ? AyahCueKind.values.firstWhere(
+                (c) => c.name == json['cueKind'],
+                orElse: () => AyahCueKind.bookKitab,
+              )
             : null,
         cueLabelAr: json['cueLabelAr'] as String?,
         editionOnly: json['editionOnly'] as String?,
+        clauses: ((json['clauses'] as List<dynamic>?) ?? const [])
+            .map((e) => VerseClauseSegment.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        category: AyahCategory.tryParse(json['category'] as String?),
+        nidaKind: NidaKind.tryParse(json['nidaKind'] as String?),
+        refrainGroup: json['refrainGroup'] as String?,
+        refrainIndex: (json['refrainIndex'] as num?)?.toInt(),
+        refrainTotal: (json['refrainTotal'] as num?)?.toInt(),
       );
 }
 
@@ -299,6 +537,7 @@ class TreeBranch {
     required this.warshRange,
     required this.blocks,
     this.transitionFromPrevAr,
+    this.category,
   });
 
   final String branchId;
@@ -310,6 +549,7 @@ class TreeBranch {
   final (int, int) warshRange;
   final List<TreeBlock> blocks;
   final String? transitionFromPrevAr;
+  final AyahCategory? category;
 
   Map<String, dynamic> toJson() => {
         'branchId': branchId,
@@ -321,6 +561,7 @@ class TreeBranch {
         'warshRange': [warshRange.$1, warshRange.$2],
         'blocks': [for (final b in blocks) b.toJson()],
         if (transitionFromPrevAr != null) 'transitionFromPrevAr': transitionFromPrevAr,
+        if (category != null) 'category': category!.name,
       };
 
   factory TreeBranch.fromJson(Map<String, dynamic> json) {
@@ -331,13 +572,17 @@ class TreeBranch {
       titleAr: json['titleAr'] as String,
       hintAr: json['hintAr'] as String,
       colorKey: ThematicColorKey.values.firstWhere((c) => c.name == json['colorKey']),
-      headerCue: AyahCueKind.values.firstWhere((c) => c.name == json['headerCue']),
+      headerCue: AyahCueKind.values.firstWhere(
+        (c) => c.name == json['headerCue'],
+        orElse: () => AyahCueKind.bookKitab,
+      ),
       hafsRange: ((hr[0] as num).toInt(), (hr[1] as num).toInt()),
       warshRange: ((wr[0] as num).toInt(), (wr[1] as num).toInt()),
       blocks: (json['blocks'] as List<dynamic>)
           .map((e) => TreeBlock.fromJson(e as Map<String, dynamic>))
           .toList(),
       transitionFromPrevAr: json['transitionFromPrevAr'] as String?,
+      category: AyahCategory.tryParse(json['category'] as String?),
     );
   }
 }
@@ -437,4 +682,44 @@ class SectionProgress {
   final double objectiveAccuracyAvg;
   final int attempts;
   final DateTime lastPracticedAt;
+}
+
+class ReadingPosition {
+  const ReadingPosition({
+    required this.editionId,
+    required this.surahNumber,
+    required this.verseNumber,
+    this.branchId,
+    this.viewMode = MapViewMode.tree,
+    required this.updatedAt,
+  });
+
+  final String editionId;
+  final int surahNumber;
+  final int verseNumber;
+  final String? branchId;
+  final MapViewMode viewMode;
+  final DateTime updatedAt;
+}
+
+class BookmarkEntry {
+  const BookmarkEntry({
+    required this.id,
+    required this.editionId,
+    required this.surahNumber,
+    required this.verseNumber,
+    this.branchId,
+    this.labelAr,
+    this.colorKey = ThematicColorKey.deepGold,
+    required this.createdAt,
+  });
+
+  final String id;
+  final String editionId;
+  final int surahNumber;
+  final int verseNumber;
+  final String? branchId;
+  final String? labelAr;
+  final ThematicColorKey colorKey;
+  final DateTime createdAt;
 }
