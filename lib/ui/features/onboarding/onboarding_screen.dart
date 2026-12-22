@@ -119,12 +119,12 @@ class OnboardingScreen extends StatelessWidget {
                             }),
                             const SizedBox(height: 10),
                             Text(
-                              'أطلس الآيات',
-                              style: AtlasTypography.displayTitle(p.textPrimary).copyWith(fontSize: 28),
+                              'مَثاني',
+                              style: AtlasTypography.displayTitle(p.textPrimary).copyWith(fontSize: 30),
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'افهم بناء السورة بصريًا، واحفظها بثبات وطمأنينة',
+                              '«كِتَٰبٗا مُّتَشَٰبِهٗا مَّثَانِيَ» — افهم بناء السورة واحفظها بثبات',
                               textAlign: TextAlign.center,
                               style: AtlasTypography.body(p.textSecondary, size: 13.5, weight: FontWeight.w500),
                             ),

@@ -97,7 +97,7 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('أطلس الآيات', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 18)),
+                  Text('مَثاني', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 18)),
                   Text(
                     'وردك اليومي في رحاب المعنى والبناء',
                     style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500),

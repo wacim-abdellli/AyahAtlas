@@ -67,7 +67,7 @@ Future<_ChapterApiMeta?> _fetchChapterMeta(int surahNumber) async {
   try {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
     final req = await client.getUrl(Uri.parse('https://api.quran.com/api/v4/chapters/$surahNumber?language=ar'));
-    req.headers.set('User-Agent', 'AyahAtlas/1.0');
+    req.headers.set('User-Agent', 'Mathani/1.0');
     final resp = await req.close().timeout(const Duration(seconds: 6));
     if (resp.statusCode != 200) return null;
     final body = await resp.transform(utf8.decoder).join();
@@ -318,7 +318,7 @@ class _SurahInfoSheetBodyState extends State<_SurahInfoSheetBody> {
                         ],
                         const SizedBox(height: 8),
                         Text(
-                          'بيانات النزول والصفحات: api.quran.com • المحاور والقصص: أطلس الآيات (محليًا دون إنترنت)',
+                          'بيانات النزول والصفحات: api.quran.com • المحاور والقصص: مَثاني (محليًا دون إنترنت)',
                           textAlign: TextAlign.center,
                           style: TextStyle(fontSize: 10, color: p.textMuted),
                         ),

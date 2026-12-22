@@ -188,9 +188,9 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'أطلس الآيات',
+                              'مَثاني',
                               style: AtlasTypography.displayTitle(p.textPrimary).copyWith(
-                                fontSize: 32,
+                                fontSize: 34,
                                 letterSpacing: 0.2,
                               ),
                             ),
@@ -223,20 +223,20 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              'احفظ السورة كشجرة بصرية حيّة',
+                              '«كِتَٰبٗا مُّتَشَٰبِهٗا مَّثَانِيَ»',
                               style: AtlasTypography.body(
                                 p.textSecondary,
-                                size: 14.5,
+                                size: 15,
                                 weight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              'AYAHATLAS',
+                              'MATHANI',
                               style: TextStyle(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w700,
-                                letterSpacing: 3.6,
+                                letterSpacing: 4.0,
                                 color: p.brandAccent.withValues(alpha: 0.82),
                               ),
                             ),

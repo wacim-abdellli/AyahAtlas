@@ -1,8 +1,10 @@
-# AyahAtlas — أطلس الآيات
+# Mathani — مَثاني
+
+> **«كِتَابًا مُّتَشَابِهًا مَّثَانِيَ»** (الزمر: 23)
 
 **Visual Quran memorization & learning mobile app built with Flutter.**
 
-AyahAtlas turns every Surah into an **interactive, branching mind-map tree** — connected color-coded ayah bubbles, smooth Bezier forks, shared rhetorical hubs (`أَلَمْ`, `لِنُخْرِجَ بِهِ`), opposing fate comparisons, custom vector visual memory icons (`rainCloud`, `mountains`, `sunLamp`, `gardenTree`, …), in-tree hide/cloze recall, edition-verified audio, and calm FSRS revision.
+Mathani turns every Surah into an **interactive, branching mind-map tree** — connected color-coded ayah bubbles, smooth Bezier forks, shared rhetorical hubs (`أَلَمْ`, `لِنُخْرِجَ بِهِ`), opposing fate comparisons, custom vector visual memory icons (`rainCloud`, `mountains`, `sunLamp`, `gardenTree`, …), in-tree hide/cloze recall, edition-verified audio, and calm spaced revision.
 
 - **Status:** Pure Flutter Mobile App (`iOS` & `Android`, Arabic RTL-first, EN/FR-ready)
 - **Pilot #1:** Surah An-Nazi'at (`79`) — **Hafs Kufi (`46` verses)** & **Warsh Madani II (`45` verses)**
@@ -26,7 +28,7 @@ flutter run                            # Live hot-reload debug on connected Andr
 ## Clean Repository Structure
 
 ```text
-AyahAtlas/
+Mathani/
   lib/
     main.dart                          # RTL MaterialApp shell, onboarding & 5-tab navigation
     data/

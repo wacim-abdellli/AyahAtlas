@@ -78,7 +78,7 @@ class ReviewNotificationService {
     await initialize();
     await _plugin.show(
       id: 9999,
-      title: 'أطلس الآيات • تذكير المراجعة',
+      title: 'مَثاني • تذكير المراجعة',
       body: 'التنبيهات تعمل بنجاح! ستصلك تذكيرات مراجعة حفظك في موعدها حتى عند إغلاق التطبيق.',
       notificationDetails: _details(),
     );
@@ -141,7 +141,7 @@ class ReviewNotificationService {
 
         await _plugin.zonedSchedule(
           id: _dueDateBaseId + slot,
-          title: 'موعد المراجعة • أطلس الآيات',
+          title: 'موعد المراجعة • مَثاني',
           body: body,
           scheduledDate: fireAt,
           notificationDetails: _details(),
@@ -159,7 +159,7 @@ class ReviewNotificationService {
         }
         await _plugin.zonedSchedule(
           id: _dailyReminderId,
-          title: 'ورد المراجعة اليومي • أطلس الآيات',
+          title: 'ورد المراجعة اليومي • مَثاني',
           body: 'بضع دقائق هادئة لتثبيت حفظك وربط آياته في قلبك.',
           scheduledDate: nextDaily,
           notificationDetails: _details(),

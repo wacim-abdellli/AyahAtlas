@@ -55,7 +55,7 @@ class _AyahAtlasAppState extends State<AyahAtlasApp> {
         final palette = vm.isDark ? AtlasPalette.dark : AtlasPalette.light;
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'أطلس الآيات',
+          title: 'مَثاني',
           locale: const Locale('ar'),
           supportedLocales: const [Locale('ar'), Locale('en'), Locale('fr')],
           localizationsDelegates: const [
