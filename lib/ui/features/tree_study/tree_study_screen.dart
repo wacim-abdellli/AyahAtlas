@@ -204,7 +204,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                 const SizedBox(height: 12),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.auto_awesome_rounded, color: p.brandPrimary),
+                  leading: Icon(Icons.style_rounded, color: p.brandPrimary),
                   title: Text('نمط رموز الآيات', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.textPrimary)),
                   subtitle: Text(
                     '${vm.iconStyle.labelAr} • ${vm.iconStyle.subtitleAr}',
@@ -419,8 +419,8 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                         if (vm.viewMode == MapViewMode.tree || vm.viewMode == MapViewMode.canvas) ...[
                           _iconToggleChip(
                             icon: vm.iconStyle == AyahIconStyle.off
-                                ? Icons.auto_awesome_outlined
-                                : Icons.auto_awesome_rounded,
+                                ? Icons.style_outlined
+                                : Icons.style_rounded,
                             tooltip: 'نمط رموز الآيات (${vm.iconStyle.labelAr})',
                             active: vm.iconStyle != AyahIconStyle.off,
                             onTap: () => showIconStylePickerSheet(context: context, vm: vm, palette: p),

@@ -40,7 +40,7 @@ Future<void> showIconStylePickerSheet({
             children: [
               Row(
                 children: [
-                  Icon(Icons.auto_awesome_rounded, color: palette.brandPrimary, size: 20),
+                  Icon(Icons.style_rounded, color: palette.brandPrimary, size: 20),
                   const SizedBox(width: 8),
                   Text(
                     'نمط رموز الآيات',

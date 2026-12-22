@@ -68,7 +68,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           _divider(),
           _rowTile(
-            icon: Icons.auto_awesome_rounded,
+            icon: Icons.style_rounded,
             title: 'نمط رموز الآيات',
             subtitle: vm.iconStyle.labelAr,
             trailing: vm.iconStyle == AyahIconStyle.off
