@@ -11,6 +11,8 @@ import '../../core/widgets/ayah_visual_cue.dart';
 import '../app_shell/view_models/app_view_model.dart';
 import 'linear_reader_screen.dart';
 
+/// Editorial, virtualized 114-Surah Mushaf & Search screen with Juz 1–30 picker,
+/// revelation/bookmark filters, and hairline manuscript list rhythm.
 class SurahsScreen extends StatefulWidget {
   const SurahsScreen({super.key, required this.vm, required this.p});
   final AppViewModel vm;
@@ -22,6 +24,8 @@ class SurahsScreen extends StatefulWidget {
 
 class _SurahsScreenState extends State<SurahsScreen> {
   late final TextEditingController _controller = TextEditingController(text: widget.vm.searchQuery);
+  String? _revelationFilter; // null, 'makki', 'madani'
+  bool _bookmarkedOnly = false;
 
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.p;
@@ -32,206 +36,310 @@ class _SurahsScreenState extends State<SurahsScreen> {
     super.dispose();
   }
 
-  void _openCatalogSurah(SurahCatalogEntry entry, {int? focusVerse}) {
-    final tree = vm.treeForSurah(entry.surahNumber);
-    if (tree != null) {
-      String? branchId;
-      if (focusVerse != null) {
-        for (final b in tree.branches) {
-          final r = vm.isWarsh ? b.warshRange : b.hafsRange;
-          if (focusVerse >= r.$1 && focusVerse <= r.$2) {
-            branchId = b.branchId;
-            break;
-          }
-        }
-      }
-      vm.openSurah(tree, focusBranch: branchId);
-    } else {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => LinearSurahReaderScreen(
-            vm: vm,
-            palette: p,
-            entry: entry,
-            initialFocusVerse: focusVerse,
+  Future<void> _openCatalogSurah(SurahCatalogEntry entry, {int? focusVerse}) async {
+    if (vm.hasTreeMap(entry.surahNumber)) {
+      final opened = await vm.openSurahByNumber(entry.surahNumber, focusVerse: focusVerse);
+      if (opened) return;
+    }
+    if (!mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LinearSurahReaderScreen(
+          vm: vm,
+          palette: p,
+          entry: entry,
+          initialFocusVerse: focusVerse,
+        ),
+      ),
+    );
+  }
+
+  void _openJuzPicker() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: p.bgSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AtlasRadii.lg)),
+      ),
+      builder: (ctx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Text('اختر الجزء', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
+                  const Spacer(),
+                  if (vm.selectedJuzFilter != null)
+                    TextButton(
+                      onPressed: () {
+                        vm.setJuzFilter(null);
+                        Navigator.pop(ctx);
+                      },
+                      child: Text('إلغاء التصفية', style: TextStyle(color: p.brandPrimary, fontWeight: FontWeight.w700)),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Flexible(
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 6,
+                    mainAxisSpacing: 8,
+                    crossAxisSpacing: 8,
+                    childAspectRatio: 1.25,
+                  ),
+                  itemCount: 30,
+                  itemBuilder: (_, idx) {
+                    final juz = idx + 1;
+                    final selected = vm.selectedJuzFilter == juz;
+                    return InkWell(
+                      borderRadius: AtlasRadii.smBorder,
+                      onTap: () {
+                        vm.setTreeOnlyFilter(false);
+                        vm.setJuzFilter(selected ? null : juz);
+                        Navigator.pop(ctx);
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: selected ? p.brandPrimary : p.bgElevated,
+                          borderRadius: AtlasRadii.smBorder,
+                          border: Border.all(color: selected ? p.brandPrimary : p.borderSubtle),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          formatNum(juz),
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w800,
+                            color: selected ? p.brandPrimaryText : p.textPrimary,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
-      );
-    }
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final hasQuery = vm.searchQuery.trim().isNotEmpty;
-    final catalog = vm.filteredCatalogSurahs;
+    final bookmarkedSurahs = {for (final b in vm.activeEditionBookmarks) b.surahNumber};
+    final catalog = vm.filteredCatalogSurahs.where((e) {
+      if (_revelationFilter != null && e.revelationPlace != _revelationFilter) return false;
+      if (_bookmarkedOnly && !bookmarkedSurahs.contains(e.surahNumber)) return false;
+      return true;
+    }).toList();
     final branches = vm.matchingBranches;
     final sqlHits = vm.remoteSearchVerses;
     final fallbackHits = vm.matchingVerses;
+    final totalSurahs = vm.surahCatalog.isEmpty ? vm.surahTrees.length : vm.surahCatalog.length;
 
-    return ListView(
-      padding: const EdgeInsets.all(AtlasSpacing.md),
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('المصحف والبحث', style: AtlasTypography.screenTitle(p.textPrimary)),
-            AtlasPillBadge(
-              label: '${toArabicDigits(vm.surahCatalog.isEmpty ? vm.surahTrees.length : vm.surahCatalog.length)} سورة',
-              backgroundColor: p.bgElevated,
-              textColor: p.brandPrimary,
-              borderColor: p.borderSubtle,
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        TextField(
-          controller: _controller,
-          onChanged: vm.setSearchQuery,
-          textDirection: TextDirection.rtl,
-          decoration: InputDecoration(
-            hintText: 'ابحث في كل القرآن بلا تشكيل (اسم سورة، موضوع، أو آية)...',
-            hintStyle: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500).copyWith(fontSize: 12.5),
-            prefixIcon: Icon(Icons.search_rounded, color: p.brandPrimary),
-            suffixIcon: hasQuery
-                ? IconButton(
-                    icon: Icon(Icons.close, color: p.textMuted),
-                    onPressed: () {
-                      _controller.clear();
-                      vm.setSearchQuery('');
-                    },
-                  )
-                : null,
-            filled: true,
-            fillColor: p.bgSurface,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            border: OutlineInputBorder(
-              borderRadius: AtlasRadii.mdBorder,
-              borderSide: BorderSide(color: p.borderSubtle),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: AtlasRadii.mdBorder,
-              borderSide: BorderSide(color: p.borderSubtle),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: AtlasRadii.mdBorder,
-              borderSide: BorderSide(color: p.brandPrimary, width: 1.6),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        // Calm Filter Strip: All / Tree Ready / Juz 30 ('Amma) / Juz 29 (Tabarak)
-        SizedBox(
-          height: 32,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: [
-              _filterPill(
-                'الكل (${toArabicDigits(vm.surahCatalog.isEmpty ? vm.surahTrees.length : vm.surahCatalog.length)})',
-                !vm.treeOnlyFilter && vm.selectedJuzFilter == null,
-                () {
-                  vm.setTreeOnlyFilter(false);
-                  vm.setJuzFilter(null);
-                },
-              ),
-              const SizedBox(width: 6),
-              _filterPill(
-                'خرائط شجرية',
-                vm.treeOnlyFilter,
-                () {
-                  vm.setTreeOnlyFilter(!vm.treeOnlyFilter);
-                  if (!vm.treeOnlyFilter) vm.setJuzFilter(null);
-                },
-              ),
-              const SizedBox(width: 6),
-              _filterPill(
-                'جزء عمّ (٣٠)',
-                vm.selectedJuzFilter == 30,
-                () {
-                  vm.setTreeOnlyFilter(false);
-                  vm.setJuzFilter(vm.selectedJuzFilter == 30 ? null : 30);
-                },
-              ),
-              const SizedBox(width: 6),
-              _filterPill(
-                'جزء تبارك (٢٩)',
-                vm.selectedJuzFilter == 29,
-                () {
-                  vm.setTreeOnlyFilter(false);
-                  vm.setJuzFilter(vm.selectedJuzFilter == 29 ? null : 29);
-                },
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        // Matching Thematic Branches (tree Surahs)
-        if (hasQuery && branches.isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
-            child: Text(
-              'فروع موضوعية مطابقة (${toArabicDigits(branches.length)})',
-              style: AtlasTypography.sectionHeading(p.textMuted),
-            ),
-          ),
-          for (final hit in branches)
-            AtlasSurfaceCard(
-              palette: p,
-              margin: const EdgeInsets.only(bottom: AtlasSpacing.xs),
-              padding: const EdgeInsets.all(AtlasSpacing.sm),
-              borderRadius: AtlasRadii.sm,
-              borderColor: p.swatch(hit.branch.colorKey).stroke.withValues(alpha: 0.45),
-              onTap: () => vm.openSurah(hit.surah, focusBranch: hit.branch.branchId),
-              child: Row(
-                children: [
-                  AyahVisualCue(
-                    kind: hit.branch.headerCue,
-                    color: p.swatch(hit.branch.colorKey).stroke,
-                    backgroundColor: p.bgCanvas,
-                    size: 30,
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text('السور', style: AtlasTypography.screenTitle(p.textPrimary)),
+                    ),
+                    AtlasPillBadge(
+                      label: '${formatNum(totalSurahs)} سورة',
+                      backgroundColor: p.bgElevated,
+                      textColor: p.brandPrimary,
+                      borderColor: p.borderSubtle,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _controller,
+                  onChanged: vm.setSearchQuery,
+                  textDirection: TextDirection.rtl,
+                  decoration: InputDecoration(
+                    hintText: 'ابحث باسم سورة، موضوع، أو آية بلا تشكيل...',
+                    hintStyle: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500).copyWith(fontSize: 12.5),
+                    prefixIcon: Icon(Icons.search_rounded, color: p.brandPrimary),
+                    suffixIcon: hasQuery
+                        ? IconButton(
+                            icon: Icon(Icons.close, color: p.textMuted),
+                            onPressed: () {
+                              _controller.clear();
+                              vm.setSearchQuery('');
+                            },
+                          )
+                        : null,
+                    filled: true,
+                    fillColor: p.bgSurface,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    border: OutlineInputBorder(
+                      borderRadius: AtlasRadii.mdBorder,
+                      borderSide: BorderSide(color: p.borderSubtle),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: AtlasRadii.mdBorder,
+                      borderSide: BorderSide(color: p.borderSubtle),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: AtlasRadii.mdBorder,
+                      borderSide: BorderSide(color: p.brandPrimary, width: 1.5),
+                    ),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${hit.surah.nameAr} • ${hit.branch.titleAr}',
-                          style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w700),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  height: 34,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      _filterPill(
+                        'الكل',
+                        !vm.treeOnlyFilter &&
+                            vm.selectedJuzFilter == null &&
+                            _revelationFilter == null &&
+                            !_bookmarkedOnly,
+                        () {
+                          vm.setTreeOnlyFilter(false);
+                          vm.setJuzFilter(null);
+                          setState(() {
+                            _revelationFilter = null;
+                            _bookmarkedOnly = false;
+                          });
+                        },
+                      ),
+                      const SizedBox(width: 6),
+                      _filterPill(
+                        'خرائط شجرية',
+                        vm.treeOnlyFilter,
+                        () => vm.setTreeOnlyFilter(!vm.treeOnlyFilter),
+                      ),
+                      const SizedBox(width: 6),
+                      _filterPill(
+                        vm.selectedJuzFilter != null ? 'جزء ${formatNum(vm.selectedJuzFilter!)}' : 'الجزء ▾',
+                        vm.selectedJuzFilter != null,
+                        _openJuzPicker,
+                      ),
+                      const SizedBox(width: 6),
+                      _filterPill(
+                        'مكية',
+                        _revelationFilter == 'makki',
+                        () => setState(() => _revelationFilter = _revelationFilter == 'makki' ? null : 'makki'),
+                      ),
+                      const SizedBox(width: 6),
+                      _filterPill(
+                        'مدنية',
+                        _revelationFilter == 'madani',
+                        () => setState(() => _revelationFilter = _revelationFilter == 'madani' ? null : 'madani'),
+                      ),
+                      if (bookmarkedSurahs.isNotEmpty) ...[
+                        const SizedBox(width: 6),
+                        _filterPill(
+                          'إشاراتي (${formatNum(bookmarkedSurahs.length)})',
+                          _bookmarkedOnly,
+                          () => setState(() => _bookmarkedOnly = !_bookmarkedOnly),
                         ),
-                        Text(
-                          hit.branch.hintAr,
-                          style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        // Matching thematic branches (search)
+        if (hasQuery && branches.isNotEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(18, 4, 18, 8),
+            sliver: SliverList.builder(
+              itemCount: branches.length + 1,
+              itemBuilder: (_, idx) {
+                if (idx == 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text(
+                      'فروع موضوعية مطابقة (${formatNum(branches.length)})',
+                      style: AtlasTypography.sectionHeading(p.textMuted),
+                    ),
+                  );
+                }
+                final hit = branches[idx - 1];
+                return InkWell(
+                  onTap: () => vm.openSurah(hit.surah, focusBranch: hit.branch.branchId),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 9),
+                    child: Row(
+                      children: [
+                        AyahVisualCue(
+                          kind: hit.branch.headerCue,
+                          color: p.swatch(hit.branch.colorKey).stroke,
+                          backgroundColor: p.bgElevated,
+                          size: 30,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${hit.surah.nameAr} • ${hit.branch.titleAr}',
+                                style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w700),
+                              ),
+                              Text(
+                                hit.branch.hintAr,
+                                style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
                   ),
-                ],
-              ),
-            ),
-          const SizedBox(height: 8),
-        ],
-
-        // Full-Quran Offline SQLite Verse Search Results
-        if (hasQuery && vm.searchQuery.trim().length >= 2 && (sqlHits.isNotEmpty || fallbackHits.isNotEmpty)) ...[
-          Padding(
-            padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
-            child: Text(
-              'آيات مطابقة (${vm.isWarsh ? 'ورش' : 'حفص'} • ${toArabicDigits(sqlHits.isNotEmpty ? sqlHits.length : fallbackHits.length)})',
-              style: AtlasTypography.sectionHeading(p.textMuted),
+                );
+              },
             ),
           ),
-          if (sqlHits.isNotEmpty)
-            for (final v in sqlHits)
-              Builder(
-                builder: (context) {
+
+        // Full-Quran SQLite verse hits (search)
+        if (hasQuery && vm.searchQuery.trim().length >= 2 && (sqlHits.isNotEmpty || fallbackHits.isNotEmpty))
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(18, 4, 18, 10),
+            sliver: SliverList.builder(
+              itemCount: (sqlHits.isNotEmpty ? sqlHits.length : fallbackHits.length) + 1,
+              itemBuilder: (_, idx) {
+                if (idx == 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text(
+                      'آيات مطابقة (${formatNum(sqlHits.isNotEmpty ? sqlHits.length : fallbackHits.length)})',
+                      style: AtlasTypography.sectionHeading(p.textMuted),
+                    ),
+                  );
+                }
+                if (sqlHits.isNotEmpty) {
+                  final v = sqlHits[idx - 1];
                   final entry = vm.surahCatalog.firstWhere(
                     (e) => e.surahNumber == v.surahNumber,
                     orElse: () => SurahCatalogEntry(
                       surahNumber: v.surahNumber,
-                      nameAr: 'سورة ${toArabicDigits(v.surahNumber)}',
+                      nameAr: 'سورة ${formatNum(v.surahNumber)}',
                       nameEn: '',
                       revelationPlace: 'makki',
                       hafsCount: 0,
@@ -240,143 +348,133 @@ class _SurahsScreenState extends State<SurahsScreen> {
                       pageStart: 1,
                     ),
                   );
-                  return _verseHitCard(entry, v);
-                },
-              )
-          else
-            for (final hit in fallbackHits)
-              _verseHitCard(
-                SurahCatalogEntry(
-                  surahNumber: hit.surah.surahNumber,
-                  nameAr: hit.surah.nameAr,
-                  nameEn: '',
-                  revelationPlace: 'makki',
-                  hafsCount: hit.surah.hafsCount,
-                  warshCount: hit.surah.warshCount,
-                  juzStart: 30,
-                  pageStart: 582,
-                ),
-                hit.verse,
-              ),
-          const SizedBox(height: 10),
-        ],
-
-        // Two-Tier 114-Surah Catalog List
-        if (!hasQuery || catalog.isNotEmpty) ...[
-          if (hasQuery)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AtlasSpacing.xs),
-              child: Text('السور (${toArabicDigits(catalog.length)})', style: AtlasTypography.sectionHeading(p.textMuted)),
-            ),
-          for (final entry in catalog)
-            Builder(
-              builder: (context) {
-                final tree = vm.treeForSurah(entry.surahNumber);
-                final isTree = tree != null;
-                final done = isTree ? vm.completedBranchCount(tree) : 0;
-                final total = isTree ? tree.branches.length : 0;
-                final frac = total == 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
-                final vCount = entry.verseCount(vm.isWarsh);
-
-                return AtlasSurfaceCard(
-                  palette: p,
-                  margin: const EdgeInsets.only(bottom: 9),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                  borderRadius: AtlasRadii.md,
-                  borderColor: isTree ? p.brandPrimary.withValues(alpha: 0.45) : p.borderSubtle,
-                  onTap: () => _openCatalogSurah(entry),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: isTree ? p.swatch(ThematicColorKey.slateTeal).fill : p.swatch(ThematicColorKey.deepGold).fill,
-                          borderRadius: AtlasRadii.smBorder,
-                          border: Border.all(color: isTree ? p.brandPrimary : p.brandAccent.withValues(alpha: 0.7)),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          toArabicDigits(entry.surahNumber),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            fontSize: 12.5,
-                            color: isTree ? p.brandPrimary : p.brandAccent,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Flexible(
-                                  child: Text(entry.nameAr, style: AtlasTypography.cardTitle(p.textPrimary), overflow: TextOverflow.ellipsis),
-                                ),
-                                const SizedBox(width: 6),
-                                AtlasPillBadge(
-                                  label: !isTree
-                                      ? 'مصحف وتلاوة'
-                                      : (tree.isDraftStructural ? 'مخطط هيكلي' : 'خريطة شجرية'),
-                                  backgroundColor: isTree
-                                      ? (tree.isDraftStructural
-                                          ? p.swatch(ThematicColorKey.amberOchre).fill
-                                          : p.swatch(ThematicColorKey.slateTeal).fill)
-                                      : p.bgElevated,
-                                  textColor: isTree
-                                      ? (tree.isDraftStructural
-                                          ? p.swatch(ThematicColorKey.amberOchre).text
-                                          : p.brandPrimary)
-                                      : p.textMuted,
-                                  fontSize: 9.5,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              '${entry.isMadani ? 'مدنية' : 'مكية'} • ${toArabicDigits(vCount)} آية • جزء ${toArabicDigits(entry.juzStart)}'
-                              '${isTree ? ' • ${toArabicDigits(done)}/${toArabicDigits(total)} فروع' : ''}',
-                              style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500),
-                            ),
-                            if (isTree) ...[
-                              const SizedBox(height: 5),
-                              ClipRRect(
-                                borderRadius: AtlasRadii.pillBorder,
-                                child: LinearProgressIndicator(
-                                  value: frac,
-                                  minHeight: 4,
-                                  backgroundColor: p.bgElevated,
-                                  valueColor: AlwaysStoppedAnimation<Color>(p.brandPrimary),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(
-                        isTree ? Icons.account_tree_rounded : Icons.menu_book_outlined,
-                        color: isTree ? p.brandPrimary : p.textMuted,
-                        size: 20,
-                      ),
-                    ],
+                  return _verseHitRow(entry, v);
+                }
+                final hit = fallbackHits[idx - 1];
+                return _verseHitRow(
+                  SurahCatalogEntry(
+                    surahNumber: hit.surah.surahNumber,
+                    nameAr: hit.surah.nameAr,
+                    nameEn: '',
+                    revelationPlace: 'makki',
+                    hafsCount: hit.surah.hafsCount,
+                    warshCount: hit.surah.warshCount,
+                    juzStart: 30,
+                    pageStart: 582,
                   ),
+                  hit.verse,
                 );
               },
             ),
-        ],
+          ),
 
-        if (hasQuery && catalog.isEmpty && branches.isEmpty && sqlHits.isEmpty && fallbackHits.isEmpty)
-          AtlasSurfaceCard(
-            palette: p,
-            padding: const EdgeInsets.all(18),
-            borderRadius: AtlasRadii.md,
-            child: Text(
-              'لا توجد نتائج مطابقة لهذا البحث.',
-              textAlign: TextAlign.center,
-              style: AtlasTypography.body(p.textMuted),
+        // Virtualized 114-Surah Editorial List (single hairline separation, zero heavy boxes!)
+        if (catalog.isNotEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
+            sliver: SliverList.builder(
+              itemCount: catalog.length,
+              itemBuilder: (_, idx) {
+                final entry = catalog[idx];
+                final isTree = vm.hasTreeMap(entry.surahNumber);
+                final cachedTree = vm.treeForSurah(entry.surahNumber);
+                final done = cachedTree != null ? vm.completedBranchCount(cachedTree) : 0;
+                final total = cachedTree != null ? cachedTree.branches.length : 0;
+                final frac = total == 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
+                final vCount = entry.verseCount(vm.isWarsh);
+                final hasBm = bookmarkedSurahs.contains(entry.surahNumber);
+
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    InkWell(
+                      onTap: () => _openCatalogSurah(entry),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Row(
+                          children: [
+                            AyahRosette(
+                              label: formatNum(entry.surahNumber),
+                              strokeColor: isTree ? p.brandPrimary : p.brandAccent.withValues(alpha: 0.7),
+                              fillColor: isTree ? p.bgElevated : p.bgSurface,
+                              textColor: isTree ? p.brandPrimary : p.textSecondary,
+                              size: 38,
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          entry.nameAr,
+                                          style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 15.5),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                      if (hasBm) ...[
+                                        const SizedBox(width: 6),
+                                        Icon(Icons.bookmark_rounded, size: 14, color: p.brandAccent),
+                                      ],
+                                      if (isTree && cachedTree?.isDraftStructural == true) ...[
+                                        const SizedBox(width: 6),
+                                        AtlasPillBadge(
+                                          label: 'هيكلي',
+                                          backgroundColor: p.swatch(ThematicColorKey.amberOchre).fill,
+                                          textColor: p.swatch(ThematicColorKey.amberOchre).text,
+                                          fontSize: 9,
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    '${entry.isMadani ? 'مدنية' : 'مكية'} • ${formatNum(vCount)} آية • جزء ${formatNum(entry.juzStart)}'
+                                    '${done > 0 ? ' • ${formatNum(done)}/${formatNum(total)} فروع' : ''}',
+                                    style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w500),
+                                  ),
+                                  if (frac > 0) ...[
+                                    const SizedBox(height: 6),
+                                    ClipRRect(
+                                      borderRadius: AtlasRadii.pillBorder,
+                                      child: LinearProgressIndicator(
+                                        value: frac,
+                                        minHeight: 3,
+                                        backgroundColor: p.bgElevated,
+                                        valueColor: AlwaysStoppedAnimation<Color>(p.brandPrimary),
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Icon(
+                              isTree ? Icons.account_tree_rounded : Icons.menu_book_outlined,
+                              color: isTree ? p.brandPrimary.withValues(alpha: 0.78) : p.textMuted,
+                              size: 19,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (idx < catalog.length - 1)
+                      Divider(height: 1, indent: 52, color: p.borderSubtle),
+                  ],
+                );
+              },
+            ),
+          )
+        else if (hasQuery && branches.isEmpty && sqlHits.isEmpty && fallbackHits.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(
+              child: Text(
+                'لا توجد نتائج مطابقة لهذا البحث.',
+                style: AtlasTypography.body(p.textMuted),
+              ),
             ),
           ),
       ],
@@ -387,8 +485,9 @@ class _SurahsScreenState extends State<SurahsScreen> {
     return InkWell(
       borderRadius: AtlasRadii.pillBorder,
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      child: AnimatedContainer(
+        duration: AtlasMotion.fast,
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
         decoration: BoxDecoration(
           color: active ? p.brandPrimary : p.bgSurface,
           borderRadius: AtlasRadii.pillBorder,
@@ -398,7 +497,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 11.5,
             fontWeight: FontWeight.w700,
             color: active ? p.brandPrimaryText : p.textSecondary,
           ),
@@ -407,52 +506,58 @@ class _SurahsScreenState extends State<SurahsScreen> {
     );
   }
 
-  Widget _verseHitCard(SurahCatalogEntry entry, CanonicalVerse v) {
-    return AtlasSurfaceCard(
-      palette: p,
-      margin: const EdgeInsets.only(bottom: AtlasSpacing.xs),
-      padding: const EdgeInsets.all(AtlasSpacing.sm),
-      borderRadius: AtlasRadii.sm,
+  Widget _verseHitRow(SurahCatalogEntry entry, CanonicalVerse v) {
+    return InkWell(
       onTap: () => _openCatalogSurah(entry, focusVerse: v.verseNumber),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              AyahRosette(
-                label: toArabicDigits(v.verseNumber),
-                strokeColor: p.brandAccent,
-                fillColor: p.bgCanvas,
-                textColor: p.brandAccent,
-                size: 24,
-              ),
-              const SizedBox(width: AtlasSpacing.xs),
-              Expanded(
-                child: Text(
-                  entry.nameAr,
-                  style: AtlasTypography.caption(p.brandPrimary, weight: FontWeight.w700),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: p.bgSurface,
+          borderRadius: AtlasRadii.mdBorder,
+          border: Border.all(color: p.borderSubtle),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                AyahRosette(
+                  label: formatNum(v.verseNumber),
+                  strokeColor: p.brandAccent,
+                  fillColor: p.bgCanvas,
+                  textColor: p.brandAccent,
+                  size: 24,
                 ),
-              ),
-              AtlasPillBadge(
-                label: vm.hasTreeMap(entry.surahNumber) ? 'شجرة' : 'مصحف',
-                backgroundColor: p.bgElevated,
-                textColor: p.textMuted,
-                fontSize: 9.5,
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            stripTrailingMarkerForDisplay(v.textUthmani),
-            textAlign: TextAlign.right,
-            style: AtlasTypography.quranVerse(
-              isWarsh: vm.isWarsh,
-              color: p.textPrimary,
-              size: 18,
-              height: 1.85,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    entry.nameAr,
+                    style: AtlasTypography.caption(p.brandPrimary, weight: FontWeight.w700),
+                  ),
+                ),
+                AtlasPillBadge(
+                  label: vm.hasTreeMap(entry.surahNumber) ? 'شجرة' : 'مصحف',
+                  backgroundColor: p.bgElevated,
+                  textColor: p.textMuted,
+                  fontSize: 9.5,
+                ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+            Text(
+              stripTrailingMarkerForDisplay(v.textUthmani),
+              textAlign: TextAlign.right,
+              style: AtlasTypography.quranVerse(
+                isWarsh: vm.isWarsh,
+                riwaya: vm.riwaya,
+                color: p.textPrimary,
+                size: 18,
+                height: 1.85,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

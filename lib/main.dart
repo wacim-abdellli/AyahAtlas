@@ -9,9 +9,11 @@ import 'data/services/tree_pack_service.dart';
 import 'domain/models/quran_models.dart';
 import 'domain/use_cases/fsrs_and_recall.dart';
 import 'ui/core/theme.dart';
+import 'ui/core/widgets/immersive_quran_player.dart';
 import 'ui/features/app_shell/view_models/app_view_model.dart';
 import 'ui/features/home/home_screen.dart';
 import 'ui/features/memorization/memorization_screen.dart';
+import 'ui/features/onboarding/animated_splash_screen.dart';
 import 'ui/features/onboarding/onboarding_screen.dart';
 import 'ui/features/revision/revision_screen.dart';
 import 'ui/features/settings/settings_screen.dart';
@@ -31,15 +33,25 @@ void main() {
   runApp(AyahAtlasApp(vm: vm));
 }
 
-class AyahAtlasApp extends StatelessWidget {
+class AyahAtlasApp extends StatefulWidget {
   const AyahAtlasApp({super.key, required this.vm});
   final AppViewModel vm;
+
+  @override
+  State<AyahAtlasApp> createState() => _AyahAtlasAppState();
+}
+
+class _AyahAtlasAppState extends State<AyahAtlasApp> {
+  bool _splashDone = false;
+
+  AppViewModel get vm => widget.vm;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: vm,
       builder: (context, _) {
+        AtlasDigits.style = vm.numeralStyle;
         final palette = vm.isDark ? AtlasPalette.dark : AtlasPalette.light;
         return MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -54,7 +66,21 @@ class AyahAtlasApp extends StatelessWidget {
           theme: palette.toThemeData(),
           home: Directionality(
             textDirection: TextDirection.rtl,
-            child: _RootShell(vm: vm, palette: palette),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 420),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              child: !_splashDone
+                  ? AnimatedSplashScreen(
+                      key: const ValueKey('splash'),
+                      palette: palette,
+                      ready: vm.initialized,
+                      onFinished: () {
+                        if (mounted) setState(() => _splashDone = true);
+                      },
+                    )
+                  : _RootShell(key: const ValueKey('shell'), vm: vm, palette: palette),
+            ),
           ),
         );
       },
@@ -63,7 +89,7 @@ class AyahAtlasApp extends StatelessWidget {
 }
 
 class _RootShell extends StatelessWidget {
-  const _RootShell({required this.vm, required this.palette});
+  const _RootShell({super.key, required this.vm, required this.palette});
   final AppViewModel vm;
   final AtlasPalette palette;
 
@@ -103,72 +129,27 @@ class _RootShell extends StatelessWidget {
                       _ => SettingsScreen(vm: vm, p: palette),
                     },
             ),
-            if (vm.playingVerse != null)
-              Container(
-                color: palette.brandPrimary,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    LinearProgressIndicator(
-                      value: vm.audioProgressFraction,
-                      minHeight: 3,
-                      backgroundColor: Colors.white.withValues(alpha: 0.2),
-                      valueColor: AlwaysStoppedAnimation<Color>(palette.brandAccent),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                      child: Row(
-                        children: [
-                          IconButton(
-                            onPressed: vm.skipPrevVerse,
-                            icon: const Icon(Icons.skip_next_rounded, color: Colors.white, size: 22),
-                            visualDensity: VisualDensity.compact,
-                            tooltip: 'الآية السابقة',
-                          ),
-                          IconButton(
-                            onPressed: vm.togglePlayPause,
-                            icon: Icon(
-                              vm.isAudioPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
-                              color: Colors.white,
-                              size: 26,
-                            ),
-                            visualDensity: VisualDensity.compact,
-                            tooltip: vm.isAudioPaused ? 'استئناف' : 'إيقاف مؤقت',
-                          ),
-                          IconButton(
-                            onPressed: vm.skipNextVerse,
-                            icon: const Icon(Icons.skip_previous_rounded, color: Colors.white, size: 22),
-                            visualDensity: VisualDensity.compact,
-                            tooltip: 'الآية التالية',
-                          ),
-                          Expanded(
-                            child: Text(
-                              '${vm.playingSurahNameAr ?? vm.activeSurah.nameAr} • آية ${toArabicDigits(vm.playingVerse!)}${vm.audioEndVerse != null ? '/${toArabicDigits(vm.audioEndVerse!)}' : ''}',
-                              style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          _miniChip('${vm.playbackRate}×', vm.cyclePlaybackRate),
-                          const SizedBox(width: 4),
-                          _miniChip('×${toArabicDigits(vm.repeatCount)}', vm.cycleRepeat),
-                          IconButton(
-                            onPressed: vm.stopAudio,
-                            icon: const Icon(Icons.close_rounded, color: Colors.white, size: 19),
-                            visualDensity: VisualDensity.compact,
-                            tooltip: 'إغلاق المشغل',
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 280),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, anim) => SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 0.35),
+                  end: Offset.zero,
+                ).animate(anim),
+                child: FadeTransition(opacity: anim, child: child),
               ),
+              child: vm.playingVerse != null
+                  ? QuranMiniPlayerDock(key: const ValueKey('mini-player'), vm: vm, palette: palette)
+                  : const SizedBox.shrink(key: ValueKey('mini-empty')),
+            ),
           ],
         ),
       ),
       bottomNavigationBar: NavigationBar(
         backgroundColor: palette.bgSurface,
-        indicatorColor: palette.swatch(ThematicColorKey.slateTeal).fill,
+        indicatorColor: palette.swatch(ThematicColorKey.deepGold).fill,
         selectedIndex: vm.inMap ? 1 : vm.tabIndex,
         onDestinationSelected: vm.setTab,
         destinations: const [
@@ -181,17 +162,4 @@ class _RootShell extends StatelessWidget {
       ),
     );
   }
-
-  Widget _miniChip(String label, VoidCallback onTap) => InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.18),
-            borderRadius: BorderRadius.circular(999),
-          ),
-          child: Text(label, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
-        ),
-      );
 }

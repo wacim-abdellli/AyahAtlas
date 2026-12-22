@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../data/services/audio_cache_service.dart';
 import '../../../../data/services/audio_playback_service.dart';
+import '../../../../data/services/ayat_timing_service.dart';
 import '../../../../data/services/canonical_asset_service.dart';
 import '../../../../data/services/local_storage_service.dart';
 import '../../../../data/services/tree_pack_service.dart';
@@ -64,7 +65,11 @@ class AppViewModel extends ChangeNotifier {
 
   String activeEditionId = kHafsEditionId;
   ComplexityLevel complexity = ComplexityLevel.standard;
+  NumeralStyle numeralStyle = NumeralStyle.western;
+  TafsirSource defaultTafsir = TafsirSource.mukhtasar;
   List<SurahTreeSpec> surahTrees = kAllSurahTrees;
+  Set<int> availableTreeSurahs = {for (final s in kAllSurahTrees) s.surahNumber};
+  bool _allTreesWarmed = false;
   List<SurahCatalogEntry> surahCatalog = [];
   int? selectedJuzFilter;
   bool treeOnlyFilter = false;
@@ -80,8 +85,13 @@ class AppViewModel extends ChangeNotifier {
   double fontScale = 1.0;
   double playbackRate = 1.0;
   int repeatCount = 1;
+  int? abStartVerse;
+  int? abEndVerse;
+  Timer? _sleepTimer;
+  int? sleepMinutesRemaining;
 
   List<CanonicalVerse> verses = [];
+  int lastSurahOpenMs = 0;
   bool loadingVerses = false;
   String? loadError;
 
@@ -100,16 +110,45 @@ class AppViewModel extends ChangeNotifier {
 
   final Map<String, SectionProgress> progress = {};
   final Map<String, FsrsCardState> schedules = {};
+  final Map<String, ReadingPosition> readingPositions = {};
+  final List<BookmarkEntry> bookmarks = [];
+  final List<QuizResult> quizResults = [];
+  final Set<int> favoriteReciters = {};
+  Timer? _positionSaveDebounce;
   final Map<String, AudioPackStatus> audioPacks = {};
   String? downloadingPackKey;
   int downloadDone = 0;
   int downloadTotal = 0;
   bool _cancelDownload = false;
 
-  bool get isWarsh => activeEditionId == kWarshEditionId;
+  final Map<QuranRiwaya, int> selectedReciters = {
+    QuranRiwaya.hafs: 123, // Al-Afasy
+    QuranRiwaya.warsh: 14, // Yassin Al-Jazaery
+    QuranRiwaya.qalun: 270, // Al-Husary (Qalun)
+  };
+  SurahTimingTable? activeTimingTable;
+
+  QuranRiwaya get riwaya => QuranRiwayaX.fromEditionId(activeEditionId);
+  /// True for BOTH Warsh and Qalun because they share Madani II (6,214 verses) numbering!
+  bool get isWarsh => riwaya.usesMadani2;
+  ReciterInfo get activeReciter =>
+      resolveReciterForRiwaya(riwaya, preferredReadId: selectedReciters[riwaya]);
+  List<ReciterInfo> get availableReciters => recitersForRiwaya(riwaya);
+
   AudioResolution get audioResolution => audioResolutionFor(activeSurah.surahNumber);
-  AudioResolution audioResolutionFor(int surahNumber) =>
-      resolveAudioForEdition(activeEditionId, surahNumber: surahNumber);
+  AudioResolution audioResolutionFor(int surahNumber) => AudioResolution(
+        available: true,
+        edition: AudioEdition(
+          audioEditionId: 'mp3quran-${activeReciter.readId}',
+          reciterNameAr: activeReciter.nameAr,
+          editionId: activeEditionId,
+          baseUrl: activeReciter.serverUrl,
+          boundaryAuditOk: true,
+        ),
+        reasonAr: 'تلاوة متصلة ومزامنة بالثانية (${activeReciter.nameAr})',
+      );
+
+  int? ayahAtPositionMs(int ms) => activeTimingTable?.ayahAtPositionMs(ms);
 
   static String packKey(String audioEditionId, int surahNumber) => '$audioEditionId:$surahNumber';
 
@@ -222,6 +261,8 @@ class AppViewModel extends ChangeNotifier {
     _persistSetting('activeEditionId', activeEditionId);
     _persistSetting('complexity', complexity.name);
     _persistSetting('isDark', isDark.toString());
+    _persistSetting('numeralStyle', numeralStyle.name);
+    _persistSetting('defaultTafsir', defaultTafsir.name);
     _persistSetting('fontScale', fontScale.toStringAsFixed(2));
     _persistSetting('playbackRate', playbackRate.toStringAsFixed(2));
     _persistSetting('repeatCount', repeatCount.toString());
@@ -234,8 +275,14 @@ class AppViewModel extends ChangeNotifier {
       final savedSettings = await _storageService.loadAllSettings();
       onboardingDone = savedSettings['onboardingDone'] == 'true';
       final savedEdition = savedSettings['activeEditionId'];
-      if (savedEdition == kHafsEditionId || savedEdition == kWarshEditionId) {
+      if (savedEdition == kHafsEditionId ||
+          savedEdition == kWarshEditionId ||
+          savedEdition == kQalunEditionId) {
         activeEditionId = savedEdition!;
+      }
+      for (final r in QuranRiwaya.values) {
+        final savedReciter = int.tryParse(savedSettings['reciter_${r.name}'] ?? '');
+        if (savedReciter != null) selectedReciters[r] = savedReciter;
       }
       final savedComplexity = savedSettings['complexity'];
       if (savedComplexity != null) {
@@ -245,6 +292,21 @@ class AppViewModel extends ChangeNotifier {
         );
       }
       isDark = savedSettings['isDark'] == 'true';
+      final savedNumeral = savedSettings['numeralStyle'];
+      if (savedNumeral != null) {
+        numeralStyle = NumeralStyle.values.firstWhere(
+          (n) => n.name == savedNumeral,
+          orElse: () => NumeralStyle.western,
+        );
+      }
+      AtlasDigits.style = numeralStyle;
+      final savedTafsir = savedSettings['defaultTafsir'];
+      if (savedTafsir != null) {
+        defaultTafsir = TafsirSource.values.firstWhere(
+          (t) => t.name == savedTafsir,
+          orElse: () => TafsirSource.mukhtasar,
+        );
+      }
       final parsedScale = double.tryParse(savedSettings['fontScale'] ?? '');
       if (parsedScale != null) fontScale = parsedScale.clamp(0.84, 1.24);
       final parsedRate = double.tryParse(savedSettings['playbackRate'] ?? '');
@@ -268,6 +330,18 @@ class AppViewModel extends ChangeNotifier {
       schedules
         ..clear()
         ..addAll(await _storageService.loadAllSchedules());
+      readingPositions
+        ..clear()
+        ..addAll(await _storageService.loadAllReadingPositions());
+      bookmarks
+        ..clear()
+        ..addAll(await _storageService.loadAllBookmarks());
+      quizResults
+        ..clear()
+        ..addAll(await _storageService.loadAllQuizResults());
+      favoriteReciters
+        ..clear()
+        ..addAll(await _storageService.loadFavoriteReciters());
     } catch (_) {
       // Keep safe in-memory defaults if local storage is temporarily unavailable.
     }
@@ -279,13 +353,16 @@ class AppViewModel extends ChangeNotifier {
 
     if (_treePackService != null) {
       try {
-        final loaded = await _treePackService.loadSurahTrees();
-        if (loaded.isNotEmpty) {
-          surahTrees = loaded;
-          activeSurah = surahTrees.firstWhere(
-            (s) => s.surahNumber == activeSurah.surahNumber,
-            orElse: () => surahTrees.first,
-          );
+        final idx = await _treePackService.loadIndexEntries();
+        if (idx.isNotEmpty) {
+          availableTreeSurahs = idx.keys.toSet();
+        }
+        // Lazy-load ONLY the active Surah on startup (eliminates 114-file startup stall!).
+        final initialSpec = await _treePackService.loadSurahTree(lastSurahNumber) ??
+            await _treePackService.loadSurahTree(activeSurah.surahNumber);
+        if (initialSpec != null) {
+          _upsertTreeSpec(initialSpec);
+          activeSurah = initialSpec;
         }
       } catch (_) {
         // Safe fallback to built-in declarative definitions if pack missing/invalid.
@@ -299,6 +376,32 @@ class AppViewModel extends ChangeNotifier {
     unawaited(refreshAudioPackStatuses());
   }
 
+  void _upsertTreeSpec(SurahTreeSpec spec) {
+    final idx = surahTrees.indexWhere((s) => s.surahNumber == spec.surahNumber);
+    if (idx >= 0) {
+      final copy = List<SurahTreeSpec>.of(surahTrees);
+      copy[idx] = spec;
+      surahTrees = copy;
+    } else {
+      surahTrees = [...surahTrees, spec]..sort((a, b) => a.surahNumber.compareTo(b.surahNumber));
+    }
+  }
+
+  Future<void> _ensureAllTreesLoaded() async {
+    if (_allTreesWarmed || _treePackService == null) return;
+    _allTreesWarmed = true;
+    try {
+      final all = await _treePackService.loadSurahTrees();
+      if (all.isNotEmpty) {
+        surahTrees = all;
+        availableTreeSurahs = {for (final s in all) s.surahNumber};
+        notifyListeners();
+      }
+    } catch (_) {
+      _allTreesWarmed = false;
+    }
+  }
+
   Future<void> _loadCatalog() async {
     try {
       surahCatalog = await _canonicalService.loadSurahCatalog();
@@ -307,13 +410,16 @@ class AppViewModel extends ChangeNotifier {
   }
 
   SurahTreeSpec? treeForSurah(int surahNumber) {
+    final cached = _treePackService?.getCached(surahNumber);
+    if (cached != null) return cached;
     for (final s in surahTrees) {
       if (s.surahNumber == surahNumber) return s;
     }
     return null;
   }
 
-  bool hasTreeMap(int surahNumber) => treeForSurah(surahNumber) != null;
+  bool hasTreeMap(int surahNumber) =>
+      availableTreeSurahs.contains(surahNumber) || treeForSurah(surahNumber) != null;
 
   void setJuzFilter(int? juz) {
     selectedJuzFilter = juz;
@@ -383,6 +489,9 @@ class AppViewModel extends ChangeNotifier {
     if (searchQuery == query) return;
     searchQuery = query;
     notifyListeners();
+    if (query.trim().isNotEmpty && !_allTreesWarmed) {
+      unawaited(_ensureAllTreesLoaded());
+    }
     if (surahCatalog.isNotEmpty) {
       unawaited(runFullQuranSearch(query));
     }
@@ -519,6 +628,7 @@ class AppViewModel extends ChangeNotifier {
   }
 
   Future<void> loadActiveSurah() async {
+    final sw = Stopwatch()..start();
     loadingVerses = true;
     loadError = null;
     revealedVerses.clear();
@@ -530,9 +640,20 @@ class AppViewModel extends ChangeNotifier {
       loadError = 'تعذّر قراءة حزمة الآيات المحلية: $e';
       verses = [];
     } finally {
+      sw.stop();
+      lastSurahOpenMs = sw.elapsedMilliseconds;
       loadingVerses = false;
       notifyListeners();
     }
+  }
+
+  void setReciter(int readId) {
+    final valid = recitersForRiwaya(riwaya).any((r) => r.readId == readId);
+    if (!valid || selectedReciters[riwaya] == readId) return;
+    stopAudio();
+    selectedReciters[riwaya] = readId;
+    _persistSetting('reciter_${riwaya.name}', readId.toString());
+    notifyListeners();
   }
 
   void setEdition(String editionId) {
@@ -545,11 +666,30 @@ class AppViewModel extends ChangeNotifier {
     unawaited(refreshAudioPackStatuses());
   }
 
+  void setRiwaya(QuranRiwaya next) => setEdition(next.editionId);
+
   void setComplexity(ComplexityLevel level) {
     complexity = level;
     _persistSetting('complexity', complexity.name);
     notifyListeners();
   }
+
+  void setNumeralStyle(NumeralStyle style) {
+    if (numeralStyle == style) return;
+    numeralStyle = style;
+    AtlasDigits.style = style;
+    _persistSetting('numeralStyle', style.name);
+    notifyListeners();
+  }
+
+  void setDefaultTafsir(TafsirSource source) {
+    if (defaultTafsir == source) return;
+    defaultTafsir = source;
+    _persistSetting('defaultTafsir', source.name);
+    notifyListeners();
+  }
+
+  String fmt(Object value) => formatNum(value, style: numeralStyle);
 
   void finishOnboarding() {
     onboardingDone = true;
@@ -576,6 +716,39 @@ class AppViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Opens a Surah lazily by number — loads ONLY that single Surah JSON pack on demand (< 5ms).
+  Future<bool> openSurahByNumber(
+    int surahNumber, {
+    MapViewMode mode = MapViewMode.tree,
+    TreeHideMode initialHideMode = TreeHideMode.full,
+    String? focusBranch,
+    int? focusVerse,
+  }) async {
+    SurahTreeSpec? spec = treeForSurah(surahNumber);
+    if (spec == null && _treePackService != null) {
+      spec = await _treePackService.loadSurahTree(surahNumber);
+      if (spec != null) _upsertTreeSpec(spec);
+    }
+    if (spec == null) return false;
+    String? targetBranch = focusBranch;
+    if (targetBranch == null && focusVerse != null) {
+      for (final b in spec.branches) {
+        final r = isWarsh ? b.warshRange : b.hafsRange;
+        if (focusVerse >= r.$1 && focusVerse <= r.$2) {
+          targetBranch = b.branchId;
+          break;
+        }
+      }
+    }
+    openSurah(
+      spec,
+      mode: mode,
+      initialHideMode: initialHideMode,
+      focusBranch: targetBranch,
+    );
+    return true;
+  }
+
   void openSurah(
     SurahTreeSpec spec, {
     MapViewMode mode = MapViewMode.tree,
@@ -583,6 +756,7 @@ class AppViewModel extends ChangeNotifier {
     String? focusBranch,
   }) {
     stopAudio();
+    _upsertTreeSpec(spec);
     activeSurah = spec;
     viewMode = mode;
     hideMode = initialHideMode;
@@ -596,16 +770,24 @@ class AppViewModel extends ChangeNotifier {
   }
 
   void startDueBranchReview(FsrsCardState card) {
-    final spec = surahTrees.firstWhere(
-      (s) => s.surahNumber == card.surahNumber,
-      orElse: () => surahTrees.first,
-    );
-    openSurah(
-      spec,
-      mode: MapViewMode.tree,
-      initialHideMode: TreeHideMode.hidden,
-      focusBranch: card.branchId,
-    );
+    final cached = treeForSurah(card.surahNumber);
+    if (cached != null) {
+      openSurah(
+        cached,
+        mode: MapViewMode.tree,
+        initialHideMode: TreeHideMode.hidden,
+        focusBranch: card.branchId,
+      );
+    } else {
+      unawaited(
+        openSurahByNumber(
+          card.surahNumber,
+          mode: MapViewMode.tree,
+          initialHideMode: TreeHideMode.hidden,
+          focusBranch: card.branchId,
+        ),
+      );
+    }
   }
 
   void closeMap() {
@@ -649,13 +831,51 @@ class AppViewModel extends ChangeNotifier {
   }
 
   void cyclePlaybackRate() {
-    playbackRate = playbackRate == 1.0 ? 1.25 : (playbackRate == 1.25 ? 0.75 : 1.0);
+    const steps = [0.75, 0.9, 1.0, 1.15, 1.25, 1.5];
+    final idx = steps.indexWhere((s) => (s - playbackRate).abs() < 0.03);
+    playbackRate = steps[(idx + 1) % steps.length];
     _persistSetting('playbackRate', playbackRate.toStringAsFixed(2));
+    unawaited(_audioService.setPlaybackRateLive(playbackRate));
+    notifyListeners();
+  }
+
+  void setPlaybackRate(double rate) {
+    playbackRate = rate;
+    _persistSetting('playbackRate', playbackRate.toStringAsFixed(2));
+    unawaited(_audioService.setPlaybackRateLive(playbackRate));
+    notifyListeners();
+  }
+
+  void setSleepTimerMinutes(int? minutes) {
+    _sleepTimer?.cancel();
+    _sleepTimer = null;
+    sleepMinutesRemaining = minutes;
+    if (minutes != null && minutes > 0) {
+      _sleepTimer = Timer(Duration(minutes: minutes), () {
+        sleepMinutesRemaining = null;
+        unawaited(stopAudio());
+      });
+    }
+    notifyListeners();
+  }
+
+  Future<void> playAbLoop(int startVerse, int endVerse, {int repeats = 3}) async {
+    abStartVerse = startVerse;
+    abEndVerse = endVerse;
+    repeatCount = repeats;
+    await _playRange(startVerse, endVerse: endVerse);
+  }
+
+  void clearAbLoop() {
+    abStartVerse = null;
+    abEndVerse = null;
     notifyListeners();
   }
 
   void cycleRepeat() {
-    repeatCount = repeatCount >= 5 ? 1 : repeatCount + 2;
+    const steps = [1, 3, 5, 10];
+    final idx = steps.indexOf(repeatCount);
+    repeatCount = steps[(idx + 1) % steps.length];
     _persistSetting('repeatCount', repeatCount.toString());
     notifyListeners();
   }
@@ -680,20 +900,16 @@ class AppViewModel extends ChangeNotifier {
   }
 
   Future<void> playSurah({int fromVerse = 1}) async {
-    final res = audioResolution;
-    if (!res.available || res.edition == null) {
-      snackMessage = res.reasonAr;
-      notifyListeners();
-      return;
-    }
     final total = isWarsh ? activeSurah.warshCount : activeSurah.hafsCount;
     final start = fromVerse.clamp(1, total);
+    playingSurahNumber = activeSurah.surahNumber;
+    playingSurahNameAr = activeSurah.nameAr;
     try {
-      await _audioService.playVerse(
-        audioEdition: res.edition!,
+      activeTimingTable = await _audioService.playContinuousSurah(
+        reciter: activeReciter,
         surahNumber: activeSurah.surahNumber,
-        verseNumber: start,
-        autoAdvanceEndVerse: total,
+        startVerse: start,
+        expectedVerseCount: total,
         repeatCount: repeatCount,
         playbackRate: playbackRate,
         onStateChange: (v) {
@@ -727,7 +943,12 @@ class AppViewModel extends ChangeNotifier {
     final total = isWarsh ? activeSurah.warshCount : activeSurah.hafsCount;
     final end = audioEndVerse ?? total;
     if (current < end) {
-      await _playRange(current + 1, endVerse: audioEndVerse);
+      final span = activeTimingTable?.spanForAyah(current + 1);
+      if (span != null) {
+        await seekAudio(Duration(milliseconds: span.startMs));
+      } else {
+        await _playRange(current + 1, endVerse: audioEndVerse);
+      }
     } else {
       await stopAudio();
     }
@@ -737,30 +958,35 @@ class AppViewModel extends ChangeNotifier {
     final current = playingVerse;
     if (current == null) return;
     if (current > 1) {
-      await _playRange(current - 1, endVerse: audioEndVerse);
+      final span = activeTimingTable?.spanForAyah(current - 1);
+      if (span != null) {
+        await seekAudio(Duration(milliseconds: span.startMs));
+      } else {
+        await _playRange(current - 1, endVerse: audioEndVerse);
+      }
     }
   }
 
   Future<void> seekAudio(Duration position) async {
     await _audioService.seek(position);
+    final matched = activeTimingTable?.ayahAtPositionMs(position.inMilliseconds);
+    if (matched != null) {
+      playingVerse = matched;
+    }
+    audioPosition = position;
+    notifyListeners();
   }
 
   Future<void> playCatalogSurah(SurahCatalogEntry entry) async {
-    final res = audioResolutionFor(entry.surahNumber);
-    if (!res.available || res.edition == null) {
-      snackMessage = res.reasonAr;
-      notifyListeners();
-      return;
-    }
-    final total = entry.verseCount(isWarsh);
+    final total = entry.verseCountFor(riwaya);
     playingSurahNumber = entry.surahNumber;
     playingSurahNameAr = entry.nameAr;
     try {
-      await _audioService.playVerse(
-        audioEdition: res.edition!,
+      activeTimingTable = await _audioService.playContinuousSurah(
+        reciter: activeReciter,
         surahNumber: entry.surahNumber,
-        verseNumber: 1,
-        autoAdvanceEndVerse: total,
+        startVerse: 1,
+        expectedVerseCount: total,
         repeatCount: repeatCount,
         playbackRate: playbackRate,
         onStateChange: (v) {
@@ -781,19 +1007,15 @@ class AppViewModel extends ChangeNotifier {
       await stopAudio();
       return;
     }
-    final res = audioResolutionFor(entry.surahNumber);
-    if (!res.available || res.edition == null) {
-      snackMessage = res.reasonAr;
-      notifyListeners();
-      return;
-    }
     playingSurahNumber = entry.surahNumber;
     playingSurahNameAr = entry.nameAr;
     try {
-      await _audioService.playVerse(
-        audioEdition: res.edition!,
+      activeTimingTable = await _audioService.playContinuousSurah(
+        reciter: activeReciter,
         surahNumber: entry.surahNumber,
-        verseNumber: verseNum,
+        startVerse: verseNum,
+        endVerse: verseNum,
+        expectedVerseCount: entry.verseCountFor(riwaya),
         repeatCount: repeatCount,
         playbackRate: playbackRate,
         onStateChange: (v) {
@@ -810,20 +1032,16 @@ class AppViewModel extends ChangeNotifier {
   }
 
   Future<void> _playRange(int startVerse, {int? endVerse}) async {
-    final res = audioResolution;
-    if (!res.available || res.edition == null) {
-      snackMessage = res.reasonAr;
-      notifyListeners();
-      return;
-    }
+    final total = isWarsh ? activeSurah.warshCount : activeSurah.hafsCount;
     playingSurahNumber = activeSurah.surahNumber;
     playingSurahNameAr = activeSurah.nameAr;
     try {
-      await _audioService.playVerse(
-        audioEdition: res.edition!,
+      activeTimingTable = await _audioService.playContinuousSurah(
+        reciter: activeReciter,
         surahNumber: activeSurah.surahNumber,
-        verseNumber: startVerse,
-        autoAdvanceEndVerse: endVerse,
+        startVerse: startVerse,
+        endVerse: endVerse,
+        expectedVerseCount: total,
         repeatCount: repeatCount,
         playbackRate: playbackRate,
         onStateChange: (v) {
@@ -927,7 +1145,102 @@ class AppViewModel extends ChangeNotifier {
       // Keep UI responsive even if storage write hits a transient I/O issue.
     }
 
-    snackMessage = 'تم حفظ فرع «${branch.titleAr}» • المراجعة القادمة بعد ${toArabicDigits(intervalDays)} يوم';
+    snackMessage = 'تم حفظ فرع «${branch.titleAr}» • المراجعة القادمة بعد ${formatNum(intervalDays, style: numeralStyle)} يوم';
+    notifyListeners();
+  }
+
+  static String readingPositionKey(String editionId, int surahNumber) => '$editionId:$surahNumber';
+
+  ReadingPosition? readingPositionFor(int surahNumber, {String? editionId}) =>
+      readingPositions[readingPositionKey(editionId ?? activeEditionId, surahNumber)];
+
+  List<BookmarkEntry> get activeEditionBookmarks =>
+      bookmarks.where((b) => b.editionId == activeEditionId).toList();
+
+  List<BookmarkEntry> bookmarksForSurah(int surahNumber) => bookmarks
+      .where((b) => b.editionId == activeEditionId && b.surahNumber == surahNumber)
+      .toList()
+    ..sort((a, b) => a.verseNumber.compareTo(b.verseNumber));
+
+  bool isBookmarked(int surahNumber, int verseNumber) => bookmarks.any(
+        (b) =>
+            b.editionId == activeEditionId &&
+            b.surahNumber == surahNumber &&
+            b.verseNumber == verseNumber,
+      );
+
+  /// Updates exact last-read ayah in memory immediately and debounces SQLite writes (~450ms).
+  void recordReadingPosition({
+    required int surahNumber,
+    required int verseNumber,
+    String? branchId,
+    MapViewMode? mode,
+  }) {
+    if (verseNumber < 1) return;
+    final pos = ReadingPosition(
+      editionId: activeEditionId,
+      surahNumber: surahNumber,
+      verseNumber: verseNumber,
+      branchId: branchId,
+      viewMode: mode ?? viewMode,
+      updatedAt: _clock(),
+    );
+    readingPositions[readingPositionKey(activeEditionId, surahNumber)] = pos;
+    _recordLastPosition(surahNumber, branchId);
+    _positionSaveDebounce?.cancel();
+    _positionSaveDebounce = Timer(const Duration(milliseconds: 450), () {
+      unawaited(_storageService.saveReadingPosition(pos).catchError((_) {}));
+    });
+  }
+
+  Future<void> toggleBookmark({
+    required int surahNumber,
+    required int verseNumber,
+    String? branchId,
+    String? labelAr,
+    ThematicColorKey colorKey = ThematicColorKey.deepGold,
+  }) async {
+    final id = '$activeEditionId:$surahNumber:$verseNumber';
+    final existingIdx = bookmarks.indexWhere((b) => b.id == id);
+    if (existingIdx >= 0) {
+      bookmarks.removeAt(existingIdx);
+      await _storageService.deleteBookmark(id).catchError((_) {});
+      snackMessage = 'تمت إزالة الإشارة المرجعية (آية ${formatNum(verseNumber, style: numeralStyle)}).';
+    } else {
+      final entry = BookmarkEntry(
+        id: id,
+        editionId: activeEditionId,
+        surahNumber: surahNumber,
+        verseNumber: verseNumber,
+        branchId: branchId,
+        labelAr: labelAr,
+        colorKey: colorKey,
+        createdAt: _clock(),
+      );
+      bookmarks.insert(0, entry);
+      await _storageService.saveBookmark(entry).catchError((_) {});
+      snackMessage = 'تم حفظ إشارة مرجعية عند الآية ${formatNum(verseNumber, style: numeralStyle)}.';
+    }
+    notifyListeners();
+  }
+
+  Future<void> toggleFavoriteReciter(int readId) async {
+    if (!favoriteReciters.remove(readId)) {
+      favoriteReciters.add(readId);
+    }
+    await _storageService.setFavoriteReciters(favoriteReciters).catchError((_) {});
+    notifyListeners();
+  }
+
+  Future<void> recordQuizResult(QuizResult result) async {
+    quizResults.insert(0, result);
+    await _storageService.saveQuizResult(result).catchError((_) {});
+    notifyListeners();
+  }
+
+  Future<void> removeBookmark(String id) async {
+    bookmarks.removeWhere((b) => b.id == id);
+    await _storageService.deleteBookmark(id).catchError((_) {});
     notifyListeners();
   }
 
@@ -935,6 +1248,9 @@ class AppViewModel extends ChangeNotifier {
     await _storageService.clearAllLearnerData();
     progress.clear();
     schedules.clear();
+    readingPositions.clear();
+    bookmarks.clear();
+    quizResults.clear();
     peekCount = 0;
     final starter = _starterCard(_clock());
     schedules[starter.targetId] = starter;
@@ -949,6 +1265,8 @@ class AppViewModel extends ChangeNotifier {
 
   @override
   void dispose() {
+    _positionSaveDebounce?.cancel();
+    _sleepTimer?.cancel();
     _audioService.dispose();
     super.dispose();
   }

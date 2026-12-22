@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../data/services/tafsir_service.dart';
 import '../../../data/verse_explanations.dart';
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
@@ -44,7 +45,8 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
   AtlasPalette get p => widget.palette;
   TreeBranch get branch => vm.activeSurah.branches[widget.branchIndex];
   ThematicSwatch get swatch => p.swatch(branch.colorKey);
-  String get fontFamily => vm.isWarsh ? 'KFGQPCWarsh' : 'KFGQPCHafs';
+  String get fontFamily => vm.riwaya.fontFamily;
+  final TafsirService _tafsirService = TafsirService();
 
   List<CanonicalVerse> get _branchVerses {
     final range = vm.isWarsh ? branch.warshRange : branch.hafsRange;
@@ -115,7 +117,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                   Directionality(
                     textDirection: TextDirection.ltr,
                     child: Text(
-                      '(${toArabicDigits(range.$1)}–${toArabicDigits(range.$2)})',
+                      '(${formatNum(range.$1)}–${formatNum(range.$2)})',
                       style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: swatch.stroke),
                     ),
                   ),
@@ -150,7 +152,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
-                                    '${toArabicDigits(i + 1)}. ${steps[i]}',
+                                    '${formatNum(i + 1)}. ${steps[i]}',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: i == _step ? FontWeight.w800 : FontWeight.w600,
@@ -229,6 +231,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
 
   Widget _buildStepUnderstand() {
     final glosses = _branchGlosses;
+    final range = vm.isWarsh ? branch.warshRange : branch.hafsRange;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -281,14 +284,42 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
         Text('كلمات مفتاحية في هذا الفرع', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: p.textMuted)),
         const SizedBox(height: 8),
         if (glosses.isEmpty)
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: p.bgSurface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: p.borderSubtle),
+          FutureBuilder<TafsirResult?>(
+            future: _tafsirService.loadVerseTafsir(
+              source: TafsirSource.mukhtasar,
+              riwaya: vm.riwaya,
+              surahNumber: vm.activeSurah.surahNumber,
+              verseNumber: _branchVerses.isNotEmpty ? _branchVerses.first.verseNumber : range.$1,
             ),
-            child: Text('اقرأ الآيات في الخطوة التالية بتركيز، وتأمل ترتيب معانيها.', style: TextStyle(color: p.textSecondary)),
+            builder: (context, snap) {
+              final data = snap.data;
+              return Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: p.bgSurface,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: p.borderSubtle),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      data != null
+                          ? 'من المختصر في تفسير القرآن الكريم (آية ${formatNum(data.displayedAyah)}):'
+                          : 'اقرأ الآيات في الخطوة التالية بتركيز، وتأمل ترتيب معانيها.',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.brandPrimary),
+                    ),
+                    if (data != null) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        data.textAr,
+                        style: TextStyle(fontSize: 13.5, color: p.textPrimary, height: 1.6),
+                      ),
+                    ],
+                  ],
+                ),
+              );
+            },
           )
         else
           for (final item in glosses)
@@ -303,7 +334,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
               child: Row(
                 children: [
                   AyahRosette(
-                    label: toArabicDigits(item.verseNum),
+                    label: formatNum(item.verseNum),
                     strokeColor: p.brandAccent,
                     fillColor: p.bgCanvas,
                     textColor: p.brandAccent,
@@ -376,7 +407,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
               const SizedBox(width: 6),
               OutlinedButton(
                 onPressed: vm.cycleRepeat,
-                child: Text('×${toArabicDigits(vm.repeatCount)}', style: TextStyle(color: p.textPrimary, fontWeight: FontWeight.w700)),
+                child: Text('×${formatNum(vm.repeatCount)}', style: TextStyle(color: p.textPrimary, fontWeight: FontWeight.w700)),
               ),
             ],
           ),
@@ -403,8 +434,8 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                 const SizedBox(width: 8),
                 Text(
                   _oralReps >= 3
-                      ? 'أتممت ٣ تلاوات جهرية • جاهز للاسترجاع!'
-                      : 'كرّر الفرع بصوتك (${toArabicDigits(_oralReps)}/٣)',
+                      ? 'أتممت ${formatNum(3)} تلاوات جهرية • جاهز للاسترجاع!'
+                      : 'كرّر الفرع بصوتك (${formatNum(_oralReps)}/${formatNum(3)})',
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: swatch.text),
                 ),
                 const SizedBox(width: 10),
@@ -444,7 +475,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         AyahRosette(
-                          label: toArabicDigits(v.verseNumber),
+                          label: formatNum(v.verseNumber),
                           strokeColor: p.brandAccent,
                           fillColor: p.bgCanvas,
                           textColor: p.brandAccent,
@@ -516,7 +547,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
         ),
         const SizedBox(height: 10),
         Text(
-          'عدد الكشوفات في هذه الجلسة: ${toArabicDigits(_sessionPeeks)}',
+          'عدد الكشوفات في هذه الجلسة: ${formatNum(_sessionPeeks)}',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 12, color: p.textMuted, fontWeight: FontWeight.w600),
         ),
@@ -541,7 +572,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                   Row(
                     children: [
                       AyahRosette(
-                        label: toArabicDigits(v.verseNumber),
+                        label: formatNum(v.verseNumber),
                         strokeColor: p.brandAccent,
                         fillColor: p.bgSurface,
                         textColor: p.brandAccent,
@@ -760,7 +791,7 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'عدد الكشوفات المسجّلة: ${toArabicDigits(_sessionPeeks)}',
+                'عدد الكشوفات المسجّلة: ${formatNum(_sessionPeeks)}',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: p.textMuted),
               ),
