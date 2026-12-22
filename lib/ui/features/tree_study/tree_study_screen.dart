@@ -37,6 +37,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
   int? _highlightedVerse;
   int _jumpNonce = 0;
   bool _resumeBannerDismissed = false;
+  bool _isScrolledDown = false;
   bool _memorizeMode = false;
   AyahCategory? _categoryFilter;
   int _lastSurahSeen = -1;
@@ -74,16 +75,6 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
         setState(() => _highlightedVerse = null);
       }
     });
-  }
-
-  String? _branchTitleForVerse(int verseNum) {
-    for (final b in vm.activeSurah.branches) {
-      final r = vm.isWarsh ? b.warshRange : b.hafsRange;
-      if (verseNum >= r.$1 && verseNum <= r.$2) {
-        return b.titleAr;
-      }
-    }
-    return null;
   }
 
   void _openModePickerSheet() {
@@ -319,10 +310,14 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
     if (_lastSurahSeen != vm.activeSurah.surahNumber) {
       _lastSurahSeen = vm.activeSurah.surahNumber;
       _resumeBannerDismissed = false;
+      _isScrolledDown = false;
       _highlightedVerse = null;
     }
     final savedPos = vm.readingPositionFor(vm.activeSurah.surahNumber);
-    final showResumeBanner = !_resumeBannerDismissed && savedPos != null && savedPos.verseNumber > 1;
+    final showResumeBanner = !_resumeBannerDismissed &&
+        !_isScrolledDown &&
+        savedPos != null &&
+        savedPos.verseNumber > 1;
     return Stack(
       children: [
         Column(
@@ -458,68 +453,70 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
               ),
             ),
 
-            if (showResumeBanner)
-              Builder(
-                builder: (_) {
-                  final bTitle = _branchTitleForVerse(savedPos.verseNumber);
-                  return Container(
-                    margin: const EdgeInsets.fromLTRB(12, 6, 12, 2),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                    decoration: BoxDecoration(
-                      color: p.swatch(ThematicColorKey.deepGold).fill,
-                      borderRadius: AtlasRadii.mdBorder,
-                      border: Border.all(color: p.brandAccent.withValues(alpha: 0.55)),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.history_rounded, size: 17, color: p.brandAccent),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                'توقفت عند الآية ${formatNum(savedPos.verseNumber)}',
-                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.swatch(ThematicColorKey.deepGold).text),
+            AnimatedSize(
+              duration: AtlasMotion.fast,
+              curve: Curves.easeOutCubic,
+              child: showResumeBanner
+                  ? Container(
+                      margin: const EdgeInsets.fromLTRB(12, 4, 12, 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: p.swatch(ThematicColorKey.deepGold).fill,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: p.brandAccent.withValues(alpha: 0.55)),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.history_rounded, size: 15, color: p.brandAccent),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              'توقفت عند الآية ${formatNum(savedPos.verseNumber)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w800,
+                                color: p.swatch(ThematicColorKey.deepGold).text,
                               ),
-                              if (bTitle != null)
-                                Text(
-                                  bTitle,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: p.textSecondary),
+                            ),
+                          ),
+                          Material(
+                            color: p.brandPrimary,
+                            borderRadius: BorderRadius.circular(999),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(999),
+                              onTap: () => _jumpToVerse(
+                                savedPos.verseNumber,
+                                switchToMode: vm.viewMode == MapViewMode.overview ? MapViewMode.tree : null,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
+                                child: Text(
+                                  'استأنف',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: p.brandPrimaryText,
+                                  ),
                                 ),
-                            ],
+                              ),
+                            ),
                           ),
-                        ),
-                        FilledButton.tonal(
-                          style: FilledButton.styleFrom(
-                            visualDensity: VisualDensity.compact,
-                            backgroundColor: p.brandPrimary,
-                            foregroundColor: p.brandPrimaryText,
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                          const SizedBox(width: 4),
+                          InkWell(
+                            borderRadius: BorderRadius.circular(999),
+                            onTap: () => setState(() => _resumeBannerDismissed = true),
+                            child: Padding(
+                              padding: const EdgeInsets.all(3),
+                              child: Icon(Icons.close, size: 15, color: p.textMuted),
+                            ),
                           ),
-                          onPressed: () => _jumpToVerse(
-                            savedPos.verseNumber,
-                            switchToMode: vm.viewMode == MapViewMode.overview ? MapViewMode.tree : null,
-                          ),
-                          child: const Text('استأنف', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800)),
-                        ),
-                        const SizedBox(width: 6),
-                        InkWell(
-                          borderRadius: BorderRadius.circular(999),
-                          onTap: () => setState(() => _resumeBannerDismissed = true),
-                          child: Padding(
-                            padding: const EdgeInsets.all(2),
-                            child: Icon(Icons.close, size: 16, color: p.textMuted),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
+                        ],
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
 
             if (!audioRes.available)
               Container(
@@ -537,7 +534,17 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
               ),
 
             Expanded(
-              child: vm.loadingVerses
+              child: NotificationListener<ScrollNotification>(
+                onNotification: (n) {
+                  if (n.metrics.axis == Axis.vertical) {
+                    final scrolled = n.metrics.pixels > 90;
+                    if (scrolled != _isScrolledDown) {
+                      setState(() => _isScrolledDown = scrolled);
+                    }
+                  }
+                  return false;
+                },
+                child: vm.loadingVerses
                   ? const Center(child: CircularProgressIndicator())
                   : vm.loadError != null
                       ? Center(
@@ -717,6 +724,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                   },
                                 )
                               : _buildInteractiveOverviewTable(),
+              ),
             ),
           ],
         ),
