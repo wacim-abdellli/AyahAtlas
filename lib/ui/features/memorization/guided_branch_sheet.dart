@@ -681,24 +681,41 @@ class _GuidedBranchSessionScreenState extends State<GuidedBranchSessionScreen> {
                         textColor: p.brandAccent,
                         size: 26,
                       ),
+                      if (!_fullHide)
+                        Text(
+                          '${formatNum(revealedSet.length)}/${formatNum(tokens.where((t) => t.isBlank).length)} كلمة',
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.textMuted),
+                        ),
                       const Spacer(),
-                      TextButton(
-                        onPressed: () => setState(() {
-                          if (_fullHide) {
-                            if (!isFullRevealed) {
-                              _revealedFullVerses.add(v.verseNumber);
-                              _sessionPeeks += 1;
+                      Builder(builder: (_) {
+                        final allBlanks = tokens.where((t) => t.isBlank).map((t) => t.blankIndex).toSet();
+                        final fullyShown = _fullHide
+                            ? isFullRevealed
+                            : (allBlanks.isNotEmpty && revealedSet.length >= allBlanks.length);
+                        return TextButton(
+                          onPressed: () => setState(() {
+                            if (_fullHide) {
+                              if (isFullRevealed) {
+                                _revealedFullVerses.remove(v.verseNumber);
+                              } else {
+                                _revealedFullVerses.add(v.verseNumber);
+                                _sessionPeeks += 1;
+                              }
+                            } else {
+                              if (fullyShown) {
+                                _revealedBlanks[v.verseNumber] = <int>{};
+                              } else {
+                                _revealedBlanks[v.verseNumber] = allBlanks;
+                                _sessionPeeks += 1;
+                              }
                             }
-                          } else {
-                            final allBlanks = tokens.where((t) => t.isBlank).map((t) => t.blankIndex).toSet();
-                            if (revealedSet.length < allBlanks.length) {
-                              _revealedBlanks[v.verseNumber] = allBlanks;
-                              _sessionPeeks += 1;
-                            }
-                          }
-                        }),
-                        child: Text('إظهار الكل', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: swatch.text)),
-                      ),
+                          }),
+                          child: Text(
+                            fullyShown ? 'إخفاء الكل' : 'إظهار الكل',
+                            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: swatch.text),
+                          ),
+                        );
+                      }),
                     ],
                   ),
                   const SizedBox(height: 4),
