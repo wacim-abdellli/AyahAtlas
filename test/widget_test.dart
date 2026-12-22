@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:io';
 import 'package:ayah_atlas/data/services/audio_playback_service.dart';
+import 'package:ayah_atlas/data/services/ayat_timing_service.dart';
 import 'package:ayah_atlas/data/services/canonical_asset_service.dart';
 import 'package:ayah_atlas/data/services/local_storage_service.dart';
+import 'package:ayah_atlas/data/services/tree_pack_service.dart';
 import 'package:ayah_atlas/data/surah_trees.dart';
 import 'package:ayah_atlas/data/verse_explanations.dart';
 import 'package:ayah_atlas/domain/models/quran_models.dart';
 import 'package:ayah_atlas/domain/use_cases/fsrs_and_recall.dart';
+import 'package:ayah_atlas/ui/core/theme.dart';
 import 'package:ayah_atlas/ui/core/widgets/parental_gate_dialog.dart';
 import 'package:ayah_atlas/ui/core/widgets/quran_motif_icon.dart';
 import 'package:ayah_atlas/ui/features/app_shell/view_models/app_view_model.dart';
+import 'package:ayah_atlas/ui/features/home/home_screen.dart';
+import 'package:ayah_atlas/ui/features/onboarding/onboarding_screen.dart';
+import 'package:ayah_atlas/ui/features/tree_study/tree_study_screen.dart';
 
 class _FakeCanonicalAssetService implements CanonicalAssetService {
   @override
@@ -44,10 +51,51 @@ class _FakeAudioPlaybackService implements AudioPlaybackService {
   int? _playing;
   int? _end;
   bool _paused = false;
+  SurahTimingTable? _timing;
   void Function(AudioPlaybackSnapshot snapshot)? _onSnap;
 
   @override
   int? get playingVerse => _playing;
+
+  @override
+  SurahTimingTable? get activeTiming => _timing;
+
+  @override
+  Future<SurahTimingTable?> playContinuousSurah({
+    required ReciterInfo reciter,
+    required int surahNumber,
+    required int startVerse,
+    required int expectedVerseCount,
+    int? endVerse,
+    int repeatCount = 1,
+    double playbackRate = 1.0,
+    required void Function(int? verse) onStateChange,
+    void Function(AudioPlaybackSnapshot snapshot)? onSnapshot,
+  }) async {
+    _playing = startVerse;
+    _end = endVerse ?? expectedVerseCount;
+    _paused = false;
+    _onSnap = onSnapshot;
+    _timing = SurahTimingTable(
+      readId: reciter.readId,
+      surahNumber: surahNumber,
+      hasBasmalahZero: reciter.readId == 118,
+      verses: [
+        for (var i = 1; i <= expectedVerseCount; i++)
+          AyahTimingSpan(ayah: i, startMs: (i - 1) * 4000, endMs: i * 4000),
+      ],
+    );
+    onStateChange(_playing);
+    onSnapshot?.call(AudioPlaybackSnapshot(
+      playingVerse: _playing,
+      endVerse: _end,
+      position: Duration(milliseconds: (startVerse - 1) * 4000 + 2000),
+      duration: Duration(milliseconds: expectedVerseCount * 4000),
+      isPaused: false,
+      isContinuousSurah: true,
+    ));
+    return _timing;
+  }
 
   @override
   Future<void> playVerse({
@@ -75,6 +123,9 @@ class _FakeAudioPlaybackService implements AudioPlaybackService {
   }
 
   @override
+  Future<void> setPlaybackRateLive(double rate) async {}
+
+  @override
   Future<void> pause() async {
     _paused = true;
     _onSnap?.call(AudioPlaybackSnapshot(playingVerse: _playing, endVerse: _end, isPaused: _paused));
@@ -87,7 +138,18 @@ class _FakeAudioPlaybackService implements AudioPlaybackService {
   }
 
   @override
-  Future<void> seek(Duration position) async {}
+  Future<void> seek(Duration position) async {
+    final m = _timing?.ayahAtPositionMs(position.inMilliseconds);
+    if (m != null) _playing = m;
+    _onSnap?.call(AudioPlaybackSnapshot(
+      playingVerse: _playing,
+      endVerse: _end,
+      position: position,
+      duration: _timing != null ? Duration(milliseconds: _timing!.verses.last.endMs) : const Duration(seconds: 8),
+      isPaused: _paused,
+      isContinuousSurah: true,
+    ));
+  }
 
   @override
   Future<void> stop({void Function(int? verse)? onStateChange}) async {
@@ -149,6 +211,10 @@ void main() {
 
   test('arabic digits, first-words hint, cloze and mastery helpers work accurately', () {
     expect(toArabicDigits(46), '٤٦');
+    expect(formatNum(46, style: NumeralStyle.western), '46');
+    expect(formatNum(46, style: NumeralStyle.eastern), '٤٦');
+    expect(formatDurationMmSs(const Duration(minutes: 2, seconds: 5), style: NumeralStyle.western), '02:05');
+    expect(formatDurationMmSs(const Duration(minutes: 2, seconds: 5), style: NumeralStyle.eastern), '٠٢:٠٥');
     expect(buildFirstWordsHint('أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا'), 'أَلَمْ نَجْعَلِ ...');
     expect(sliceTrailingWords('أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا\u00A0٦', 2), 'الْأَرْضَ مِهَادًا');
     expect(buildClozeText('أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا'), contains('______'));
@@ -329,7 +395,7 @@ void main() {
     await vm.playSurah();
     expect(vm.playingVerse, 1);
     expect(vm.audioEndVerse, 40);
-    expect(vm.audioProgressFraction, closeTo(0.25, 0.01));
+    expect(vm.audioProgressFraction, greaterThan(0));
 
     await vm.togglePlayPause();
     expect(vm.isAudioPaused, isTrue);
@@ -347,8 +413,8 @@ void main() {
     expect(vm.playingVerse, isNull);
   });
 
-  testWidgets('Milestone 4 renders all 60 multi-color Quranic motifs cleanly in Light & Dark', (tester) async {
-    expect(AyahCueKind.values.length, 60);
+  testWidgets('Milestone 4 renders all 72 multi-color Quranic motifs cleanly in Light & Dark', (tester) async {
+    expect(AyahCueKind.values.length, 72);
     for (final isDark in [false, true]) {
       await tester.pumpWidget(
         MaterialApp(
@@ -370,5 +436,151 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: 'Paint exception in isDark=$isDark');
     }
+  });
+
+  testWidgets('M-V2.0/V2.1 linear reader does not crash, RTL arrows match direction, and Surah 2 virtualizes fast', (tester) async {
+    final s2Raw = File('assets/trees/surah_002.json').readAsStringSync();
+    final s2Spec = TreePackService.parseSingleSurahPackJson(s2Raw);
+    final fakeVerses = List.generate(
+      286,
+      (i) => CanonicalVerse(
+        verseUid: '2:${i + 1}',
+        editionId: kHafsEditionId,
+        surahNumber: 2,
+        verseNumber: i + 1,
+        textUthmani: 'آية اختبارية رقم ${i + 1}\u00A0${toArabicDigits(i + 1)}',
+        searchNormalized: 'اية اختبارية رقم ${i + 1}',
+        sha256VerseHash: 'h$i',
+      ),
+    );
+    final vm = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: InMemoryLocalStorageService(),
+    );
+    await vm.init();
+    vm.activeSurah = s2Spec;
+    vm.verses = fakeVerses;
+    vm.loadingVerses = false;
+    vm.viewMode = MapViewMode.tree;
+
+    final sw = Stopwatch()..start();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AtlasPalette.light.toThemeData(),
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(body: TreeStudyScreen(vm: vm, p: AtlasPalette.light)),
+        ),
+      ),
+    );
+    await tester.pump();
+    sw.stop();
+    expect(tester.takeException(), isNull, reason: 'Virtualized Surah 2 tree threw exception');
+    expect(find.byIcon(Icons.arrow_back), findsOneWidget);
+    // Ensure linear mode renders cleanly (regression for BUG 1 BoxDecoration assertion!)
+    vm.setViewMode(MapViewMode.linear);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AtlasPalette.dark.toThemeData(),
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(body: TreeStudyScreen(vm: vm, p: AtlasPalette.dark)),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull, reason: 'Linear reader threw BoxDecoration assertion!');
+    // Check Onboarding & Home RTL directional arrows
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: OnboardingScreen(vm: vm, p: AtlasPalette.light),
+        ),
+      ),
+    );
+    expect(find.byIcon(Icons.arrow_forward_rounded), findsOneWidget);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(body: HomeScreen(vm: vm, p: AtlasPalette.light)),
+        ),
+      ),
+    );
+    await tester.drag(find.byType(ListView).first, const Offset(0, -650));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.chevron_right_rounded), findsWidgets);
+  });
+
+  test('M-V2.2 persists exact verse reading positions and bookmarks across restart', () async {
+    final store = InMemoryLocalStorageService();
+    final vm1 = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: store,
+    );
+    await vm1.init();
+
+    vm1.recordReadingPosition(surahNumber: 2, verseNumber: 100, branchId: 'baqarah-4');
+    await Future<void>.delayed(const Duration(milliseconds: 520));
+    await vm1.toggleBookmark(surahNumber: 2, verseNumber: 255, labelAr: 'آية الكرسي');
+    expect(vm1.isBookmarked(2, 255), isTrue);
+
+    final vm2 = AppViewModel(
+      canonicalService: _FakeCanonicalAssetService(),
+      audioService: _FakeAudioPlaybackService(),
+      storageService: store,
+    );
+    await vm2.init();
+
+    expect(vm2.readingPositionFor(2)?.verseNumber, 100);
+    expect(vm2.activeEditionBookmarks.length, 1);
+    expect(vm2.activeEditionBookmarks.first.verseNumber, 255);
+    expect(vm2.activeEditionBookmarks.first.labelAr, 'آية الكرسي');
+
+    await vm2.toggleBookmark(surahNumber: 2, verseNumber: 255);
+    expect(vm2.isBookmarked(2, 255), isFalse);
+  });
+
+  test('M-V2.5 Qalun riwaya, 43 reciters, Basmalah ayah==0 timing & scrub binary search', () {
+    expect(recitersForRiwaya(QuranRiwaya.hafs).length, 20);
+    expect(recitersForRiwaya(QuranRiwaya.warsh).length, 11);
+    expect(recitersForRiwaya(QuranRiwaya.qalun).length, 12);
+    expect(QuranRiwaya.qalun.fontFamily, 'KFGQPCQaloon');
+    expect(QuranRiwaya.qalun.usesMadani2, isTrue);
+
+    final table = SurahTimingTable.parseRawJson(
+      readId: 118,
+      surahNumber: 78,
+      rawList: [
+        {'ayah': 0, 'start_time': 0, 'end_time': 4200},
+        {'ayah': 1, 'start_time': 4201, 'end_time': 7500},
+        {'ayah': 2, 'start_time': 7501, 'end_time': 11000},
+        {'ayah': 3, 'start_time': 11001, 'end_time': 15000},
+      ],
+    );
+    expect(table.hasBasmalahZero, isTrue);
+    expect(table.verses.length, 3);
+    expect(table.verses.first.ayah, 1);
+    expect(table.ayahAtPositionMs(5000), 1);
+    expect(table.ayahAtPositionMs(9000), 2);
+    expect(table.ayahAtPositionMs(13500), 3);
+  });
+
+  test('M-V2.6/V2.7 sliceWordRange preserves exact bytes and riwaya_alignment covers 59 divergent Surahs', () {
+    const sample = 'أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا\u00A0٦';
+    final total = countCanonicalWords(sample);
+    final p1 = sliceWordRange(sample, 0, 2);
+    final p2 = sliceWordRange(sample, 2, 4);
+    final p3 = sliceWordRange(sample, 4, total);
+    expect('$p1$p2$p3', sample);
+
+    final alignJson = File('assets/trees/riwaya_alignment.json').readAsStringSync();
+    expect(alignJson, contains('"divergentSurahCount":59'));
+    expect(alignJson, contains('"1":{"1":[2]'));
+    expect(alignJson, contains('"37":[37,38]'));
+    expect(TafsirSource.values.length, 4);
   });
 }

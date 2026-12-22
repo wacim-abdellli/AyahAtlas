@@ -17,13 +17,18 @@ void main() {
     bundle = jsonDecode(bundleFile.readAsStringSync()) as Map<String, dynamic>;
   });
 
-  test('Unaltered KFGQPC Hafs & Warsh font files exist and match verified sizes', () {
+  test('Unaltered KFGQPC Hafs, Warsh & Qalun font files exist and match verified sizes', () {
     final hafs = File('assets/fonts/hafs.18.ttf');
     final warsh = File('assets/fonts/warsh.10.ttf');
+    final qalun = File('assets/fonts/qaloon.10.ttf');
     expect(hafs.existsSync(), isTrue);
     expect(warsh.existsSync(), isTrue);
+    expect(qalun.existsSync(), isTrue);
     expect(hafs.lengthSync(), 242368);
     expect(warsh.lengthSync(), 256048);
+    expect(qalun.lengthSync(), 260592);
+    expect(File('assets/data/quran_canonical_v3.db').existsSync(), isTrue);
+    expect(File('assets/trees/riwaya_alignment.json').existsSync(), isTrue);
   });
 
   test('Every canonical verse in Surah 78 & 79 (Hafs + Warsh) matches its SHA-256 hash', () {
