@@ -8,7 +8,7 @@
   "surah": {
     "surahNumber": 26,
     "nameAr": "سورة الشعراء",
-    "subtitleAr": "مكية • حفص 227 / ورش 226",
+    "subtitleAr": "مكية • حفص 227 / ورش 226 / قالون 226",
     "centralThemeAr": "تسلية النبي بعبرة الأنبياء وبلاغة القرآن",
     "hafsCount": 227,
     "warshCount": 226,
@@ -96,7 +96,10 @@
                 "warshVerse": 7,
                 "category": "tawhidCreation",
                 "cueKind": "heavensLayers",
-                "cueLabelAr": "آيات الخلق"
+                "cueLabelAr": "آيات الخلق",
+                "refrainGroup": "s26-ayah",
+                "refrainIndex": 1,
+                "refrainTotal": 8
               },
               {
                 "verse": 9,
@@ -255,7 +258,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى مناظرة موسى"
       },
       {
         "branchId": "s26-b2-p1",
@@ -382,7 +386,7 @@
       },
       {
         "branchId": "s26-b2-p2",
-        "titleAr": "حوار موسى مع فرعون (تتمّة)",
+        "titleAr": "حشد السحرة وبداية المناظرة الكبرى",
         "hintAr": "إقامة الحجة برب العالمين ومواجهة العصا للسحر",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -500,7 +504,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى حشد السحرة"
       },
       {
         "branchId": "s26-b3-p1",
@@ -640,18 +645,18 @@
       },
       {
         "branchId": "s26-b3-p2",
-        "titleAr": "إيمان السحرة وبداية قصة إبراهيم (تتمّة)",
+        "titleAr": "انفلاق البحر وإغراق فرعون وجنوده",
         "hintAr": "تهديد فرعون للسحرة وسؤال إبراهيم عن الأصنام",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
         "category": "prophetsStory",
         "hafsRange": [
           63,
-          72
+          68
         ],
         "warshRange": [
           63,
-          72
+          68
         ],
         "blocks": [
           {
@@ -690,7 +695,10 @@
                 "verse": 67,
                 "category": "prophetsStory",
                 "cueKind": "seaWaves",
-                "cueLabelAr": "البحر والأمواج"
+                "cueLabelAr": "البحر والأمواج",
+                "refrainGroup": "s26-ayah",
+                "refrainIndex": 2,
+                "refrainTotal": 8
               },
               {
                 "verse": 68,
@@ -699,7 +707,26 @@
                 "cueLabelAr": "الملك والعرش"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "الانتقال إلى انفلاق البحر"
+      },
+      {
+        "branchId": "s26-b4-p1",
+        "titleAr": "صفات الرب وتكذيب الضعفاء",
+        "hintAr": "مناجاة إبراهيم بالهداية والشفاء واللسان الصادق",
+        "colorKey": "indigo",
+        "headerCue": "bookKitab",
+        "category": "hereafterUnseen",
+        "hafsRange": [
+          69,
+          84
+        ],
+        "warshRange": [
+          69,
+          84
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
@@ -731,25 +758,7 @@
               "cueKind": "question",
               "cueLabelAr": "التساؤل والتدبر"
             }
-          }
-        ]
-      },
-      {
-        "branchId": "s26-b4-p1",
-        "titleAr": "صفات الرب وتكذيب الضعفاء",
-        "hintAr": "مناجاة إبراهيم بالهداية والشفاء واللسان الصادق",
-        "colorKey": "indigo",
-        "headerCue": "bookKitab",
-        "category": "hereafterUnseen",
-        "hafsRange": [
-          73,
-          84
-        ],
-        "warshRange": [
-          73,
-          84
-        ],
-        "blocks": [
+          },
           {
             "type": "fork",
             "slots": [
@@ -847,7 +856,7 @@
       },
       {
         "branchId": "s26-b4-p2",
-        "titleAr": "صفات الرب وتكذيب الضعفاء (تتمّة)",
+        "titleAr": "دعاء إبراهيم بالجنة واللسان الصادق",
         "hintAr": "مناجاة إبراهيم بالهداية والشفاء واللسان الصادق",
         "colorKey": "indigo",
         "headerCue": "bookKitab",
@@ -953,7 +962,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى دعاء إبراهيم بالجنة"
       },
       {
         "branchId": "s26-b5-p1",
@@ -1024,7 +1034,10 @@
                 "verse": 103,
                 "category": "prophetsStory",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "خبر الرسل"
+                "cueLabelAr": "خبر الرسل",
+                "refrainGroup": "s26-ayah",
+                "refrainIndex": 3,
+                "refrainTotal": 8
               },
               {
                 "verse": 104,
@@ -1068,7 +1081,7 @@
       },
       {
         "branchId": "s26-b5-p2",
-        "titleAr": "ندم الضالين وقصة نوح عليه السلام (تتمّة)",
+        "titleAr": "إخلاص نوح ونجاة الفلك والمؤمنين",
         "hintAr": "إفلاس الأصنام وتكرار «إن في ذلك لآية» مع نوح",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -1174,7 +1187,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى إخلاص نوح"
       },
       {
         "branchId": "s26-b6-p1",
@@ -1199,7 +1213,10 @@
                 "verse": 121,
                 "cueKind": "bookKitab",
                 "category": "prophetsStory",
-                "cueLabelAr": "الكتاب والقرآن"
+                "cueLabelAr": "الكتاب والقرآن",
+                "refrainGroup": "s26-ayah",
+                "refrainIndex": 4,
+                "refrainTotal": 8
               },
               {
                 "verse": 122,
@@ -1289,7 +1306,7 @@
       },
       {
         "branchId": "s26-b6-p2",
-        "titleAr": "قصة هود وعاد وقوم صالح (تتمّة)",
+        "titleAr": "تذكير هود بنعم الأنعام والأبناء",
         "hintAr": "تكرار «إني لكم رسول أمين» وبيان بطلان الجبارين",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -1356,7 +1373,10 @@
                 "verse": 139,
                 "category": "prophetsStory",
                 "cueKind": "stormWind",
-                "cueLabelAr": "الرياح والعواصف"
+                "cueLabelAr": "الرياح والعواصف",
+                "refrainGroup": "s26-ayah",
+                "refrainIndex": 5,
+                "refrainTotal": 8
               },
               {
                 "verse": 140,
@@ -1395,7 +1415,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى تذكير هود بنعم الأنعام"
       },
       {
         "branchId": "s26-b7-p1",
@@ -1510,7 +1531,7 @@
       },
       {
         "branchId": "s26-b7-p2",
-        "titleAr": "ثمود ولوط عليهما السلام (تتمّة)",
+        "titleAr": "عقر الناقة ونداء لوط في سدوم",
         "hintAr": "عقر الناقة وإنذار سدوم ونجاة الصالحين",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -1537,7 +1558,10 @@
                 "verse": 158,
                 "category": "prophetsStory",
                 "cueKind": "thunderSign",
-                "cueLabelAr": "الرعد والبرق"
+                "cueLabelAr": "الرعد والبرق",
+                "refrainGroup": "s26-ayah",
+                "refrainIndex": 6,
+                "refrainTotal": 8
               },
               {
                 "verse": 159,
@@ -1616,7 +1640,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى عقر الناقة"
       },
       {
         "branchId": "s26-b8-p1",
@@ -1676,7 +1701,10 @@
                 "verse": 174,
                 "category": "prophetsStory",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "خبر الرسل"
+                "cueLabelAr": "خبر الرسل",
+                "refrainGroup": "s26-ayah",
+                "refrainIndex": 7,
+                "refrainTotal": 8
               }
             ]
           },
@@ -1731,7 +1759,7 @@
       },
       {
         "branchId": "s26-b8-p2",
-        "titleAr": "شعيب وأصحاب الأيكة (تتمّة)",
+        "titleAr": "وفاء الكيل والميزان في مدين",
         "hintAr": "وفاء الكيل والميزان والعدل وبداية تنزيل القرآن",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -1821,7 +1849,10 @@
                 "verse": 190,
                 "category": "prophetsStory",
                 "cueKind": "bookKitab",
-                "cueLabelAr": "خبر الرسل"
+                "cueLabelAr": "خبر الرسل",
+                "refrainGroup": "s26-ayah",
+                "refrainIndex": 8,
+                "refrainTotal": 8
               },
               {
                 "verse": 191,
@@ -1837,7 +1868,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى وفاء الكيل"
       },
       {
         "branchId": "s26-b9-p1",
@@ -1952,7 +1984,7 @@
       },
       {
         "branchId": "s26-b9-p2",
-        "titleAr": "الروح الأمين والإنذار بالعشيرة (تتمّة)",
+        "titleAr": "تلاشي المتاع وإنذار العشيرة الأقربين",
         "hintAr": "تنزيل القرآن باللسان العربي المبين وأمر التواضع للمؤمنين",
         "colorKey": "indigo",
         "headerCue": "bookKitab",
@@ -2065,7 +2097,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى تلاشي المتاع"
       },
       {
         "branchId": "s26-b10",

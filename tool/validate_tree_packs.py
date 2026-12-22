@@ -201,10 +201,13 @@ def main():
                             slots_with_cue += 1
 
         if strict_v3:
+            sub = surah.get("subtitleAr", "")
+            if "قالون" not in sub or "مرجع التصميم" in sub or "السورة الرائدة" in sub:
+                errors.append(f"Surah {s_no:03d}: bad subtitleAr '{sub}'")
             for b in surah["branches"]:
                 t = b["titleAr"].strip()
                 h = b.get("hintAr", "").strip()
-                if GENERIC_TITLE_RE.search(t) or "مقطع" in t or any(gp in t or gp in h for gp in GENERIC_PHRASES):
+                if GENERIC_TITLE_RE.search(t) or "مقطع" in t or "(تتمّة)" in t or any(gp in t or gp in h for gp in GENERIC_PHRASES):
                     errors.append(f"Surah {s_no:03d}: generic title/hint '{t}' in {b['branchId']}")
                 span = b["hafsRange"][1] - b["hafsRange"][0] + 1
                 if span > 18 and not b.get("narrativeUnit"):

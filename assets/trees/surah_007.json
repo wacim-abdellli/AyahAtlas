@@ -8,7 +8,7 @@
   "surah": {
     "surahNumber": 7,
     "nameAr": "سورة الأعراف",
-    "subtitleAr": "مكية • 206 آية",
+    "subtitleAr": "مكية • 206 آية (حفص، ورش، قالون)",
     "centralThemeAr": "الصراع بين الحق والباطل وسنن الأمم السابقة",
     "hafsCount": 206,
     "warshCount": 206,
@@ -255,7 +255,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى طرد إبليس"
       },
       {
         "branchId": "s7-b2-p1",
@@ -399,7 +400,7 @@
       },
       {
         "branchId": "s7-b2-p2",
-        "titleAr": "نداءات بني آدم الأربعة والموازين (تتمّة)",
+        "titleAr": "جزاء المفترين وحوار الجنة والنار",
         "hintAr": "اللباس والزينة والرسل وتحذير الشيطان ومقابلة أهل الجنة والنار",
         "colorKey": "deepGold",
         "headerCue": "bookKitab",
@@ -525,7 +526,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى جزاء المفترين"
       },
       {
         "branchId": "s7-b3-p1",
@@ -656,7 +658,7 @@
       },
       {
         "branchId": "s7-b3-p2",
-        "titleAr": "أهل الأعراف ونوح وهود (تتمّة)",
+        "titleAr": "نجاة نوح ودعوة هود في عاد",
         "hintAr": "الحوار بين الجنة والنار وقصتي نوح وهود عليهما السلام",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -786,7 +788,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى نجاة نوح"
       },
       {
         "branchId": "s7-b4-p1",
@@ -921,7 +924,7 @@
       },
       {
         "branchId": "s7-b4-p2",
-        "titleAr": "صالح ولوط وشعيب عليهم السلام (تتمّة)",
+        "titleAr": "دعوة شعيب وسنة أخذ القرى",
         "hintAr": "إنذار ثمود وسدوم ومدين وسنة الأخذ بالعذاب",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -1047,7 +1050,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى دعوة شعيب"
       },
       {
         "branchId": "s7-b5-p1",
@@ -1174,7 +1178,7 @@
       },
       {
         "branchId": "s7-b5-p2",
-        "titleAr": "سنن القرى وموسى وفرعون (تتمّة)",
+        "titleAr": "مناظرة السحرة وإلقاء العصا",
         "hintAr": "مصير المكذبين ومناظرة موسى عليه السلام مع فرعون والسحرة",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -1292,7 +1296,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى مناظرة السحرة"
       },
       {
         "branchId": "s7-b6-p1",
@@ -1419,7 +1424,7 @@
       },
       {
         "branchId": "s7-b6-p2",
-        "titleAr": "إيمان السحرة والألواح وميقات الطور (تتمّة)",
+        "titleAr": "الطوفان وآيات آل فرعون والميقات",
         "hintAr": "ثبات السحرة وهلاك آل فرعون وتكليم موسى ربه",
         "colorKey": "slateTeal",
         "headerCue": "bookKitab",
@@ -1538,7 +1543,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى الطوفان"
       },
       {
         "branchId": "s7-b7-p1",
@@ -1549,11 +1555,11 @@
         "category": "prophetsStory",
         "hafsRange": [
           145,
-          156
+          153
         ],
         "warshRange": [
           145,
-          156
+          153
         ],
         "blocks": [
           {
@@ -1624,7 +1630,26 @@
                 "cueLabelAr": "الرحمة والمغفرة"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع"
+      },
+      {
+        "branchId": "s7-b7-p2",
+        "titleAr": "بشارة النبي الأمي وميثاق السبطين",
+        "hintAr": "الألواح وعبادة العجل واختيار السبعين وبشارة النبي الأمي",
+        "colorKey": "slateTeal",
+        "headerCue": "bookKitab",
+        "category": "prophetsStory",
+        "hafsRange": [
+          154,
+          168
+        ],
+        "warshRange": [
+          154,
+          168
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
@@ -1647,26 +1672,7 @@
                 "cueLabelAr": "الخلق والأطوار"
               }
             ]
-          }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع"
-      },
-      {
-        "branchId": "s7-b7-p2",
-        "titleAr": "أحداث بني إسرائيل وأخذ الميثاق (تتمّة)",
-        "hintAr": "الألواح وعبادة العجل واختيار السبعين وبشارة النبي الأمي",
-        "colorKey": "slateTeal",
-        "headerCue": "bookKitab",
-        "category": "prophetsStory",
-        "hafsRange": [
-          157,
-          168
-        ],
-        "warshRange": [
-          157,
-          168
-        ],
-        "blocks": [
+          },
           {
             "type": "fork",
             "slots": [
@@ -1760,7 +1766,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى بشارة النبي الأمي"
       },
       {
         "branchId": "s7-b8-p1",
@@ -1875,7 +1882,7 @@
       },
       {
         "branchId": "s7-b8-p2",
-        "titleAr": "خلوف السوء والميثاق والأمثال (تتمّة)",
+        "titleAr": "أهل الحق ومشهد العجز في الأصنام",
         "hintAr": "فتنة السبت وميثاق الذرية ومثل الذي انسلخ من الآيات",
         "colorKey": "terracotta",
         "headerCue": "bookKitab",
@@ -1981,7 +1988,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى أهل الحق"
       },
       {
         "branchId": "s7-b9",

@@ -8,7 +8,7 @@
   "surah": {
     "surahNumber": 17,
     "nameAr": "سورة الإسراء",
-    "subtitleAr": "مكية • حفص 111 / ورش 110",
+    "subtitleAr": "مكية • حفص 111 / ورش 110 / قالون 110",
     "centralThemeAr": "عظمة القرآن وبر الوالدين والسمو الأخلاقي",
     "hafsCount": 111,
     "warshCount": 110,
@@ -648,11 +648,11 @@
         "headerCue": "bookKitab",
         "hafsRange": [
           73,
-          90
+          87
         ],
         "warshRange": [
           73,
-          90
+          87
         ],
         "blocks": [
           {
@@ -769,7 +769,27 @@
                 "cueLabelAr": "الخلق والأطوار"
               }
             ]
-          },
+          }
+        ],
+        "transitionFromPrevAr": "انتقال متتابع",
+        "category": "hereafterUnseen"
+      },
+      {
+        "branchId": "s17-b6-p1",
+        "titleAr": "مطالب المعاندين وتسع آيات موسى",
+        "hintAr": "رد اقتراحات التعجيز وإشهاد الله على الرسالة وحوار فرعون",
+        "colorKey": "amberOchre",
+        "headerCue": "compassQibla",
+        "category": "prophetsStory",
+        "hafsRange": [
+          88,
+          102
+        ],
+        "warshRange": [
+          88,
+          102
+        ],
+        "blocks": [
           {
             "type": "fork",
             "slots": [
@@ -792,27 +812,7 @@
                 "cueLabelAr": "النداء والبلاغ"
               }
             ]
-          }
-        ],
-        "transitionFromPrevAr": "انتقال متتابع",
-        "category": "hereafterUnseen"
-      },
-      {
-        "branchId": "s17-b6-p1",
-        "titleAr": "مطالب المعاندين وتسع آيات موسى",
-        "hintAr": "رد اقتراحات التعجيز وإشهاد الله على الرسالة وحوار فرعون",
-        "colorKey": "amberOchre",
-        "headerCue": "compassQibla",
-        "category": "prophetsStory",
-        "hafsRange": [
-          91,
-          102
-        ],
-        "warshRange": [
-          91,
-          102
-        ],
-        "blocks": [
+          },
           {
             "type": "fork",
             "slots": [
@@ -998,7 +998,8 @@
               }
             ]
           }
-        ]
+        ],
+        "transitionFromPrevAr": "الانتقال إلى هلاك فرعون"
       }
     ]
   }
