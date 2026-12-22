@@ -256,7 +256,74 @@ MotifCategory motifCategoryFor(AyahCueKind kind) => switch (kind) {
         MotifCategory.mercyRefuge,
     };
 
-/// Multi-color layered vector medallion for every Quranic motif.
+/// 58 curated, MIT-licensed Microsoft Fluent UI Emoji 3D illustrations bundled
+/// offline inside `assets/motifs/<name>.webp` (~234 KB total).
+/// Remaining 14 abstract/sacred concepts (`heavensLayers`, `prayerMat`, `duaHands`,
+/// `angelStream`, `ranksMajesty`, `nidaCallBanner`, `trumpetHour`, `echoVoice`,
+/// `pairs`, `staffSign`, `covenantSeal`, `truthMirror`, `communityCircle`,
+/// `handsCharity`) render via our custom dignified frameless vector scenes.
+const Set<String> kFluentSpriteMotifs = {
+  'birdFlock',
+  'bookKitab',
+  'camelDesert',
+  'clockHour',
+  'compassQibla',
+  'contractScroll',
+  'crescentMonth',
+  'crownHonor',
+  'crownKingdom',
+  'cupPure',
+  'dawnLight',
+  'dawnStar',
+  'dayDawn',
+  'earthPath',
+  'eclipseShadow',
+  'emphasisCheck',
+  'familyHome',
+  'gardenTree',
+  'gateParadise',
+  'grainSprout',
+  'heartPulse',
+  'honeyBee',
+  'hourglassTime',
+  'kaabaHouse',
+  'keyOpening',
+  'lanternLight',
+  'lighthouseGuide',
+  'mercyDrop',
+  'mirageWaves',
+  'mosqueDome',
+  'mountainCave',
+  'mountains',
+  'nightMoon',
+  'oliveBranch',
+  'oliveFig',
+  'palmDate',
+  'pathStraight',
+  'penScroll',
+  'question',
+  'rainCloud',
+  'rockSplit',
+  'ropeHold',
+  'scalesJustice',
+  'seaWaves',
+  'seedGrowth',
+  'shieldRefuge',
+  'shipArk',
+  'skyGates',
+  'sleepRest',
+  'spiderWeb',
+  'starNight',
+  'stonePebble',
+  'stormWind',
+  'sunLamp',
+  'thunderSign',
+  'warningFlame',
+  'waterPasture',
+  'waterSpring',
+};
+
+/// Multi-color layered vector medallion or frameless 3D storybook illustration for every Quranic motif.
 /// Pass [monochromeOverride] (e.g., `Colors.white`) when rendered on saturated branch headers.
 class QuranMotifIcon extends StatelessWidget {
   const QuranMotifIcon({
@@ -296,6 +363,9 @@ class QuranMotifIcon extends StatelessWidget {
 
     final bg = backgroundColor ?? (dark ? const Color(0xFF131A26) : Colors.white);
 
+    final useFluentSprite =
+        stickerMode && monochromeOverride == null && kFluentSpriteMotifs.contains(kind.name);
+
     final badge = stickerMode && monochromeOverride == null
         ? Container(
             width: size,
@@ -304,20 +374,36 @@ class QuranMotifIcon extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  mp.halo.withValues(alpha: dark ? 0.36 : 0.42),
+                  mp.halo.withValues(alpha: dark ? 0.34 : 0.42),
                   mp.halo.withValues(alpha: 0.0),
                 ],
               ),
             ),
-            padding: EdgeInsets.all(size * 0.04),
-            child: CustomPaint(
-              painter: _QuranMotifPainter(
-                kind: kind,
-                palette: mp,
-                stickerMode: true,
-                isDark: dark,
-              ),
-            ),
+            padding: EdgeInsets.all(useFluentSprite ? size * 0.02 : size * 0.04),
+            child: useFluentSprite
+                ? Image.asset(
+                    'assets/motifs/${kind.name}.webp',
+                    width: size,
+                    height: size,
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.medium,
+                    errorBuilder: (_, _, _) => CustomPaint(
+                      painter: _QuranMotifPainter(
+                        kind: kind,
+                        palette: mp,
+                        stickerMode: true,
+                        isDark: dark,
+                      ),
+                    ),
+                  )
+                : CustomPaint(
+                    painter: _QuranMotifPainter(
+                      kind: kind,
+                      palette: mp,
+                      stickerMode: true,
+                      isDark: dark,
+                    ),
+                  ),
           )
         : Container(
             width: size,
