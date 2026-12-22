@@ -7,7 +7,6 @@ import '../../core/design_system/atlas_typography.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/ayah_visual_cue.dart';
 import '../../core/widgets/go_to_ayah_sheet.dart';
-import '../../core/widgets/immersive_quran_player.dart';
 import '../../core/widgets/pure_mushaf_view.dart';
 import '../../core/widgets/surah_mind_map_tree.dart';
 import '../../core/widgets/verse_study_sheet.dart';
@@ -45,7 +44,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.p;
 
-  void _jumpToVerse(int verseNum) {
+  void _jumpToVerse(int verseNum, {MapViewMode? switchToMode}) {
     String? branchId;
     for (final b in vm.activeSurah.branches) {
       final r = vm.isWarsh ? b.warshRange : b.hafsRange;
@@ -53,6 +52,9 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
         branchId = b.branchId;
         break;
       }
+    }
+    if (switchToMode != null && vm.viewMode != switchToMode) {
+      vm.setViewMode(switchToMode);
     }
     setState(() {
       _jumpBranchId = branchId;
@@ -65,6 +67,78 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
       surahNumber: vm.activeSurah.surahNumber,
       verseNumber: verseNum,
       branchId: branchId,
+    );
+    // Clear the subtle highlight ring smoothly after 3 seconds.
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted && _highlightedVerse == verseNum) {
+        setState(() => _highlightedVerse = null);
+      }
+    });
+  }
+
+  String? _branchTitleForVerse(int verseNum) {
+    for (final b in vm.activeSurah.branches) {
+      final r = vm.isWarsh ? b.warshRange : b.hafsRange;
+      if (verseNum >= r.$1 && verseNum <= r.$2) {
+        return b.titleAr;
+      }
+    }
+    return null;
+  }
+
+  void _openModePickerSheet() {
+    final modes = [
+      (MapViewMode.tree, Icons.account_tree_rounded, 'شجرة تفاعلية', 'آيات متفرعة مع مقابلات وروابط المعاني'),
+      (MapViewMode.canvas, Icons.hub_outlined, 'لوحة شجرية', 'عرض واسع للمقطع مع تكبير أو تمرير مباشر'),
+      (MapViewMode.overview, Icons.table_rows_rounded, 'جدول المقاطع', 'فهرس تفصيلي مع التقدّم والانتقال السريع'),
+      (MapViewMode.linear, Icons.menu_book_rounded, 'مصحف متسلسل', 'قراءة قرآنية نقية بالرسم العثماني'),
+    ];
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: p.bgSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AtlasRadii.lg)),
+      ),
+      builder: (ctx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('اختر طريقة العرض', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
+              const SizedBox(height: 10),
+              for (final (mode, icon, title, sub) in modes) ...[
+                Material(
+                  color: vm.viewMode == mode ? p.brandPrimary.withValues(alpha: 0.10) : Colors.transparent,
+                  borderRadius: AtlasRadii.mdBorder,
+                  child: ListTile(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: AtlasRadii.mdBorder,
+                      side: BorderSide(
+                        color: vm.viewMode == mode ? p.brandPrimary : p.borderSubtle,
+                        width: vm.viewMode == mode ? 1.4 : 0.8,
+                      ),
+                    ),
+                    leading: Icon(icon, color: p.brandPrimary, size: 22),
+                    title: Text(title, style: TextStyle(fontWeight: FontWeight.w800, color: p.textPrimary, fontSize: 14.5)),
+                    subtitle: Text(sub, style: TextStyle(fontSize: 11.5, color: p.textSecondary)),
+                    trailing: vm.viewMode == mode
+                        ? Icon(Icons.check_circle_rounded, color: p.brandPrimary, size: 20)
+                        : null,
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      vm.setViewMode(mode);
+                    },
+                  ),
+                ),
+                const SizedBox(height: 7),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -124,71 +198,110 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: p.bgSurface,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(AtlasRadii.lg)),
       ),
-      builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('إعدادات العرض', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
-              const SizedBox(height: 14),
-              Text('حجم الخط القرآني', style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w700)),
-              const SizedBox(height: AtlasSpacing.xs),
-              Row(
-                children: [
-                  for (final entry in [(0.86, 'صغير'), (1.0, 'وسط'), (1.16, 'كبير')])
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: ChoiceChip(
-                          label: Center(child: Text(entry.$2)),
-                          selected: (vm.fontScale - entry.$1).abs() < 0.05,
-                          selectedColor: p.brandPrimary,
-                          labelStyle: TextStyle(
-                            color: (vm.fontScale - entry.$1).abs() < 0.05 ? p.brandPrimaryText : p.textPrimary,
-                            fontWeight: FontWeight.w700,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 26),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('إعدادات العرض والألوان', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
+                const SizedBox(height: 12),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  activeThumbColor: p.brandPrimary,
+                  title: Text('رموز القصة بجانب الآيات', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                  subtitle: Text('إظهار أو إخفاء الأيقونات التوضيحية في الشجرة واللوحة', style: TextStyle(fontSize: 11.5, color: p.textMuted)),
+                  value: _showStoryIcons,
+                  onChanged: (v) {
+                    setState(() => _showStoryIcons = v);
+                    setSheetState(() {});
+                  },
+                ),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  activeThumbColor: p.brandPrimary,
+                  title: Text('وضع الحفظ والإخفاء', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                  subtitle: Text('شريط إظهار أول كلمة، فراغات، أو إخفاء كامل', style: TextStyle(fontSize: 11.5, color: p.textMuted)),
+                  value: _memorizeMode,
+                  onChanged: (v) {
+                    setState(() => _memorizeMode = v);
+                    if (!v) vm.setHideMode(TreeHideMode.full);
+                    setSheetState(() {});
+                  },
+                ),
+                const Divider(height: 18),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.palette_outlined, color: p.brandPrimary),
+                  title: Text('دليل الألوان والمحاور', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.textPrimary)),
+                  subtitle: Text('معاني ألوان النداء، الكون، الجنة، الإنذار، والقصص', style: TextStyle(fontSize: 11.5, color: p.textMuted)),
+                  trailing: Icon(Icons.chevron_left_rounded, color: p.textMuted),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    showColorLegendSheet(context: context, palette: p);
+                  },
+                ),
+                const SizedBox(height: 10),
+                Text('حجم الخط القرآني', style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w700)),
+                const SizedBox(height: AtlasSpacing.xs),
+                Row(
+                  children: [
+                    for (final entry in [(0.86, 'صغير'), (1.0, 'وسط'), (1.16, 'كبير')])
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: ChoiceChip(
+                            label: Center(child: Text(entry.$2)),
+                            selected: (vm.fontScale - entry.$1).abs() < 0.05,
+                            selectedColor: p.brandPrimary,
+                            labelStyle: TextStyle(
+                              color: (vm.fontScale - entry.$1).abs() < 0.05 ? p.brandPrimaryText : p.textPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            onSelected: (_) {
+                              vm.setFontScale(entry.$1);
+                              setSheetState(() {});
+                            },
                           ),
-                          onSelected: (_) {
-                            vm.setFontScale(entry.$1);
-                            Navigator.pop(ctx);
-                          },
                         ),
                       ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: AtlasSpacing.md),
-              Text('مستوى الأيقونات والبساطة', style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w700)),
-              const SizedBox(height: AtlasSpacing.xs),
-              Wrap(
-                spacing: AtlasSpacing.xs,
-                children: [
-                  for (final entry in [
-                    (ComplexityLevel.simple, 'مبسّط (مع أسماء الأيقونات)'),
-                    (ComplexityLevel.standard, 'قياسي'),
-                    (ComplexityLevel.advanced, 'متقدم (بدون أيقونات)'),
-                  ])
-                    ChoiceChip(
-                      label: Text(entry.$2),
-                      selected: vm.complexity == entry.$1,
-                      selectedColor: p.brandPrimary,
-                      labelStyle: TextStyle(
-                        color: vm.complexity == entry.$1 ? p.brandPrimaryText : p.textPrimary,
-                        fontWeight: FontWeight.w600,
+                  ],
+                ),
+                const SizedBox(height: AtlasSpacing.md),
+                Text('حجم الرموز والبساطة', style: AtlasTypography.caption(p.textMuted, weight: FontWeight.w700)),
+                const SizedBox(height: AtlasSpacing.xs),
+                Wrap(
+                  spacing: AtlasSpacing.xs,
+                  children: [
+                    for (final entry in [
+                      (ComplexityLevel.simple, 'مبسّط'),
+                      (ComplexityLevel.standard, 'قياسي'),
+                      (ComplexityLevel.advanced, 'مدمج'),
+                    ])
+                      ChoiceChip(
+                        label: Text(entry.$2),
+                        selected: vm.complexity == entry.$1,
+                        selectedColor: p.brandPrimary,
+                        labelStyle: TextStyle(
+                          color: vm.complexity == entry.$1 ? p.brandPrimaryText : p.textPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        onSelected: (_) {
+                          vm.setComplexity(entry.$1);
+                          setSheetState(() {});
+                        },
                       ),
-                      onSelected: (_) {
-                        vm.setComplexity(entry.$1);
-                        Navigator.pop(ctx);
-                      },
-                    ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -252,70 +365,43 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                         ),
                       ),
                       IconButton(
-                        onPressed: () {
-                          if (vm.playingVerse != null) {
-                            showImmersiveQuranPlayer(context: context, vm: vm, palette: p);
-                          } else {
-                            vm.playSurah();
-                          }
-                        },
-                        tooltip: 'المشغّل الصوتي',
-                        icon: Icon(
-                          vm.playingVerse != null && !vm.isAudioPaused
-                              ? Icons.graphic_eq_rounded
-                              : Icons.play_circle_filled_rounded,
-                          color: p.brandPrimary,
-                          size: 25,
-                        ),
-                        visualDensity: VisualDensity.compact,
-                      ),
-                      IconButton(
                         onPressed: _openGoToAyah,
-                        tooltip: 'انتقال إلى آية',
-                        icon: Icon(Icons.numbers_rounded, color: p.brandPrimary, size: 22),
+                        tooltip: 'بحث أو انتقال إلى آية',
+                        icon: Icon(Icons.search_rounded, color: p.brandPrimary, size: 23),
                         visualDensity: VisualDensity.compact,
                       ),
                       IconButton(
                         onPressed: _openDisplaySheet,
-                        tooltip: 'إعدادات العرض',
+                        tooltip: 'إعدادات العرض والألوان',
                         icon: Icon(Icons.tune_rounded, color: p.brandPrimary, size: 21),
                         visualDensity: VisualDensity.compact,
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: 36,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 6),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 0, 10, 7),
+                    child: Row(
                       children: [
                         _toolPill(
                           icon: switch (vm.viewMode) {
                             MapViewMode.tree => Icons.account_tree_rounded,
                             MapViewMode.canvas => Icons.hub_outlined,
-                            MapViewMode.overview => Icons.view_agenda_outlined,
+                            MapViewMode.overview => Icons.table_rows_rounded,
                             MapViewMode.linear => Icons.menu_book_rounded,
                           },
                           label: switch (vm.viewMode) {
                             MapViewMode.tree => 'شجرة ▾',
                             MapViewMode.canvas => 'لوحة ▾',
-                            MapViewMode.overview => 'مخطط ▾',
-                            MapViewMode.linear => 'متسلسل ▾',
+                            MapViewMode.overview => 'جدول ▾',
+                            MapViewMode.linear => 'مصحف ▾',
                           },
-                          onTap: () {
-                            final next = switch (vm.viewMode) {
-                              MapViewMode.tree => MapViewMode.canvas,
-                              MapViewMode.canvas => MapViewMode.overview,
-                              MapViewMode.overview => MapViewMode.linear,
-                              MapViewMode.linear => MapViewMode.tree,
-                            };
-                            vm.setViewMode(next);
-                          },
+                          active: true,
+                          onTap: _openModePickerSheet,
                         ),
                         const SizedBox(width: 6),
                         _toolPill(
                           icon: Icons.format_list_bulleted_rounded,
-                          label: 'فهرس المقاطع (${formatNum(vm.activeSurah.branches.length)})',
+                          label: 'فهرس (${formatNum(vm.activeSurah.branches.length)})',
                           onTap: () async {
                             final chosen = await showSurahSectionsSheet(
                               context: context,
@@ -333,32 +419,31 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                             }
                           },
                         ),
+                        const Spacer(),
                         if (vm.viewMode == MapViewMode.tree || vm.viewMode == MapViewMode.canvas) ...[
-                          const SizedBox(width: 6),
-                          _toolPill(
+                          _iconToggleChip(
                             icon: _showStoryIcons ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined,
-                            label: 'رموز القصة',
+                            tooltip: 'رموز القصة',
                             active: _showStoryIcons,
                             onTap: () => setState(() => _showStoryIcons = !_showStoryIcons),
                           ),
                           const SizedBox(width: 6),
-                          _toolPill(
+                          _iconToggleChip(
                             icon: _memorizeMode ? Icons.visibility_off_rounded : Icons.visibility_off_outlined,
-                            label: 'وضع الحفظ',
+                            tooltip: 'وضع الحفظ',
                             active: _memorizeMode,
                             onTap: () {
                               setState(() => _memorizeMode = !_memorizeMode);
                               if (!_memorizeMode) vm.setHideMode(TreeHideMode.full);
                             },
                           ),
-                          const SizedBox(width: 6),
-                          _toolPill(
+                        ] else
+                          _iconToggleChip(
                             icon: Icons.palette_outlined,
-                            label: _categoryFilter != null ? _categoryFilter!.labelAr : 'دليل الألوان',
-                            active: _categoryFilter != null,
+                            tooltip: 'دليل الألوان',
+                            active: false,
                             onTap: () => showColorLegendSheet(context: context, palette: p),
                           ),
-                        ],
                       ],
                     ),
                   ),
@@ -367,38 +452,66 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
             ),
 
             if (showResumeBanner)
-              Container(
-                margin: const EdgeInsets.fromLTRB(12, 6, 12, 2),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                decoration: BoxDecoration(
-                  color: p.swatch(ThematicColorKey.deepGold).fill,
-                  borderRadius: AtlasRadii.mdBorder,
-                  border: Border.all(color: p.brandAccent.withValues(alpha: 0.55)),
-                ),
-                child: Row(
-                  children: [
-                    Icon(Icons.history_rounded, size: 17, color: p.brandAccent),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'توقفت عند الآية ${formatNum(savedPos.verseNumber)}',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: p.swatch(ThematicColorKey.deepGold).text),
-                      ),
+              Builder(
+                builder: (_) {
+                  final bTitle = _branchTitleForVerse(savedPos.verseNumber);
+                  return Container(
+                    margin: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: p.swatch(ThematicColorKey.deepGold).fill,
+                      borderRadius: AtlasRadii.mdBorder,
+                      border: Border.all(color: p.brandAccent.withValues(alpha: 0.55)),
                     ),
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        visualDensity: VisualDensity.compact,
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                      ),
-                      onPressed: () => _jumpToVerse(savedPos.verseNumber),
-                      child: Text('استأنف', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.brandPrimary)),
+                    child: Row(
+                      children: [
+                        Icon(Icons.history_rounded, size: 17, color: p.brandAccent),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'توقفت عند الآية ${formatNum(savedPos.verseNumber)}',
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: p.swatch(ThematicColorKey.deepGold).text),
+                              ),
+                              if (bTitle != null)
+                                Text(
+                                  bTitle,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: p.textSecondary),
+                                ),
+                            ],
+                          ),
+                        ),
+                        FilledButton.tonal(
+                          style: FilledButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            backgroundColor: p.brandPrimary,
+                            foregroundColor: p.brandPrimaryText,
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                          ),
+                          onPressed: () => _jumpToVerse(
+                            savedPos.verseNumber,
+                            switchToMode: vm.viewMode == MapViewMode.overview ? MapViewMode.tree : null,
+                          ),
+                          child: const Text('استأنف', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800)),
+                        ),
+                        const SizedBox(width: 6),
+                        InkWell(
+                          borderRadius: BorderRadius.circular(999),
+                          onTap: () => setState(() => _resumeBannerDismissed = true),
+                          child: Padding(
+                            padding: const EdgeInsets.all(2),
+                            child: Icon(Icons.close, size: 16, color: p.textMuted),
+                          ),
+                        ),
+                      ],
                     ),
-                    InkWell(
-                      onTap: () => setState(() => _resumeBannerDismissed = true),
-                      child: Icon(Icons.close, size: 16, color: p.textMuted),
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
 
             if (!audioRes.available)
@@ -440,6 +553,14 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                               revealedVerses: vm.revealedVerses,
                               showStoryIcons: _showStoryIcons,
                               initialBranchId: _jumpBranchId ?? vm.focusBranchId,
+                              onBranchChanged: (branch) {
+                                final r = vm.isWarsh ? branch.warshRange : branch.hafsRange;
+                                vm.recordReadingPosition(
+                                  surahNumber: vm.activeSurah.surahNumber,
+                                  verseNumber: r.$1,
+                                  branchId: branch.branchId,
+                                );
+                              },
                               onPlayVerse: vm.playVerse,
                               onPlayBranch: vm.playBranch,
                               onPeekVerse: vm.peekVerse,
@@ -561,6 +682,10 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                   playingVerse: vm.playingVerse,
                                   highlightedVerse: _highlightedVerse,
                                   onTapVerse: (verse) {
+                                    vm.recordReadingPosition(
+                                      surahNumber: vm.activeSurah.surahNumber,
+                                      verseNumber: verse.verseNumber,
+                                    );
                                     final sw = p.swatch(ThematicColorKey.deepGold);
                                     showVerseStudySheet(
                                       context: context,
@@ -584,63 +709,7 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                     );
                                   },
                                 )
-                              : ListView.builder(
-                                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
-                                  itemCount: vm.activeSurah.branches.length,
-                                  itemBuilder: (context, i) {
-                                    final b = vm.activeSurah.branches[i];
-                                    final sw = p.swatch(b.colorKey);
-                                    final r = vm.isWarsh ? b.warshRange : b.hafsRange;
-                                    return Container(
-                                      margin: const EdgeInsets.symmetric(vertical: 5),
-                                      padding: const EdgeInsets.all(14),
-                                      decoration: BoxDecoration(
-                                        gradient: sw.softGradient,
-                                        borderRadius: AtlasRadii.mdBorder,
-                                        border: Border.all(color: sw.stroke, width: 1.5),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          AyahVisualCue(
-                                            kind: b.headerCue,
-                                            color: sw.stroke,
-                                            backgroundColor: p.bgSurface,
-                                            stickerMode: true,
-                                            size: 40,
-                                          ),
-                                          const SizedBox(width: AtlasSpacing.sm),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Flexible(
-                                                      child: Text(
-                                                        '${formatNum(i + 1)}. ${b.titleAr}',
-                                                        style: AtlasTypography.body(sw.text, size: 15, weight: FontWeight.w700),
-                                                      ),
-                                                    ),
-                                                    const SizedBox(width: 6),
-                                                    Directionality(
-                                                      textDirection: TextDirection.ltr,
-                                                      child: Text(
-                                                        '(${formatNum(r.$1)}–${formatNum(r.$2)})',
-                                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: sw.stroke),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                const SizedBox(height: 3),
-                                                Text(b.hintAr, style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500)),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
+                              : _buildInteractiveOverviewTable(),
             ),
           ],
         ),
@@ -684,6 +753,178 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
       ],
     );
   }
+
+  Widget _buildInteractiveOverviewTable() {
+    final branches = vm.activeSurah.branches;
+    final progressMap = vm.activeSurahBranchProgress;
+    final doneCount = progressMap.values
+        .where((pr) =>
+            pr.status == MasteryStatus.memorizedSelfAssessed ||
+            pr.status == MasteryStatus.recentlyRevised ||
+            pr.status == MasteryStatus.stronglyRetained)
+        .length;
+    final frac = branches.isEmpty ? 0.0 : (doneCount / branches.length).clamp(0.0, 1.0);
+
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 28),
+      itemCount: branches.length + 1,
+      itemBuilder: (context, idx) {
+        if (idx == 0) {
+          return Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            decoration: BoxDecoration(
+              color: p.bgSurface,
+              borderRadius: AtlasRadii.mdBorder,
+              border: Border.all(color: p.brandAccent.withValues(alpha: 0.45)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.table_rows_rounded, size: 16, color: p.brandPrimary),
+                    const SizedBox(width: 6),
+                    Text(
+                      'جدول محاور السورة (${formatNum(branches.length)})',
+                      style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '${formatNum(doneCount)} / ${formatNum(branches.length)} مكتمل',
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: p.brandPrimary),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: frac,
+                    minHeight: 6,
+                    backgroundColor: p.bgElevated,
+                    color: p.brandPrimary,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        final i = idx - 1;
+        final b = branches[i];
+        final sw = p.swatch(b.category?.colorKey ?? b.colorKey);
+        final r = vm.isWarsh ? b.warshRange : b.hafsRange;
+        final prog = progressMap[b.branchId];
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Material(
+            color: p.bgSurface,
+            borderRadius: AtlasRadii.mdBorder,
+            child: InkWell(
+              borderRadius: AtlasRadii.mdBorder,
+              onTap: () => _jumpToVerse(r.$1, switchToMode: MapViewMode.tree),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(10, 11, 12, 11),
+                decoration: BoxDecoration(
+                  borderRadius: AtlasRadii.mdBorder,
+                  border: Border.all(color: sw.stroke.withValues(alpha: 0.45), width: 1.2),
+                ),
+                child: Row(
+                  children: [
+                    AyahVisualCue(
+                      kind: b.headerCue,
+                      color: sw.stroke,
+                      backgroundColor: sw.fill,
+                      stickerMode: true,
+                      size: 38,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  '${formatNum(i + 1)}. ${b.titleAr}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: p.textPrimary),
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Directionality(
+                                textDirection: TextDirection.ltr,
+                                child: Text(
+                                  '${formatNum(r.$1)}–${formatNum(r.$2)}',
+                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: sw.stroke),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            b.hintAr,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 11.5, color: p.textSecondary),
+                          ),
+                          if (prog != null) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              '${masteryLabelAr(prog.status)} • ${formatNum((prog.objectiveAccuracyAvg * 100).round())}%',
+                              style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: sw.stroke),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'استماع للمقطع',
+                      onPressed: () => vm.playBranch(b),
+                      icon: Icon(Icons.play_circle_outline_rounded, color: p.brandPrimary, size: 22),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'فتح في اللوحة',
+                      onPressed: () => _jumpToVerse(r.$1, switchToMode: MapViewMode.canvas),
+                      icon: Icon(Icons.hub_outlined, color: sw.stroke, size: 20),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _iconToggleChip({
+    required IconData icon,
+    required String tooltip,
+    required bool active,
+    required VoidCallback onTap,
+  }) =>
+      Tooltip(
+        message: tooltip,
+        child: InkWell(
+          borderRadius: AtlasRadii.pillBorder,
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: active ? p.brandPrimary : p.bgElevated,
+              borderRadius: AtlasRadii.pillBorder,
+              border: Border.all(color: active ? p.brandPrimary : p.borderSubtle),
+            ),
+            child: Icon(icon, size: 16, color: active ? p.brandPrimaryText : p.brandPrimary),
+          ),
+        ),
+      );
 
   Widget _toolPill({
     required IconData icon,
