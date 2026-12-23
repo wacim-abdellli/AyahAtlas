@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../data/services/word_timing_service.dart';
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../../features/app_shell/view_models/app_view_model.dart';
@@ -12,6 +13,7 @@ import '../design_system/atlas_typography.dart';
 import '../theme.dart';
 import 'ayah_rosette.dart';
 import 'reciter_picker_sheet.dart';
+import 'word_sync_text.dart';
 
 /// 5-bar fluid harmonic wave visualizer painted at 60 FPS while audio plays.
 class HarmonicWaveBars extends StatefulWidget {
@@ -531,7 +533,9 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                             ),
                             const SizedBox(height: 1),
                             Text(
-                              '${vm.riwaya.fullLabelAr} • ${vm.riwaya.countingSystemAr}',
+                              vm.hasWordSync
+                                  ? '${vm.riwaya.fullLabelAr} • مزامنة بالكلمة'
+                                  : '${vm.riwaya.fullLabelAr} • ${vm.riwaya.countingSystemAr}',
                               style: AtlasTypography.caption(p.brandAccent, weight: FontWeight.w700),
                             ),
                           ],
@@ -699,18 +703,47 @@ class _ImmersivePlayerSheetState extends State<_ImmersivePlayerSheet>
                                             constraints: const BoxConstraints(maxHeight: 215),
                                             child: SingleChildScrollView(
                                               physics: const BouncingScrollPhysics(),
-                                              child: Text(
-                                                verseObj != null
-                                                    ? stripTrailingMarkerForDisplay(verseObj.textUthmani)
-                                                    : 'آية ${formatNum(liveVerseNum)}',
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  fontFamily: vm.riwaya.fontFamily,
-                                                  fontSize: 24.5,
-                                                  height: 2.0,
-                                                  color: p.textPrimary,
-                                                ),
-                                              ),
+                                              child: verseObj == null
+                                                  ? Text(
+                                                      'آية ${formatNum(liveVerseNum)}',
+                                                      textAlign: TextAlign.center,
+                                                      style: TextStyle(
+                                                        fontFamily: vm.riwaya.fontFamily,
+                                                        fontSize: 24.5,
+                                                        height: 2.0,
+                                                        color: p.textPrimary,
+                                                      ),
+                                                    )
+                                                  : ValueListenableBuilder<WordSyncState?>(
+                                                      valueListenable: vm.activeWordSyncNotifier,
+                                                      builder: (_, sync, _) {
+                                                        final cleanText =
+                                                            stripTrailingMarkerForDisplay(verseObj.textUthmani)
+                                                                .trim();
+                                                        if (!vm.hasWordSync || sync == null) {
+                                                          return Text(
+                                                            cleanText,
+                                                            textAlign: TextAlign.center,
+                                                            textDirection: TextDirection.rtl,
+                                                            style: TextStyle(
+                                                              fontFamily: vm.riwaya.fontFamily,
+                                                              fontSize: 24.5,
+                                                              height: 2.0,
+                                                              color: p.textPrimary,
+                                                            ),
+                                                          );
+                                                        }
+                                                        return WordSyncText(
+                                                          text: cleanText,
+                                                          sync: sync,
+                                                          palette: p,
+                                                          fontFamily: vm.riwaya.fontFamily,
+                                                          fontSize: 24.5,
+                                                          textColor: p.textPrimary,
+                                                          fontWeight: FontWeight.w600,
+                                                        );
+                                                      },
+                                                    ),
                                             ),
                                           ),
                                         ],

@@ -665,6 +665,8 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                                 fontScale: (vm.fontScale * _zoomFactor).clamp(0.7, 1.85),
                                 playingVerse: vm.playingVerse,
                                 isAudioPaused: vm.isAudioPaused,
+                                activeWordListenable: vm.activeWordNotifier,
+                                activeWordSyncListenable: vm.activeWordSyncNotifier,
                                 revealedVerses: vm.revealedVerses,
                                 revealedClozeWords: vm.revealedClozeWords,
                                 branchProgress: vm.activeSurahBranchProgress,

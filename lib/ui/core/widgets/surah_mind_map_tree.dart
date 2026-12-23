@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../data/services/word_timing_service.dart';
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../design_system/atlas_motion_widgets.dart';
@@ -12,6 +14,7 @@ import 'ayah_rosette.dart';
 import 'ayah_sub_tree_sheet.dart';
 import 'ayah_visual_cue.dart';
 import 'muqattaat_hub_badge.dart';
+import 'word_sync_text.dart';
 
 /// Compact 3-bar animated audio equalizer indicating the active playing ayah bubble.
 class _AudioWaveBars extends StatefulWidget {
@@ -231,6 +234,8 @@ class SurahMindMapTree extends StatefulWidget {
     required this.onPlayBranch,
     required this.onPeekVerse,
     this.isAudioPaused = false,
+    this.activeWordListenable,
+    this.activeWordSyncListenable,
     this.revealedClozeWords = const {},
     this.onRevealClozeWord,
     this.onInspectVerse,
@@ -267,6 +272,8 @@ class SurahMindMapTree extends StatefulWidget {
   final double fontScale;
   final int? playingVerse;
   final bool isAudioPaused;
+  final ValueListenable<int?>? activeWordListenable;
+  final ValueListenable<WordSyncState?>? activeWordSyncListenable;
   final Set<int> revealedVerses;
   final Map<int, Set<int>> revealedClozeWords;
   final Map<String, SectionProgress> branchProgress;
@@ -755,7 +762,14 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                         ),
                       ),
                     ],
-                    _buildBubbleText(vNum, cleanSlice, swatch.text, compact: isCompact, isPlaying: isPlaying),
+                    _buildBubbleText(
+                      vNum,
+                      cleanSlice,
+                      swatch.text,
+                      compact: isCompact,
+                      isPlaying: isPlaying,
+                      wordOffset: cl.startWord,
+                    ),
                   ],
                 ),
               ),
@@ -928,12 +942,46 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
     Color textColor, {
     required bool compact,
     bool isPlaying = false,
+    int wordOffset = 0,
   }) {
     final p = widget.palette;
     final revealed = widget.revealedVerses.contains(verseNum);
     final baseSize = ((compact ? 15.0 : 20.5) + (isPlaying ? (compact ? 1.8 : 2.2) : 0.0)) * widget.fontScale;
 
     if (widget.hideMode == TreeHideMode.full || revealed) {
+      final syncListenable = widget.activeWordSyncListenable;
+      if (isPlaying && syncListenable != null) {
+        return ValueListenableBuilder<WordSyncState?>(
+          valueListenable: syncListenable,
+          builder: (_, sync, _) {
+            if (sync == null) {
+              return Text(
+                text,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.rtl,
+                style: TextStyle(
+                  fontFamily: _fontFamily,
+                  fontSize: baseSize,
+                  height: 1.9,
+                  fontWeight: FontWeight.w600,
+                  color: textColor,
+                ),
+              );
+            }
+            return WordSyncText(
+              text: text,
+              sync: sync,
+              palette: p,
+              fontFamily: _fontFamily,
+              fontSize: baseSize,
+              textColor: textColor,
+              fontWeight: FontWeight.w600,
+              wordOffset: wordOffset,
+              compact: compact,
+            );
+          },
+        );
+      }
       return Text(
         text,
         textAlign: TextAlign.center,
@@ -1191,7 +1239,14 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            _buildBubbleText(vNum, text, effectiveSwatch.text, compact: compact, isPlaying: isPlaying),
+                            _buildBubbleText(
+                              vNum,
+                              text,
+                              effectiveSwatch.text,
+                              compact: compact,
+                              isPlaying: isPlaying,
+                              wordOffset: slot.skipLeadingWords,
+                            ),
                             if (isPlaying)
                               Padding(
                                 padding: const EdgeInsets.only(top: 6),
