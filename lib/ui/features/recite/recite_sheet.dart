@@ -1,0 +1,1012 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../data/services/recitation_asr_service.dart';
+import '../../../data/services/recitation_model_service.dart';
+import '../../../domain/models/quran_models.dart';
+import '../../../domain/use_cases/fsrs_and_recall.dart';
+import '../../../domain/use_cases/recitation_aligner.dart';
+import '../../core/design_system/atlas_tokens.dart';
+import '../../core/design_system/atlas_typography.dart';
+import '../../core/theme.dart';
+import '../../core/widgets/ayah_rosette.dart';
+import '../app_shell/view_models/app_view_model.dart';
+
+/// Opens the offline, on-device Tartil-style `تسميع` (recitation check) sheet
+/// for the active Surah in [vm]. Runs 100% locally via `sherpa_onnx` +
+/// `Abdou/quran-asr-small` (MIT, 34.4 MB opt-in download).
+Future<void> showReciteSheet({
+  required BuildContext context,
+  required AppViewModel vm,
+  required AtlasPalette palette,
+  int? initialBranchIndex,
+}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: palette.bgSurface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AtlasRadii.xl)),
+    ),
+    builder: (ctx) => _ReciteSheetBody(
+      vm: vm,
+      palette: palette,
+      initialBranchIndex: initialBranchIndex,
+    ),
+  );
+}
+
+enum _ReciteStage { checking, needsDownload, downloading, loadingModel, ready, error }
+
+class _ReciteSheetBody extends StatefulWidget {
+  const _ReciteSheetBody({
+    required this.vm,
+    required this.palette,
+    this.initialBranchIndex,
+  });
+
+  final AppViewModel vm;
+  final AtlasPalette palette;
+  final int? initialBranchIndex;
+
+  @override
+  State<_ReciteSheetBody> createState() => _ReciteSheetBodyState();
+}
+
+class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
+  final RecitationModelService _modelService = RecitationModelService();
+  final RecitationAsrService _asr = RecitationAsrService();
+  final ScrollController _scrollCtrl = ScrollController();
+  final Map<int, GlobalKey> _verseKeys = {};
+
+  StreamSubscription<AsrTranscriptEvent>? _transcriptSub;
+  StreamSubscription<double>? _levelSub;
+
+  _ReciteStage _stage = _ReciteStage.checking;
+  String? _errorMsg;
+  double _dlProgress = 0.0;
+  int _dlReceived = 0;
+  int _dlTotal = RecitationModelService.expectedModelBytes;
+  double _micLevel = 0.0;
+  int _lastLatencyMs = 0;
+  bool _hideText = true;
+  int? _selectedBranchIdx; // null == full Surah
+
+  late RecitationAligner _aligner;
+  late RecitationEvaluation _eval;
+  int? _lastScrolledVerse;
+
+  AppViewModel get vm => widget.vm;
+  AtlasPalette get p => widget.palette;
+
+  @override
+  void initState() {
+    super.initState();
+    final branches = vm.activeSurah.branches;
+    if (widget.initialBranchIndex != null &&
+        widget.initialBranchIndex! >= 0 &&
+        widget.initialBranchIndex! < branches.length) {
+      _selectedBranchIdx = widget.initialBranchIndex;
+    } else if (vm.verses.length > 15 && branches.isNotEmpty) {
+      _selectedBranchIdx = 0;
+    } else {
+      _selectedBranchIdx = null;
+    }
+    _rebuildAligner();
+
+    _transcriptSub = _asr.transcriptStream.listen(_onTranscript);
+    _levelSub = _asr.micLevelStream.listen((lvl) {
+      if (mounted) setState(() => _micLevel = lvl);
+    });
+
+    unawaited(_initModel());
+  }
+
+  List<CanonicalVerse> _activeVerses() {
+    final all = vm.verses;
+    final idx = _selectedBranchIdx;
+    if (idx == null || idx < 0 || idx >= vm.activeSurah.branches.length) return all;
+    final br = vm.activeSurah.branches[idx];
+    final range = vm.isWarsh ? br.warshRange : br.hafsRange;
+    return all
+        .where((v) => v.verseNumber >= range.$1 && v.verseNumber <= range.$2)
+        .toList();
+  }
+
+  void _rebuildAligner() {
+    _aligner = RecitationAligner(verses: _activeVerses());
+    _eval = _aligner.snapshot();
+    _lastScrolledVerse = null;
+    _verseKeys.clear();
+  }
+
+  Future<void> _initModel() async {
+    setState(() {
+      _stage = _ReciteStage.checking;
+      _errorMsg = null;
+    });
+    final ready = await _modelService.getReadyModel();
+    if (!mounted) return;
+    if (ready == null) {
+      setState(() => _stage = _ReciteStage.needsDownload);
+      return;
+    }
+    await _loadModelIntoEngine(ready);
+  }
+
+  Future<void> _loadModelIntoEngine(RecitationModelPaths paths) async {
+    setState(() {
+      _stage = _ReciteStage.loadingModel;
+      _errorMsg = null;
+    });
+    try {
+      await _asr.loadModel(paths, numThreads: 2);
+      if (!mounted) return;
+      setState(() => _stage = _ReciteStage.ready);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _stage = _ReciteStage.error;
+        _errorMsg = 'تعذّر تحميل محرّك التسميع على الجهاز.\n$e';
+      });
+    }
+  }
+
+  Future<void> _startDownload() async {
+    setState(() {
+      _stage = _ReciteStage.downloading;
+      _dlProgress = 0;
+      _dlReceived = 0;
+      _errorMsg = null;
+    });
+    try {
+      final paths = await _modelService.downloadModel(
+        onProgress: (prog, got, total) {
+          if (!mounted) return;
+          setState(() {
+            _dlProgress = prog;
+            _dlReceived = got;
+            _dlTotal = total;
+          });
+        },
+      );
+      if (!mounted) return;
+      if (paths == null) {
+        setState(() => _stage = _ReciteStage.needsDownload);
+        return;
+      }
+      await _loadModelIntoEngine(paths);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _stage = _ReciteStage.error;
+        _errorMsg = 'تعذّر تحميل النموذج الصوتي. تحقّق من الاتصال بالإنترنت وأعد المحاولة.';
+      });
+    }
+  }
+
+  void _onTranscript(AsrTranscriptEvent ev) {
+    if (!mounted) return;
+    final next = ev.isFinal
+        ? _aligner.commitTranscript(ev.text)
+        : _aligner.previewTranscript(ev.text);
+    setState(() {
+      _eval = next;
+      _lastLatencyMs = ev.latencyMs;
+    });
+    final activeVerse = next.activeVerseNumber;
+    if (activeVerse != null && activeVerse != _lastScrolledVerse) {
+      _lastScrolledVerse = activeVerse;
+      _scrollToVerse(activeVerse);
+    }
+    if (ev.isFinal && next.isComplete && _asr.isRecording) {
+      HapticFeedback.mediumImpact();
+      unawaited(_asr.stopListening(flushFinal: false).then((_) {
+        if (mounted) setState(() {});
+      }));
+    }
+  }
+
+  void _scrollToVerse(int verseNum) {
+    final key = _verseKeys[verseNum];
+    final ctx = key?.currentContext;
+    if (ctx == null) return;
+    Scrollable.ensureVisible(
+      ctx,
+      alignment: 0.35,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  Future<void> _toggleMic() async {
+    if (_asr.isRecording) {
+      HapticFeedback.lightImpact();
+      await _asr.stopListening(flushFinal: true);
+      if (mounted) setState(() {});
+      return;
+    }
+    // Pause any active Quran playback so mic doesn't hear the reciter.
+    if (vm.playingVerse != null) {
+      await vm.stopAudio();
+    }
+    if (_eval.isComplete) {
+      _aligner.reset();
+      _eval = _aligner.snapshot();
+    }
+    HapticFeedback.mediumImpact();
+    try {
+      final ok = await _asr.startListening();
+      if (!mounted) return;
+      if (!ok) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('يرجى السماح بصلاحية الميكروفون لاستخدام ميزة التسميع.'),
+          ),
+        );
+      }
+      setState(() {});
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('تعذّر تشغيل الميكروفون: $e')),
+      );
+    }
+  }
+
+  Future<void> _deleteModel() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (dCtx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          backgroundColor: p.bgSurface,
+          title: const Text('حذف نموذج التسميع؟'),
+          content: const Text(
+            'سيتم تحرير 34.4 ميجابايت من مساحة الجهاز، ويمكنك إعادة تحميله لاحقًا في أي وقت.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dCtx, false),
+              child: const Text('إلغاء'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dCtx, true),
+              child: const Text('حذف'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirm != true || !mounted) return;
+    await _asr.stopListening(flushFinal: false);
+    await _modelService.deleteModel();
+    if (!mounted) return;
+    setState(() => _stage = _ReciteStage.needsDownload);
+  }
+
+  @override
+  void dispose() {
+    _modelService.cancelDownload();
+    _transcriptSub?.cancel();
+    _levelSub?.cancel();
+    _scrollCtrl.dispose();
+    unawaited(_asr.dispose());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: SizedBox(
+        height: mq.size.height * 0.90,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 10),
+            Center(
+              child: Container(
+                width: 42,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: p.borderSubtle,
+                  borderRadius: AtlasRadii.pillBorder,
+                ),
+              ),
+            ),
+            _buildHeader(),
+            Divider(height: 1, color: p.borderSubtle),
+            Expanded(
+              child: switch (_stage) {
+                _ReciteStage.checking || _ReciteStage.loadingModel => _buildBusy(
+                    _stage == _ReciteStage.checking
+                        ? 'جارٍ التحقّق من النموذج المحلي...'
+                        : 'جارٍ تجهيز محرّك التسميع على الجهاز...',
+                  ),
+                _ReciteStage.needsDownload => _buildDownloadGate(),
+                _ReciteStage.downloading => _buildDownloading(),
+                _ReciteStage.error => _buildError(),
+                _ReciteStage.ready => _buildReciteStage(),
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: p.brandAccent.withValues(alpha: p.isDark ? 0.16 : 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(Icons.mic_rounded, color: p.brandAccent, size: 20),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'التسميع الذكي • ${vm.activeSurah.nameAr}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 16),
+                ),
+                Text(
+                  '${vm.riwaya.shortLabelAr} • يعمل بالكامل بدون إنترنت',
+                  style: AtlasTypography.caption(p.textMuted),
+                ),
+              ],
+            ),
+          ),
+          if (_stage == _ReciteStage.ready)
+            PopupMenuButton<String>(
+              icon: Icon(Icons.more_vert_rounded, color: p.textMuted),
+              onSelected: (v) {
+                if (v == 'delete') unawaited(_deleteModel());
+              },
+              itemBuilder: (_) => const [
+                PopupMenuItem(
+                  value: 'delete',
+                  child: Text('حذف النموذج (34.4 MB)'),
+                ),
+              ],
+            ),
+          IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: Icon(Icons.close_rounded, color: p.textMuted),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBusy(String label) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircularProgressIndicator(color: p.brandAccent, strokeWidth: 2.6),
+          const SizedBox(height: 16),
+          Text(label, style: AtlasTypography.body(p.textSecondary, size: 13.5)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDownloadGate() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: p.bgElevated.withValues(alpha: p.isDark ? 0.55 : 0.7),
+              borderRadius: AtlasRadii.xlBorder,
+              border: Border.all(color: p.brandAccent.withValues(alpha: 0.35)),
+            ),
+            child: Column(
+              children: [
+                Icon(Icons.graphic_eq_rounded, size: 44, color: p.brandAccent),
+                const SizedBox(height: 12),
+                Text(
+                  'اقرأ غيبًا وتابع دقّة حفظك كلمة بكلمة',
+                  textAlign: TextAlign.center,
+                  style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'يتم تحميل نموذج ذكاء اصطناعي خفيف ومفتوح المصدر مرّة واحدة فقط '
+                  '(34.4 ميجابايت)، ثم يعمل التسميع بالكامل داخل جهازك بدون إنترنت '
+                  'وبخصوصية تامّة — لا يغادر صوتك هاتفك أبدًا.',
+                  textAlign: TextAlign.center,
+                  style: AtlasTypography.body(p.textSecondary, size: 13),
+                ),
+                const SizedBox(height: 14),
+                _infoChip(Icons.offline_pin_rounded, 'يعمل 100% بدون إنترنت بعد التحميل'),
+                const SizedBox(height: 6),
+                _infoChip(Icons.lock_outline_rounded, 'لا يُرسل أي تسجيل صوتي لأي خادم'),
+                const SizedBox(height: 6),
+                _infoChip(Icons.auto_awesome_outlined, 'يكتشف الكلمات الصحيحة والمتجاوَزة والمختلفة'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (vm.riwaya == QuranRiwaya.qalun) ...[
+            _noticeBanner(
+              icon: Icons.info_outline_rounded,
+              color: p.brandAccent,
+              text: 'ملاحظة: النموذج مُدرَّب أساسًا على روايتَي حفص وورش؛ قد تكون دقّته في قالون جزئية.',
+            ),
+            const SizedBox(height: 10),
+          ],
+          _noticeBanner(
+            icon: Icons.menu_book_rounded,
+            color: p.textMuted,
+            text:
+                'تنبيه: هذه الأداة للإعانة على الحفظ وتذكّر الكلمات فقط، ولا تُغني عن معلّم مُجاز لأن القرآن يُؤخذ بالمشافهة.',
+          ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: p.brandPrimary,
+              foregroundColor: p.brandPrimaryText,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(borderRadius: AtlasRadii.lgBorder),
+            ),
+            onPressed: _startDownload,
+            icon: const Icon(Icons.download_rounded),
+            label: const Text(
+              'تحميل النموذج الصوتي (34.4 MB)',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDownloading() {
+    final pct = (_dlProgress * 100).round();
+    final gotMb = (_dlReceived / (1024 * 1024)).toStringAsFixed(1);
+    final totalMb = (_dlTotal / (1024 * 1024)).toStringAsFixed(1);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.cloud_download_rounded, size: 44, color: p.brandAccent),
+            const SizedBox(height: 14),
+            Text(
+              'جارٍ تحميل النموذج الصوتي...',
+              style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 16),
+            ),
+            const SizedBox(height: 14),
+            ClipRRect(
+              borderRadius: AtlasRadii.pillBorder,
+              child: LinearProgressIndicator(
+                value: _dlProgress,
+                minHeight: 8,
+                backgroundColor: p.bgElevated,
+                valueColor: AlwaysStoppedAnimation(p.brandAccent),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              '$pct%  •  $gotMb / $totalMb MB',
+              textDirection: TextDirection.ltr,
+              style: AtlasTypography.caption(p.textSecondary),
+            ),
+            const SizedBox(height: 20),
+            OutlinedButton(
+              onPressed: () => _modelService.cancelDownload(),
+              child: const Text('إلغاء'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildError() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.error_outline_rounded, size: 42, color: const Color(0xFFC04A3F)),
+            const SizedBox(height: 12),
+            Text(
+              _errorMsg ?? 'حدث خطأ غير متوقّع.',
+              textAlign: TextAlign.center,
+              style: AtlasTypography.body(p.textSecondary, size: 13.5),
+            ),
+            const SizedBox(height: 18),
+            FilledButton.icon(
+              onPressed: _initModel,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('إعادة المحاولة'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildReciteStage() {
+    final branches = vm.activeSurah.branches;
+    final wordsByVerse = <int, List<EvaluatedReciteWord>>{};
+    for (final w in _eval.words) {
+      wordsByVerse.putIfAbsent(w.target.verseNumber, () => []).add(w);
+    }
+    final verseNums = wordsByVerse.keys.toList()..sort();
+
+    return Column(
+      children: [
+        // Range selector + hide toggle
+        SizedBox(
+          height: 44,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            children: [
+              _rangeChip('السورة كاملة', _selectedBranchIdx == null, () async {
+                if (_asr.isRecording) await _asr.stopListening(flushFinal: false);
+                setState(() {
+                  _selectedBranchIdx = null;
+                  _rebuildAligner();
+                });
+              }),
+              for (var i = 0; i < branches.length; i++) ...[
+                const SizedBox(width: 6),
+                _rangeChip(
+                  'مقطع ${formatNum(i + 1)}',
+                  _selectedBranchIdx == i,
+                  () async {
+                    if (_asr.isRecording) await _asr.stopListening(flushFinal: false);
+                    setState(() {
+                      _selectedBranchIdx = i;
+                      _rebuildAligner();
+                    });
+                  },
+                ),
+              ],
+            ],
+          ),
+        ),
+        // Live score + hide/show mode strip
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: p.bgElevated.withValues(alpha: p.isDark ? 0.55 : 0.72),
+            borderRadius: AtlasRadii.mdBorder,
+            border: Border.all(color: p.borderSubtle),
+          ),
+          child: Row(
+            children: [
+              _statBadge('الدقّة', '${formatNum(_eval.accuracyPercent)}%', p.brandAccent),
+              const SizedBox(width: 10),
+              _statBadge('صحيح', formatNum(_eval.correctCount), const Color(0xFF2E7D5B)),
+              const SizedBox(width: 8),
+              _statBadge('متجاوَز', formatNum(_eval.skippedCount), const Color(0xFFB7791F)),
+              const SizedBox(width: 8),
+              _statBadge('مختلف', formatNum(_eval.mismatchCount), const Color(0xFFC04A3F)),
+              const Spacer(),
+              InkWell(
+                borderRadius: AtlasRadii.pillBorder,
+                onTap: () => setState(() => _hideText = !_hideText),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: _hideText ? p.brandPrimary : p.bgSurface,
+                    borderRadius: AtlasRadii.pillBorder,
+                    border: Border.all(color: _hideText ? p.brandPrimary : p.borderSubtle),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        _hideText ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+                        size: 13.5,
+                        color: _hideText ? p.brandPrimaryText : p.textSecondary,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        _hideText ? 'مخفي' : 'ظاهر',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: _hideText ? p.brandPrimaryText : p.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        // Scrollable live recitation words
+        Expanded(
+          child: _eval.isComplete && _eval.evaluatedCount > 0
+              ? _buildCompletionView()
+              : ListView.builder(
+                  controller: _scrollCtrl,
+                  padding: const EdgeInsets.fromLTRB(14, 6, 14, 16),
+                  itemCount: verseNums.length,
+                  itemBuilder: (_, idx) {
+                    final vNum = verseNums[idx];
+                    final words = wordsByVerse[vNum]!;
+                    final isCurrentVerse = _eval.activeVerseNumber == vNum;
+                    final key = _verseKeys.putIfAbsent(vNum, () => GlobalKey());
+                    return Container(
+                      key: key,
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                      decoration: BoxDecoration(
+                        color: isCurrentVerse
+                            ? p.brandAccent.withValues(alpha: p.isDark ? 0.08 : 0.07)
+                            : p.bgElevated.withValues(alpha: p.isDark ? 0.30 : 0.45),
+                        borderRadius: AtlasRadii.lgBorder,
+                        border: Border.all(
+                          color: isCurrentVerse
+                              ? p.brandAccent.withValues(alpha: 0.45)
+                              : p.borderSubtle,
+                          width: isCurrentVerse ? 1.4 : 0.9,
+                        ),
+                      ),
+                      child: Wrap(
+                        textDirection: TextDirection.rtl,
+                        spacing: 6,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          for (final ew in words) _buildWordChip(ew),
+                          AyahRosette(
+                            label: formatNum(vNum),
+                            strokeColor: p.brandAccent,
+                            fillColor: p.bgSurface,
+                            textColor: p.brandAccent,
+                            size: 23,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+        ),
+        // Live heard preview line (debugging/transparency for the learner)
+        if (_eval.lastHeardText.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+            child: Row(
+              children: [
+                Icon(Icons.hearing_rounded, size: 13.5, color: p.textMuted),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    _eval.lastHeardText,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AtlasTypography.caption(p.textMuted),
+                  ),
+                ),
+                if (_lastLatencyMs > 0)
+                  Text(
+                    '${_lastLatencyMs}ms',
+                    textDirection: TextDirection.ltr,
+                    style: AtlasTypography.caption(p.textMuted.withValues(alpha: 0.7)),
+                  ),
+              ],
+            ),
+          ),
+        // Bottom tactile mic controls
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+          decoration: BoxDecoration(
+            color: p.bgSurface,
+            border: Border(top: BorderSide(color: p.borderSubtle)),
+          ),
+          child: Row(
+            children: [
+              IconButton.outlined(
+                onPressed: () async {
+                  if (_asr.isRecording) await _asr.stopListening(flushFinal: false);
+                  setState(_rebuildAligner);
+                },
+                tooltip: 'إعادة التسميع',
+                icon: const Icon(Icons.replay_rounded, size: 20),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton.icon(
+                onPressed: _eval.isComplete
+                    ? null
+                    : () {
+                        HapticFeedback.selectionClick();
+                        setState(() {
+                          _aligner.revealNextWord();
+                          _eval = _aligner.snapshot();
+                        });
+                      },
+                icon: const Icon(Icons.lightbulb_outline_rounded, size: 17),
+                label: const Text('تلميح'),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: GestureDetector(
+                  onTap: _toggleMic,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 120),
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: _asr.isRecording
+                          ? const Color(0xFFB33A3A)
+                          : p.brandPrimary,
+                      borderRadius: AtlasRadii.pillBorder,
+                      boxShadow: _asr.isRecording
+                          ? [
+                              BoxShadow(
+                                color: const Color(0xFFB33A3A)
+                                    .withValues(alpha: 0.25 + (_micLevel * 0.35)),
+                                blurRadius: 8 + (_micLevel * 14),
+                                spreadRadius: _micLevel * 3,
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          _asr.isRecording ? Icons.stop_rounded : Icons.mic_rounded,
+                          color: _asr.isRecording ? Colors.white : p.brandPrimaryText,
+                          size: 22,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          _asr.isRecording ? 'إيقاف وحساب النتيجة' : 'ابدأ التسميع',
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w800,
+                            color: _asr.isRecording ? Colors.white : p.brandPrimaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWordChip(EvaluatedReciteWord ew) {
+    final isCursor = ew.target.index == _eval.cursor;
+    final st = ew.status;
+    final hidden = _hideText && st == RecitedWordStatus.pending;
+
+    Color fg = p.textPrimary;
+    Color bg = Colors.transparent;
+    Color? border;
+    TextDecoration? deco;
+
+    if (st == RecitedWordStatus.correct) {
+      fg = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1F6A4A);
+      bg = fg.withValues(alpha: p.isDark ? 0.14 : 0.10);
+    } else if (st == RecitedWordStatus.skipped) {
+      fg = p.isDark ? const Color(0xFFF0C26C) : const Color(0xFF8C5B0B);
+      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
+      deco = TextDecoration.underline;
+    } else if (st == RecitedWordStatus.mismatch) {
+      fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
+      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
+      deco = TextDecoration.underline;
+    } else if (isCursor) {
+      bg = p.brandAccent.withValues(alpha: p.isDark ? 0.22 : 0.18);
+      border = p.brandAccent;
+    }
+
+    final widgetChild = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(8),
+        border: border != null ? Border.all(color: border, width: 1.3) : null,
+      ),
+      child: hidden
+          ? Text(
+              isCursor ? '  ؟  ' : '•••',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: isCursor ? p.brandAccent : p.textMuted.withValues(alpha: 0.45),
+              ),
+            )
+          : Text(
+              ew.target.displayText,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontFamily: vm.riwaya.fontFamily,
+                fontSize: 21,
+                height: 1.65,
+                color: fg,
+                decoration: deco,
+                decorationColor: fg,
+              ),
+            ),
+    );
+
+    if (st == RecitedWordStatus.mismatch && ew.heardWord != null) {
+      return Tooltip(
+        message: 'المسموع: ${ew.heardWord}',
+        triggerMode: TooltipTriggerMode.tap,
+        child: widgetChild,
+      );
+    }
+    return widgetChild;
+  }
+
+  Widget _buildCompletionView() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 82,
+              height: 82,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: p.brandAccent.withValues(alpha: p.isDark ? 0.18 : 0.14),
+                border: Border.all(color: p.brandAccent, width: 2.2),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                '${formatNum(_eval.accuracyPercent)}%',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w900,
+                  color: p.brandAccent,
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              _eval.accuracyPercent >= 90
+                  ? 'ما شاء الله! تلاوة متقنة'
+                  : _eval.accuracyPercent >= 70
+                      ? 'أداء طيّب — راجع الكلمات المظلّلة'
+                      : 'بداية مباركة — أعد المحاولة لتثبيت الحفظ',
+              textAlign: TextAlign.center,
+              style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'صحيح: ${formatNum(_eval.correctCount)}  •  متجاوَز: ${formatNum(_eval.skippedCount)}  •  مختلف: ${formatNum(_eval.mismatchCount)}',
+              style: AtlasTypography.body(p.textSecondary, size: 13.5),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () => setState(_rebuildAligner),
+                  icon: const Icon(Icons.replay_rounded, size: 18),
+                  label: const Text('إعادة'),
+                ),
+                const SizedBox(width: 10),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: p.brandPrimary,
+                    foregroundColor: p.brandPrimaryText,
+                  ),
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('إنهاء'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _rangeChip(String label, bool active, VoidCallback onTap) {
+    return InkWell(
+      borderRadius: AtlasRadii.pillBorder,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: active ? p.brandPrimary : p.bgElevated,
+          borderRadius: AtlasRadii.pillBorder,
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w700,
+            color: active ? p.brandPrimaryText : p.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _statBadge(String label, String value, Color color) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          value,
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: color),
+        ),
+        Text(label, style: TextStyle(fontSize: 9.5, color: p.textMuted)),
+      ],
+    );
+  }
+
+  Widget _infoChip(IconData icon, String text) {
+    return Row(
+      children: [
+        Icon(icon, size: 16, color: p.brandAccent),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(text, style: AtlasTypography.body(p.textPrimary, size: 12.5)),
+        ),
+      ],
+    );
+  }
+
+  Widget _noticeBanner({
+    required IconData icon,
+    required Color color,
+    required String text,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(11),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: p.isDark ? 0.12 : 0.08),
+        borderRadius: AtlasRadii.mdBorder,
+        border: Border.all(color: color.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 17, color: color),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: AtlasTypography.caption(p.textSecondary),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -14,6 +14,7 @@ import '../../core/widgets/wide_branch_canvas.dart';
 import '../app_shell/view_models/app_view_model.dart';
 import '../memorization/guided_branch_sheet.dart';
 import '../memorization/surah_mastery_exam_screen.dart';
+import '../recite/recite_sheet.dart';
 import 'study_sheets.dart';
 
 class TreeStudyScreen extends StatefulWidget {
@@ -447,6 +448,16 @@ class _TreeStudyScreenState extends State<TreeStudyScreen> {
                           },
                         ),
                         const Spacer(),
+                        _toolPill(
+                          icon: Icons.mic_rounded,
+                          label: 'تسميع',
+                          onTap: () => showReciteSheet(
+                            context: context,
+                            vm: vm,
+                            palette: p,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
                         if (vm.viewMode == MapViewMode.tree || vm.viewMode == MapViewMode.canvas) ...[
                           _iconToggleChip(
                             icon: vm.iconStyle == AyahIconStyle.off
