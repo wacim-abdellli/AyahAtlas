@@ -78,6 +78,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   List<int>? _retryVerseFilter; // non-null when retrying only missed ayahs
   int _hintCount = 0;
   bool _sessionSaved = false;
+  bool _showResults = false;
+  Timer? _completeTimer;
   int? _savedNextReviewDays;
 
   late RecitationAligner _aligner;
@@ -126,14 +128,35 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   }
 
   void _rebuildAligner({List<int>? retryVerses}) {
+    _completeTimer?.cancel();
+    _completeTimer = null;
     _retryVerseFilter = retryVerses;
     _aligner = RecitationAligner(verses: _activeVerses());
     _eval = _aligner.snapshot();
     _lastScrolledVerse = null;
     _hintCount = 0;
     _sessionSaved = false;
+    _showResults = false;
     _savedNextReviewDays = null;
     _verseKeys.clear();
+  }
+
+  void _scheduleCompletionReveal(RecitationEvaluation completed) {
+    if (_showResults || _completeTimer != null) return;
+    unawaited(_persistCompletionIfNeeded(completed));
+    if (_asr.isRecording) {
+      HapticFeedback.mediumImpact();
+      unawaited(_asr.stopListening(flushFinal: false).then((_) {
+        if (mounted) setState(() {});
+      }));
+    }
+    // Pause 700 ms so the learner sees the FINAL word lock in green before
+    // transitioning smoothly to the results card.
+    _completeTimer = Timer(const Duration(milliseconds: 700), () {
+      _completeTimer = null;
+      if (!mounted || !_eval.isComplete) return;
+      setState(() => _showResults = true);
+    });
   }
 
   Future<void> _persistCompletionIfNeeded(RecitationEvaluation completed) async {
@@ -221,16 +244,16 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   }
 
   void _onTranscript(AsrTranscriptEvent ev) {
-    if (!mounted) return;
+    if (!mounted || _showResults) return;
     final prevCorrect = _eval.correctCount;
-    final prevMismatch = _eval.mismatchCount;
+    final prevWrong = _eval.wrongAttemptsCount;
     final next = ev.isFinal
         ? _aligner.commitTranscript(ev.text)
         : _aligner.previewTranscript(ev.text);
     if (ev.isFinal) {
-      if (next.mismatchCount > prevMismatch) {
-        HapticFeedback.lightImpact();
-      } else if (next.correctCount > prevCorrect) {
+      if (next.wrongAttemptsCount > prevWrong) {
+        HapticFeedback.heavyImpact();
+      } else if (next.correctCount > prevCorrect || next.cursor > _eval.cursor) {
         HapticFeedback.selectionClick();
       }
     }
@@ -244,13 +267,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
       _scrollToVerse(activeVerse);
     }
     if (ev.isFinal && next.isComplete) {
-      unawaited(_persistCompletionIfNeeded(next));
-      if (_asr.isRecording) {
-        HapticFeedback.mediumImpact();
-        unawaited(_asr.stopListening(flushFinal: false).then((_) {
-          if (mounted) setState(() {});
-        }));
-      }
+      _scheduleCompletionReveal(next);
     }
   }
 
@@ -334,6 +351,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
 
   @override
   void dispose() {
+    _completeTimer?.cancel();
     _modelService.cancelDownload();
     _transcriptSub?.cancel();
     _levelSub?.cancel();
@@ -695,7 +713,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
         const SizedBox(height: 6),
         // Scrollable live recitation words
         Expanded(
-          child: _eval.isComplete && _eval.evaluatedCount > 0
+          child: _showResults && _eval.evaluatedCount > 0
               ? _buildCompletionView()
               : ListView.builder(
                   controller: _scrollCtrl,
@@ -742,8 +760,38 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
                   },
                 ),
         ),
-        // Live heard preview line (debugging/transparency for the learner)
-        if (_eval.lastHeardText.isNotEmpty)
+        // Strict Hifz retry banner (shows what was heard — NEVER reveals hidden word!)
+        if (_eval.needsRetry && !_showResults)
+          Container(
+            margin: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            decoration: BoxDecoration(
+              color: const Color(0xFFC04A3F).withValues(alpha: p.isDark ? 0.16 : 0.10),
+              borderRadius: AtlasRadii.mdBorder,
+              border: Border.all(
+                color: const Color(0xFFC04A3F).withValues(alpha: 0.45),
+              ),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.error_outline_rounded, size: 16, color: Color(0xFFC04A3F)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'أعد الكلمة الصحيحة • سمعت: «${_eval.lastWrongHeard}»',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: p.isDark ? const Color(0xFFF39C91) : const Color(0xFF932B22),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        else if (_eval.lastHeardText.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
             child: Row(
@@ -758,12 +806,19 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
                     style: AtlasTypography.caption(p.textMuted),
                   ),
                 ),
-                if (_lastLatencyMs > 0)
+                Text(
+                  '${formatNum(_eval.cursor)}/${formatNum(_eval.words.length)}',
+                  textDirection: TextDirection.ltr,
+                  style: AtlasTypography.caption(p.brandAccent),
+                ),
+                if (_lastLatencyMs > 0) ...[
+                  const SizedBox(width: 6),
                   Text(
                     '${_lastLatencyMs}ms',
                     textDirection: TextDirection.ltr,
                     style: AtlasTypography.caption(p.textMuted.withValues(alpha: 0.7)),
                   ),
+                ],
               ],
             ),
           ),
@@ -795,7 +850,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
                           _aligner.revealNextWord();
                           _eval = _aligner.snapshot();
                           if (_eval.isComplete) {
-                            unawaited(_persistCompletionIfNeeded(_eval));
+                            _scheduleCompletionReveal(_eval);
                           }
                         });
                       },
@@ -1074,7 +1129,10 @@ class _AnimatedReciteWordChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final st = ew.status;
-    final hidden = hidePending && st == RecitedWordStatus.pending;
+    final stillNeedsFix = st == RecitedWordStatus.mismatch && !ew.isFixedAfterRetry;
+    // In Strict Hifz mode (`hidePending == true`), keep unfixed mismatches HIDDEN
+    // so stumbling never leaks the answer — learner must fix it or tap `تلميح`!
+    final hidden = hidePending && (st == RecitedWordStatus.pending || stillNeedsFix);
     final isPreview = ew.isPreview && st != RecitedWordStatus.pending;
 
     Color fg = p.textPrimary;
@@ -1097,10 +1155,16 @@ class _AnimatedReciteWordChip extends StatelessWidget {
       bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
       borderColor = fg.withValues(alpha: 0.30);
       deco = TextDecoration.underline;
-    } else if (st == RecitedWordStatus.mismatch) {
-      fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
+    } else if (st == RecitedWordStatus.mismatch && ew.isFixedAfterRetry) {
+      // Learner stumbled then corrected it — show word in warm amber so it's clear
+      fg = p.isDark ? const Color(0xFFF0C26C) : const Color(0xFF8C5B0B);
       bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
-      borderColor = fg.withValues(alpha: 0.38);
+      borderColor = fg.withValues(alpha: 0.35);
+    } else if (stillNeedsFix) {
+      fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
+      bg = fg.withValues(alpha: p.isDark ? 0.20 : 0.14);
+      borderColor = fg.withValues(alpha: 0.72);
+      borderWidth = 1.5;
       deco = TextDecoration.underline;
     } else if (isCursor) {
       bg = p.brandAccent.withValues(alpha: p.isDark ? (isRecording ? 0.22 : 0.15) : (isRecording ? 0.18 : 0.12));
@@ -1158,9 +1222,11 @@ class _AnimatedReciteWordChip extends StatelessWidget {
                 child: Container(
                   height: 10,
                   decoration: BoxDecoration(
-                    color: isCursor
-                        ? p.brandAccent.withValues(alpha: p.isDark ? 0.58 : 0.48)
-                        : p.textMuted.withValues(alpha: p.isDark ? 0.24 : 0.19),
+                    color: stillNeedsFix
+                        ? const Color(0xFFC04A3F).withValues(alpha: p.isDark ? 0.65 : 0.52)
+                        : isCursor
+                            ? p.brandAccent.withValues(alpha: p.isDark ? 0.58 : 0.48)
+                            : p.textMuted.withValues(alpha: p.isDark ? 0.24 : 0.19),
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),
