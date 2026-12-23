@@ -81,9 +81,9 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     recognizer = sherpa_onnx.OfflineRecognizer(config);
 
     // Neural Silero VAD inside the worker Isolate (zero UI-thread FFI).
-    // Tuned to match Abdou/quran-asr-small's own recite.py cadence:
+    // Tuned for accurate trailing-breath capture on Quranic recitation:
     // - threshold: 0.40 (better recall on soft consonants/vowels)
-    // - minSilenceDuration: 0.60 s (snappy word commit after natural pause)
+    // - minSilenceDuration: 0.75 s (snappy commit while protecting final word & Madd)
     // - minSpeechDuration: 0.16 s (keeps short words like قُلْ / لَمْ / الم)
     final vp = args.vadPath;
     if (vp != null && vp.isNotEmpty) {
@@ -93,7 +93,7 @@ void _asrWorkerMain(_WorkerInitArgs args) {
             sileroVad: sherpa_onnx.SileroVadModelConfig(
               model: vp,
               threshold: 0.40,
-              minSilenceDuration: 0.60,
+              minSilenceDuration: 0.75,
               minSpeechDuration: 0.16,
               windowSize: _kVadWindowSamples,
               maxSpeechDuration: 24.0,
@@ -264,7 +264,7 @@ class RecitationAsrService {
   static const int sampleRate = 16000;
   static const int _preRollSamples = 4800; // 300 ms pre-roll so first letter never clips
   static const int _minUtteranceSamples = 2560; // 160 ms keeps short Quranic words
-  static const int _pauseSamplesToCommit = 9600; // 0.60 s silence (matches recite.py PAUSE_S)
+  static const int _pauseSamplesToCommit = 12000; // 0.75 s silence protects final word & Madd
   static const int _maxUtteranceSamples = 384000; // 24 s safety split
   static const int _previewIntervalMs = 550;
   static const int _ctcSilencePadSamples = 2400; // 150 ms zero-pad before/after
@@ -304,11 +304,14 @@ class RecitationAsrService {
   final _levelCtrl = StreamController<double>.broadcast();
   final _speakingCtrl = StreamController<bool>.broadcast();
   final _errorCtrl = StreamController<String>.broadcast();
+  final _decodingCtrl = StreamController<bool>.broadcast();
 
   Stream<AsrTranscriptEvent> get transcriptStream => _transcriptCtrl.stream;
   Stream<double> get micLevelStream => _levelCtrl.stream;
   Stream<bool> get speakingStream => _speakingCtrl.stream;
   Stream<String> get errorStream => _errorCtrl.stream;
+  Stream<bool> get decodingStream => _decodingCtrl.stream;
+  bool get isDecoding => _activeDecodes > 0;
   bool get isModelLoaded => _isModelLoaded;
   bool get usesSileroVad => _usesSileroVad;
   String get activeVadLabel => _usesSileroVad ? 'silero' : 'energy';
@@ -352,14 +355,23 @@ class RecitationAsrService {
           _sileroSpeaking = nowSpeaking;
           if (!_speakingCtrl.isClosed) _speakingCtrl.add(nowSpeaking);
           if (!nowSpeaking) {
+            // Invalidate any stale in-flight preview the instant speech stops
+            // so earlier audio can never bleed into the next ayah.
+            _finalGeneration++;
             _utterance.clear();
+            _preRoll.clear();
             _inSpeech = false;
           }
         }
       } else if (type == 'result') {
         final isFinal = msg['isFinal'] == true;
         final id = (msg['id'] as num?)?.toInt() ?? 0;
-        if (id < 1000000 && _activeDecodes > 0) _activeDecodes--;
+        if (id < 1000000 && _activeDecodes > 0) {
+          _activeDecodes--;
+          if (_activeDecodes == 0 && !_decodingCtrl.isClosed) {
+            _decodingCtrl.add(false);
+          }
+        }
         if (!isFinal) {
           final gen = _previewGenById.remove(id);
           if (id < _lastFinalDispatchedId || (gen != null && gen < _finalGeneration)) {
@@ -367,13 +379,13 @@ class RecitationAsrService {
           }
         } else {
           _finalGeneration++;
-        }
-        if (isFinal && _usesSileroVad) {
+          _previewGenById.clear();
           _utterance.clear();
           _preRoll.clear();
           _inSpeech = false;
         }
-        final text = (msg['text'] as String?) ?? '';
+        final raw = (msg['text'] as String?) ?? '';
+        final text = raw.replaceAll('▁', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
         final latencyMs = (msg['latencyMs'] as num?)?.toInt() ?? 0;
         final chunkMs = (msg['chunkMs'] as num?)?.toInt() ?? 0;
         final vadSource = (msg['vadSource'] as String?) ?? 'energy';
@@ -689,6 +701,7 @@ class RecitationAsrService {
       _previewGenById[nextId] = _finalGeneration;
     }
     _activeDecodes++;
+    if (!_decodingCtrl.isClosed) _decodingCtrl.add(true);
     port.send({
       'cmd': 'decode',
       'id': nextId,
@@ -722,5 +735,6 @@ class RecitationAsrService {
     await _levelCtrl.close();
     await _speakingCtrl.close();
     await _errorCtrl.close();
+    await _decodingCtrl.close();
   }
 }
