@@ -189,6 +189,7 @@ class SurahWordTimingTable {
 
   Map<String, dynamic> toCompactJson() => {
         'audio_url': audioUrl,
+        'normalized': true,
         'timestamps': [
           for (final a in ayahs)
             {
@@ -205,6 +206,7 @@ class SurahWordTimingTable {
     required int surahNumber,
     required Map<String, dynamic> root,
     int? expectedVerseCount,
+    List<CanonicalVerse>? verses,
   }) {
     final af = (root['audio_file'] is Map<String, dynamic>)
         ? root['audio_file'] as Map<String, dynamic>
@@ -212,6 +214,14 @@ class SurahWordTimingTable {
     final audioUrl = (af['audio_url'] as String?)?.trim() ?? '';
     final rawTs = af['timestamps'] as List<dynamic>?;
     if (audioUrl.isEmpty || rawTs == null || rawTs.isEmpty) return null;
+
+    final isAlreadyNormalized = root['normalized'] == true;
+    final spokenWordsByAyah = <int, List<String>>{};
+    if (verses != null) {
+      for (final v in verses) {
+        spokenWordsByAyah[v.verseNumber] = _extractSpokenWords(v.textUthmani);
+      }
+    }
 
     final list = <AyahWordTiming>[];
     final map = <int, AyahWordTiming>{};
@@ -229,7 +239,7 @@ class SurahWordTimingTable {
       final rawEn = (item['timestamp_to'] as num?)?.toInt();
       if (ayah == null || rawSt == null || rawEn == null || ayah < 1) continue;
 
-      final segs = <WordSegment>[];
+      var segs = <WordSegment>[];
       final rawSegs = item['segments'];
       if (rawSegs is List<dynamic>) {
         // Parse chronological segments, preserving repeated words (e.g. Shatri 8:12
@@ -259,6 +269,32 @@ class SurahWordTimingTable {
       }
       segs.sort((a, b) => a.startMs.compareTo(b.startMs));
 
+      // 1. Smooth isolated mid-ayah backward-jump aligner glitches (e.g. Alafasy
+      // 8:2 `[13, 14, 2, 15]` -> `[13, 14, 14, 15]`, 105 cases across the Quran)
+      // while preserving genuine single-word repeats (`[20, 20]`) and multi-word
+      // phrase repeats (`[9, 10, 11, 9, 10, 11]`).
+      if (segs.length >= 3) {
+        for (var i = 1; i < segs.length - 1; i++) {
+          final pw = segs[i - 1].wordNumber;
+          final cw = segs[i].wordNumber;
+          final nw = segs[i + 1].wordNumber;
+          if (cw < pw - 1 && nw >= pw && nw != cw + 1) {
+            segs[i] = WordSegment(
+              wordNumber: pw,
+              startMs: segs[i].startMs,
+              endMs: segs[i].endMs,
+            );
+          }
+        }
+      }
+
+      // 2. Remap the 6 canonical Hafs KFGQPC vs QDC split/merge word differences
+      // across the entire 6,236-ayah Quran (e.g. 8:6 `بَعْدَ مَا` vs `بَعۡدَ` `مَا`).
+      // Skip when reading our already-normalized v3 disk cache to prevent double-remap.
+      if (!isAlreadyNormalized) {
+        segs = _remapQdcToKfgqpc(surahNumber, ayah, segs);
+      }
+
       // Use true envelope of timestamp_from..to and segments so early first
       // words (e.g. Alafasy 8:12 starting 645ms before timestamp_from) never clip!
       var st = rawSt;
@@ -268,6 +304,29 @@ class SurahWordTimingTable {
         if (segs.last.endMs > en) en = segs.last.endMs;
       }
       if (en <= st) continue;
+
+      // 3. Repair truncated-tail segments (e.g. Shatri 8:33 stopping at word 6/12
+      // with 7.4s left, or Alafasy 35:1 stopping at 13/24) by appending
+      // Tajweed-weighted segments ONLY for the missing trailing words.
+      final spokenWords = spokenWordsByAyah[ayah];
+      if (spokenWords != null && spokenWords.isNotEmpty && segs.isNotEmpty) {
+        var maxWord = 0;
+        for (final s in segs) {
+          if (s.wordNumber > maxWord) maxWord = s.wordNumber;
+        }
+        final tailStart = segs.last.endMs;
+        if (maxWord < spokenWords.length && (en - tailStart) > 600) {
+          final tailWords = spokenWords.sublist(maxWord);
+          segs.addAll(
+            _buildWeightedSegmentsForWords(
+              words: tailWords,
+              startWordNumber: maxWord + 1,
+              startMs: tailStart,
+              endMs: en,
+            ),
+          );
+        }
+      }
 
       final entry = AyahWordTiming(ayah: ayah, startMs: st, endMs: en, segments: segs);
       list.add(entry);
@@ -288,60 +347,182 @@ class SurahWordTimingTable {
     );
   }
 
+  /// All 6 Hafs KFGQPC vs Quran.com word split/merge differences verified across
+  /// all 6,236 ayahs:
+  /// - QDC joined 2 words that KFGQPC splits (shift +1 after): 2:181, 8:6, 13:37.
+  /// - QDC split 1 word that KFGQPC joins (shift -1 after): 15:7, 27:20, 36:22.
+  static const Map<String, int> _kQdcSplitWord = {
+    '2:181': 3, // بَعْدَ مَا -> بَعۡدَ | مَا
+    '8:6': 4, // بَعْدَ مَا -> بَعۡدَ | مَا
+    '13:37': 8, // بَعْدَ مَا -> بَعۡدَ | مَا
+  };
+  static const Map<String, int> _kQdcMergeWord = {
+    '15:7': 1, // لَّوْ | مَا -> لَّوۡمَا
+    '27:20': 4, // مَا | لِىَ -> مَالِيَ
+    '36:22': 1, // وَمَا | لِىَ -> وَمَالِيَ
+  };
+
+  static List<WordSegment> _remapQdcToKfgqpc(
+    int surahNumber,
+    int ayah,
+    List<WordSegment> segs,
+  ) {
+    if (segs.isEmpty) return segs;
+    final key = '$surahNumber:$ayah';
+    final splitAt = _kQdcSplitWord[key];
+    if (splitAt != null) {
+      final out = <WordSegment>[];
+      for (final s in segs) {
+        if (s.wordNumber < splitAt) {
+          out.add(s);
+        } else if (s.wordNumber == splitAt) {
+          final dur = s.endMs - s.startMs;
+          final mid = s.startMs + (dur * 0.58).round();
+          if (dur >= 2 && mid > s.startMs && mid < s.endMs) {
+            out.add(WordSegment(wordNumber: splitAt, startMs: s.startMs, endMs: mid));
+            out.add(WordSegment(wordNumber: splitAt + 1, startMs: mid, endMs: s.endMs));
+          } else {
+            out.add(s);
+          }
+        } else {
+          out.add(WordSegment(
+            wordNumber: s.wordNumber + 1,
+            startMs: s.startMs,
+            endMs: s.endMs,
+          ));
+        }
+      }
+      return out;
+    }
+
+    final mergeAt = _kQdcMergeWord[key];
+    if (mergeAt != null) {
+      final out = <WordSegment>[];
+      for (var i = 0; i < segs.length; i++) {
+        final s = segs[i];
+        if (s.wordNumber < mergeAt) {
+          out.add(s);
+        } else if (s.wordNumber == mergeAt) {
+          if (i + 1 < segs.length && segs[i + 1].wordNumber == mergeAt + 1) {
+            final next = segs[i + 1];
+            out.add(WordSegment(
+              wordNumber: mergeAt,
+              startMs: s.startMs,
+              endMs: next.endMs > s.endMs ? next.endMs : s.endMs,
+            ));
+            i++;
+          } else {
+            out.add(s);
+          }
+        } else if (s.wordNumber == mergeAt + 1) {
+          out.add(WordSegment(
+            wordNumber: mergeAt,
+            startMs: s.startMs,
+            endMs: s.endMs,
+          ));
+        } else {
+          out.add(WordSegment(
+            wordNumber: s.wordNumber - 1,
+            startMs: s.startMs,
+            endMs: s.endMs,
+          ));
+        }
+      }
+      return out;
+    }
+
+    return segs;
+  }
+
+  static bool _isNonWordSymbol(String token) {
+    for (var i = 0; i < token.length; i++) {
+      final cu = token.codeUnitAt(i);
+      if ((cu >= 0x0621 && cu <= 0x064A) || cu == 0x0671) return false;
+    }
+    return true;
+  }
+
+  static List<String> _extractSpokenWords(String rawText) {
+    final cleaned = rawText
+        .replaceAll(RegExp(r'[\s\u0660-\u0669\u06f0-\u06f90-9۝]+$'), '')
+        .trim();
+    if (cleaned.isEmpty) return const [];
+    return cleaned
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty && !_isNonWordSymbol(w))
+        .toList();
+  }
+
+  static List<WordSegment> _buildWeightedSegmentsForWords({
+    required List<String> words,
+    required int startWordNumber,
+    required int startMs,
+    required int endMs,
+  }) {
+    if (words.isEmpty || endMs <= startMs) return const [];
+    final weights = <double>[];
+    for (var i = 0; i < words.length; i++) {
+      String nextFirst = '';
+      if (i + 1 < words.length) {
+        final nw = words[i + 1];
+        for (var k = 0; k < nw.length; k++) {
+          final ch = nw[k];
+          if (_kArabicConsonants.contains(ch)) {
+            nextFirst = ch;
+            break;
+          }
+        }
+      }
+      weights.add(
+        _tajweedWordWeight(
+          words[i],
+          isLast: i == words.length - 1,
+          nextFirstConsonant: nextFirst,
+        ),
+      );
+    }
+
+    final totalWeight = weights.fold<double>(0.0, (a, b) => a + b);
+    final totalDur = endMs - startMs;
+    final segs = <WordSegment>[];
+    var cursor = startMs.toDouble();
+    for (var i = 0; i < words.length; i++) {
+      final dur = totalWeight > 0
+          ? totalDur * (weights[i] / totalWeight)
+          : (totalDur / words.length);
+      final st = cursor.round();
+      final en = (i == words.length - 1) ? endMs : (cursor + dur).round();
+      segs.add(WordSegment(
+        wordNumber: startWordNumber + i,
+        startMs: st,
+        endMs: en > st ? en : st + 1,
+      ));
+      cursor += dur;
+    }
+    return segs;
+  }
+
   static SurahWordTimingTable buildTajweedWeightedTable({
     required int readId,
     required int surahNumber,
     required SurahTimingTable ayahTiming,
     required List<CanonicalVerse> verses,
   }) {
-    final textByNum = {
-      for (final v in verses)
-        v.verseNumber: v.textUthmani
-            .replaceAll(RegExp(r'[\s\u0660-\u0669\u06f0-\u06f90-9۝]+$'), '')
-            .trim(),
+    final wordsByNum = {
+      for (final v in verses) v.verseNumber: _extractSpokenWords(v.textUthmani),
     };
     final ayahs = <AyahWordTiming>[];
     final byAyah = <int, AyahWordTiming>{};
 
     for (final span in ayahTiming.verses) {
-      final rawText = textByNum[span.ayah];
-      if (rawText == null || rawText.isEmpty || span.endMs <= span.startMs) continue;
-      final words = rawText.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
-      if (words.isEmpty) continue;
-
-      final weights = <double>[];
-      for (var i = 0; i < words.length; i++) {
-        String nextFirst = '';
-        if (i + 1 < words.length) {
-          final nw = words[i + 1];
-          for (var k = 0; k < nw.length; k++) {
-            final ch = nw[k];
-            if (_kArabicConsonants.contains(ch)) {
-              nextFirst = ch;
-              break;
-            }
-          }
-        }
-        weights.add(
-          _tajweedWordWeight(
-            words[i],
-            isLast: i == words.length - 1,
-            nextFirstConsonant: nextFirst,
-          ),
-        );
-      }
-
-      final totalWeight = weights.fold<double>(0.0, (a, b) => a + b);
-      final totalDur = span.endMs - span.startMs;
-      final segs = <WordSegment>[];
-      double cursor = span.startMs.toDouble();
-      for (var i = 0; i < words.length; i++) {
-        final dur = totalWeight > 0 ? totalDur * (weights[i] / totalWeight) : (totalDur / words.length);
-        final st = cursor.round();
-        final en = (i == words.length - 1) ? span.endMs : (cursor + dur).round();
-        segs.add(WordSegment(wordNumber: i + 1, startMs: st, endMs: en > st ? en : st + 1));
-        cursor += dur;
-      }
+      final words = wordsByNum[span.ayah];
+      if (words == null || words.isEmpty || span.endMs <= span.startMs) continue;
+      final segs = _buildWeightedSegmentsForWords(
+        words: words,
+        startWordNumber: 1,
+        startMs: span.startMs,
+        endMs: span.endMs,
+      );
 
       final entry = AyahWordTiming(
         ayah: span.ayah,
@@ -453,13 +634,14 @@ class WordTimingService {
   Future<File> _diskFile(int qdcId, int surahNumber) async {
     final root = await getApplicationSupportDirectory();
     final sStr = surahNumber.toString().padLeft(3, '0');
-    return File(p.join(root.path, 'qdc_word_timings_v2', '$qdcId', '$sStr.json'));
+    return File(p.join(root.path, 'qdc_word_timings_v3', '$qdcId', '$sStr.json'));
   }
 
   Future<SurahWordTimingTable?> loadWordTiming({
     required int readId,
     required int surahNumber,
     required int expectedVerseCount,
+    List<CanonicalVerse>? verses,
   }) async {
     final qdcId = kQdcWordTimingIdByReadId[readId];
     if (qdcId == null) return null;
@@ -479,6 +661,7 @@ class WordTimingService {
           surahNumber: surahNumber,
           root: decoded,
           expectedVerseCount: expectedVerseCount,
+          verses: verses,
         );
         if (table != null) {
           _memCache[key] = table;
@@ -504,6 +687,7 @@ class WordTimingService {
         surahNumber: surahNumber,
         root: decoded,
         expectedVerseCount: expectedVerseCount,
+        verses: verses,
       );
       if (table == null) return null;
 

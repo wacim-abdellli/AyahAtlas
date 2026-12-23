@@ -331,6 +331,7 @@ class AudioPlaybackService {
         readId: reciter.readId,
         surahNumber: surahNumber,
         expectedVerseCount: expectedVerseCount,
+        verses: verses,
       );
     }
 
