@@ -67,7 +67,7 @@ Future<void> showReciteSheet({
 
 enum _ReciteStage { loadingModel, ready, error }
 
-enum _AyahState { passed, flagged, heardOnly }
+enum _AyahState { checking, passed, flagged, heardOnly }
 
 class _AyahFlagInfo {
   const _AyahFlagInfo({
@@ -212,8 +212,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   final Map<int, Set<int>> _peekedFlagWordsByVerse = {};
   final Map<int, List<String>> _displayWordsCache = {};
 
-  static const int _kPostAyahPauseMs = 900; // smooth natural pause after finishing an ayah
-  static const int _kMidAyahPauseMs = 3800; // generous breath/Madd tolerance mid-ayah
+  static const int _kPostAyahPauseMs = 550; // snappy natural transition after finishing an ayah
 
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.palette;
@@ -698,7 +697,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       return;
     }
 
-    // 3. Natural clean pause after finishing the ayah (or long timeout mid-ayah).
+    // 3. Natural clean pause ONLY after reaching the end of the ayah.
+    // Never auto-exit tilawa mode mid-ayah while the learner thinks/breathes!
     if (_sawSpeechInTake && !chunk.speech) {
       final silenceMs = chunk.endMs - _lastSpeechEndMs;
       if (place.reachedEnd && silenceMs >= _kPostAyahPauseMs) {
@@ -706,18 +706,6 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           epoch: epoch,
           waslSplitMs: null,
           continueHandsFree: true,
-          isManualStop: false,
-        ));
-        return;
-      }
-      if (!place.reachedEnd &&
-          place.status == PlaceStatus.inAyah &&
-          silenceMs >= _kMidAyahPauseMs) {
-        // Long pause mid-ayah: evaluate cleanly and stop if locked/incomplete
-        unawaited(_commitAyahTake(
-          epoch: epoch,
-          waslSplitMs: null,
-          continueHandsFree: false,
           isManualStop: false,
         ));
       }
@@ -730,14 +718,20 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     if (verse == null) return;
 
     _isTransitioning = true;
-    await _stopMicAndSessionKeepTransition();
+    _takeEpoch++;
+    final oldSession = _currentSession;
+    _currentSession = null;
+    await _chunkSub?.cancel();
+    await _eventSub?.cancel();
+    _chunkSub = null;
+    _eventSub = null;
+    await oldSession?.cancel().catchError((Object _) {});
+    _handoffQueue.clear();
+    _takeBuf.clear();
 
     HapticFeedback.heavyImpact();
     if (!mounted) return;
     setState(() {
-      _isTransitioning = false;
-      _isListening = false;
-      _isSpeaking = false;
       _settledArabic = '';
       _tailArabic = '';
       _liveFollowedDisplayCount = 0;
@@ -748,8 +742,20 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         lockNoticeAr:
             'بدأت بالآية ${formatNum(jumpedVerseNum)} — ارجع لقراءة الآية ${formatNum(verse.verseNumber)} أولًا',
       );
-      _calmHintAr = null;
+      _calmHintAr = 'الميكروفون جاهز — أعد قراءة الآية ${formatNum(verse.verseNumber)}';
     });
+
+    // Keep tilawa mode active hands-free so the learner can immediately fix the locked ayah!
+    _isTransitioning = false;
+    if (_mic.isRunning) {
+      await _openFreshPushSession();
+      if (mounted) setState(() => _isListening = true);
+    } else if (mounted) {
+      setState(() {
+        _isListening = false;
+        _isSpeaking = false;
+      });
+    }
   }
 
   Future<void> _finalizeManualStop() async {
@@ -837,11 +843,25 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           prevPlace != null &&
           (prevPlace.status == PlaceStatus.noise || prevPlace.status == PlaceStatus.opening)) {
         await activeSession?.cancel().catchError((Object _) {});
-        _finishTransitionStopped(
-          calmHint: prevPlace.status == PlaceStatus.opening
-              ? 'انتهت الاستعاذة/البسملة — اضغط «ابدأ التسميع» لبدء الآية ${formatNum(verse.verseNumber)}.'
-              : 'لم ألتقط تلاوة واضحة — أعد المحاولة بالقرب من الميكروفون.',
-        );
+        final hint = prevPlace.status == PlaceStatus.opening
+            ? 'واصل القراءة إلى الآية ${formatNum(verse.verseNumber)}...'
+            : 'لم ألتقط تلاوة واضحة — أعد المحاولة بالقرب من الميكروفون.';
+        if (continueHandsFree && !isManualStop && _mic.isRunning) {
+          _handoffQueue.clear();
+          _takeBuf.clear();
+          if (mounted) {
+            setState(() {
+              _settledArabic = '';
+              _tailArabic = '';
+              _calmHintAr = hint;
+              _isTransitioning = false;
+              _isListening = true;
+            });
+          }
+          await _openFreshPushSession();
+          return;
+        }
+        _finishTransitionStopped(calmHint: hint);
         return;
       }
 
@@ -906,6 +926,74 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         return;
       }
 
+      // Report known single-ayah range + outcome to Quran Lab SDK (`reportRecited`).
+      if (reportSession != null && !_canJudge) {
+        _tf.reportRecitedDeferred(
+          reportSession,
+          surah: _currentSpec.surahNumber,
+          ayahFrom: verse.verseNumber,
+          ayahTo: verse.verseNumber,
+        );
+      }
+
+      final list = _activeVerses;
+      final verseIdx = _activeIdx;
+      final hasNextAyah = verseIdx + 1 < list.length;
+
+      // Fast non-blocking hands-free advance!
+      // When continuing automatically on a Hafs ayah with no `wasl` cut, advance
+      // immediately into the next ayah and keep the mic hot while the calibrated
+      // engine finishes in a background Isolate (~50–150 ms). If a mistake is
+      // found, we stop listening and lock back onto `verse` in strict red.
+      if (continueHandsFree &&
+          !isManualStop &&
+          hasNextAyah &&
+          !_isUsingSampleClip &&
+          _canJudge) {
+        final queued = List<Int16List>.from(_handoffQueue);
+        _handoffQueue.clear();
+        _takeBuf.clear();
+        final seeds = <Int16List>[
+          if (nextCarryPcm != null && nextCarryPcm.isNotEmpty) nextCarryPcm,
+          ...queued,
+        ];
+
+        setState(() {
+          _settledArabic = '';
+          _tailArabic = '';
+          _liveFollowedDisplayCount = 0;
+          _liveCursorDisplayIdx = 0;
+          _calmHintAr = null;
+          _resultsByVerse[verse.verseNumber] = _AyahTakeResult(
+            state: _AyahState.checking,
+            heardArabic: heardArabic,
+            waslBoundary: wasWasl,
+          );
+          _activeIdx = verseIdx + 1;
+          _isTransitioning = false;
+          _isListening = true;
+        });
+
+        final nextV = _activeVerse;
+        if (nextV != null) _scrollToVerse(nextV.verseNumber);
+
+        // Immediately re-open the next ayah's live session (zero dead zone!).
+        await _openFreshPushSession(seedSamples: seeds);
+
+        // Run calibrated engine concurrently in background Isolate.
+        unawaited(_evaluateAndSettleAyah(
+          heads: heads,
+          verse: verse,
+          verseIdx: verseIdx,
+          heardArabic: heardArabic,
+          waslBoundary: wasWasl,
+          reportSession: reportSession,
+          lockBackOnFlag: true,
+        ));
+        return;
+      }
+
+      // Standard path (manual stop, last ayah, or non-Hafs heard-only):
       final takeResult = await _buildCalibratedResult(
         heads: heads,
         verse: verse,
@@ -913,8 +1001,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         waslBoundary: wasWasl,
       );
 
-      // Report known single-ayah range + outcome to Quran Lab SDK (`reportRecited`).
-      if (reportSession != null) {
+      if (reportSession != null && _canJudge) {
         _tf.reportRecitedDeferred(
           reportSession,
           surah: _currentSpec.surahNumber,
@@ -925,10 +1012,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       }
 
       if (!mounted) return;
-      final list = _activeVerses;
       final passed = takeResult.state == _AyahState.passed ||
           takeResult.state == _AyahState.heardOnly;
-      final hasNextAyah = _activeIdx + 1 < list.length;
 
       setState(() {
         _settledArabic = '';
@@ -965,7 +1050,6 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         return;
       }
 
-      // Hands-free continuation: keep mic hot ONLY if the ayah passed AND user wasn't stopping manually!
       if (continueHandsFree && passed && hasNextAyah && !_isUsingSampleClip) {
         final queued = List<Int16List>.from(_handoffQueue);
         _handoffQueue.clear();
@@ -1018,6 +1102,90 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('تعذّر تحليل التلاوة: $e', textDirection: TextDirection.rtl)),
         );
+      }
+    }
+  }
+
+  Future<void> _evaluateAndSettleAyah({
+    required TajweedHeads heads,
+    required CanonicalVerse verse,
+    required int verseIdx,
+    required String heardArabic,
+    required bool waslBoundary,
+    required TajweedSession? reportSession,
+    required bool lockBackOnFlag,
+  }) async {
+    try {
+      final res = await _buildCalibratedResult(
+        heads: heads,
+        verse: verse,
+        heardArabic: heardArabic,
+        waslBoundary: waslBoundary,
+      );
+      if (reportSession != null) {
+        _tf.reportRecitedDeferred(
+          reportSession,
+          surah: _currentSpec.surahNumber,
+          ayahFrom: verse.verseNumber,
+          ayahTo: verse.verseNumber,
+          outcome: _outcomeFor(res),
+        );
+      }
+      if (!mounted) return;
+      // Ignore stale result if user reset/switched surah while Isolate was running.
+      if (_resultsByVerse[verse.verseNumber]?.state != _AyahState.checking) {
+        return;
+      }
+      if (res.state == _AyahState.flagged && lockBackOnFlag) {
+        HapticFeedback.heavyImpact();
+        setState(() {
+          _resultsByVerse[verse.verseNumber] = res;
+          _peekedFlagWordsByVerse.remove(verse.verseNumber);
+          _activeIdx = verseIdx;
+          _settledArabic = '';
+          _tailArabic = '';
+          _liveFollowedDisplayCount = 0;
+          _liveCursorDisplayIdx = 0;
+          _calmHintAr = 'أعد قراءة الآية ${formatNum(verse.verseNumber)} — الميكروفون ما زال مفتوحًا';
+        });
+        _scrollToVerse(verse.verseNumber);
+        // Stay in tilawa mode hands-free on a fresh session for the locked ayah
+        // instead of kicking the learner out!
+        if (_mic.isRunning && !_isUsingSampleClip) {
+          final old = _currentSession;
+          _currentSession = null;
+          _takeEpoch++;
+          await _chunkSub?.cancel();
+          await _eventSub?.cancel();
+          _chunkSub = null;
+          _eventSub = null;
+          await old?.cancel().catchError((Object _) {});
+          _handoffQueue.clear();
+          _takeBuf.clear();
+          await _openFreshPushSession();
+          if (mounted) setState(() => _isListening = true);
+        }
+        return;
+      }
+      setState(() {
+        _resultsByVerse[verse.verseNumber] = res;
+        if (res.state == _AyahState.passed) {
+          HapticFeedback.selectionClick();
+        }
+      });
+      if (_isAllComplete) {
+        unawaited(_persistCompletionIfNeeded());
+      }
+    } catch (e) {
+      debugPrint('Background ayah eval failed for ${verse.verseNumber}: $e');
+      if (!mounted) return;
+      if (_resultsByVerse[verse.verseNumber]?.state == _AyahState.checking) {
+        setState(() {
+          _resultsByVerse[verse.verseNumber] = _AyahTakeResult(
+            state: _AyahState.heardOnly,
+            heardArabic: heardArabic,
+          );
+        });
       }
     }
   }
@@ -1123,21 +1291,6 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       _liveCursorDisplayIdx = 0;
       if (calmHint != null) _calmHintAr = calmHint;
     });
-  }
-
-  Future<void> _stopMicAndSessionKeepTransition() async {
-    _takeEpoch++;
-    await _chunkSub?.cancel();
-    await _eventSub?.cancel();
-    _chunkSub = null;
-    _eventSub = null;
-    final s = _currentSession;
-    _currentSession = null;
-    await _mic.stop();
-    await s?.cancel().catchError((Object _) {});
-    await _tf.cancelActiveSession();
-    _handoffQueue.clear();
-    _takeBuf.clear();
   }
 
   Future<void> _stopAllListening() async {
@@ -1893,6 +2046,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   Widget _buildAyahCard(CanonicalVerse verse, int idx) {
     final res = _resultsByVerse[verse.verseNumber];
     final isCurrent = idx == _activeIdx;
+    final isChecking = res?.state == _AyahState.checking;
     final isFlagged = res?.state == _AyahState.flagged;
     final isPassed = res?.state == _AyahState.passed;
     final isBlockedAhead = _isLockedOnFlag && idx > _activeIdx;
@@ -1958,6 +2112,20 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                       lockMsg,
                       style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: red),
                     ),
+                  ),
+                ] else if (isChecking) ...[
+                  SizedBox(
+                    width: 12,
+                    height: 12,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 1.8,
+                      color: p.brandAccent,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    'جارٍ التحقّق...',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.brandAccent),
                   ),
                 ] else if (isPassed) ...[
                   Icon(Icons.check_circle_rounded, size: 14, color: green),
