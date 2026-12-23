@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:quranlab_tajweedformer/quranlab_tajweedformer.dart';
 
 import 'data/services/audio_cache_service.dart';
 import 'data/services/audio_playback_service.dart';
@@ -20,8 +23,23 @@ import 'ui/features/settings/settings_screen.dart';
 import 'ui/features/surahs/surahs_screen.dart';
 import 'ui/features/tree_study/tree_study_screen.dart';
 
+const String _kQuranLabKey = String.fromEnvironment('QURANLAB_KEY');
+
+Future<void> _initQuranLab() async {
+  try {
+    await TajweedClient.create(_kQuranLabKey);
+  } catch (e) {
+    debugPrint('QuranLab init warning: $e');
+  }
+}
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  if (_kQuranLabKey.isNotEmpty) {
+    // Initialize Quran Lab TajweedFormer SDK once per process so the app
+    // registers cleanly with the configured git-ignored key.
+    unawaited(_initQuranLab());
+  }
   final audioCache = AudioCacheService();
   final vm = AppViewModel(
     canonicalService: CanonicalAssetService(),
