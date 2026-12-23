@@ -54,34 +54,38 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.p;
 
-  bool _isInQua(int readId) =>
-      kQuaSlugByReadId.containsKey(readId) || kQuaStreamSlugByReadId.containsKey(readId);
+  bool _hasExactWordSync(int readId) =>
+      kQuaSlugByReadId.containsKey(readId) ||
+      kQuaStreamSlugByReadId.containsKey(readId) ||
+      kQdcWordTimingIdByReadId.containsKey(readId);
 
   String _syncLabelFor(int readId) {
-    if (kQuaSlugByReadId.containsKey(readId)) return 'في QUA • مباشر وبدون إنترنت';
-    if (kQuaStreamSlugByReadId.containsKey(readId)) return 'في QUA • بث مباشر';
-    if (kQdcWordTimingIdByReadId.containsKey(readId)) return 'غير مُدرج في QUA • Quran.com';
-    return 'غير مُدرج في QUA • توقيت تقديري';
+    if (kQuaSlugByReadId.containsKey(readId)) return 'دقيق • مباشر وبدون إنترنت';
+    if (kQuaStreamSlugByReadId.containsKey(readId) ||
+        kQdcWordTimingIdByReadId.containsKey(readId)) {
+      return 'دقيق • بث مباشر';
+    }
+    return 'توقيت عادي للآية';
   }
 
   @override
   Widget build(BuildContext context) {
     final all = vm.availableReciters;
     final hasStyles = all.any((r) => r.styleAr != 'مرتل');
-    final quaTotal = all.where((r) => _isInQua(r.readId)).length;
-    final nonQuaTotal = all.length - quaTotal;
+    final exactTotal = all.where((r) => _hasExactWordSync(r.readId)).length;
+    final standardTotal = all.length - exactTotal;
     final normQ = normalizeArabicForSearch(_query);
 
     return ListenableBuilder(
       listenable: vm,
       builder: (context, _) {
         final filtered = all.where((r) {
-          if (_styleFilter == 'في QUA' && !_isInQua(r.readId)) return false;
-          if (_styleFilter == 'خارج QUA' && _isInQua(r.readId)) return false;
+          if (_styleFilter == 'دقيق بالكلمة' && !_hasExactWordSync(r.readId)) return false;
+          if (_styleFilter == 'توقيت عادي' && _hasExactWordSync(r.readId)) return false;
           if (_styleFilter == 'المفضلة' && !vm.favoriteReciters.contains(r.readId)) return false;
           if (_styleFilter != 'الكل' &&
-              _styleFilter != 'في QUA' &&
-              _styleFilter != 'خارج QUA' &&
+              _styleFilter != 'دقيق بالكلمة' &&
+              _styleFilter != 'توقيت عادي' &&
               _styleFilter != 'المفضلة' &&
               r.styleAr != _styleFilter) {
             return false;
@@ -96,8 +100,10 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
           return af != bf ? af.compareTo(bf) : a.nameAr.compareTo(b.nameAr);
         }
 
-        final quaList = filtered.where((r) => _isInQua(r.readId)).toList()..sort(byFavThenName);
-        final otherList = filtered.where((r) => !_isInQua(r.readId)).toList()..sort(byFavThenName);
+        final quaList = filtered.where((r) => _hasExactWordSync(r.readId)).toList()
+          ..sort(byFavThenName);
+        final otherList = filtered.where((r) => !_hasExactWordSync(r.readId)).toList()
+          ..sort(byFavThenName);
 
         Widget buildSectionHeader({
           required IconData icon,
@@ -140,7 +146,7 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
         Widget buildReciterTile(BuildContext ctx, ReciterInfo rec) {
           final selected = vm.activeReciter.readId == rec.readId;
           final isFav = vm.favoriteReciters.contains(rec.readId);
-          final inQua = _isInQua(rec.readId);
+          final inQua = _hasExactWordSync(rec.readId);
           final syncColor = inQua ? p.brandAccent : p.textMuted;
           return ListTile(
             shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
@@ -239,7 +245,7 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'في QUA: ${formatNum(quaTotal)} (دقيق) • غير مُدرج: ${formatNum(nonQuaTotal)} • ${formatNum(114)} سورة',
+                        'دقيق بالكلمة: ${formatNum(exactTotal)} • توقيت عادي: ${formatNum(standardTotal)} • ${formatNum(114)} سورة',
                         style: AtlasTypography.caption(p.textMuted),
                       ),
                       const SizedBox(height: 12),
@@ -266,8 +272,8 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
                           children: [
                             for (final f in [
                               'الكل',
-                              'في QUA',
-                              'خارج QUA',
+                              'دقيق بالكلمة',
+                              'توقيت عادي',
                               'المفضلة',
                               if (hasStyles) 'مرتل',
                               if (hasStyles) 'مجود',
@@ -319,8 +325,8 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
                             if (quaList.isNotEmpty) ...[
                               buildSectionHeader(
                                 icon: Icons.verified_rounded,
-                                title: 'مُدرج في QUA — مزامنة الكلمة دقيقة (${formatNum(quaList.length)})',
-                                subtitle: 'توقيت موثق حرفًا بحرف من مشروع QUD Technologies (QUA v5.2.0)',
+                                title: 'مزامنة دقيقة كلمة بكلمة (${formatNum(quaList.length)})',
+                                subtitle: 'يتتبع كل كلمة لحظة نطقها حرفًا بحرف',
                                 accent: p.brandAccent,
                               ),
                               for (var i = 0; i < quaList.length; i++) ...[
@@ -332,8 +338,8 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
                             if (otherList.isNotEmpty) ...[
                               buildSectionHeader(
                                 icon: Icons.schedule_rounded,
-                                title: 'غير مُدرج في QUA (${formatNum(otherList.length)})',
-                                subtitle: 'توقيت آية دقيق من MP3Quran مع تقدير الكلمات بالتجويد',
+                                title: 'مزامنة عادية للآيات (${formatNum(otherList.length)})',
+                                subtitle: 'يضبط بداية ونهاية الآية بدقة مع تقدير الكلمات',
                                 accent: p.textMuted,
                               ),
                               for (var i = 0; i < otherList.length; i++) ...[

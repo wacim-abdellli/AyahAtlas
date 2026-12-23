@@ -54,20 +54,24 @@ class ListenBranchStep extends StatelessWidget {
               : reciters
                   .where((r) => r.nameAr.contains(q) || r.styleAr.contains(q))
                   .toList();
-          bool inQua(int id) =>
-              kQuaSlugByReadId.containsKey(id) || kQuaStreamSlugByReadId.containsKey(id);
+          bool hasExactSync(int id) =>
+              kQuaSlugByReadId.containsKey(id) ||
+              kQuaStreamSlugByReadId.containsKey(id) ||
+              kQdcWordTimingIdByReadId.containsKey(id);
           String syncText(int id) {
-            if (kQuaSlugByReadId.containsKey(id)) return 'في QUA • مباشر وبدون إنترنت';
-            if (kQuaStreamSlugByReadId.containsKey(id)) return 'في QUA • بث مباشر';
-            if (kQdcWordTimingIdByReadId.containsKey(id)) return 'غير مُدرج في QUA • Quran.com';
-            return 'غير مُدرج في QUA • تقديري';
+            if (kQuaSlugByReadId.containsKey(id)) return 'دقيق • مباشر وبدون إنترنت';
+            if (kQuaStreamSlugByReadId.containsKey(id) ||
+                kQdcWordTimingIdByReadId.containsKey(id)) {
+              return 'دقيق • بث مباشر';
+            }
+            return 'توقيت عادي للآية';
           }
-          final quaList = filtered.where((r) => inQua(r.readId)).toList();
-          final otherList = filtered.where((r) => !inQua(r.readId)).toList();
+          final quaList = filtered.where((r) => hasExactSync(r.readId)).toList();
+          final otherList = filtered.where((r) => !hasExactSync(r.readId)).toList();
 
           Widget tile(ReciterInfo r) {
             final selected = r.readId == vm.activeReciter.readId;
-            final isQ = inQua(r.readId);
+            final isQ = hasExactSync(r.readId);
             return ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 6),
               leading: Icon(
@@ -168,7 +172,7 @@ class ListenBranchStep extends StatelessWidget {
                         children: [
                           if (quaList.isNotEmpty) ...[
                             header(
-                              'مُدرج في QUA — مزامنة دقيقة (${formatNum(quaList.length)})',
+                              'مزامنة دقيقة كلمة بكلمة (${formatNum(quaList.length)})',
                               p.brandAccent,
                               Icons.verified_rounded,
                             ),
@@ -176,7 +180,7 @@ class ListenBranchStep extends StatelessWidget {
                           ],
                           if (otherList.isNotEmpty) ...[
                             header(
-                              'غير مُدرج في QUA (${formatNum(otherList.length)})',
+                              'مزامنة عادية للآيات (${formatNum(otherList.length)})',
                               p.textMuted,
                               Icons.schedule_rounded,
                             ),
