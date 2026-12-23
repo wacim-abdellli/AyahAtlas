@@ -140,4 +140,47 @@ void main() {
     expect(p5.words[0].isPreview, isTrue);
     expect(p5.words[2].isPreview, isFalse);
   });
+
+  test('V2 Banded DP handles real phone-mic tlog_holdout artifacts without derailing the ayah', () {
+    // 1. Stray single-letter breath glitch mid-ayah (`ه` before `ءالهتكم`)
+    final a1 = RecitationAligner(verses: [
+      _v(71, 23, 'وَقَالُواْ لَا تَذَرُنَّ ءَالِهَتَكُمۡ وَلَا تَذَرُنَّ وَدّٗا وَلَا سُوَاعٗا'),
+    ]);
+    final e1 = a1.commitTranscript('وقالوا لا تذرن ه ءالهتكم ولا تذرن ودا ولا سواعا');
+    expect(e1.mismatchCount, 0);
+    expect(e1.skippedCount, 0);
+    expect(e1.accuracyPercent, 100);
+
+    // 2. Stray leading breath glitch (`ا` before `بالذي`)
+    final a2 = RecitationAligner(verses: [
+      _v(78, 3, 'ٱلَّذِي هُمۡ فِيهِ مُخۡتَلِفُونَ ٣'),
+    ]);
+    final e2 = a2.commitTranscript('ا الذي هم فيه مختلفون');
+    expect(e2.correctCount, 4);
+    expect(e2.mismatchCount, 0);
+
+    // 3. Two short words merged (`لما قام` -> `لمقام`)
+    final a3 = RecitationAligner(verses: [
+      _v(72, 19, 'وَأَنَّهُۥ لَمَّا قَامَ عَبۡدُ ٱللَّهِ يَدۡعُوهُ'),
+    ]);
+    final e3 = a3.commitTranscript('وانه لمقام عبد الله يدعوه');
+    expect(e3.correctCount, 6);
+    expect(e3.accuracyPercent, 100);
+
+    // 4. Split + noisy consonant (`فسجد` -> `فن جد`)
+    final a4 = RecitationAligner(verses: [
+      _v(15, 30, 'فَسَجَدَ ٱلۡمَلَٰٓئِكَةُ كُلُّهُمۡ أَجۡمَعُونَ ٣٠'),
+    ]);
+    final e4 = a4.commitTranscript('فن جد المليكه كلهم اجمعون');
+    expect(e4.correctCount, 4);
+    expect(e4.accuracyPercent, 100);
+
+    // 5. Hamza-seat double-ya (`شييا` <-> `شيا`)
+    final a5 = RecitationAligner(verses: [
+      _v(2, 48, 'لَا تَجۡزِي نَفۡسٌ عَن نَّفۡسٖ شَيۡـٔٗا'),
+    ]);
+    final e5 = a5.commitTranscript('لا تجزي نفس عن نفس شيا');
+    expect(e5.correctCount, 6);
+    expect(e5.accuracyPercent, 100);
+  });
 }
