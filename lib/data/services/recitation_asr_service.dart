@@ -113,10 +113,11 @@ void _asrWorkerMain(_WorkerInitArgs args) {
 class RecitationAsrService {
   static const int sampleRate = 16000;
   static const int _preRollSamples = 4800; // 300 ms pre-roll so first letter never clips
-  static const int _minUtteranceSamples = 8800; // 550 ms minimum speech to ignore taps
-  static const int _pauseSamplesToCommit = 10400; // 650 ms silence finalizes phrase
+  static const int _minUtteranceSamples = 5600; // 350 ms minimum speech for responsive tracking
+  static const int _pauseSamplesToCommit = 11520; // 720 ms silence commits phrase cleanly (protects Madd)
   static const int _maxUtteranceSamples = 352000; // 22 s safety split
-  static const int _previewIntervalMs = 1100;
+  static const int _previewIntervalMs = 520; // Snappy live word-by-word preview
+  static const int _ctcSilencePadSamples = 2400; // 150 ms zero-pad before/after helps edge phonemes
 
   final AudioRecorder _recorder = AudioRecorder();
   Isolate? _isolate;
@@ -248,7 +249,7 @@ class RecitationAsrService {
     } catch (_) {}
 
     if (flushFinal && _inSpeech && _utterance.length >= _minUtteranceSamples) {
-      _dispatchDecode(Float32List.fromList(_utterance), isFinal: true);
+      _dispatchDecode(_padForCtc(_utterance), isFinal: true);
     }
     _preRoll.clear();
     _utterance.clear();
@@ -329,7 +330,7 @@ class RecitationAsrService {
 
     if (shouldCommitPause || shouldCommitMax) {
       if (_utterance.length >= _minUtteranceSamples) {
-        _dispatchDecode(Float32List.fromList(_utterance), isFinal: true);
+        _dispatchDecode(_padForCtc(_utterance), isFinal: true);
       }
       _utterance.clear();
       _preRoll.clear();
@@ -343,8 +344,16 @@ class RecitationAsrService {
         _utterance.length >= _minUtteranceSamples &&
         (now - _lastPreviewWallMs) >= _previewIntervalMs) {
       _lastPreviewWallMs = now;
-      _dispatchDecode(Float32List.fromList(_utterance), isFinal: false);
+      _dispatchDecode(_padForCtc(_utterance), isFinal: false);
     }
+  }
+
+  Float32List _padForCtc(List<double> raw) {
+    final out = Float32List(raw.length + (_ctcSilencePadSamples * 2));
+    for (var i = 0; i < raw.length; i++) {
+      out[_ctcSilencePadSamples + i] = raw[i];
+    }
+    return out;
   }
 
   void _dispatchDecode(Float32List samples, {required bool isFinal}) {
