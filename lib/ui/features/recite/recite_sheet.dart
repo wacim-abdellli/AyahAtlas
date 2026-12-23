@@ -82,6 +82,10 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   int _dlTotal = RecitationModelService.expectedModelBytes;
   double _micLevel = 0.0;
   int _lastLatencyMs = 0;
+  int _lastChunkMs = 0;
+  String _lastVadSource = 'energy';
+  String _lastRawText = '';
+  bool _showDiagnostics = false;
   bool _hideText = true;
   int? _selectedBranchIdx; // null == full Surah
   List<int>? _retryVerseFilter; // non-null when retrying only missed ayahs
@@ -159,7 +163,6 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   }
 
   void _scheduleCompletionReveal(RecitationEvaluation completed) {
-    if (_showResults || _completeTimer != null) return;
     unawaited(_persistCompletionIfNeeded(completed));
     if (_asr.isRecording) {
       HapticFeedback.mediumImpact();
@@ -167,13 +170,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
         if (mounted) setState(() {});
       }));
     }
-    // Pause 700 ms so the learner sees the FINAL word lock in green before
-    // transitioning smoothly to the results card.
-    _completeTimer = Timer(const Duration(milliseconds: 700), () {
-      _completeTimer = null;
-      if (!mounted || !_eval.isComplete) return;
-      setState(() => _showResults = true);
-    });
+    // Never abruptly hide the final ayah! Keep the completed ayah visible with
+    // a bold «عرض النتيجة» button so the learner reviews it and taps when ready.
   }
 
   Future<void> _persistCompletionIfNeeded(RecitationEvaluation completed) async {
@@ -277,6 +275,9 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
     setState(() {
       _eval = next;
       _lastLatencyMs = ev.latencyMs;
+      _lastChunkMs = ev.chunkMs;
+      _lastVadSource = ev.vadSource;
+      _lastRawText = ev.text;
     });
     final activeVerse = next.activeVerseNumber;
     if (activeVerse != null && activeVerse != _lastScrolledVerse) {
@@ -659,10 +660,15 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
             PopupMenuButton<String>(
               icon: Icon(Icons.more_vert_rounded, color: p.textMuted),
               onSelected: (v) {
+                if (v == 'diag') setState(() => _showDiagnostics = !_showDiagnostics);
                 if (v == 'delete') unawaited(_deleteModel());
               },
-              itemBuilder: (_) => const [
+              itemBuilder: (_) => [
                 PopupMenuItem(
+                  value: 'diag',
+                  child: Text(_showDiagnostics ? 'إخفاء التشخيص المباشر' : 'عرض التشخيص المباشر'),
+                ),
+                const PopupMenuItem(
                   value: 'delete',
                   child: Text('حذف النموذج (34.4 MB)'),
                 ),
@@ -981,33 +987,124 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
                   },
                 ),
         ),
-        // Strict Hifz retry banner (shows what was heard — NEVER reveals hidden word!)
+        // Optional live hardware/ASR diagnostics strip (zero clutter when hidden)
+        if (_showDiagnostics && !_showResults)
+          Container(
+            margin: const EdgeInsets.fromLTRB(12, 4, 12, 2),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: p.bgElevated,
+              borderRadius: AtlasRadii.smBorder,
+              border: Border.all(color: p.borderSubtle),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'VAD: $_lastVadSource  •  RMS: ${_asr.lastRmsDb.toStringAsFixed(1)} dB  •  chunk: ${_lastChunkMs}ms  •  decode: ${_lastLatencyMs}ms  •  ${_eval.lastDiagnosticReason.isEmpty ? "IDLE" : _eval.lastDiagnosticReason}',
+                  textDirection: TextDirection.ltr,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 9.8, color: p.textMuted, fontFamily: 'monospace'),
+                ),
+                if (_lastRawText.isNotEmpty)
+                  Text(
+                    'RAW: $_lastRawText',
+                    textDirection: TextDirection.rtl,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 10.5, color: p.textSecondary),
+                  ),
+              ],
+            ),
+          ),
+        // Contextual Strict Hifz banner (zero spoilers in hidden mode!)
         if (_eval.needsRetry && !_showResults)
+          Builder(builder: (_) {
+            final isJump = _eval.lastEvent == ReciteEventKind.jumpedAyahAhead;
+            final isSkip = _eval.lastEvent == ReciteEventKind.skippedWordAhead;
+            final accent = (isJump || isSkip)
+                ? const Color(0xFFB7791F)
+                : const Color(0xFFC04A3F);
+            final icon = isJump
+                ? Icons.directions_run_rounded
+                : isSkip
+                    ? Icons.skip_next_rounded
+                    : Icons.error_outline_rounded;
+            final msg = isJump
+                ? 'انتقلت إلى الآية ${formatNum(_eval.jumpedToVerse ?? 0)} — ارجع إلى الآية ${formatNum(_eval.activeVerseNumber ?? 0)}'
+                : isSkip
+                    ? 'تجاوزت كلمة — ارجع للمربع المحدّد (سمعت: «${_eval.lastWrongHeard}»)'
+                    : 'أعد الكلمة الصحيحة • سمعت: «${_eval.lastWrongHeard}»';
+            return Container(
+              margin: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: accent.withValues(alpha: p.isDark ? 0.16 : 0.10),
+                borderRadius: AtlasRadii.mdBorder,
+                border: Border.all(color: accent.withValues(alpha: 0.48)),
+              ),
+              child: Row(
+                children: [
+                  Icon(icon, size: 16, color: accent),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      msg,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: p.isDark ? Colors.white.withValues(alpha: 0.92) : accent,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          })
+        else if (_eval.lastEvent == ReciteEventKind.selfCorrected && !_showResults)
           Container(
             margin: const EdgeInsets.fromLTRB(14, 0, 14, 6),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFFC04A3F).withValues(alpha: p.isDark ? 0.16 : 0.10),
+              color: const Color(0xFF2E7D5B).withValues(alpha: p.isDark ? 0.16 : 0.10),
               borderRadius: AtlasRadii.mdBorder,
-              border: Border.all(
-                color: const Color(0xFFC04A3F).withValues(alpha: 0.45),
-              ),
+              border: Border.all(color: const Color(0xFF2E7D5B).withValues(alpha: 0.4)),
             ),
             child: Row(
               children: [
-                const Icon(Icons.error_outline_rounded, size: 16, color: Color(0xFFC04A3F)),
-                const SizedBox(width: 8),
+                const Icon(Icons.check_circle_outline_rounded, size: 15, color: Color(0xFF2E7D5B)),
+                const SizedBox(width: 7),
+                Text(
+                  'أحسنت — تداركت الكلمة وأكملت',
+                  style: TextStyle(
+                    fontSize: 11.8,
+                    fontWeight: FontWeight.w700,
+                    color: p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1E6B4B),
+                  ),
+                ),
+              ],
+            ),
+          )
+        else if (_eval.lastEvent == ReciteEventKind.repeatIgnored && !_showResults)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+            child: Row(
+              children: [
+                Icon(Icons.replay_rounded, size: 13.5, color: p.textMuted),
+                const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'أعد الكلمة الصحيحة • سمعت: «${_eval.lastWrongHeard}»',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: p.isDark ? const Color(0xFFF39C91) : const Color(0xFF932B22),
-                    ),
+                    'إعادة سليمة — أكمل من الموضع المحدّد',
+                    style: AtlasTypography.caption(p.textMuted),
                   ),
+                ),
+                Text(
+                  '${formatNum(_eval.cursor)}/${formatNum(_eval.words.length)}',
+                  textDirection: TextDirection.ltr,
+                  style: AtlasTypography.caption(p.brandAccent),
                 ),
               ],
             ),
@@ -1079,49 +1176,75 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
                 label: const Text('تلميح'),
               ),
               const SizedBox(width: 10),
+              if (_asr.isRecording) ...[
+                OutlinedButton.icon(
+                  onPressed: () {
+                    HapticFeedback.selectionClick();
+                    _asr.commitNow();
+                  },
+                  icon: const Icon(Icons.check_rounded, size: 17),
+                  label: const Text('تحقّق'),
+                ),
+                const SizedBox(width: 6),
+              ],
               Expanded(
-                child: GestureDetector(
-                  onTap: _toggleMic,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 120),
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: _asr.isRecording
-                          ? const Color(0xFFB33A3A)
-                          : p.brandPrimary,
-                      borderRadius: AtlasRadii.pillBorder,
-                      boxShadow: _asr.isRecording
-                          ? [
-                              BoxShadow(
-                                color: const Color(0xFFB33A3A)
-                                    .withValues(alpha: 0.25 + (_micLevel * 0.35)),
-                                blurRadius: 8 + (_micLevel * 14),
-                                spreadRadius: _micLevel * 3,
-                              ),
-                            ]
-                          : null,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          _asr.isRecording ? Icons.stop_rounded : Icons.mic_rounded,
-                          color: _asr.isRecording ? Colors.white : p.brandPrimaryText,
-                          size: 22,
+                child: (_eval.isComplete && !_showResults)
+                    ? FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: p.brandAccent,
+                          foregroundColor: const Color(0xFF2B1B05),
+                          minimumSize: const Size.fromHeight(48),
+                          shape: RoundedRectangleBorder(borderRadius: AtlasRadii.pillBorder),
                         ),
-                        const SizedBox(width: 8),
-                        Text(
-                          _asr.isRecording ? 'إيقاف وحساب النتيجة' : 'ابدأ التسميع',
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800,
-                            color: _asr.isRecording ? Colors.white : p.brandPrimaryText,
+                        onPressed: () => setState(() => _showResults = true),
+                        icon: const Icon(Icons.emoji_events_rounded, size: 20),
+                        label: const Text(
+                          'عرض النتيجة',
+                          style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
+                        ),
+                      )
+                    : GestureDetector(
+                        onTap: _toggleMic,
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 120),
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: _asr.isRecording
+                                ? const Color(0xFFB33A3A)
+                                : p.brandPrimary,
+                            borderRadius: AtlasRadii.pillBorder,
+                            boxShadow: _asr.isRecording
+                                ? [
+                                    BoxShadow(
+                                      color: const Color(0xFFB33A3A)
+                                          .withValues(alpha: 0.25 + (_micLevel * 0.35)),
+                                      blurRadius: 8 + (_micLevel * 14),
+                                      spreadRadius: _micLevel * 3,
+                                    ),
+                                  ]
+                                : null,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                _asr.isRecording ? Icons.stop_rounded : Icons.mic_rounded,
+                                color: _asr.isRecording ? Colors.white : p.brandPrimaryText,
+                                size: 22,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                _asr.isRecording ? 'إيقاف' : 'ابدأ التسميع',
+                                style: TextStyle(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: _asr.isRecording ? Colors.white : p.brandPrimaryText,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                ),
+                      ),
               ),
             ],
           ),
