@@ -369,8 +369,10 @@ class TajweedFormerService {
     }
   }
 
-  /// Evaluates a finished whole-take against one canonical Hafs ayah using the
-  /// documented [TajweedFeedbackEngine] and `model.calibration`.
+  /// Evaluates a finished take against one canonical Hafs ayah (or a retry
+  /// span starting at [startWordIdx] when the learner restarts near a flagged
+  /// word instead of repeating the whole ayah) using the documented
+  /// [TajweedFeedbackEngine] and `model.calibration`.
   ///
   /// Returns `null` when `model.calibration` or `model.reference` is missing so
   /// the caller shows what was heard without making uncalibrated judgements.
@@ -378,8 +380,10 @@ class TajweedFormerService {
     required TajweedHeads heads,
     required int surah,
     required int ayah,
+    int startWordIdx = 0,
     String preset = 'strict',
     Set<String> optIn = const {},
+    bool computeWordReadout = false,
   }) async {
     final m = _model;
     final cal = m?.calibration;
@@ -390,15 +394,35 @@ class TajweedFormerService {
     final inter1 = heads['inter1_log_probs'];
     if (logProbs == null || inter1 == null) return null;
 
-    final ayahUnits = await referenceUnits(surah, ayah);
-    final rawWords = await referenceWords(surah, ayah);
-    if (ayahUnits == null || rawWords == null) return null;
+    final allRawWords = await referenceWords(surah, ayah);
+    if (allRawWords == null || allRawWords.isEmpty) return null;
 
+    final safeStart = startWordIdx.clamp(0, allRawWords.length - 1);
+    final rawWords = safeStart == 0 ? allRawWords : allRawWords.sublist(safeStart);
+
+    // Build exact bar-separated units and word indices for the target span.
+    final units = <int>[];
     final wordIndices = <int>[];
-    var w = 0;
-    for (final u in ayahUnits.units) {
-      wordIndices.add(w);
-      if (u == TajweedFeedbackEngine.wordBarId) w++;
+    if (safeStart == 0) {
+      final ayahUnits = await referenceUnits(surah, ayah);
+      if (ayahUnits == null) return null;
+      var w = 0;
+      for (final u in ayahUnits.units) {
+        units.add(u);
+        wordIndices.add(w);
+        if (u == TajweedFeedbackEngine.wordBarId) w++;
+      }
+    } else {
+      for (var w = 0; w < rawWords.length; w++) {
+        if (w > 0) {
+          units.add(TajweedFeedbackEngine.wordBarId);
+          wordIndices.add(w - 1);
+        }
+        for (final u in rawWords[w].units) {
+          units.add(u);
+          wordIndices.add(w);
+        }
+      }
     }
 
     // Extract lengthening & geminate positions in bar-free path coordinates.
@@ -440,7 +464,7 @@ class TajweedFormerService {
     };
 
     final input = EngineInput(
-      units: ayahUnits.units,
+      units: units,
       words: wordIndices,
       lengthening: lengthening,
       geminate: geminate,
@@ -457,6 +481,7 @@ class TajweedFormerService {
         context: ctx,
         preset: preset,
         optIn: optIn,
+        computeWordReadout: computeWordReadout,
       ),
     );
   }
