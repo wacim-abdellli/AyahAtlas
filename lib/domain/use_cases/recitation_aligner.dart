@@ -94,6 +94,7 @@ class RecitationEvaluation {
     this.jumpedToVerse,
     this.wrongAttemptsCount = 0,
     this.trailingWrongWords = const [],
+    this.lockedVerseNumber,
     this.isPreview = false,
   });
 
@@ -120,7 +121,13 @@ class RecitationEvaluation {
   final int? jumpedToVerse;
   final int wrongAttemptsCount;
   final List<String> trailingWrongWords;
+
+  /// Non-null whenever the learner made a mistake in this ayah and **cannot**
+  /// advance to the next ayah until every unfixed mistake in it is corrected.
+  final int? lockedVerseNumber;
   final bool isPreview;
+
+  bool get isVerseLocked => lockedVerseNumber != null;
 
   int get evaluatedCount => correctCount + skippedCount + mismatchCount;
 
@@ -507,6 +514,7 @@ class RecitationAligner {
   ReciteEventKind _lastEvent = ReciteEventKind.idle;
   int _wrongAttemptsCount = 0;
   List<String> _trailingWrongWords = const [];
+  int? _lockedVerse;
 
   static List<TargetReciteWord> _buildTargets(List<CanonicalVerse> verses) {
     final out = <TargetReciteWord>[];
@@ -567,22 +575,32 @@ class RecitationAligner {
     _lastEvent = ReciteEventKind.idle;
     _wrongAttemptsCount = 0;
     _trailingWrongWords = const [];
+    _lockedVerse = null;
   }
 
-  /// Explicit learner-requested `تلميح` (hint) — advances by 1 word and marks skipped.
-  void revealNextWord() {
-    if (_cursor < targets.length) {
-      if (_statuses[_cursor] == RecitedWordStatus.pending) {
-        _statuses[_cursor] = RecitedWordStatus.skipped;
-      }
-      _lastWrongHeard = null;
-      _lastWrongSimilarity = null;
-      _jumpedToVerse = null;
-      _trailingWrongWords = const [];
-      _lastDiagnosticReason = 'HINT_REVEALED';
-      _cursor++;
-      _lastEvent = _cursor >= targets.length ? ReciteEventKind.completed : ReciteEventKind.idle;
+  /// Explicit learner-requested `تلميح` (hint) — advances by 1 word ONLY when
+  /// the ayah is not locked by an active mistake (returns `false` when locked so
+  /// the learner must speak the corrected word to unlock the next ayah).
+  bool revealNextWord() {
+    if (_cursor >= targets.length) return false;
+    if (_lockedVerse != null && _statuses[_cursor] == RecitedWordStatus.mismatch) {
+      return false;
     }
+    if (_statuses[_cursor] == RecitedWordStatus.pending) {
+      _statuses[_cursor] = RecitedWordStatus.skipped;
+    }
+    _lastWrongHeard = null;
+    _lastWrongSimilarity = null;
+    _jumpedToVerse = null;
+    _trailingWrongWords = const [];
+    _lastDiagnosticReason = 'HINT_REVEALED';
+    _cursor++;
+    if (_lockedVerse != null &&
+        (_cursor >= targets.length || targets[_cursor].verseNumber > _lockedVerse!)) {
+      _lockedVerse = null;
+    }
+    _lastEvent = _cursor >= targets.length ? ReciteEventKind.completed : ReciteEventKind.idle;
+    return true;
   }
 
   /// Strictly consumes a finalized spoken transcript chunk all the way to its last word.
@@ -653,6 +671,7 @@ class RecitationAligner {
         _cursor++;
         ti++;
         advancedAny = true;
+        _clearLockIfVerseCleared();
         continue;
       }
 
@@ -667,6 +686,7 @@ class RecitationAligner {
         _cursor++;
         ti += muqSpan;
         advancedAny = true;
+        _clearLockIfVerseCleared();
         continue;
       }
 
@@ -678,6 +698,7 @@ class RecitationAligner {
         _cursor++;
         ti += 2;
         advancedAny = true;
+        _clearLockIfVerseCleared();
         continue;
       }
 
@@ -697,6 +718,7 @@ class RecitationAligner {
           _cursor += 2;
           ti++;
           advancedAny = true;
+          _clearLockIfVerseCleared();
           continue;
         }
       }
@@ -736,29 +758,38 @@ class RecitationAligner {
         continue;
       }
 
-      // 7. Non-advancing Jump Detector (exact canonical matching — zero skeleton collisions!)
-      final jump = _detectJumpAhead(active, ti);
+      // 7. Strict Ayah-Lock + Non-advancing Jump Detector!
+      //    Check from `active[ti]` AND from `active[0]` so jumping straight into
+      //    the next ayah (even if word 1 matched a repeat word like `الله`) is
+      //    accurately detected as `jumpedAyahAhead` while LOCKING this ayah!
+      final jumpFromTi = _detectJumpAhead(active, ti);
+      final jumpFromZero = ti > 0 ? _detectJumpAhead(active, 0) : null;
+      final jump = (jumpFromZero != null &&
+              (jumpFromTi == null || jumpFromZero.consecutiveMatches > jumpFromTi.consecutiveMatches))
+          ? jumpFromZero
+          : jumpFromTi;
       final sim = arabicSimilarityPercent(heard, target.foldedLetters);
       _statuses[_cursor] = RecitedWordStatus.mismatch;
       _heardWords[_cursor] = heard;
       _lastWrongHeard = heard;
       _lastWrongSimilarity = sim;
+      _lockedVerse = target.verseNumber;
       _wrongAttemptsCount++;
 
       if (jump != null) {
         if (jump.verseNumber > target.verseNumber && jump.consecutiveMatches >= 2) {
           _lastEvent = ReciteEventKind.jumpedAyahAhead;
           _jumpedToVerse = jump.verseNumber;
-          _lastDiagnosticReason = 'DETECTED_JUMP_AYAH:${jump.verseNumber} ($sim%)';
+          _lastDiagnosticReason = 'LOCKED_AYAH:${target.verseNumber}->JUMP:${jump.verseNumber} ($sim%)';
         } else {
           _lastEvent = ReciteEventKind.skippedWordAhead;
           _jumpedToVerse = null;
-          _lastDiagnosticReason = 'DETECTED_SKIP_WORD:+${jump.offset} ($sim%)';
+          _lastDiagnosticReason = 'LOCKED_AYAH:${target.verseNumber}->SKIP:+${jump.offset} ($sim%)';
         }
       } else {
         _lastEvent = ReciteEventKind.wrongWord;
         _jumpedToVerse = null;
-        _lastDiagnosticReason = matchReason;
+        _lastDiagnosticReason = 'LOCKED_AYAH:${target.verseNumber}:$matchReason';
       }
       return snapshot();
     }
@@ -772,6 +803,7 @@ class RecitationAligner {
         _trailingWrongWords = extras;
         _lastWrongHeard = extras.join(' ');
         _lastWrongSimilarity = null;
+        _lockedVerse = targets.last.verseNumber;
         _lastEvent = ReciteEventKind.wrongWord;
         _lastDiagnosticReason = 'TRAILING_WORDS_PAST_END';
         return snapshot();
@@ -779,6 +811,7 @@ class RecitationAligner {
       _lastWrongHeard = null;
       _lastWrongSimilarity = null;
       _jumpedToVerse = null;
+      _lockedVerse = null;
       _lastEvent = ReciteEventKind.completed;
       _lastDiagnosticReason = 'COMPLETED';
     } else if (sawSelfCorrection) {
@@ -864,6 +897,19 @@ class RecitationAligner {
     return null;
   }
 
+  void _clearLockIfVerseCleared() {
+    final lv = _lockedVerse;
+    if (lv == null) return;
+    // Stay locked until the cursor has passed every word in `lv` OR every
+    // mismatch in `lv` has been explicitly corrected (`isFixedAfterRetry`).
+    for (var i = _cursor; i < targets.length && targets[i].verseNumber == lv; i++) {
+      if (_statuses[i] == RecitedWordStatus.mismatch && !_fixedAfterRetry[i]) {
+        return;
+      }
+    }
+    _lockedVerse = null;
+  }
+
   void _markWordAccepted(int idx, String heard) {
     if (_statuses[idx] == RecitedWordStatus.mismatch) {
       _fixedAfterRetry[idx] = true;
@@ -929,6 +975,7 @@ class RecitationAligner {
       jumpedToVerse: base.jumpedToVerse,
       wrongAttemptsCount: base.wrongAttemptsCount,
       trailingWrongWords: base.trailingWrongWords,
+      lockedVerseNumber: base.lockedVerseNumber,
       isPreview: true,
     );
   }
@@ -968,6 +1015,7 @@ class RecitationAligner {
       jumpedToVerse: _jumpedToVerse,
       wrongAttemptsCount: _wrongAttemptsCount,
       trailingWrongWords: _trailingWrongWords,
+      lockedVerseNumber: _lockedVerse,
       isPreview: isPreview,
     );
   }

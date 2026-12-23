@@ -275,4 +275,50 @@ void main() {
     expect(lone.cursor, 0);
     expect(lone.lastEvent, ReciteEventKind.wrongWord);
   });
+
+  test('Strict Ayah-Lock: cannot continue to next ayah until wrong ayah is fixed', () {
+    final al = RecitationAligner(verses: [
+      _v(112, 1, 'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ١'),
+      _v(112, 2, 'ٱللَّهُ ٱلصَّمَدُ ٢'),
+      _v(112, 3, 'لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ٣'),
+    ]);
+
+    // Wrong last word in ayah 1 locks ayah 1!
+    var ev = al.commitTranscript('قل هو الله صمد');
+    expect(ev.isVerseLocked, isTrue);
+    expect(ev.lockedVerseNumber, 1);
+    expect(ev.activeVerseNumber, 1);
+
+    // Trying to skip past via hint MUST NOT advance a locked mistake!
+    expect(al.revealNextWord(), isFalse);
+    expect(al.snapshot().cursor, 3);
+    expect(al.snapshot().lockedVerseNumber, 1);
+
+    // Trying to recite ayah 2 (`الله الصمد`) while ayah 1 is wrong -> BLOCKED!
+    ev = al.commitTranscript('الله الصمد');
+    expect(ev.cursor, 3);
+    expect(ev.isVerseLocked, isTrue);
+    expect(ev.lockedVerseNumber, 1);
+    expect(ev.lastEvent, ReciteEventKind.jumpedAyahAhead);
+    expect(ev.jumpedToVerse, 2);
+
+    // Trying to jump all the way to ayah 3 -> STILL BLOCKED!
+    ev = al.commitTranscript('لم يلد ولم يولد');
+    expect(ev.cursor, 3);
+    expect(ev.lockedVerseNumber, 1);
+    expect(ev.lastEvent, ReciteEventKind.jumpedAyahAhead);
+    expect(ev.jumpedToVerse, 3);
+
+    // Re-reciting ayah 1 correctly unlocks ayah 2!
+    ev = al.commitTranscript('قل هو الله احد');
+    expect(ev.cursor, 4);
+    expect(ev.isVerseLocked, isFalse);
+    expect(ev.lockedVerseNumber, isNull);
+    expect(ev.activeVerseNumber, 2);
+
+    // Now ayah 2 proceeds cleanly!
+    ev = al.commitTranscript('الله الصمد');
+    expect(ev.cursor, 6);
+    expect(ev.activeVerseNumber, 3);
+  });
 }
