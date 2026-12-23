@@ -27,17 +27,32 @@ class _WorkerInitArgs {
     required this.modelPath,
     required this.tokensPath,
     required this.numThreads,
+    this.vadPath,
   });
 
   final SendPort replyPort;
   final String modelPath;
   final String tokensPath;
   final int numThreads;
+  final String? vadPath;
+}
+
+const int _kVadWindowSamples = 512; // 32 ms @ 16 kHz (required by Silero VAD)
+const int _kWorkerPadSamples = 2400; // 150 ms zero-pad before/after helps edge phonemes
+
+Float32List _workerPadForCtc(Float32List raw) {
+  final out = Float32List(raw.length + (_kWorkerPadSamples * 2));
+  out.setRange(_kWorkerPadSamples, _kWorkerPadSamples + raw.length, raw);
+  return out;
 }
 
 void _asrWorkerMain(_WorkerInitArgs args) {
   final cmdPort = ReceivePort();
   sherpa_onnx.OfflineRecognizer? recognizer;
+  sherpa_onnx.VoiceActivityDetector? vad;
+  final vadPending = <double>[];
+  var vadFinalSeq = 0;
+
   try {
     sherpa_onnx.initBindings();
     final config = sherpa_onnx.OfflineRecognizerConfig(
@@ -51,56 +66,152 @@ void _asrWorkerMain(_WorkerInitArgs args) {
       ),
     );
     recognizer = sherpa_onnx.OfflineRecognizer(config);
-    args.replyPort.send({'type': 'ready', 'cmdPort': cmdPort.sendPort});
+
+    // Best-effort neural Silero VAD inside the same worker Isolate (zero UI FFI).
+    final vp = args.vadPath;
+    if (vp != null && vp.isNotEmpty) {
+      try {
+        vad = sherpa_onnx.VoiceActivityDetector(
+          config: sherpa_onnx.VadModelConfig(
+            sileroVad: sherpa_onnx.SileroVadModelConfig(
+              model: vp,
+              threshold: 0.45,
+              minSilenceDuration: 0.72, // protects Madd elongations
+              minSpeechDuration: 0.25,
+              windowSize: _kVadWindowSamples,
+              maxSpeechDuration: 22.0,
+            ),
+            sampleRate: 16000,
+            numThreads: 1,
+            provider: 'cpu',
+          ),
+          bufferSizeInSeconds: 30.0,
+        );
+      } catch (_) {
+        vad = null;
+      }
+    }
+
+    args.replyPort.send({
+      'type': 'ready',
+      'cmdPort': cmdPort.sendPort,
+      'usesSileroVad': vad != null,
+    });
   } catch (e) {
     args.replyPort.send({'type': 'error', 'message': e.toString()});
     cmdPort.close();
     return;
   }
 
+  void decodeAndReply(Float32List samples, {required int id, required bool isFinal}) {
+    final rec = recognizer;
+    if (rec == null) return;
+    final sw = Stopwatch()..start();
+    sherpa_onnx.OfflineStream? stream;
+    try {
+      stream = rec.createStream();
+      stream.acceptWaveform(samples: samples, sampleRate: 16000);
+      rec.decode(stream);
+      final rawText = rec.getResult(stream).text;
+      sw.stop();
+      args.replyPort.send({
+        'type': 'result',
+        'id': id,
+        'text': rawText,
+        'isFinal': isFinal,
+        'latencyMs': sw.elapsedMilliseconds,
+      });
+    } catch (e) {
+      sw.stop();
+      args.replyPort.send({
+        'type': 'result',
+        'id': id,
+        'text': '',
+        'isFinal': isFinal,
+        'latencyMs': sw.elapsedMilliseconds,
+        'error': e.toString(),
+      });
+    } finally {
+      stream?.free();
+    }
+  }
+
+  void drainVadSegments() {
+    final v = vad;
+    if (v == null) return;
+    while (!v.isEmpty()) {
+      final seg = v.front();
+      v.pop();
+      if (seg.samples.length >= 4800) { // >= 300 ms
+        vadFinalSeq++;
+        decodeAndReply(
+          _workerPadForCtc(seg.samples),
+          id: 1000000 + vadFinalSeq,
+          isFinal: true,
+        );
+      }
+    }
+  }
+
   cmdPort.listen((msg) {
     if (msg is! Map<String, dynamic>) return;
     final cmd = msg['cmd'];
     if (cmd == 'dispose') {
+      vad?.free();
+      vad = null;
       recognizer?.free();
       recognizer = null;
       cmdPort.close();
       return;
     }
-    if (cmd == 'decode') {
-      final rec = recognizer;
-      if (rec == null) return;
-      final id = msg['id'] as int;
+    if (cmd == 'vadReset') {
+      vadPending.clear();
+      vad?.reset();
+      return;
+    }
+    if (cmd == 'vadChunk') {
+      final v = vad;
+      if (v == null) return;
       final samples = msg['samples'] as Float32List;
-      final isFinal = msg['isFinal'] as bool;
-      final sw = Stopwatch()..start();
-      sherpa_onnx.OfflineStream? stream;
-      try {
-        stream = rec.createStream();
-        stream.acceptWaveform(samples: samples, sampleRate: 16000);
-        rec.decode(stream);
-        final rawText = rec.getResult(stream).text;
-        sw.stop();
-        args.replyPort.send({
-          'type': 'result',
-          'id': id,
-          'text': rawText,
-          'isFinal': isFinal,
-          'latencyMs': sw.elapsedMilliseconds,
-        });
-      } catch (e) {
-        sw.stop();
-        args.replyPort.send({
-          'type': 'result',
-          'id': id,
-          'text': '',
-          'isFinal': isFinal,
-          'latencyMs': sw.elapsedMilliseconds,
-          'error': e.toString(),
-        });
-      } finally {
-        stream?.free();
+      vadPending.addAll(samples);
+      var offset = 0;
+      while (offset + _kVadWindowSamples <= vadPending.length) {
+        final frame = Float32List(_kVadWindowSamples);
+        for (var i = 0; i < _kVadWindowSamples; i++) {
+          frame[i] = vadPending[offset + i];
+        }
+        offset += _kVadWindowSamples;
+        v.acceptWaveform(frame);
+        drainVadSegments();
       }
+      if (offset > 0) {
+        vadPending.removeRange(0, offset);
+      }
+      args.replyPort.send({'type': 'vadState', 'detected': v.isDetected()});
+      return;
+    }
+    if (cmd == 'vadFlush') {
+      final v = vad;
+      if (v == null) return;
+      if (vadPending.isNotEmpty) {
+        final tail = Float32List(_kVadWindowSamples);
+        for (var i = 0; i < vadPending.length && i < _kVadWindowSamples; i++) {
+          tail[i] = vadPending[i];
+        }
+        vadPending.clear();
+        v.acceptWaveform(tail);
+      }
+      v.flush();
+      drainVadSegments();
+      v.reset();
+      return;
+    }
+    if (cmd == 'decode') {
+      decodeAndReply(
+        msg['samples'] as Float32List,
+        id: msg['id'] as int,
+        isFinal: msg['isFinal'] as bool,
+      );
     }
   });
 }
@@ -126,12 +237,16 @@ class RecitationAsrService {
   StreamSubscription<Uint8List>? _micSub;
 
   bool _isModelLoaded = false;
+  bool _usesSileroVad = false;
   bool _isRecording = false;
+  bool _sileroSpeaking = false;
   int _activeDecodes = 0;
   int _seq = 0;
   int _lastFinalDispatchedId = 0;
+  int _finalGeneration = 0;
+  final Map<int, int> _previewGenById = {};
 
-  // Adaptive energy VAD buffers
+  // Adaptive energy VAD buffers (also doubles as live preview buffer when Silero VAD runs!)
   final List<double> _preRoll = [];
   final List<double> _utterance = [];
   bool _inSpeech = false;
@@ -146,9 +261,10 @@ class RecitationAsrService {
   Stream<AsrTranscriptEvent> get transcriptStream => _transcriptCtrl.stream;
   Stream<double> get micLevelStream => _levelCtrl.stream;
   bool get isModelLoaded => _isModelLoaded;
+  bool get usesSileroVad => _usesSileroVad;
   bool get isRecording => _isRecording;
 
-  /// Loads `Abdou/quran-asr-small` inside a background Isolate.
+  /// Loads `Abdou/quran-asr-small` (and optional `silero_vad.onnx`) inside a background Isolate.
   Future<void> loadModel(RecitationModelPaths paths, {int numThreads = 2}) async {
     if (_isModelLoaded) return;
     await _disposeWorker();
@@ -162,17 +278,39 @@ class RecitationAsrService {
       final type = msg['type'];
       if (type == 'ready') {
         _workerPort = msg['cmdPort'] as SendPort;
+        _usesSileroVad = msg['usesSileroVad'] == true;
         _isModelLoaded = true;
         if (!ready.isCompleted) ready.complete();
       } else if (type == 'error') {
         if (!ready.isCompleted) {
           ready.completeError(StateError('${msg['message']}'));
         }
+      } else if (type == 'vadState') {
+        final nowSpeaking = msg['detected'] == true;
+        if (_sileroSpeaking && !nowSpeaking) {
+          // Silero ended the utterance -> clear preview buffer so next phrase starts clean.
+          _utterance.clear();
+          _inSpeech = false;
+        }
+        _sileroSpeaking = nowSpeaking;
       } else if (type == 'result') {
-        if (_activeDecodes > 0) _activeDecodes--;
         final isFinal = msg['isFinal'] == true;
         final id = (msg['id'] as num?)?.toInt() ?? 0;
-        if (!isFinal && id < _lastFinalDispatchedId) return;
+        if (id < 1000000 && _activeDecodes > 0) _activeDecodes--;
+        if (!isFinal) {
+          final gen = _previewGenById.remove(id);
+          if (id < _lastFinalDispatchedId || (gen != null && gen < _finalGeneration)) {
+            return;
+          }
+        } else {
+          _finalGeneration++;
+        }
+        if (isFinal && _usesSileroVad) {
+          // Clear rolling preview buffer on authoritative Silero commit.
+          _utterance.clear();
+          _preRoll.clear();
+          _inSpeech = false;
+        }
         final text = (msg['text'] as String?) ?? '';
         final latencyMs = (msg['latencyMs'] as num?)?.toInt() ?? 0;
         if (!_transcriptCtrl.isClosed && (text.isNotEmpty || isFinal)) {
@@ -192,6 +330,7 @@ class RecitationAsrService {
         modelPath: paths.modelPath,
         tokensPath: paths.tokensPath,
         numThreads: numThreads,
+        vadPath: paths.vadPath,
       ),
     );
 
@@ -212,10 +351,14 @@ class RecitationAsrService {
     _preRoll.clear();
     _utterance.clear();
     _inSpeech = false;
+    _sileroSpeaking = false;
     _silentSamples = 0;
     _noiseFloor = 0.008;
     _lastPreviewWallMs = 0;
     _pendingByte = -1;
+    if (_usesSileroVad) {
+      _workerPort?.send({'cmd': 'vadReset'});
+    }
 
     final stream = await _recorder.startStream(
       const RecordConfig(
@@ -248,12 +391,17 @@ class RecitationAsrService {
       await _recorder.stop();
     } catch (_) {}
 
-    if (flushFinal && _inSpeech && _utterance.length >= _minUtteranceSamples) {
-      _dispatchDecode(_padForCtc(_utterance), isFinal: true);
+    if (flushFinal) {
+      if (_usesSileroVad) {
+        _workerPort?.send({'cmd': 'vadFlush'});
+      } else if (_inSpeech && _utterance.length >= _minUtteranceSamples) {
+        _dispatchDecode(_padForCtc(_utterance), isFinal: true);
+      }
     }
     _preRoll.clear();
     _utterance.clear();
     _inSpeech = false;
+    _sileroSpeaking = false;
     _silentSamples = 0;
     if (!_levelCtrl.isClosed) _levelCtrl.add(0.0);
   }
@@ -291,7 +439,40 @@ class RecitationAsrService {
     final normalizedLevel = ((rms - 0.004) / 0.14).clamp(0.0, 1.0);
     if (!_levelCtrl.isClosed) _levelCtrl.add(normalizedLevel);
 
-    // Update adaptive ambient floor only during silence (slow EMA).
+    // Primary path: feed every frame directly into neural Silero VAD inside the worker
+    // while maintaining a lightweight rolling preview buffer for snappy live word glow!
+    if (_usesSileroVad) {
+      _workerPort?.send({'cmd': 'vadChunk', 'samples': chunk});
+      if (!_inSpeech) {
+        _preRoll.addAll(chunk);
+        if (_preRoll.length > _preRollSamples) {
+          _preRoll.removeRange(0, _preRoll.length - _preRollSamples);
+        }
+        if (_sileroSpeaking || rms > math.max(0.018, _noiseFloor * 3.0)) {
+          _inSpeech = true;
+          _utterance
+            ..clear()
+            ..addAll(_preRoll);
+          _lastPreviewWallMs = DateTime.now().millisecondsSinceEpoch;
+        }
+      } else {
+        _utterance.addAll(chunk);
+        if (_utterance.length > _maxUtteranceSamples) {
+          _utterance.removeRange(0, _utterance.length - _maxUtteranceSamples);
+        }
+        final now = DateTime.now().millisecondsSinceEpoch;
+        if (_sileroSpeaking &&
+            _activeDecodes == 0 &&
+            _utterance.length >= _minUtteranceSamples &&
+            (now - _lastPreviewWallMs) >= _previewIntervalMs) {
+          _lastPreviewWallMs = now;
+          _dispatchDecode(_padForCtc(_utterance), isFinal: false);
+        }
+      }
+      return;
+    }
+
+    // Fallback path: adaptive energy VAD when Silero VAD isn't downloaded yet.
     final speechThresh = math.max(0.015, _noiseFloor * 3.0);
     final isVoiced = rms > speechThresh;
     if (!isVoiced) {
@@ -360,7 +541,11 @@ class RecitationAsrService {
     final port = _workerPort;
     if (port == null) return;
     final nextId = ++_seq;
-    if (isFinal) _lastFinalDispatchedId = nextId;
+    if (isFinal) {
+      _lastFinalDispatchedId = nextId;
+    } else {
+      _previewGenById[nextId] = _finalGeneration;
+    }
     _activeDecodes++;
     port.send({
       'cmd': 'decode',
