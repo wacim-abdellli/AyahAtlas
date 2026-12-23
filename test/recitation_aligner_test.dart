@@ -70,6 +70,10 @@ void main() {
     expect(ev.words[8].status, RecitedWordStatus.correct);
     expect(ev.words[9].status, RecitedWordStatus.correct);
     expect(ev.isComplete, isTrue);
+    expect(ev.missedVerseNumbers, [2, 3]);
+    expect(ev.scoresByVerse[1], (correct: 3, total: 3));
+    expect(ev.scoresByVerse[2], (correct: 2, total: 3));
+    expect(ev.scoresByVerse[3], (correct: 3, total: 4));
   });
 
   test('previewTranscript does not mutate committed cursor', () {

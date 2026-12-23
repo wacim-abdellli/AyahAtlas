@@ -75,6 +75,34 @@ class RecitationEvaluation {
     final idx = cursor < words.length ? cursor : words.length - 1;
     return words[idx].target.verseNumber;
   }
+
+  /// Sorted unique verse numbers that contain at least one `skipped` or `mismatch` word.
+  List<int> get missedVerseNumbers {
+    final set = <int>{};
+    for (final w in words) {
+      if (w.status == RecitedWordStatus.skipped ||
+          w.status == RecitedWordStatus.mismatch) {
+        set.add(w.target.verseNumber);
+      }
+    }
+    return set.toList()..sort();
+  }
+
+  /// Per-verse `(correct, total)` counts across evaluated words for direct
+  /// integration into `المراجعة` / branch mastery tracking.
+  Map<int, ({int correct, int total})> get scoresByVerse {
+    final map = <int, ({int correct, int total})>{};
+    for (final w in words) {
+      if (w.status == RecitedWordStatus.pending) continue;
+      final v = w.target.verseNumber;
+      final prev = map[v] ?? (correct: 0, total: 0);
+      map[v] = (
+        correct: prev.correct + (w.status == RecitedWordStatus.correct ? 1 : 0),
+        total: prev.total + 1,
+      );
+    }
+    return map;
+  }
 }
 
 /// Exact letter folding used by `Abdou/quran-asr-small` (`tokens.txt` + `retrieve.py`).
