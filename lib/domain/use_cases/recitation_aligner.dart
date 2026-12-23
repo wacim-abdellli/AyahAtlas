@@ -37,6 +37,7 @@ class TargetReciteWord {
     required this.displayText,
     required this.foldedLetters,
     required this.consonants,
+    this.hasDaggerAlif = false,
   });
 
   final int index; // 0-based inside the active session
@@ -47,6 +48,10 @@ class TargetReciteWord {
 
   /// Exact consonant skeleton (alif/hamza/double-ya/silent-waw normalized).
   final String consonants;
+
+  /// True when the canonical Uthmani token carries a superscript dagger alif (`U+0670`),
+  /// e.g. `ذَٰلِكَ` -> `ذلك` vs ASR spelling `ذالك`.
+  final bool hasDaggerAlif;
 }
 
 /// Per-word evaluation result for live highlighting & post-session review.
@@ -205,6 +210,42 @@ const List<List<String>> _kOptionalOpenings = [
 const List<String> _kPronounSuffixes = ['كم', 'هم', 'نا', 'ك', 'ه'];
 const Set<String> _kVerbPrefixes = {'ي', 'ت', 'ن', 'ا'};
 
+/// Exact canonical spoken aliases for all 14 Quranic Muqatta'at forms
+/// (used across the 29 opening Surahs such as `2:1 الٓمٓ`, `20:1 طه`, `36:1 يسٓ`).
+const Map<String, List<List<String>>> _kMuqattaatAliases = {
+  'الم': [['الم'], ['ال', 'م'], ['ا', 'ل', 'م'], ['الف', 'لام', 'ميم']],
+  'المص': [['المص'], ['ال', 'مص'], ['ا', 'ل', 'م', 'ص'], ['الف', 'لام', 'ميم', 'صاد']],
+  'الر': [['الر'], ['ال', 'ر'], ['ا', 'ل', 'ر'], ['الف', 'لام', 'را']],
+  'المر': [['المر'], ['ال', 'مر'], ['ا', 'ل', 'م', 'ر'], ['الف', 'لام', 'ميم', 'را']],
+  'كهيعص': [['كهيعص'], ['ك', 'ه', 'ي', 'ع', 'ص'], ['كاف', 'ها', 'يا', 'عين', 'صاد']],
+  'طه': [['طه'], ['طاها'], ['ط', 'ه'], ['طا', 'ها']],
+  'طسم': [['طسم'], ['طس', 'م'], ['ط', 'س', 'م'], ['طا', 'سين', 'ميم']],
+  'طس': [['طس'], ['طاسين'], ['ط', 'س'], ['طا', 'سين']],
+  'يس': [['يس'], ['ياسين'], ['ي', 'س'], ['يا', 'سين']],
+  'ص': [['ص'], ['صاد']],
+  'حم': [['حم'], ['حاميم'], ['ح', 'م'], ['حا', 'ميم']],
+  'عسق': [['عسق'], ['ع', 'س', 'ق'], ['عين', 'سين', 'قاف']],
+  'ق': [['ق'], ['قاف']],
+  'ن': [['ن'], ['نون']],
+};
+
+int? _matchMuqattaatSpan(List<String> active, int ti, String targetFolded) {
+  final aliases = _kMuqattaatAliases[targetFolded];
+  if (aliases == null) return null;
+  for (final phrase in aliases) {
+    if (ti + phrase.length > active.length) continue;
+    var ok = true;
+    for (var k = 0; k < phrase.length; k++) {
+      if (active[ti + k] != phrase[k]) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) return phrase.length;
+  }
+  return null;
+}
+
 bool _isNonWordSymbol(String token) {
   for (var i = 0; i < token.length; i++) {
     final cu = token.codeUnitAt(i);
@@ -215,7 +256,11 @@ bool _isNonWordSymbol(String token) {
 
 /// Returns a clear diagnostic reason explaining why [heardFolded] passed or
 /// failed strict matching against [targetFolded].
-String classifyWordMatch(String heardFolded, String targetFolded) {
+String classifyWordMatch(
+  String heardFolded,
+  String targetFolded, {
+  bool targetHasDaggerAlif = false,
+}) {
   if (heardFolded == targetFolded) return 'MATCH_EXACT';
   if (heardFolded.isEmpty || targetFolded.isEmpty) return 'REJECT_EMPTY';
 
@@ -229,11 +274,19 @@ String classifyWordMatch(String heardFolded, String targetFolded) {
     return 'MATCH_PLURAL_ALIF';
   }
 
-  // Short words (<= 3 folded letters): NEVER strip alif (`قل` != `قال`, `لم` != `لن`).
+  // Short words (<= 3 folded letters): NEVER strip alif (`قل` != `قال`, `لم` != `لن`),
+  // EXCEPT when the canonical target actually carries a dagger alif (`U+0670`,
+  // e.g. `ذَٰلِكَ` -> `ذلك` vs `ذالك`, `هَٰذَا` -> `هذا` vs `هاذا`).
   if (targetFolded.length <= 3 || heardFolded.length <= 3) {
     final ha = heardFolded.replaceAll('ء', '');
     final ta = targetFolded.replaceAll('ء', '');
-    return (ha.isNotEmpty && ha == ta) ? 'MATCH_SHORT_HAMZA' : 'REJECT_SHORT_WORD';
+    if (ha.isNotEmpty && ha == ta) return 'MATCH_SHORT_HAMZA';
+    if (targetHasDaggerAlif) {
+      final ch = asrPhoneticSkeleton(heardFolded);
+      final ct = asrPhoneticSkeleton(targetFolded);
+      if (ch.length >= 2 && ch == ct) return 'MATCH_DAGGER_ALIF';
+    }
+    return 'REJECT_SHORT_WORD';
   }
 
   // Tier 1: Explicit Mutashabihat trap guards for clear diagnostics.
@@ -269,8 +322,16 @@ String classifyWordMatch(String heardFolded, String targetFolded) {
 }
 
 /// Strict zero-collision word matcher for Quran Hifz (`تسميع صارم`).
-bool strictQuranWordMatch(String heardFolded, String targetFolded) =>
-    classifyWordMatch(heardFolded, targetFolded).startsWith('MATCH_');
+bool strictQuranWordMatch(
+  String heardFolded,
+  String targetFolded, {
+  bool targetHasDaggerAlif = false,
+}) =>
+    classifyWordMatch(
+      heardFolded,
+      targetFolded,
+      targetHasDaggerAlif: targetHasDaggerAlif,
+    ).startsWith('MATCH_');
 
 /// Pure-Dart **Two-Tier Strict Hifz State Machine + Non-Advancing Jump Detector**.
 ///
@@ -335,6 +396,7 @@ class RecitationAligner {
             displayText: '${prev.displayText}$tok',
             foldedLetters: mergedFolded,
             consonants: asrPhoneticSkeleton(mergedFolded),
+            hasDaggerAlif: prev.hasDaggerAlif || tok.contains('\u0670'),
           ));
           continue;
         }
@@ -346,6 +408,7 @@ class RecitationAligner {
           displayText: tok,
           foldedLetters: folded,
           consonants: asrPhoneticSkeleton(folded),
+          hasDaggerAlif: tok.contains('\u0670'),
         ));
       }
     }
@@ -418,8 +481,12 @@ class RecitationAligner {
       final heard = active[ti];
       final target = targets[_cursor];
 
-      // 1. Exact strict match on expected word at cursor.
-      final matchReason = classifyWordMatch(heard, target.foldedLetters);
+      // 1. Exact strict match on expected word at cursor (plus exact dagger-alif).
+      final matchReason = classifyWordMatch(
+        heard,
+        target.foldedLetters,
+        targetHasDaggerAlif: target.hasDaggerAlif,
+      );
       if (matchReason.startsWith('MATCH_')) {
         if (_statuses[_cursor] == RecitedWordStatus.mismatch) {
           sawSelfCorrection = true;
@@ -432,9 +499,27 @@ class RecitationAligner {
         continue;
       }
 
+      // 1b. Canonical Muqatta'at openings (`2:1 الٓمٓ`, `20:1 طه`, `36:1 يسٓ`, ...)
+      final muqSpan = _matchMuqattaatSpan(active, ti, target.foldedLetters);
+      if (muqSpan != null) {
+        if (_statuses[_cursor] == RecitedWordStatus.mismatch) {
+          sawSelfCorrection = true;
+        }
+        _markWordAccepted(_cursor, active.sublist(ti, ti + muqSpan).join(' '));
+        _lastDiagnosticReason = 'MATCH_MUQATTAAT';
+        _cursor++;
+        ti += muqSpan;
+        advancedAny = true;
+        continue;
+      }
+
       // 2. Split CTC token (`و` + `العاديات` -> `والعاديات`, `يا` + `ايها` -> `يايها`)
       if (ti + 1 < active.length &&
-          strictQuranWordMatch(heard + active[ti + 1], target.foldedLetters)) {
+          strictQuranWordMatch(
+            heard + active[ti + 1],
+            target.foldedLetters,
+            targetHasDaggerAlif: target.hasDaggerAlif,
+          )) {
         if (_statuses[_cursor] == RecitedWordStatus.mismatch) sawSelfCorrection = true;
         _markWordAccepted(_cursor, heard + active[ti + 1]);
         _lastDiagnosticReason = 'MATCH_SPLIT_JOIN';
@@ -629,11 +714,23 @@ class RecitationAligner {
     while (ti < active.length && pCursor < targets.length) {
       final heard = active[ti];
       final target = targets[pCursor];
-      if (strictQuranWordMatch(heard, target.foldedLetters)) {
+      final muqSpan = _matchMuqattaatSpan(active, ti, target.foldedLetters);
+      if (strictQuranWordMatch(
+        heard,
+        target.foldedLetters,
+        targetHasDaggerAlif: target.hasDaggerAlif,
+      )) {
         pCursor++;
         ti++;
+      } else if (muqSpan != null) {
+        pCursor++;
+        ti += muqSpan;
       } else if (ti + 1 < active.length &&
-          strictQuranWordMatch(heard + active[ti + 1], target.foldedLetters)) {
+          strictQuranWordMatch(
+            heard + active[ti + 1],
+            target.foldedLetters,
+            targetHasDaggerAlif: target.hasDaggerAlif,
+          )) {
         pCursor++;
         ti += 2;
       } else if (pCursor + 1 < targets.length &&

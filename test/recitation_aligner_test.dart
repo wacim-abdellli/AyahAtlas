@@ -178,4 +178,35 @@ void main() {
       isTrue,
     );
   });
+
+  test('Surah 2:1-2 Muqatta\'at (Alif-Lam-Meem) and dagger-alif (ذالك/الكتاب) match accurately', () {
+    final s2 = [
+      _v(2, 1, 'الٓمٓ\u00a0١'),
+      _v(2, 2, 'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ هُدٗى لِّلۡمُتَّقِينَ\u00a0٢'),
+    ];
+
+    // Direct ASR form ('الم')
+    var aligner = RecitationAligner(verses: s2);
+    var ev = aligner.commitTranscript('الم');
+    expect(ev.cursor, 1);
+    expect(ev.activeVerseNumber, 2);
+
+    // Spelled-out form ('الف لام ميم') + dagger alif spelling ('ذالك الكتاب')
+    aligner = RecitationAligner(verses: s2);
+    ev = aligner.previewTranscript('الف لام ميم ذالك الكتاب لا ريب فيه');
+    expect(ev.cursor, 6);
+    expect(ev.isPreview, isTrue);
+    expect(ev.isComplete, isFalse);
+
+    ev = aligner.commitTranscript('الف لام ميم ذالك الكتاب لا ريب فيه هدى للمتقين');
+    expect(ev.isComplete, isTrue);
+    expect(ev.accuracyPercent, 100);
+
+    // Split Muqatta'at ('ا ل م')
+    expect(RecitationAligner(verses: [_v(2, 1, 'الٓمٓ\u00a0١')]).commitTranscript('ا ل م').isComplete, isTrue);
+
+    // Dagger-alif NEVER loosens non-dagger short words like `قُلْ` != `قَالَ`
+    expect(classifyWordMatch(foldArabicForAsr('قال'), foldArabicForAsr('قل'), targetHasDaggerAlif: false), 'REJECT_SHORT_WORD');
+    expect(classifyWordMatch(foldArabicForAsr('ذالك'), foldArabicForAsr('ذلك'), targetHasDaggerAlif: true), 'MATCH_DAGGER_ALIF');
+  });
 }
