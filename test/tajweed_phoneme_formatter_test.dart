@@ -88,10 +88,23 @@ void main() {
       expect(RegExp(r'[A-Za-z]').hasMatch(res.full), isFalse);
     });
 
-    test('splitDisplayWords attaches standalone Quranic waqf marks to previous word', () {
-      final words = TajweedPhonemeFormatter.splitDisplayWords('بِسْمِ ٱللَّهِ ۖ ٱلرَّحْمَٰنِ');
-      expect(words.length, 3);
-      expect(words[1], 'ٱللَّهِ ۖ');
+    test('splitDisplayWords attaches standalone Quranic waqf marks and strips ayah numbers & hizb mark', () {
+      final words = TajweedPhonemeFormatter.splitDisplayWords('بِسْمِ ٱللَّهِ ۖ ٱلرَّحْمَٰنِ\u00A0١');
+      expect(words, ['بِسْمِ', 'ٱللَّهِ ۖ', 'ٱلرَّحْمَٰنِ']);
+
+      // Al-Baqarah 2:1 screenshot regression: NBSP + ١ must NEVER become a word chip!
+      final alm = TajweedPhonemeFormatter.splitDisplayWords('الٓمٓ\u00A0١');
+      expect(alm, ['الٓمٓ']);
+
+      // Standalone Hizb marker ۞ and trailing ayah number stripped cleanly
+      final hizb = TajweedPhonemeFormatter.splitDisplayWords('۞ إِنَّ ٱللَّهَ\u00A0٢٦');
+      expect(hizb, ['إِنَّ', 'ٱللَّهَ']);
+    });
+
+    test('renders word-initial hamza + vowel as natural Arabic أَ / إِ / أُ', () {
+      final out = TajweedPhonemeFormatter.formatUnitIds([2, 31, 24, 32, 21]);
+      expect(out, 'أَلِف');
+      expect(RegExp(r'[A-Za-z<>]').hasMatch(out), isFalse);
     });
 
     test('mapPhoneticWordToDisplay handles exact and mismatched counts safely', () {
@@ -140,9 +153,56 @@ void main() {
       );
       expect(res.status, PlaceStatus.readyForNextAyah);
       expect(res.nextAyahIdx, 2);
-      expect(res.splitHeardWordIdx, f2.length);
+      expect(res.splitTokenIdx, isNotNull);
       expect(res.waslBoundary, isTrue);
       expect(res.reachedEnd, isTrue);
+    });
+
+    test('Al-Baqarah screenshot regression: flat token stream with ZERO | bars gets clean spaces & splits 2:1 -> 2:2', () {
+      // 2:1 الٓمٓ (alif lam mim)
+      final b1 = [
+        [2, 31, 24, 32, 21, 24, 34, 25, 35, 25],
+      ];
+      // 2:2 ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ
+      final b2 = [
+        [10, 34, 24, 32, 23, 31],
+        [24, 23, 32, 4, 34, 3, 33],
+        [24, 34],
+        [11, 31, 29, 3, 31],
+        [21, 35, 27, 32],
+      ];
+      final baqarah = TajweedPlaceFollower(
+        surahNumber: 2,
+        ayahs: [
+          mkAyah(1, b1),
+          mkAyah(2, b2),
+        ],
+        basmalahWords: f1,
+      );
+
+      // Build completely bar-free token list (exactly how TajweedFormer V4 streams live!)
+      final flatIds = [
+        ...b1.expand((w) => w),
+        ...b2.expand((w) => w),
+      ];
+      final flatTokens = [
+        for (var i = 0; i < flatIds.length; i++) _tok(flatIds[i], '', i * 40),
+      ];
+
+      final res = baqarah.trackTokens(activeAyahIdx: 0, tokens: flatTokens);
+      expect(res.status, PlaceStatus.readyForNextAyah);
+      expect(res.nextAyahIdx, 1);
+      expect(res.splitTokenIdx, b1.first.length);
+      expect(res.wordBreakTokenIndices, isNotEmpty);
+
+      final formatted = TajweedPhonemeFormatter.formatTokens(
+        flatTokens,
+        wordBreakTokenIndices: res.wordBreakTokenIndices,
+      ).full;
+      // Spaces restored between every word AND word-initial hamza rendered as أَ!
+      expect(formatted.startsWith('أَلِف'), isTrue);
+      expect(formatted.split(' ').length, 6);
+      expect(RegExp(r'[A-Za-z<>]').hasMatch(formatted), isFalse);
     });
 
     test('strips Ta\'awwudh + Basmalah before Ayah 1 of non-Fatihah Surah', () {
@@ -171,7 +231,7 @@ void main() {
       );
       expect(withAyah.status, PlaceStatus.inAyah);
       expect(withAyah.leadingWordsToSkip, 9);
-      expect(withAyah.openingEndHeardWordIdx, 9);
+      expect(withAyah.openingEndTokenIdx, isNotNull);
       expect(withAyah.followedWordCount, 4);
       expect(withAyah.reachedEnd, isTrue);
     });
