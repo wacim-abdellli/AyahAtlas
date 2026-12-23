@@ -15,7 +15,9 @@ class AsrTranscriptEvent {
     required this.isFinal,
     required this.latencyMs,
     this.chunkMs = 0,
+    this.rmsDb = -90.0,
     this.vadSource = 'energy',
+    this.hallucinationFiltered = false,
     this.error,
   });
 
@@ -26,8 +28,15 @@ class AsrTranscriptEvent {
   /// Actual spoken audio duration decoded (in milliseconds).
   final int chunkMs;
 
+  /// Segment RMS loudness in dBFS (negative dB; closer to 0 = louder).
+  final double rmsDb;
+
   /// `'silero'` or `'energy'` — useful for live hardware diagnostics.
   final String vadSource;
+
+  /// `true` when the engine discarded a physically impossible continuation
+  /// (e.g., short 0.8s clip outputting 20+ letters).
+  final bool hallucinationFiltered;
 
   /// Non-null if the native decoder threw an error on this chunk.
   final String? error;
@@ -50,12 +59,23 @@ class _WorkerInitArgs {
 }
 
 const int _kVadWindowSamples = 512; // 32 ms @ 16 kHz (required by Silero VAD)
-const int _kMinVadSegmentSamples = 2560; // 160 ms (keeps short words like قُلْ، فِي، مِنْ!)
-const int _kWorkerPadSamples = 2400; // 150 ms zero-pad before/after helps edge phonemes
+const int _kMinVadSegmentSamples = 4000; // 250 ms (keeps short words, drops clicks/breaths)
+const int _kWorkerLeadPadSamples = 960; // 60 ms start-only pad (no trailing zeros to trigger completions!)
+const double _kMinSegmentRms = 0.011; // Acoustic gate (~ -39 dBFS): drops silent/hiss chunks
 
-Float32List _workerPadForCtc(Float32List raw) {
-  final out = Float32List(raw.length + (_kWorkerPadSamples * 2));
-  out.setRange(_kWorkerPadSamples, _kWorkerPadSamples + raw.length, raw);
+double _computeRms(Float32List samples) {
+  if (samples.isEmpty) return 0.0;
+  var sumSq = 0.0;
+  for (var i = 0; i < samples.length; i++) {
+    final s = samples[i];
+    sumSq += s * s;
+  }
+  return math.sqrt(sumSq / samples.length);
+}
+
+Float32List _workerLeadPadForCtc(Float32List raw) {
+  final out = Float32List(raw.length + _kWorkerLeadPadSamples);
+  out.setRange(_kWorkerLeadPadSamples, _kWorkerLeadPadSamples + raw.length, raw);
   return out;
 }
 
@@ -81,10 +101,10 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     recognizer = sherpa_onnx.OfflineRecognizer(config);
 
     // Neural Silero VAD inside the worker Isolate (zero UI-thread FFI).
-    // Tuned for accurate trailing-breath capture on Quranic recitation:
-    // - threshold: 0.40 (better recall on soft consonants/vowels)
-    // - minSilenceDuration: 0.75 s (snappy commit while protecting final word & Madd)
-    // - minSpeechDuration: 0.16 s (keeps short words like قُلْ / لَمْ / الم)
+    // Strict anti-hallucination tuning for non-streaming full-ayah CTC:
+    // - threshold: 0.58 (blocks breathing, desk taps & room hiss)
+    // - minSilenceDuration: 0.65 s (snappy commit without clipping final word)
+    // - minSpeechDuration: 0.25 s (drops transient non-speech bursts)
     final vp = args.vadPath;
     if (vp != null && vp.isNotEmpty) {
       try {
@@ -92,9 +112,9 @@ void _asrWorkerMain(_WorkerInitArgs args) {
           config: sherpa_onnx.VadModelConfig(
             sileroVad: sherpa_onnx.SileroVadModelConfig(
               model: vp,
-              threshold: 0.40,
-              minSilenceDuration: 0.75,
-              minSpeechDuration: 0.16,
+              threshold: 0.58,
+              minSilenceDuration: 0.65,
+              minSpeechDuration: 0.25,
               windowSize: _kVadWindowSamples,
               maxSpeechDuration: 24.0,
             ),
@@ -125,6 +145,7 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     required int id,
     required bool isFinal,
     required int chunkMs,
+    required double rmsDb,
     required String vadSource,
   }) {
     final rec = recognizer;
@@ -144,6 +165,7 @@ void _asrWorkerMain(_WorkerInitArgs args) {
         'isFinal': isFinal,
         'latencyMs': sw.elapsedMilliseconds,
         'chunkMs': chunkMs,
+        'rmsDb': rmsDb,
         'vadSource': vadSource,
       });
     } catch (e) {
@@ -155,6 +177,7 @@ void _asrWorkerMain(_WorkerInitArgs args) {
         'isFinal': isFinal,
         'latencyMs': sw.elapsedMilliseconds,
         'chunkMs': chunkMs,
+        'rmsDb': rmsDb,
         'vadSource': vadSource,
         'error': e.toString(),
       });
@@ -169,17 +192,20 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     while (!v.isEmpty()) {
       final seg = v.front();
       v.pop();
-      if (seg.samples.length >= _kMinVadSegmentSamples) {
-        vadFinalSeq++;
-        final chunkMs = (seg.samples.length * 1000) ~/ 16000;
-        decodeAndReply(
-          _workerPadForCtc(seg.samples),
-          id: 1000000 + vadFinalSeq,
-          isFinal: true,
-          chunkMs: chunkMs,
-          vadSource: 'silero',
-        );
-      }
+      if (seg.samples.length < _kMinVadSegmentSamples) continue;
+      final rms = _computeRms(seg.samples);
+      if (rms < _kMinSegmentRms) continue; // Drop quiet breath/hiss before ONNX!
+      final rmsDb = rms > 1e-5 ? (20.0 * (math.log(rms) / math.ln10)) : -90.0;
+      vadFinalSeq++;
+      final chunkMs = (seg.samples.length * 1000) ~/ 16000;
+      decodeAndReply(
+        _workerLeadPadForCtc(seg.samples),
+        id: 1000000 + vadFinalSeq,
+        isFinal: true,
+        chunkMs: chunkMs,
+        rmsDb: rmsDb,
+        vadSource: 'silero',
+      );
     }
   }
 
@@ -238,12 +264,16 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     }
     if (cmd == 'decode') {
       final samples = msg['samples'] as Float32List;
+      final rms = _computeRms(samples);
+      if (rms < _kMinSegmentRms) return;
+      final rmsDb = rms > 1e-5 ? (20.0 * (math.log(rms) / math.ln10)) : -90.0;
       final rawMs = ((msg['chunkMs'] as num?)?.toInt()) ?? ((samples.length * 1000) ~/ 16000);
       decodeAndReply(
         samples,
         id: msg['id'] as int,
         isFinal: msg['isFinal'] as bool,
         chunkMs: rawMs,
+        rmsDb: rmsDb,
         vadSource: (msg['vadSource'] as String?) ?? 'energy',
       );
     }
@@ -262,12 +292,12 @@ void _asrWorkerMain(_WorkerInitArgs args) {
 ///   while protecting calm *tartil* breaths and Madd holds.
 class RecitationAsrService {
   static const int sampleRate = 16000;
-  static const int _preRollSamples = 4800; // 300 ms pre-roll so first letter never clips
-  static const int _minUtteranceSamples = 2560; // 160 ms keeps short Quranic words
-  static const int _pauseSamplesToCommit = 12000; // 0.75 s silence protects final word & Madd
+  static const int _preRollSamples = 7200; // 450 ms pre-roll so retries never clip `الـ`/`لـ`!
+  static const int _minUtteranceSamples = 4000; // 250 ms drops transient clicks/breaths
+  static const int _pauseSamplesToCommit = 10400; // 0.65 s silence protects final syllable
   static const int _maxUtteranceSamples = 384000; // 24 s safety split
-  static const int _previewIntervalMs = 550;
-  static const int _ctcSilencePadSamples = 2400; // 150 ms zero-pad before/after
+  static const int _previewIntervalMs = 900;
+  static const int _ctcLeadPadSamples = 960; // 60 ms start-only pad (no trailing completion zeros!)
   static const int _energyHistoryMaxFrames = 500; // ~15 s of 30 ms frames
 
   final AudioRecorder _recorder = AudioRecorder();
@@ -280,7 +310,9 @@ class RecitationAsrService {
   bool _usesSileroVad = false;
   bool _isRecording = false;
   bool _sileroSpeaking = false;
-  bool _enableRollingPreviews = true;
+  // OFF by default: feeding half-finished 0.5s slices into a non-streaming
+  // full-ayah CTC causes completions like `بسم الله` -> `الرحمن الرحيم`.
+  bool _enableRollingPreviews = false;
   bool _useHardwareDsp = false;
   int _activeDecodes = 0;
   int _seq = 0;
@@ -385,22 +417,40 @@ class RecitationAsrService {
           _inSpeech = false;
         }
         final raw = (msg['text'] as String?) ?? '';
-        final text = raw.replaceAll('▁', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+        var text = raw.replaceAll('▁', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
         final latencyMs = (msg['latencyMs'] as num?)?.toInt() ?? 0;
         final chunkMs = (msg['chunkMs'] as num?)?.toInt() ?? 0;
+        final rmsDb = (msg['rmsDb'] as num?)?.toDouble() ?? -90.0;
         final vadSource = (msg['vadSource'] as String?) ?? 'energy';
         final err = msg['error'] as String?;
+
+        // Speaking-rate hallucination sanity guard:
+        // Short audio clips cannot physically carry 18+ Arabic letters/sec
+        // (catches full-ayah completions like `بسم الله` -> `بسم الله الرحمن الرحيم`).
+        var filtered = false;
+        final letterCount = text.replaceAll(' ', '').length;
+        if (chunkMs > 0 && chunkMs <= 2600 && letterCount >= 12) {
+          final lettersPerSec = letterCount / (chunkMs / 1000.0);
+          if (lettersPerSec > 18.0) {
+            filtered = true;
+            text = '';
+          }
+        }
+
         if (err != null && err.isNotEmpty && !_errorCtrl.isClosed) {
           _errorCtrl.add('خطأ في محرّك التسميع: $err');
         }
         _segmentsDecoded++;
-        if (!_transcriptCtrl.isClosed && (text.isNotEmpty || isFinal || err != null)) {
+        if (!_transcriptCtrl.isClosed &&
+            (text.isNotEmpty || filtered || err != null)) {
           _transcriptCtrl.add(AsrTranscriptEvent(
             text: text,
             isFinal: isFinal,
             latencyMs: latencyMs,
             chunkMs: chunkMs,
+            rmsDb: rmsDb,
             vadSource: vadSource,
+            hallucinationFiltered: filtered,
             error: err,
           ));
         }
@@ -607,12 +657,12 @@ class RecitationAsrService {
     if (_energyHistory.length > _energyHistoryMaxFrames) {
       _energyHistory.removeAt(0);
     }
-    double speechThresh = 0.010;
+    double speechThresh = 0.015;
     if (_energyHistory.length >= 12) {
       final sorted = List<double>.from(_energyHistory)..sort();
       final quiet = sorted[(sorted.length * 0.10).floor()];
       final loud = sorted[(sorted.length * 0.70).floor().clamp(0, sorted.length - 1)];
-      speechThresh = math.max(0.008, quiet + 0.18 * (loud - quiet));
+      speechThresh = math.max(0.014, quiet + 0.24 * (loud - quiet));
     }
     final isVoiced = rms > speechThresh;
 
@@ -679,9 +729,9 @@ class RecitationAsrService {
   }
 
   Float32List _padForCtc(List<double> raw) {
-    final out = Float32List(raw.length + (_ctcSilencePadSamples * 2));
+    final out = Float32List(raw.length + _ctcLeadPadSamples);
     for (var i = 0; i < raw.length; i++) {
-      out[_ctcSilencePadSamples + i] = raw[i];
+      out[_ctcLeadPadSamples + i] = raw[i];
     }
     return out;
   }
