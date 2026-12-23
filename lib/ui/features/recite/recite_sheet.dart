@@ -1007,40 +1007,77 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                     final vNum = verseNums[idx];
                     final words = wordsByVerse[vNum]!;
                     final isCurrentVerse = _eval.activeVerseNumber == vNum;
+                    final lockedVerse = _eval.lockedVerseNumber;
+                    final isLockedHere = lockedVerse != null && vNum == lockedVerse;
+                    final isBlockedAhead = lockedVerse != null && vNum > lockedVerse;
+                    final red = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFC04A3F);
                     final key = _verseKeys.putIfAbsent(vNum, () => GlobalKey());
-                    return Container(
+                    final card = Container(
                       key: key,
                       margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
                       decoration: BoxDecoration(
-                        color: isCurrentVerse
-                            ? p.brandAccent.withValues(alpha: p.isDark ? 0.08 : 0.07)
-                            : p.bgElevated.withValues(alpha: p.isDark ? 0.30 : 0.45),
+                        color: isLockedHere
+                            ? red.withValues(alpha: p.isDark ? 0.12 : 0.08)
+                            : isCurrentVerse
+                                ? p.brandAccent.withValues(alpha: p.isDark ? 0.08 : 0.07)
+                                : p.bgElevated.withValues(alpha: p.isDark ? 0.30 : 0.45),
                         borderRadius: AtlasRadii.lgBorder,
                         border: Border.all(
-                          color: isCurrentVerse
-                              ? p.brandAccent.withValues(alpha: 0.45)
-                              : p.borderSubtle,
-                          width: isCurrentVerse ? 1.4 : 0.9,
+                          color: isLockedHere
+                              ? red.withValues(alpha: 0.78)
+                              : isCurrentVerse
+                                  ? p.brandAccent.withValues(alpha: 0.45)
+                                  : p.borderSubtle,
+                          width: isLockedHere ? 1.7 : (isCurrentVerse ? 1.4 : 0.9),
                         ),
                       ),
-                      child: Wrap(
-                        textDirection: TextDirection.rtl,
-                        spacing: 6,
-                        runSpacing: 8,
-                        crossAxisAlignment: WrapCrossAlignment.center,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          for (final ew in words) _buildWordChip(ew),
-                          AyahRosette(
-                            label: formatNum(vNum),
-                            strokeColor: p.brandAccent,
-                            fillColor: p.bgSurface,
-                            textColor: p.brandAccent,
-                            size: 23,
+                          if (isLockedHere) ...[
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.lock_rounded, size: 13.5, color: red),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    'صحّح هذه الآية قبل الانتقال للتالية',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      color: red,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                          Wrap(
+                            textDirection: TextDirection.rtl,
+                            spacing: 6,
+                            runSpacing: 8,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              for (final ew in words) _buildWordChip(ew),
+                              AyahRosette(
+                                label: formatNum(vNum),
+                                strokeColor: isLockedHere ? red : p.brandAccent,
+                                fillColor: p.bgSurface,
+                                textColor: isLockedHere ? red : p.brandAccent,
+                                size: 23,
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     );
+                    return isBlockedAhead
+                        ? Opacity(opacity: 0.42, child: card)
+                        : card;
                   },
                 ),
         ),
@@ -1121,13 +1158,14 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                     : Icons.error_outline_rounded;
             final sim = _eval.lastWrongSimilarity;
             final simNote = sim != null ? ' • تطابق ${formatNum(sim)}%' : '';
+            final curV = formatNum(_eval.lockedVerseNumber ?? _eval.activeVerseNumber ?? 0);
             final msg = _eval.trailingWrongWords.isNotEmpty
                 ? 'كلمة زائدة بعد آخر الآية: «${_eval.lastWrongHeard}»'
                 : isJump
-                    ? 'انتقلت إلى الآية ${formatNum(_eval.jumpedToVerse ?? 0)} — ارجع إلى الآية ${formatNum(_eval.activeVerseNumber ?? 0)}'
+                    ? 'الآية $curV مقفلة — صحّحها أولًا ولا تنتقل إلى الآية ${formatNum(_eval.jumpedToVerse ?? 0)}'
                     : isSkip
-                        ? 'تجاوزت كلمة — ارجع للمربع المحدّد (سمعت: «${_eval.lastWrongHeard}»)'
-                        : 'أعد الكلمة الصحيحة • سمعت: «${_eval.lastWrongHeard}»$simNote';
+                        ? 'صحّح الآية $curV قبل الانتقال للتالية (سمعت: «${_eval.lastWrongHeard}»)'
+                        : 'صحّح الكلمة في الآية $curV • سمعت: «${_eval.lastWrongHeard}»$simNote';
             return Container(
               margin: const EdgeInsets.fromLTRB(14, 0, 14, 6),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -1224,9 +1262,25 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                     ? null
                     : () {
                         HapticFeedback.selectionClick();
+                        final advanced = _aligner.revealNextWord();
+                        if (!advanced && _eval.cursor < _eval.words.length) {
+                          // Ayah is locked on a mistake: peek the word only without
+                          // advancing past it — learner must speak it correctly!
+                          final targetWord = _eval.words[_eval.cursor].target.displayText;
+                          _hintCount++;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              duration: const Duration(seconds: 3),
+                              content: Text(
+                                'تلميح: «$targetWord» — انطقها صحيحة لإلغاء قفل الآية',
+                                textDirection: TextDirection.rtl,
+                              ),
+                            ),
+                          );
+                          return;
+                        }
                         setState(() {
                           _hintCount++;
-                          _aligner.revealNextWord();
                           _eval = _aligner.snapshot();
                           if (_eval.isComplete) {
                             _scheduleCompletionReveal(_eval);
