@@ -54,13 +54,13 @@ void main() {
       _v(112, 4, 'وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ٤'),
     ]);
 
-    // Case I: empty / lone breath noise does not advance or penalize
-    var ev = aligner.commitTranscript('ه');
+    // Case I: empty / interior breath noise does not advance or penalize
+    var ev = aligner.commitTranscript('');
     expect(ev.cursor, 0);
     expect(ev.wrongAttemptsCount, 0);
 
     // Case A + opening stripping
-    ev = aligner.commitTranscript('اعوذ بالله من الشيطن الرجيم بسم الله الرحمن الرحيم قل هو الله احد');
+    ev = aligner.commitTranscript('اعوذ بالله من الشيطن الرجيم بسم الله الرحمن الرحيم ه قل هو الله احد');
     expect(ev.cursor, 4);
     expect(ev.lastEvent, ReciteEventKind.accepted);
     expect(ev.accuracyPercent, 100);
@@ -208,5 +208,71 @@ void main() {
     // Dagger-alif NEVER loosens non-dagger short words like `قُلْ` != `قَالَ`
     expect(classifyWordMatch(foldArabicForAsr('قال'), foldArabicForAsr('قل'), targetHasDaggerAlif: false), 'REJECT_SHORT_WORD');
     expect(classifyWordMatch(foldArabicForAsr('ذالك'), foldArabicForAsr('ذلك'), targetHasDaggerAlif: true), 'MATCH_DAGGER_ALIF');
+  });
+
+  test('Zero blind-skeleton collisions: all 1,261-style traps rejected, exact U+0670 homographs pass', () {
+    // Same bare letters, DIFFERENT meaning without U+0670 -> MUST REJECT!
+    final rejectPairs = [
+      ('يَقۡتُلُونَ', 'يقاتلون'),
+      ('يَخۡدَعُونَ', 'يخادعون'),
+      ('كَافِرٌ', 'كفار'),
+      ('كُفَّارٌ', 'كافر'),
+      ('عَابِدٌ', 'عباد'),
+      ('عَبۡدًا', 'عابد'),
+      ('نَاصِرٌ', 'انصار'),
+      ('نَصۡرًا', 'ناصر'),
+      ('طَعَامٌ', 'اطعم'),
+      ('شَاكِرًا', 'شكرا'),
+      ('نَهَرٌ', 'نهار'),
+      ('ٱلسَّاعَةُ', 'السعه'),
+      ('قُرۡءَانٌ', 'قرناء'),
+    ];
+    for (final (rawTarget, wrongHeard) in rejectPairs) {
+      final a = RecitationAligner(verses: [_v(2, 1, rawTarget)]);
+      final ev = a.commitTranscript(wrongHeard);
+      expect(ev.isComplete, isFalse, reason: '$wrongHeard must NOT match $rawTarget');
+      expect(ev.lastEvent, ReciteEventKind.wrongWord);
+      expect(ev.lastWrongSimilarity, isNotNull);
+    }
+
+    // WITH exact canonical U+0670 dagger alif -> MUST PASS!
+    expect(RecitationAligner(verses: [_v(2, 244, 'يُقَٰتِلُونَ')]).commitTranscript('يقاتلون').isComplete, isTrue);
+    expect(RecitationAligner(verses: [_v(2, 9, 'يُخَٰدِعُونَ')]).commitTranscript('يخادعون').isComplete, isTrue);
+    expect(RecitationAligner(verses: [_v(1, 2, 'ٱلۡعَٰلَمِينَ')]).commitTranscript('العالمين').isComplete, isTrue);
+    expect(RecitationAligner(verses: [_v(2, 3, 'ٱلصَّلَوٰةَ')]).commitTranscript('الصلاه').isComplete, isTrue);
+    expect(RecitationAligner(verses: [_v(2, 3, 'يُؤۡمِنُونَ')]).commitTranscript('يومنون').isComplete, isTrue);
+    expect(RecitationAligner(verses: [_v(2, 9, 'ءَامَنُواْ')]).commitTranscript('امنوا').isComplete, isTrue);
+    expect(RecitationAligner(verses: [_v(2, 14, 'مُسۡتَهۡزِءُونَ')]).commitTranscript('مستهزيون').isComplete, isTrue);
+    expect(RecitationAligner(verses: [_v(2, 61, 'بِٱلنَّبِيِّـۧنَ')]).commitTranscript('بالنبيين').isComplete, isTrue);
+  });
+
+  test('Last-breath strictness: wrong last word, trailing extra word & zero preview leak', () {
+    final al = RecitationAligner(verses: [_v(112, 1, 'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ١')]);
+
+    // Preview NEVER reveals words inside `words`!
+    final pv = al.previewTranscript('قل هو الله');
+    expect(pv.isPreview, isTrue);
+    expect(pv.isComplete, isFalse);
+    expect(pv.words.every((w) => w.status == RecitedWordStatus.pending), isTrue);
+
+    // Wrong last word MUST lock and NOT complete!
+    final wrongLast = al.commitTranscript('قل هو الله صمد');
+    expect(wrongLast.isComplete, isFalse);
+    expect(wrongLast.cursor, 3);
+    expect(wrongLast.lastWrongHeard, 'صمد');
+    expect(wrongLast.lastEvent, ReciteEventKind.wrongWord);
+
+    // Trailing wrong word right after completing the last word MUST NOT complete silently!
+    final al2 = RecitationAligner(verses: [_v(112, 1, 'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ١')]);
+    final extra = al2.commitTranscript('قل هو الله احد خطا');
+    expect(extra.isComplete, isFalse);
+    expect(extra.trailingWrongWords, ['خطا']);
+    expect(extra.lastEvent, ReciteEventKind.wrongWord);
+
+    // Lone 1-letter wrong utterance MUST NOT be silently ignored!
+    final al3 = RecitationAligner(verses: [_v(112, 1, 'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ١')]);
+    final lone = al3.commitTranscript('ه');
+    expect(lone.cursor, 0);
+    expect(lone.lastEvent, ReciteEventKind.wrongWord);
   });
 }
