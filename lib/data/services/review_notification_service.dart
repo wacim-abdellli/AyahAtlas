@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
@@ -34,6 +35,31 @@ class ReviewNotificationService {
   static const String _welcomeChannelName = 'إشعارات الترحيب الهادئة';
   static const String _welcomeChannelDesc = 'رسالة ترحيب هادئة بلا صوت عند أول دخول';
   static const int _welcomeNotificationId = 900;
+
+  static const MethodChannel _mediaSessionChannel =
+      MethodChannel('app.ayahatlas.ayah_atlas/media_session');
+  static const String mediaActionPrev = 'media_prev';
+  static const String mediaActionToggle = 'media_toggle';
+  static const String mediaActionNext = 'media_next';
+  static const String mediaActionStop = 'media_stop';
+  bool _mediaChannelBound = false;
+
+  /// Callback invoked when the user taps Previous / Play-Pause / Next / Close
+  /// directly on the OS Control Center, Lock Screen, Notification Shade, or headset.
+  void Function(String actionId)? onMediaAction;
+
+  void _bindMediaChannelIfNeeded() {
+    if (_mediaChannelBound || !_isSupportedPlatform) return;
+    _mediaChannelBound = true;
+    _mediaSessionChannel.setMethodCallHandler((call) async {
+      if (call.method == 'onMediaAction') {
+        final actionId = call.arguments as String?;
+        if (actionId != null) {
+          onMediaAction?.call(actionId);
+        }
+      }
+    });
+  }
 
   static const String _channelId = 'ayah_atlas_murajaa';
   static const String _channelName = 'تذكيرات المراجعة والعلم اليومي';
@@ -100,6 +126,12 @@ class ReviewNotificationService {
           android: androidInit,
           iOS: darwinInit,
         ),
+        onDidReceiveNotificationResponse: (resp) {
+          final actionId = resp.actionId;
+          if (actionId != null && actionId.startsWith('media_')) {
+            onMediaAction?.call(actionId);
+          }
+        },
       );
       _initialized = true;
     } catch (_) {
@@ -318,6 +350,45 @@ class ReviewNotificationService {
       }
     } catch (_) {
       // Never crash app startup or rating flow if OS alarm service denies scheduling.
+    }
+  }
+
+  /// Shows or updates the REAL native Android `MediaSessionCompat` player card
+  /// across the Control Center (replacing "Not Playing"), Lock Screen, and
+  /// Notification Shade with Prev / Play-Pause / Next / Close controls.
+  Future<void> showMediaNotification({
+    required String surahNameAr,
+    required int verseNumber,
+    required String reciterNameAr,
+    required bool isPaused,
+    String riwayaLabel = '',
+    int positionMs = 0,
+    int durationMs = 0,
+  }) async {
+    if (!_isSupportedPlatform) return;
+    _bindMediaChannelIfNeeded();
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        await _mediaSessionChannel.invokeMethod('update', {
+          'title': '$surahNameAr • آية ${formatNum(verseNumber)}',
+          'subtitle': '$reciterNameAr • مَثاني',
+          'riwaya': riwayaLabel,
+          'isPaused': isPaused,
+          'positionMs': positionMs,
+          'durationMs': durationMs,
+        });
+      } catch (_) {
+        // Fail gracefully in headless/test environments.
+      }
+    }
+  }
+
+  Future<void> cancelMediaNotification() async {
+    if (!_isSupportedPlatform) return;
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        await _mediaSessionChannel.invokeMethod('stop');
+      } catch (_) {}
     }
   }
 
