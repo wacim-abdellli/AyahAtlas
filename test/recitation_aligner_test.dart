@@ -94,4 +94,50 @@ void main() {
     expect(ev.correctCount, 4);
     expect(ev.isComplete, isTrue);
   });
+
+  test('RecitationAligner handles Uthmani skeleton, split tokens, lone tanween ya, and self-correction', () {
+    // 1. Skeleton matching: الصلوه vs الصلاه, شئ vs شيء, العالمين vs العلمين
+    final a1 = RecitationAligner(verses: [
+      _v(2, 3, 'وَيُقِيمُونَ ٱلصَّلَوٰةَ'),
+    ]);
+    final e1 = a1.commitTranscript('ويقيمون الصلاة');
+    expect(e1.correctCount, 2);
+    expect(e1.mismatchCount, 0);
+
+    // 2. Orphan tanween ya split across space in Uthmani source (`هُدࣰ ى`)
+    final a2 = RecitationAligner(verses: [
+      _v(2, 2, 'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ هُدࣰ ى لِّلۡمُتَّقِينَ ٢'),
+    ]);
+    expect(a2.targets.any((t) => t.foldedLetters == 'هدي'), isTrue);
+    final e2 = a2.commitTranscript('ذلك الكتب لا ريب فيه هدي للمتقين');
+    expect(e2.correctCount, 7);
+    expect(e2.accuracyPercent, 100);
+
+    // 3. Split CTC token (`و` + `العاديت` -> `والعاديات`)
+    final a3 = RecitationAligner(verses: [
+      _v(100, 1, 'وَٱلۡعَٰدِيَٰتِ ضَبۡحٗا ١'),
+    ]);
+    final e3 = a3.commitTranscript('و العاديت ضبحا');
+    expect(e3.correctCount, 2);
+    expect(e3.mismatchCount, 0);
+
+    // 4. Self-correction upgrades mismatch -> correct when re-read accurately!
+    final a4 = RecitationAligner(verses: [
+      _v(108, 3, 'إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ ٣'),
+    ]);
+    var e4 = a4.commitTranscript('ان حاسدك');
+    expect(e4.words[1].status, RecitedWordStatus.mismatch);
+    e4 = a4.commitTranscript('شانئك هو الابتر');
+    expect(e4.words[1].status, RecitedWordStatus.correct);
+    expect(e4.accuracyPercent, 100);
+
+    // 5. Preview marks tentative words with isPreview: true
+    final a5 = RecitationAligner(verses: [
+      _v(112, 1, 'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ١'),
+    ]);
+    final p5 = a5.previewTranscript('قل هو');
+    expect(p5.isPreview, isTrue);
+    expect(p5.words[0].isPreview, isTrue);
+    expect(p5.words[2].isPreview, isFalse);
+  });
 }
