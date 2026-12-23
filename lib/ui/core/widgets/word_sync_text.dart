@@ -3,6 +3,30 @@ import 'package:flutter/material.dart';
 import '../../../data/services/word_timing_service.dart';
 import '../theme.dart';
 
+/// Returns `true` for standalone Quranic ornaments / Rub'-el-Hizb marks (e.g. `۞`)
+/// that contain no Arabic letters and are NOT numbered as separate words by
+/// Quran.com word-timing segments or recited as spoken words.
+bool isNonWordQuranSymbol(String token) {
+  for (var i = 0; i < token.length; i++) {
+    final cu = token.codeUnitAt(i);
+    if ((cu >= 0x0621 && cu <= 0x064A) || cu == 0x0671) return false;
+  }
+  return true;
+}
+
+/// Counts how many spoken Quranic words appear in the first [rawSkipWords]
+/// whitespace-separated tokens of [fullText], excluding standalone `۞` marks.
+int spokenWordOffset(String fullText, int rawSkipWords) {
+  if (rawSkipWords <= 0 || fullText.isEmpty) return 0;
+  final tokens = fullText.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+  final limit = rawSkipWords < tokens.length ? rawSkipWords : tokens.length;
+  var count = 0;
+  for (var i = 0; i < limit; i++) {
+    if (!isNonWordQuranSymbol(tokens[i])) count++;
+  }
+  return count;
+}
+
 /// Crystal-clear, zero-blur RTL word-by-word Quran recitation highlighter.
 ///
 /// Renders each canonical KFGQPC word at exact native pixel density (zero
@@ -51,6 +75,7 @@ class WordSyncText extends StatelessWidget {
     final padH = compact ? 3.5 : 4.5;
     final barH = isLong ? 2.4 : 1.9;
 
+    var spokenIdx = 0;
     return Wrap(
       alignment: WrapAlignment.center,
       runAlignment: WrapAlignment.center,
@@ -60,7 +85,27 @@ class WordSyncText extends StatelessWidget {
       children: [
         for (var wi = 0; wi < words.length; wi++)
           Builder(builder: (_) {
-            final wordNum = wordOffset + wi + 1;
+            final isSymbol = isNonWordQuranSymbol(words[wi]);
+            if (isSymbol) {
+              final nextWordNum = wordOffset + spokenIdx + 1;
+              final symbolLit = nextWordNum <= activeWord;
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: padH, vertical: 0.5),
+                child: Text(
+                  words[wi],
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontFamily: fontFamily,
+                    fontSize: fontSize,
+                    height: 1.82,
+                    fontWeight: fontWeight,
+                    color: symbolLit ? textColor : textColor.withValues(alpha: 0.50),
+                  ),
+                ),
+              );
+            }
+            spokenIdx++;
+            final wordNum = wordOffset + spokenIdx;
             final isCurrent = wordNum == activeWord;
             final isPast = wordNum < activeWord;
 

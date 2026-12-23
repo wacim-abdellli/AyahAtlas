@@ -768,7 +768,7 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                       swatch.text,
                       compact: isCompact,
                       isPlaying: isPlaying,
-                      wordOffset: cl.startWord,
+                      wordOffset: spokenWordOffset(full, cl.startWord),
                     ),
                   ],
                 ),
@@ -1245,7 +1245,10 @@ class _SurahMindMapTreeState extends State<SurahMindMapTree> {
                               effectiveSwatch.text,
                               compact: compact,
                               isPlaying: isPlaying,
-                              wordOffset: slot.skipLeadingWords,
+                              wordOffset: spokenWordOffset(
+                                rawVerse?.textUthmani ?? '',
+                                slot.skipLeadingWords,
+                              ),
                             ),
                             if (isPlaying)
                               Padding(
