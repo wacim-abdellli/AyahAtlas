@@ -74,6 +74,10 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   int _lastLatencyMs = 0;
   bool _hideText = true;
   int? _selectedBranchIdx; // null == full Surah
+  List<int>? _retryVerseFilter; // non-null when retrying only missed ayahs
+  int _hintCount = 0;
+  bool _sessionSaved = false;
+  int? _savedNextReviewDays;
 
   late RecitationAligner _aligner;
   late RecitationEvaluation _eval;
@@ -107,6 +111,10 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
 
   List<CanonicalVerse> _activeVerses() {
     final all = vm.verses;
+    if (_retryVerseFilter != null && _retryVerseFilter!.isNotEmpty) {
+      final allowed = _retryVerseFilter!.toSet();
+      return all.where((v) => allowed.contains(v.verseNumber)).toList();
+    }
     final idx = _selectedBranchIdx;
     if (idx == null || idx < 0 || idx >= vm.activeSurah.branches.length) return all;
     final br = vm.activeSurah.branches[idx];
@@ -116,11 +124,34 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
         .toList();
   }
 
-  void _rebuildAligner() {
+  void _rebuildAligner({List<int>? retryVerses}) {
+    _retryVerseFilter = retryVerses;
     _aligner = RecitationAligner(verses: _activeVerses());
     _eval = _aligner.snapshot();
     _lastScrolledVerse = null;
+    _hintCount = 0;
+    _sessionSaved = false;
+    _savedNextReviewDays = null;
     _verseKeys.clear();
+  }
+
+  Future<void> _persistCompletionIfNeeded(RecitationEvaluation completed) async {
+    // Only record full-Surah or full-branch sessions (not partial retry drills)
+    if (_sessionSaved || _retryVerseFilter != null || completed.evaluatedCount == 0) return;
+    _sessionSaved = true;
+    final brIdx = _selectedBranchIdx;
+    final brId = (brIdx != null && brIdx >= 0 && brIdx < vm.activeSurah.branches.length)
+        ? vm.activeSurah.branches[brIdx].branchId
+        : null;
+    final days = await vm.recordReciteSession(
+      spec: vm.activeSurah,
+      branchId: brId,
+      verseScores: completed.scoresByVerse,
+      hintCount: _hintCount,
+    );
+    if (mounted) {
+      setState(() => _savedNextReviewDays = days);
+    }
   }
 
   Future<void> _initModel() async {
@@ -202,11 +233,14 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
       _lastScrolledVerse = activeVerse;
       _scrollToVerse(activeVerse);
     }
-    if (ev.isFinal && next.isComplete && _asr.isRecording) {
-      HapticFeedback.mediumImpact();
-      unawaited(_asr.stopListening(flushFinal: false).then((_) {
-        if (mounted) setState(() {});
-      }));
+    if (ev.isFinal && next.isComplete) {
+      unawaited(_persistCompletionIfNeeded(next));
+      if (_asr.isRecording) {
+        HapticFeedback.mediumImpact();
+        unawaited(_asr.stopListening(flushFinal: false).then((_) {
+          if (mounted) setState(() {});
+        }));
+      }
     }
   }
 
@@ -567,7 +601,11 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             children: [
-              _rangeChip('السورة كاملة', _selectedBranchIdx == null, () async {
+              if (_retryVerseFilter != null) ...[
+                _rangeChip('مراجعة الأخطاء (${formatNum(_retryVerseFilter!.length)})', true, () {}),
+                const SizedBox(width: 6),
+              ],
+              _rangeChip('السورة كاملة', _retryVerseFilter == null && _selectedBranchIdx == null, () async {
                 if (_asr.isRecording) await _asr.stopListening(flushFinal: false);
                 setState(() {
                   _selectedBranchIdx = null;
@@ -578,7 +616,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
                 const SizedBox(width: 6),
                 _rangeChip(
                   'مقطع ${formatNum(i + 1)}',
-                  _selectedBranchIdx == i,
+                  _retryVerseFilter == null && _selectedBranchIdx == i,
                   () async {
                     if (_asr.isRecording) await _asr.stopListening(flushFinal: false);
                     setState(() {
@@ -743,8 +781,12 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
                     : () {
                         HapticFeedback.selectionClick();
                         setState(() {
+                          _hintCount++;
                           _aligner.revealNextWord();
                           _eval = _aligner.snapshot();
+                          if (_eval.isComplete) {
+                            unawaited(_persistCompletionIfNeeded(_eval));
+                          }
                         });
                       },
                 icon: const Icon(Icons.lightbulb_outline_rounded, size: 17),
@@ -869,6 +911,11 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   }
 
   Widget _buildCompletionView() {
+    final missed = _eval.missedVerseNumbers;
+    final nextDays = _savedNextReviewDays;
+    final nextReviewText = nextDays == null
+        ? null
+        : (nextDays <= 1 ? 'غدًا' : 'بعد ${formatNum(nextDays)} أيام');
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -908,14 +955,48 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
               'صحيح: ${formatNum(_eval.correctCount)}  •  متجاوَز: ${formatNum(_eval.skippedCount)}  •  مختلف: ${formatNum(_eval.mismatchCount)}',
               style: AtlasTypography.body(p.textSecondary, size: 13.5),
             ),
-            const SizedBox(height: 20),
+            if (nextReviewText != null) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: p.brandAccent.withValues(alpha: p.isDark ? 0.14 : 0.10),
+                  borderRadius: AtlasRadii.pillBorder,
+                  border: Border.all(color: p.brandAccent.withValues(alpha: 0.35)),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.event_available_rounded, size: 15, color: p.brandAccent),
+                    const SizedBox(width: 6),
+                    Text(
+                      'تم الحفظ في المراجعة • الموعد القادم: $nextReviewText',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: p.isDark ? p.brandAccent : const Color(0xFF6B460B),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            if (missed.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              FilledButton.tonalIcon(
+                onPressed: () => setState(() => _rebuildAligner(retryVerses: missed)),
+                icon: const Icon(Icons.auto_fix_high_rounded, size: 18),
+                label: Text('مراجعة الآيات المختلفة فقط (${formatNum(missed.length)})'),
+              ),
+            ],
+            const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 OutlinedButton.icon(
-                  onPressed: () => setState(_rebuildAligner),
+                  onPressed: () => setState(() => _rebuildAligner()),
                   icon: const Icon(Icons.replay_rounded, size: 18),
-                  label: const Text('إعادة'),
+                  label: const Text('إعادة الكل'),
                 ),
                 const SizedBox(width: 10),
                 FilledButton(

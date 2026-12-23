@@ -1539,6 +1539,112 @@ class AppViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Records a completed on-device `تسميع` (recitation) session into `حفظي` and
+  /// schedules affected Surah branches inside `المراجعة`.
+  ///
+  /// Returns the earliest next review interval (in days), or `null` if no verses
+  /// matched any branch.
+  Future<int?> recordReciteSession({
+    required SurahTreeSpec spec,
+    String? branchId,
+    required Map<int, ({int correct, int total})> verseScores,
+    int hintCount = 0,
+  }) async {
+    if (verseScores.isEmpty) return null;
+    final now = _clock();
+    final surahNum = spec.surahNumber;
+    final targetBranches = branchId != null
+        ? spec.branches.where((b) => b.branchId == branchId).toList()
+        : spec.branches;
+    if (targetBranches.isEmpty) return null;
+
+    int? earliestDays;
+    var updatedAny = false;
+
+    for (final branch in targetBranches) {
+      final range = isWarsh ? branch.warshRange : branch.hafsRange;
+      var correct = 0;
+      var total = 0;
+      verseScores.forEach((vNum, s) {
+        if (vNum >= range.$1 && vNum <= range.$2) {
+          correct += s.correct;
+          total += s.total;
+        }
+      });
+      if (total == 0) continue;
+      updatedAny = true;
+
+      final accuracy = (correct / total).clamp(0.0, 1.0);
+      final rating = accuracy >= 0.92 && hintCount == 0
+          ? RecallRating.easy
+          : accuracy >= 0.78
+              ? RecallRating.good
+              : accuracy >= 0.50
+                  ? RecallRating.hard
+                  : RecallRating.again;
+
+      final pKey = progressKey(activeEditionId, surahNum, branch.branchId);
+      final prevProg = progress[pKey];
+      final attempts = (prevProg?.attempts ?? 0) + 1;
+      final avg = prevProg == null
+          ? accuracy
+          : ((prevProg.objectiveAccuracyAvg * (attempts - 1)) + accuracy) / attempts;
+
+      final nextProg = SectionProgress(
+        surahNumber: surahNum,
+        branchId: branch.branchId,
+        titleAr: '${spec.nameAr} • ${branch.titleAr}',
+        editionId: activeEditionId,
+        status: classifyMastery(rating: rating, objectiveAccuracyAvg: avg, attempts: attempts),
+        objectiveAccuracyAvg: avg,
+        attempts: attempts,
+        lastPracticedAt: now,
+      );
+      progress[pKey] = nextProg;
+
+      final schedId = scheduleKey(surahNum, branch.branchId);
+      final prevCard = schedules[schedId] ??
+          FsrsCardState(
+            targetId: schedId,
+            surahNumber: surahNum,
+            branchId: branch.branchId,
+            titleAr: '${spec.nameAr} • ${branch.titleAr}',
+            stability: 1.0,
+            difficulty: 5.0,
+            reps: 0,
+            lapses: 0,
+            state: 'new',
+            dueAt: now,
+          );
+      final (nextCard, intervalDays) = scheduleNextFsrs(prevCard, rating, now);
+      schedules[schedId] = nextCard;
+      if (earliestDays == null || intervalDays < earliestDays) {
+        earliestDays = intervalDays;
+      }
+
+      try {
+        await _storageService.saveProgress(nextProg);
+        await _storageService.saveSchedule(nextCard);
+        await _storageService.appendRecallHistory(
+          surahNumber: surahNum,
+          branchId: branch.branchId,
+          editionId: activeEditionId,
+          rating: rating,
+          accuracy: accuracy,
+          peekCount: hintCount,
+          createdAt: now,
+        );
+      } catch (_) {}
+    }
+
+    if (updatedAny) {
+      _recordLastPosition(surahNum, targetBranches.last.branchId);
+      unawaited(syncReviewNotifications());
+      notifyListeners();
+    }
+    return earliestDays;
+  }
+
   static String readingPositionKey(String editionId, int surahNumber) => '$editionId:$surahNumber';
 
   ReadingPosition? readingPositionFor(int surahNumber, {String? editionId}) =>
