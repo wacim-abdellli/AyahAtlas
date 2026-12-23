@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../data/services/recitation_model_service.dart';
 import '../../../data/services/tafsir_service.dart';
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
@@ -189,6 +190,8 @@ class SettingsScreen extends StatelessWidget {
             ),
             onTap: () => showOfflineDownloadsSheet(context: context, vm: vm, palette: p),
           ),
+          Divider(height: 1, indent: 56, color: p.borderSubtle),
+          _ReciteModelSettingsRow(p: p),
         ]),
         const SizedBox(height: 20),
 
@@ -653,6 +656,151 @@ class _MathaniOriginCard extends StatelessWidget {
           colors: fadeStart ? [Colors.transparent, c] : [c, Colors.transparent],
         ),
       ),
+    );
+  }
+}
+
+class _ReciteModelSettingsRow extends StatefulWidget {
+  const _ReciteModelSettingsRow({required this.p});
+  final AtlasPalette p;
+
+  @override
+  State<_ReciteModelSettingsRow> createState() => _ReciteModelSettingsRowState();
+}
+
+class _ReciteModelSettingsRowState extends State<_ReciteModelSettingsRow> {
+  final RecitationModelService _service = RecitationModelService();
+  bool _loading = true;
+  bool _ready = false;
+  bool _downloading = false;
+  double _progress = 0.0;
+
+  AtlasPalette get p => widget.p;
+
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final ready = await _service.isDownloaded();
+    if (!mounted) return;
+    setState(() {
+      _ready = ready;
+      _loading = false;
+    });
+  }
+
+  Future<void> _download() async {
+    setState(() {
+      _downloading = true;
+      _progress = 0.0;
+    });
+    try {
+      final res = await _service.downloadModel(
+        onProgress: (prog, _, _) {
+          if (mounted) setState(() => _progress = prog);
+        },
+      );
+      if (!mounted) return;
+      setState(() {
+        _downloading = false;
+        _ready = res != null;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _downloading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('تعذّر تحميل نموذج التسميع. تحقّق من الاتصال بالإنترنت.')),
+      );
+    }
+  }
+
+  Future<void> _confirmDelete() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          backgroundColor: p.bgSurface,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          title: Text('حذف نموذج التسميع؟', style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 17)),
+          content: Text(
+            'سيتم تحرير 34.4 ميجابايت من مساحة الجهاز. يمكنك إعادة تحميله لاحقًا في أي وقت.',
+            style: AtlasTypography.body(p.textSecondary, size: 13),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('إلغاء', style: TextStyle(color: p.textMuted))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حذف')),
+          ],
+        ),
+      ),
+    );
+    if (ok != true) return;
+    await _service.deleteModel();
+    await _refresh();
+  }
+
+  @override
+  void dispose() {
+    _service.cancelDownload();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final iconColor = _ready ? p.success : p.brandPrimary;
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+      leading: Container(
+        width: 34,
+        height: 34,
+        decoration: BoxDecoration(
+          color: iconColor.withValues(alpha: p.isDark ? 0.16 : 0.12),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(_ready ? Icons.mic_rounded : Icons.mic_none_rounded, size: 18, color: iconColor),
+      ),
+      title: Text(
+        'نموذج التسميع الذكي (34.4 م.ب)',
+        style: AtlasTypography.body(p.textPrimary, size: 13.5, weight: FontWeight.w700),
+      ),
+      subtitle: _downloading
+          ? Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: ClipRRect(
+                borderRadius: AtlasRadii.pillBorder,
+                child: LinearProgressIndicator(
+                  value: _progress,
+                  minHeight: 5,
+                  backgroundColor: p.bgElevated,
+                  valueColor: AlwaysStoppedAnimation(p.brandAccent),
+                ),
+              ),
+            )
+          : Text(
+              _loading
+                  ? 'جارٍ التحقّق...'
+                  : (_ready
+                      ? 'محمّل وجاهز بدون إنترنت • لا يغادر صوتك جهازك'
+                      : 'غير محمّل • يُحمّل مرّة واحدة للتسميع بدون إنترنت'),
+              style: AtlasTypography.caption(p.textMuted),
+            ),
+      trailing: _downloading
+          ? TextButton(
+              onPressed: () => _service.cancelDownload(),
+              child: const Text('إلغاء', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+            )
+          : Text(
+              _ready ? 'حذف' : 'تحميل',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                color: _ready ? p.error : p.brandPrimary,
+              ),
+            ),
+      onTap: (_loading || _downloading) ? null : (_ready ? _confirmDelete : _download),
     );
   }
 }
