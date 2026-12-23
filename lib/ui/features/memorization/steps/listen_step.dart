@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../data/services/qua_word_timing_service.dart';
+import '../../../../data/services/word_timing_service.dart';
 import '../../../../domain/models/quran_models.dart';
 import '../../../../domain/use_cases/branch_quiz_engine.dart';
 import '../../../../domain/use_cases/fsrs_and_recall.dart';
@@ -52,6 +54,71 @@ class ListenBranchStep extends StatelessWidget {
               : reciters
                   .where((r) => r.nameAr.contains(q) || r.styleAr.contains(q))
                   .toList();
+          bool inQua(int id) =>
+              kQuaSlugByReadId.containsKey(id) || kQuaStreamSlugByReadId.containsKey(id);
+          String syncText(int id) {
+            if (kQuaSlugByReadId.containsKey(id)) return 'في QUA • مباشر وبدون إنترنت';
+            if (kQuaStreamSlugByReadId.containsKey(id)) return 'في QUA • بث مباشر';
+            if (kQdcWordTimingIdByReadId.containsKey(id)) return 'غير مُدرج في QUA • Quran.com';
+            return 'غير مُدرج في QUA • تقديري';
+          }
+          final quaList = filtered.where((r) => inQua(r.readId)).toList();
+          final otherList = filtered.where((r) => !inQua(r.readId)).toList();
+
+          Widget tile(ReciterInfo r) {
+            final selected = r.readId == vm.activeReciter.readId;
+            final isQ = inQua(r.readId);
+            return ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 6),
+              leading: Icon(
+                selected ? Icons.radio_button_checked : Icons.radio_button_off,
+                color: selected ? p.brandPrimary : (isQ ? p.brandAccent : p.textMuted),
+              ),
+              title: Text(
+                r.nameAr,
+                style: TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  color: p.textPrimary,
+                ),
+              ),
+              subtitle: Text(
+                '${r.styleAr} • ${syncText(r.readId)}',
+                style: TextStyle(
+                  fontSize: 10.5,
+                  color: isQ ? (p.isDark ? p.brandAccent : const Color(0xFF7A4F0B)) : p.textMuted,
+                ),
+              ),
+              onTap: () {
+                HapticFeedback.selectionClick();
+                vm.setReciter(r.readId);
+                Navigator.pop(ctx);
+                if (isBranchPlaying) {
+                  vm.playBranch(branch);
+                }
+              },
+            );
+          }
+
+          Widget header(String label, Color accent, IconData icon) => Container(
+                margin: const EdgeInsets.only(top: 10, bottom: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: p.isDark ? 0.14 : 0.10),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  children: [
+                    Icon(icon, size: 15, color: accent),
+                    const SizedBox(width: 6),
+                    Text(
+                      label,
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+                    ),
+                  ],
+                ),
+              );
+
           return Directionality(
             textDirection: TextDirection.rtl,
             child: DraggableScrollableSheet(
@@ -96,41 +163,26 @@ class ListenBranchStep extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Expanded(
-                      child: ListView.separated(
+                      child: ListView(
                         controller: scrollCtrl,
-                        itemCount: filtered.length,
-                        separatorBuilder: (_, _) => Divider(height: 1, color: p.borderSubtle),
-                        itemBuilder: (_, i) {
-                          final r = filtered[i];
-                          final selected = r.readId == vm.activeReciter.readId;
-                          return ListTile(
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 6),
-                            leading: Icon(
-                              selected ? Icons.radio_button_checked : Icons.radio_button_off,
-                              color: selected ? p.brandPrimary : p.textMuted,
+                        children: [
+                          if (quaList.isNotEmpty) ...[
+                            header(
+                              'مُدرج في QUA — مزامنة دقيقة (${formatNum(quaList.length)})',
+                              p.brandAccent,
+                              Icons.verified_rounded,
                             ),
-                            title: Text(
-                              r.nameAr,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                                color: p.textPrimary,
-                              ),
+                            for (final r in quaList) tile(r),
+                          ],
+                          if (otherList.isNotEmpty) ...[
+                            header(
+                              'غير مُدرج في QUA (${formatNum(otherList.length)})',
+                              p.textMuted,
+                              Icons.schedule_rounded,
                             ),
-                            subtitle: Text(
-                              r.styleAr,
-                              style: TextStyle(fontSize: 11, color: p.textMuted),
-                            ),
-                            onTap: () {
-                              HapticFeedback.selectionClick();
-                              vm.setReciter(r.readId);
-                              Navigator.pop(ctx);
-                              if (isBranchPlaying) {
-                                vm.playBranch(branch);
-                              }
-                            },
-                          );
-                        },
+                            for (final r in otherList) tile(r),
+                          ],
+                        ],
                       ),
                     ),
                   ],

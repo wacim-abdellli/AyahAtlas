@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../data/services/qua_word_timing_service.dart';
+import '../../../data/services/word_timing_service.dart';
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../../features/app_shell/view_models/app_view_model.dart';
@@ -47,31 +49,163 @@ class _ReciterPickerBody extends StatefulWidget {
 
 class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
   String _query = '';
-  String _styleFilter = 'الكل'; // الكل, مرتل, مجود, معلم, المفضلة
+  String _styleFilter = 'الكل'; // الكل, في QUA, خارج QUA, المفضلة, مرتل, مجود, معلم
 
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.p;
+
+  bool _isInQua(int readId) =>
+      kQuaSlugByReadId.containsKey(readId) || kQuaStreamSlugByReadId.containsKey(readId);
+
+  String _syncLabelFor(int readId) {
+    if (kQuaSlugByReadId.containsKey(readId)) return 'في QUA • مباشر وبدون إنترنت';
+    if (kQuaStreamSlugByReadId.containsKey(readId)) return 'في QUA • بث مباشر';
+    if (kQdcWordTimingIdByReadId.containsKey(readId)) return 'غير مُدرج في QUA • Quran.com';
+    return 'غير مُدرج في QUA • توقيت تقديري';
+  }
 
   @override
   Widget build(BuildContext context) {
     final all = vm.availableReciters;
     final hasStyles = all.any((r) => r.styleAr != 'مرتل');
+    final quaTotal = all.where((r) => _isInQua(r.readId)).length;
+    final nonQuaTotal = all.length - quaTotal;
     final normQ = normalizeArabicForSearch(_query);
 
     return ListenableBuilder(
       listenable: vm,
       builder: (context, _) {
         final filtered = all.where((r) {
+          if (_styleFilter == 'في QUA' && !_isInQua(r.readId)) return false;
+          if (_styleFilter == 'خارج QUA' && _isInQua(r.readId)) return false;
           if (_styleFilter == 'المفضلة' && !vm.favoriteReciters.contains(r.readId)) return false;
-          if (_styleFilter != 'الكل' && _styleFilter != 'المفضلة' && r.styleAr != _styleFilter) return false;
+          if (_styleFilter != 'الكل' &&
+              _styleFilter != 'في QUA' &&
+              _styleFilter != 'خارج QUA' &&
+              _styleFilter != 'المفضلة' &&
+              r.styleAr != _styleFilter) {
+            return false;
+          }
           if (normQ.isNotEmpty && !normalizeArabicForSearch(r.nameAr).contains(normQ)) return false;
           return true;
-        }).toList()
-          ..sort((a, b) {
-            final af = vm.favoriteReciters.contains(a.readId) ? 0 : 1;
-            final bf = vm.favoriteReciters.contains(b.readId) ? 0 : 1;
-            return af != bf ? af.compareTo(bf) : a.nameAr.compareTo(b.nameAr);
-          });
+        }).toList();
+
+        int byFavThenName(ReciterInfo a, ReciterInfo b) {
+          final af = vm.favoriteReciters.contains(a.readId) ? 0 : 1;
+          final bf = vm.favoriteReciters.contains(b.readId) ? 0 : 1;
+          return af != bf ? af.compareTo(bf) : a.nameAr.compareTo(b.nameAr);
+        }
+
+        final quaList = filtered.where((r) => _isInQua(r.readId)).toList()..sort(byFavThenName);
+        final otherList = filtered.where((r) => !_isInQua(r.readId)).toList()..sort(byFavThenName);
+
+        Widget buildSectionHeader({
+          required IconData icon,
+          required String title,
+          required String subtitle,
+          required Color accent,
+        }) {
+          return Container(
+            margin: const EdgeInsets.fromLTRB(4, 10, 4, 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: p.isDark ? 0.14 : 0.10),
+              borderRadius: AtlasRadii.mdBorder,
+              border: Border.all(color: accent.withValues(alpha: 0.28)),
+            ),
+            child: Row(
+              children: [
+                Icon(icon, size: 17, color: accent),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: p.textPrimary),
+                      ),
+                      Text(
+                        subtitle,
+                        style: AtlasTypography.caption(p.textMuted),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        Widget buildReciterTile(BuildContext ctx, ReciterInfo rec) {
+          final selected = vm.activeReciter.readId == rec.readId;
+          final isFav = vm.favoriteReciters.contains(rec.readId);
+          final inQua = _isInQua(rec.readId);
+          final syncColor = inQua ? p.brandAccent : p.textMuted;
+          return ListTile(
+            shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
+            tileColor: selected ? p.swatch(ThematicColorKey.deepGold).fill : null,
+            leading: CircleAvatar(
+              radius: 19,
+              backgroundColor: selected ? p.brandPrimary : p.bgElevated,
+              child: Icon(
+                selected ? Icons.graphic_eq_rounded : Icons.person_outline_rounded,
+                color: selected ? p.brandPrimaryText : (inQua ? p.brandPrimary : p.textMuted),
+                size: 19,
+              ),
+            ),
+            title: Text(
+              rec.nameAr,
+              style: AtlasTypography.body(p.textPrimary, size: 14.5, weight: FontWeight.w700),
+            ),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 2,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    '${rec.styleAr} • ${vm.riwaya.shortLabelAr}',
+                    style: AtlasTypography.caption(p.textMuted),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                    decoration: BoxDecoration(
+                      color: syncColor.withValues(alpha: p.isDark ? 0.16 : 0.12),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      _syncLabelFor(rec.readId),
+                      style: TextStyle(
+                        fontSize: 9.8,
+                        fontWeight: FontWeight.w700,
+                        color: inQua ? (p.isDark ? p.brandAccent : const Color(0xFF7A4F0B)) : p.textMuted,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            trailing: IconButton(
+              onPressed: () => vm.toggleFavoriteReciter(rec.readId),
+              tooltip: isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة',
+              icon: Icon(
+                isFav ? Icons.star_rounded : Icons.star_border_rounded,
+                color: isFav ? p.brandAccent : p.textMuted,
+                size: 22,
+              ),
+            ),
+            onTap: () {
+              final prevVerse = vm.playingVerse;
+              vm.setReciter(rec.readId);
+              Navigator.pop(ctx);
+              if (widget.switchAndReplay && prevVerse != null) {
+                vm.playSurah(fromVerse: prevVerse);
+              }
+            },
+          );
+        }
 
         return Directionality(
           textDirection: TextDirection.rtl,
@@ -105,7 +239,7 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'جميع القرّاء مزامنون بالثانية مع ${vm.riwaya.countingSystemAr} • ${formatNum(114)} سورة',
+                        'في QUA: ${formatNum(quaTotal)} (دقيق) • غير مُدرج: ${formatNum(nonQuaTotal)} • ${formatNum(114)} سورة',
                         style: AtlasTypography.caption(p.textMuted),
                       ),
                       const SizedBox(height: 12),
@@ -132,6 +266,8 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
                           children: [
                             for (final f in [
                               'الكل',
+                              'في QUA',
+                              'خارج QUA',
                               'المفضلة',
                               if (hasStyles) 'مرتل',
                               if (hasStyles) 'مجود',
@@ -176,54 +312,37 @@ class _ReciterPickerBodyState extends State<_ReciterPickerBody> {
                             style: AtlasTypography.body(p.textMuted, size: 13),
                           ),
                         )
-                      : ListView.separated(
+                      : ListView(
                           controller: scrollCtrl,
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                          itemCount: filtered.length,
-                          separatorBuilder: (_, _) => Divider(height: 1, indent: 56, color: p.borderSubtle),
-                          itemBuilder: (_, idx) {
-                            final rec = filtered[idx];
-                            final selected = vm.activeReciter.readId == rec.readId;
-                            final isFav = vm.favoriteReciters.contains(rec.readId);
-                            return ListTile(
-                              shape: RoundedRectangleBorder(borderRadius: AtlasRadii.mdBorder),
-                              tileColor: selected ? p.swatch(ThematicColorKey.deepGold).fill : null,
-                              leading: CircleAvatar(
-                                radius: 19,
-                                backgroundColor: selected ? p.brandPrimary : p.bgElevated,
-                                child: Icon(
-                                  selected ? Icons.graphic_eq_rounded : Icons.person_outline_rounded,
-                                  color: selected ? p.brandPrimaryText : p.brandPrimary,
-                                  size: 19,
-                                ),
+                          children: [
+                            if (quaList.isNotEmpty) ...[
+                              buildSectionHeader(
+                                icon: Icons.verified_rounded,
+                                title: 'مُدرج في QUA — مزامنة الكلمة دقيقة (${formatNum(quaList.length)})',
+                                subtitle: 'توقيت موثق حرفًا بحرف من مشروع QUD Technologies (QUA v5.2.0)',
+                                accent: p.brandAccent,
                               ),
-                              title: Text(
-                                rec.nameAr,
-                                style: AtlasTypography.body(p.textPrimary, size: 14.5, weight: FontWeight.w700),
+                              for (var i = 0; i < quaList.length; i++) ...[
+                                buildReciterTile(ctx, quaList[i]),
+                                if (i < quaList.length - 1)
+                                  Divider(height: 1, indent: 56, color: p.borderSubtle),
+                              ],
+                            ],
+                            if (otherList.isNotEmpty) ...[
+                              buildSectionHeader(
+                                icon: Icons.schedule_rounded,
+                                title: 'غير مُدرج في QUA (${formatNum(otherList.length)})',
+                                subtitle: 'توقيت آية دقيق من MP3Quran مع تقدير الكلمات بالتجويد',
+                                accent: p.textMuted,
                               ),
-                              subtitle: Text(
-                                '${rec.styleAr} • ${vm.riwaya.shortLabelAr}',
-                                style: AtlasTypography.caption(p.textMuted),
-                              ),
-                              trailing: IconButton(
-                                onPressed: () => vm.toggleFavoriteReciter(rec.readId),
-                                tooltip: isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة',
-                                icon: Icon(
-                                  isFav ? Icons.star_rounded : Icons.star_border_rounded,
-                                  color: isFav ? p.brandAccent : p.textMuted,
-                                  size: 22,
-                                ),
-                              ),
-                              onTap: () {
-                                final prevVerse = vm.playingVerse;
-                                vm.setReciter(rec.readId);
-                                Navigator.pop(ctx);
-                                if (widget.switchAndReplay && prevVerse != null) {
-                                  vm.playSurah(fromVerse: prevVerse);
-                                }
-                              },
-                            );
-                          },
+                              for (var i = 0; i < otherList.length; i++) ...[
+                                buildReciterTile(ctx, otherList[i]),
+                                if (i < otherList.length - 1)
+                                  Divider(height: 1, indent: 56, color: p.borderSubtle),
+                              ],
+                            ],
+                          ],
                         ),
                 ),
               ],
