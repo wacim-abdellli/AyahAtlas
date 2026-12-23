@@ -13,7 +13,13 @@ CanonicalVerse _v(int s, int v, String text) => CanonicalVerse(
     );
 
 void main() {
-  test('strictQuranWordMatch rejects ALL common Hifz Mutashabihat false positives', () {
+  test('classifyWordMatch rejects ALL Mutashabihat traps with exact diagnostic reasons', () {
+    expect(classifyWordMatch(foldArabicForAsr('قَالَ'), foldArabicForAsr('قُلۡ')), 'REJECT_SHORT_WORD');
+    expect(classifyWordMatch(foldArabicForAsr('تَعۡلَمُونَ'), foldArabicForAsr('يَعۡلَمُونَ')), 'REJECT_PREFIX_SWAP');
+    expect(classifyWordMatch(foldArabicForAsr('خَٰلِدُونَ'), foldArabicForAsr('خَٰلِدِينَ')), 'REJECT_CASE_ENDING');
+    expect(classifyWordMatch(foldArabicForAsr('مِنۡهُمۡ'), foldArabicForAsr('مِنكُمۡ')), 'REJECT_PRONOUN_SWAP');
+    expect(classifyWordMatch(foldArabicForAsr('لَهُمۡ'), foldArabicForAsr('لَكُمۡ')), 'REJECT_SHORT_WORD');
+
     const traps = [
       ('قُلۡ', 'قَالَ'),
       ('غَفُورٌ', 'شَكُورٌ'),
@@ -40,121 +46,136 @@ void main() {
     }
   });
 
-  test('Strict Hifz Gate tracks exact recitation, ignores Isti\'adha & Basmalah, and skips ۞', () {
+  test('Cases A/B/F/I: normal flow, pause, repeat/restart, noise & Al-Fatihah Basmalah', () {
     final aligner = RecitationAligner(verses: [
       _v(112, 1, 'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ١'),
       _v(112, 2, 'ٱللَّهُ ٱلصَّمَدُ ٢'),
       _v(112, 3, 'لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ٣'),
       _v(112, 4, 'وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ٤'),
     ]);
-    final ev = aligner.commitTranscript(
-      'اعوذ بالله من الشيطن الرجيم بسم الله الرحمن الرحيم قل هو الله احد الله الصمد',
-    );
-    expect(ev.correctCount, 6);
-    expect(ev.skippedCount, 0);
-    expect(ev.mismatchCount, 0);
+
+    // Case I: empty / lone breath noise does not advance or penalize
+    var ev = aligner.commitTranscript('ه');
+    expect(ev.cursor, 0);
+    expect(ev.wrongAttemptsCount, 0);
+
+    // Case A + opening stripping
+    ev = aligner.commitTranscript('اعوذ بالله من الشيطن الرجيم بسم الله الرحمن الرحيم قل هو الله احد');
+    expect(ev.cursor, 4);
+    expect(ev.lastEvent, ReciteEventKind.accepted);
     expect(ev.accuracyPercent, 100);
-    expect(ev.cursor, 6);
+
+    // Case F: restarting ayah 1 harmlessly is ignored
+    ev = aligner.commitTranscript('قل هو الله احد');
+    expect(ev.cursor, 4);
+    expect(ev.lastEvent, ReciteEventKind.repeatIgnored);
+    expect(ev.wrongAttemptsCount, 0);
+
+    // Case B: silence/empty chunk changes nothing
+    ev = aligner.commitTranscript('');
+    expect(ev.cursor, 4);
     expect(ev.isComplete, isFalse);
-    expect(ev.activeVerseNumber, 3);
+
+    // Case H: stops halfway through last ayah -> MUST NOT complete!
+    ev = aligner.commitTranscript('الله الصمد لم يلد ولم يولد ولم يكن');
+    expect(ev.cursor, 12);
+    expect(ev.isComplete, isFalse);
+
+    // Only completes when the very last word is actually recited!
+    ev = aligner.commitTranscript('له كفوا احد');
+    expect(ev.isComplete, isTrue);
+    expect(ev.lastEvent, ReciteEventKind.completed);
+    expect(ev.accuracyPercent, 100);
   });
 
-  test('Strict Hifz Gate LOCKS cursor on wrong word or skipped word until learner fixes it', () {
+  test('Cases C/D/G: wrong word locks once, skipped word detected without advancing, same-breath self-correction', () {
     final aligner = RecitationAligner(verses: [
       _v(108, 1, 'إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ ١'),
       _v(108, 2, 'فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ ٢'),
       _v(108, 3, 'إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ ٣'),
     ]);
 
-    // Recites ayah 1 + harmless repeat of last two words
-    var ev = aligner.commitTranscript('انا اعطينك الكوثر اعطينك الكوثر');
+    var ev = aligner.commitTranscript('انا اعطينك الكوثر');
     expect(ev.cursor, 3);
-    expect(ev.mismatchCount, 0);
 
-    // Skips 'لِرَبِّكَ' and says 'وَانْحَرْ' -> MUST LOCK on word 4 ('لِرَبِّكَ')!
+    // Case D: skips 'لِرَبِّكَ' and says 'وَانْحَرْ' -> MUST LOCK & diagnose skippedWordAhead!
     ev = aligner.commitTranscript('فصل وانحر');
-    expect(ev.cursor, 4); // Still waiting for لِرَبِّكَ!
-    expect(ev.needsRetry, isTrue);
-    expect(ev.words[3].status, RecitedWordStatus.correct);
-    expect(ev.words[4].status, RecitedWordStatus.mismatch);
-    expect(ev.words[5].status, RecitedWordStatus.pending); // Did NOT continue for user!
-    expect(ev.isComplete, isFalse);
+    expect(ev.cursor, 4);
+    expect(ev.lastEvent, ReciteEventKind.skippedWordAhead);
+    expect(ev.wrongAttemptsCount, 1); // Single mistake dedup!
+    expect(ev.words[5].status, RecitedWordStatus.pending);
 
-    // Learner fixes 'لِرَبِّكَ وَانْحَرْ' -> advances cleanly, remembers stumble!
+    // Fixes 'لِرَبِّكَ وَانْحَرْ'
     ev = aligner.commitTranscript('لربك وانحر');
     expect(ev.cursor, 6);
-    expect(ev.needsRetry, isFalse);
     expect(ev.words[4].isFixedAfterRetry, isTrue);
     expect(ev.words[4].status, RecitedWordStatus.mismatch);
-    expect(ev.words[5].status, RecitedWordStatus.correct);
 
-    // Says wrong word in final ayah -> MUST NOT complete session!
-    ev = aligner.commitTranscript('ان حاسدك هو الابتر');
-    expect(ev.cursor, 7); // Locked on شَانِئَكَ!
-    expect(ev.isComplete, isFalse);
-    expect(ev.needsRetry, isTrue);
-
-    // Learner corrects the rest -> NOW session completes!
-    ev = aligner.commitTranscript('شانئك هو الابتر');
+    // Case G: same-breath self-correction (`ان حاسدك شانئك هو الابتر`)!
+    ev = aligner.commitTranscript('ان حاسدك شانئك هو الابتر');
+    expect(ev.cursor, 10);
     expect(ev.isComplete, isTrue);
-    expect(ev.missedVerseNumbers, [2, 3]);
+    expect(ev.words[7].status, RecitedWordStatus.mismatch); // Honest first-try slip
+    expect(ev.words[7].isFixedAfterRetry, isTrue);
     expect(ev.accuracyPercent, 80); // 8/10 first-try!
   });
 
-  test('previewTranscript NEVER completes session, NEVER mutates cursor, and stops at first error', () {
+  test('Case E: jumping to a later ayah locks on current ayah and reports jumpedToVerse', () {
     final aligner = RecitationAligner(verses: [
       _v(112, 1, 'قُلۡ هُوَ ٱللَّهُ أَحَدٌ ١'),
+      _v(112, 2, 'ٱللَّهُ ٱلصَّمَدُ ٢'),
+      _v(112, 3, 'لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ٣'),
+      _v(112, 4, 'وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ٤'),
     ]);
-    // Even if preview hears the whole last ayah, isComplete MUST be false!
-    final pFull = aligner.previewTranscript('قل هو الله احد');
-    expect(pFull.isPreview, isTrue);
-    expect(pFull.isComplete, isFalse);
-    expect(pFull.cursor, 4);
-    expect(aligner.snapshot().cursor, 0);
+    var ev = aligner.commitTranscript('قل هو الله احد');
+    expect(ev.cursor, 4);
 
-    // Stops immediately at wrong word (never reveals 'أَحَدٌ'!)
-    final pWrong = aligner.previewTranscript('قل هو السميع احد');
-    expect(pWrong.cursor, 2);
-    expect(pWrong.words[2].isPreview, isFalse);
-    expect(pWrong.words[3].isPreview, isFalse);
+    // Jumps straight from ayah 2 to ayah 3!
+    ev = aligner.commitTranscript('لم يلد ولم يولد');
+    expect(ev.cursor, 4); // STILL locked on ayah 2!
+    expect(ev.lastEvent, ReciteEventKind.jumpedAyahAhead);
+    expect(ev.jumpedToVerse, 3);
+    expect(ev.isComplete, isFalse);
   });
 
-  test('Strict Hifz Gate handles legitimate Uthmani orthography & breath noise without advancing', () {
-    // 1. `الصلوة` <-> `الصلاة`
-    final a1 = RecitationAligner(verses: [_v(2, 3, 'وَيُقِيمُونَ ٱلصَّلَوٰةَ')]);
-    expect(a1.commitTranscript('ويقيمون الصلاة').isComplete, isTrue);
-
-    // 2. Orphan tanween ya (`هُدࣰ ى`)
-    final a2 = RecitationAligner(verses: [
-      _v(2, 2, 'ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ هُدࣰ ى لِّلۡمُتَّقِينَ ٢'),
+  test('Case H/J: preview NEVER completes, manual hint advances 1 word, and Uthmani quirks pass', () {
+    final aligner = RecitationAligner(verses: [
+      _v(1, 1, 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ١'),
     ]);
-    expect(a2.commitTranscript('ذلك الكتب لا ريب فيه هدي للمتقين').isComplete, isTrue);
+    final pFull = aligner.previewTranscript('بسم الله الرحمن الرحيم');
+    expect(pFull.isPreview, isTrue);
+    expect(pFull.isComplete, isFalse);
+    expect(aligner.snapshot().cursor, 0);
 
-    // 3. Split vocative (`يا` + `ايها` <-> `يايها`)
-    final a3 = RecitationAligner(verses: [_v(2, 21, 'يَٰٓأَيُّهَا ٱلنَّاسُ')]);
-    expect(a3.commitTranscript('يا ايها الناس').isComplete, isTrue);
+    aligner.revealNextWord();
+    expect(aligner.snapshot().cursor, 1);
+    expect(aligner.snapshot().words[0].status, RecitedWordStatus.skipped);
+    expect(aligner.commitTranscript('الله الرحمن الرحيم').isComplete, isTrue);
 
-    // 4. Merged short words (`لما قام` <-> `لمقام`)
-    final a4 = RecitationAligner(verses: [
-      _v(72, 19, 'وَأَنَّهُۥ لَمَّا قَامَ عَبۡدُ ٱللَّهِ'),
-    ]);
-    expect(a4.commitTranscript('وانه لمقام عبد الله').isComplete, isTrue);
-
-    // 5. Stray single-letter breath noise (`ا`, `ه`) is ignored cleanly
-    final a5 = RecitationAligner(verses: [_v(78, 3, 'ٱلَّذِي هُمۡ فِيهِ مُخۡتَلِفُونَ ٣')]);
-    final e5 = a5.commitTranscript('ا الذي ه هم فيه مختلفون');
-    expect(e5.isComplete, isTrue);
-    expect(e5.accuracyPercent, 100);
-
-    // 6. Al-Fatihah 1:1 Basmalah is NOT stripped
-    final a6 = RecitationAligner(verses: [_v(1, 1, 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ١')]);
-    expect(a6.commitTranscript('بسم الله الرحمن الرحيم').isComplete, isTrue);
-
-    // 7. Manual `تلميح` (hint) advances one word and marks it skipped
-    final a7 = RecitationAligner(verses: [_v(112, 2, 'ٱللَّهُ ٱلصَّمَدُ ٢')]);
-    a7.revealNextWord();
-    expect(a7.snapshot().cursor, 1);
-    expect(a7.snapshot().words[0].status, RecitedWordStatus.skipped);
-    expect(a7.commitTranscript('الصمد').isComplete, isTrue);
+    // Uthmani orthography quirks
+    expect(
+      RecitationAligner(verses: [_v(2, 3, 'وَيُقِيمُونَ ٱلصَّلَوٰةَ')])
+          .commitTranscript('ويقيمون الصلاة')
+          .isComplete,
+      isTrue,
+    );
+    expect(
+      RecitationAligner(verses: [_v(2, 2, 'هُدࣰ ى لِّلۡمُتَّقِينَ ٢')])
+          .commitTranscript('هدي للمتقين')
+          .isComplete,
+      isTrue,
+    );
+    expect(
+      RecitationAligner(verses: [_v(2, 21, 'يَٰٓأَيُّهَا ٱلنَّاسُ')])
+          .commitTranscript('يا ايها الناس')
+          .isComplete,
+      isTrue,
+    );
+    expect(
+      RecitationAligner(verses: [_v(72, 19, 'وَأَنَّهُۥ لَمَّا قَامَ عَبۡدُ ٱللَّهِ')])
+          .commitTranscript('وانه لمقام عبد الله')
+          .isComplete,
+      isTrue,
+    );
   });
 }

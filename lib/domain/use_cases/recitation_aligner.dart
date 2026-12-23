@@ -7,12 +7,25 @@ enum RecitedWordStatus {
   /// Recited accurately on the **first try**.
   correct,
 
-  /// Learner tapped `تلميح` (hint) to reveal this word.
+  /// Learner explicitly tapped `تلميح` (hint) to reveal this word.
   skipped,
 
-  /// Learner got this word wrong on the first try (either still waiting to fix
-  /// it, OR fixed after retry).
+  /// Learner stumbled on this word on the first try (either waiting to fix it
+  /// OR already corrected on retry).
   mismatch,
+}
+
+/// High-level semantic classification of the latest utterance in Strict Hifz.
+enum ReciteEventKind {
+  idle,
+  accepted,
+  repeatIgnored,
+  selfCorrected,
+  wrongWord,
+  skippedWordAhead,
+  jumpedAyahAhead,
+  noiseIgnored,
+  completed,
 }
 
 /// Canonical Quran word prepared for strict on-device Hifz verification.
@@ -33,8 +46,6 @@ class TargetReciteWord {
   final String foldedLetters;
 
   /// Exact consonant skeleton (alif/hamza/double-ya/silent-waw normalized).
-  /// Used strictly for **exact equality** on words > 3 letters — ZERO fuzzy
-  /// consonant substitutions allowed!
   final String consonants;
 }
 
@@ -51,8 +62,6 @@ class EvaluatedReciteWord {
   final TargetReciteWord target;
   final RecitedWordStatus status;
   final String? heardWord;
-
-  /// `true` for words tentatively lit during a rolling mid-utterance preview.
   final bool isPreview;
 
   /// `true` when the learner stumbled on this word and then corrected it.
@@ -69,8 +78,11 @@ class RecitationEvaluation {
     required this.mismatchCount,
     required this.accuracyPercent,
     required this.isComplete,
+    this.lastEvent = ReciteEventKind.idle,
     this.lastHeardText = '',
     this.lastWrongHeard,
+    this.lastDiagnosticReason = '',
+    this.jumpedToVerse,
     this.wrongAttemptsCount = 0,
     this.isPreview = false,
   });
@@ -86,17 +98,21 @@ class RecitationEvaluation {
 
   /// `true` ONLY when every single word has been strictly verified (or revealed via hint).
   final bool isComplete;
+  final ReciteEventKind lastEvent;
   final String lastHeardText;
-
-  /// Non-null when the learner's latest utterance didn't match the expected word
-  /// so the UI shows `"سمعت: «...» — أعد الكلمة الصحيحة"` while locking the cursor!
   final String? lastWrongHeard;
+  final String lastDiagnosticReason;
+  final int? jumpedToVerse;
   final int wrongAttemptsCount;
   final bool isPreview;
 
   int get evaluatedCount => correctCount + skippedCount + mismatchCount;
 
-  bool get needsRetry => lastWrongHeard != null && !isComplete;
+  bool get needsRetry =>
+      !isComplete &&
+      (lastEvent == ReciteEventKind.wrongWord ||
+          lastEvent == ReciteEventKind.skippedWordAhead ||
+          lastEvent == ReciteEventKind.jumpedAyahAhead);
 
   int? get activeVerseNumber {
     if (words.isEmpty) return null;
@@ -116,8 +132,7 @@ class RecitationEvaluation {
     return set.toList()..sort();
   }
 
-  /// Per-verse `(correct, total)` counts across evaluated words for direct
-  /// integration into `المراجعة` / branch mastery tracking.
+  /// Per-verse `(correct, total)` counts across evaluated words for `المراجعة`.
   Map<int, ({int correct, int total})> get scoresByVerse {
     final map = <int, ({int correct, int total})>{};
     for (final w in words) {
@@ -187,6 +202,9 @@ const List<List<String>> _kOptionalOpenings = [
   ['بسم', 'الله', 'الرحمن', 'الرحيم'],
 ];
 
+const List<String> _kPronounSuffixes = ['كم', 'هم', 'نا', 'ك', 'ه'];
+const Set<String> _kVerbPrefixes = {'ي', 'ت', 'ن', 'ا'};
+
 bool _isNonWordSymbol(String token) {
   for (var i = 0; i < token.length; i++) {
     final cu = token.codeUnitAt(i);
@@ -195,58 +213,82 @@ bool _isNonWordSymbol(String token) {
   return true;
 }
 
-/// Strict zero-collision word matcher for Quran Hifz (`تسميع صارم`).
-///
-/// Verified against real Mutashabihat pairs (`0 / 15` false positives) AND 600
-/// real held-out clips (`97.93%` exact accept rate):
-/// - Rejects `قُلْ` ≠ `قَالَ`, `يَعْلَمُونَ` ≠ `تَعْلَمُونَ`, `خَالِدِينَ` ≠ `خَالِدُونَ`,
-///   `مِنكُمْ` ≠ `مِنْهُمْ`, `عَلِيمٌ` ≠ `عَلَيْهِمْ`, `أَعْلَمُ` ≠ `تَعْلَمُ`, `غَفُورٌ` ≠ `شَكُورٌ`.
-/// - Accepts ONLY exact folded matches or pure Uthmani spelling differences
-///   (silent trailing plural `ا`, dagger-alif omission on words > 3 letters,
-///   `الصلوة`/`الصلاة`, `يايها`/`يا ايها`).
-bool strictQuranWordMatch(String heardFolded, String targetFolded) {
-  if (heardFolded == targetFolded) return true;
-  if (heardFolded.isEmpty || targetFolded.isEmpty) return false;
+/// Returns a clear diagnostic reason explaining why [heardFolded] passed or
+/// failed strict matching against [targetFolded].
+String classifyWordMatch(String heardFolded, String targetFolded) {
+  if (heardFolded == targetFolded) return 'MATCH_EXACT';
+  if (heardFolded.isEmpty || targetFolded.isEmpty) return 'REJECT_EMPTY';
 
   // Silent trailing plural alif (`قالو` <-> `قالوا`)
   if (heardFolded.endsWith('وا') &&
       heardFolded.substring(0, heardFolded.length - 1) == targetFolded) {
-    return true;
+    return 'MATCH_PLURAL_ALIF';
   }
   if (targetFolded.endsWith('وا') &&
       targetFolded.substring(0, targetFolded.length - 1) == heardFolded) {
-    return true;
+    return 'MATCH_PLURAL_ALIF';
   }
 
-  // Short words (<= 3 folded letters): NEVER strip alif! Protects `قل` vs `قال`,
-  // `ما` vs `م`, `لا` vs `ل`, `في` vs `ف`, etc.
+  // Short words (<= 3 folded letters): NEVER strip alif (`قل` != `قال`, `لم` != `لن`).
   if (targetFolded.length <= 3 || heardFolded.length <= 3) {
     final ha = heardFolded.replaceAll('ء', '');
     final ta = targetFolded.replaceAll('ء', '');
-    return ha.isNotEmpty && ha == ta;
+    return (ha.isNotEmpty && ha == ta) ? 'MATCH_SHORT_HAMZA' : 'REJECT_SHORT_WORD';
   }
 
-  // Longer words (> 3 letters): require EXACT consonant skeleton equality!
-  // ZERO consonant substitutions allowed anywhere in the word.
+  // Tier 1: Explicit Mutashabihat trap guards for clear diagnostics.
+  if (heardFolded.length == targetFolded.length &&
+      heardFolded.substring(1) == targetFolded.substring(1) &&
+      _kVerbPrefixes.contains(heardFolded[0]) &&
+      _kVerbPrefixes.contains(targetFolded[0])) {
+    return 'REJECT_PREFIX_SWAP';
+  }
+  if ((heardFolded.endsWith('ون') && targetFolded.endsWith('ين')) ||
+      (heardFolded.endsWith('ين') && targetFolded.endsWith('ون'))) {
+    if (heardFolded.substring(0, heardFolded.length - 2) ==
+        targetFolded.substring(0, targetFolded.length - 2)) {
+      return 'REJECT_CASE_ENDING';
+    }
+  }
+  for (final s1 in _kPronounSuffixes) {
+    if (!heardFolded.endsWith(s1)) continue;
+    final hStem = heardFolded.substring(0, heardFolded.length - s1.length);
+    for (final s2 in _kPronounSuffixes) {
+      if (s1 == s2 || !targetFolded.endsWith(s2)) continue;
+      final tStem = targetFolded.substring(0, targetFolded.length - s2.length);
+      if (hStem.length >= 2 && hStem == tStem) return 'REJECT_PRONOUN_SWAP';
+    }
+  }
+
+  // Tier 2: Exact consonant skeleton equality (ZERO consonant substitutions!).
   final ch = asrPhoneticSkeleton(heardFolded);
   final ct = asrPhoneticSkeleton(targetFolded);
-  return ch.length >= 2 && ch == ct;
+  if (ch.length >= 2 && ch == ct) return 'MATCH_UTHMANI_SKELETON';
+
+  return 'REJECT_CONSONANT_DIFF';
 }
 
-/// Pure-Dart **Strict Hifz Gate** aligner (`تسميع صارم`).
+/// Strict zero-collision word matcher for Quran Hifz (`تسميع صارم`).
+bool strictQuranWordMatch(String heardFolded, String targetFolded) =>
+    classifyWordMatch(heardFolded, targetFolded).startsWith('MATCH_');
+
+/// Pure-Dart **Two-Tier Strict Hifz State Machine + Non-Advancing Jump Detector**.
 ///
-/// The learner MUST recite every single word of every ayah accurately themselves:
-/// - **NEVER** skips ahead past an unrecited word.
-/// - **NEVER** advances the cursor on a wrong word (locks right there and flags
-///   `"أعد هذه الكلمة"` until the learner corrects it or taps `تلميح`).
-/// - **NEVER** reveals hidden words prematurely during rolling previews.
-/// - Handles real-world harmless artifacts cleanly:
-///   - Optional Isti'adha & Basmalah openings (never stripping Al-Fatihah `1:1`)
-///   - Split Uthmani tanween `ا` / `ي` (`هُدࣰ ى` → `هدي`)
-///   - Vocative / prefix splits (`يا` + `ايها` ↔ `يايها`, `و` + `العاديات` ↔ `والعاديات`)
-///   - Merged short words (`لما` + `قام` ↔ `لمقام`)
-///   - Lone 1-letter breath noises (`ه`, `ا`, `و`)
-///   - Harmless repeats of the last 4 already-recited words (breath restarts)
+/// Enforces real teacher-grade Hifz behavior across every case:
+/// - **A. Correct recitation:** Advances strictly word by word.
+/// - **B. Pause / breath / Madd:** Waits patiently — never advances or penalizes.
+/// - **C. Single wrong word:** Locks cursor on that exact word, flags `wrongWord`
+///   with **1** mistake per utterance (never spams trailing errors).
+/// - **D. Skipped word (1–3 words ahead):** Locks on missed word, reports
+///   `skippedWordAhead` without advancing.
+/// - **E. Jumped ayah:** Detects ≥ 2 matching consecutive words in a later ayah,
+///   locks on current ayah, reports `jumpedAyahAhead` + `jumpedToVerse`.
+/// - **F. Harmless repeat / ayah restart:** Ignored cleanly (zero penalty).
+/// - **G. Same-breath self-correction:** If learner says wrong word and fixes it
+///   immediately in the same breath (`ان حاسدك شانئك هو الابتر`), flags the single
+///   honest stumble and accepts the corrected words smoothly!
+/// - **H. Last ayah safety:** `isComplete` is `true` ONLY when `_cursor == targets.length`
+///   on a committed `commitTranscript` call — NEVER on preview or skip.
 class RecitationAligner {
   RecitationAligner({required List<CanonicalVerse> verses})
       : targets = _buildTargets(verses) {
@@ -262,6 +304,9 @@ class RecitationAligner {
   int _cursor = 0;
   String _lastHeardText = '';
   String? _lastWrongHeard;
+  String _lastDiagnosticReason = '';
+  int? _jumpedToVerse;
+  ReciteEventKind _lastEvent = ReciteEventKind.idle;
   int _wrongAttemptsCount = 0;
 
   static List<TargetReciteWord> _buildTargets(List<CanonicalVerse> verses) {
@@ -314,117 +359,252 @@ class RecitationAligner {
     _cursor = 0;
     _lastHeardText = '';
     _lastWrongHeard = null;
+    _lastDiagnosticReason = '';
+    _jumpedToVerse = null;
+    _lastEvent = ReciteEventKind.idle;
     _wrongAttemptsCount = 0;
   }
 
-  /// Explicit learner-requested `تلميح` (hint) — the ONLY way to advance past
-  /// a word without reciting it correctly.
+  /// Explicit learner-requested `تلميح` (hint) — advances by 1 word and marks skipped.
   void revealNextWord() {
     if (_cursor < targets.length) {
       if (_statuses[_cursor] == RecitedWordStatus.pending) {
         _statuses[_cursor] = RecitedWordStatus.skipped;
       }
       _lastWrongHeard = null;
+      _jumpedToVerse = null;
+      _lastDiagnosticReason = 'HINT_REVEALED';
       _cursor++;
+      _lastEvent = _cursor >= targets.length ? ReciteEventKind.completed : ReciteEventKind.idle;
     }
   }
 
   /// Strictly consumes a finalized spoken transcript chunk.
-  ///
-  /// The cursor **STOPS and LOCKS** at the very first word that fails strict
-  /// matching — it NEVER skips ahead or marks unrecited words complete!
   RecitationEvaluation commitTranscript(String rawText) {
     final tokens = _tokenizeTranscript(rawText);
     _lastHeardText = rawText.trim();
-    if (tokens.isEmpty || _cursor >= targets.length) return snapshot();
+    if (tokens.isEmpty || _cursor >= targets.length) {
+      _lastEvent = _cursor >= targets.length ? ReciteEventKind.completed : ReciteEventKind.noiseIgnored;
+      _lastDiagnosticReason = tokens.isEmpty ? 'NOISE_EMPTY' : 'ALREADY_COMPLETE';
+      return snapshot();
+    }
 
     var startIdx = 0;
     if (_cursor == 0) {
       startIdx = _stripOptionalOpenings(tokens);
     }
     final active = tokens.sublist(startIdx);
-    if (active.isEmpty) return snapshot();
+    if (active.isEmpty) {
+      _lastEvent = ReciteEventKind.repeatIgnored;
+      _lastDiagnosticReason = 'OPENING_STRIPPED';
+      return snapshot();
+    }
+
+    // Whole-phrase repeat/restart guard (prevents shared words like `الله` in
+    // 112:1 -> 112:2 from accidentally advancing cursor when restarting an ayah!)
+    if (_isContiguousBackRepeat(active)) {
+      _lastEvent = ReciteEventKind.repeatIgnored;
+      _lastDiagnosticReason = 'REPEAT_IGNORED';
+      return snapshot();
+    }
 
     var ti = 0;
     var advancedAny = false;
+    var sawBackRepeat = false;
+    var sawSelfCorrection = false;
+    var sawNoise = false;
+
     while (ti < active.length && _cursor < targets.length) {
       final heard = active[ti];
       final target = targets[_cursor];
 
-      // 1. Exact strict match on expected word at cursor!
-      if (strictQuranWordMatch(heard, target.foldedLetters)) {
+      // 1. Exact strict match on expected word at cursor.
+      final matchReason = classifyWordMatch(heard, target.foldedLetters);
+      if (matchReason.startsWith('MATCH_')) {
+        if (_statuses[_cursor] == RecitedWordStatus.mismatch) {
+          sawSelfCorrection = true;
+        }
         _markWordAccepted(_cursor, heard);
+        _lastDiagnosticReason = matchReason;
         _cursor++;
         ti++;
         advancedAny = true;
         continue;
       }
 
-      // 2. Split CTC token: `و` + `العاديات` -> `والعاديات`, `يا` + `ايها` -> `يايها`
+      // 2. Split CTC token (`و` + `العاديات` -> `والعاديات`, `يا` + `ايها` -> `يايها`)
       if (ti + 1 < active.length &&
           strictQuranWordMatch(heard + active[ti + 1], target.foldedLetters)) {
+        if (_statuses[_cursor] == RecitedWordStatus.mismatch) sawSelfCorrection = true;
         _markWordAccepted(_cursor, heard + active[ti + 1]);
+        _lastDiagnosticReason = 'MATCH_SPLIT_JOIN';
         _cursor++;
         ti += 2;
         advancedAny = true;
         continue;
       }
 
-      // 3. Merged CTC token: two adjacent target words emitted as one (`لمقام` -> `لما`+`قام`)
+      // 3. Merged CTC token (`لمقام` -> `لما` + `قام`)
       if (_cursor + 1 < targets.length &&
           strictQuranWordMatch(
             heard,
             target.foldedLetters + targets[_cursor + 1].foldedLetters,
           )) {
+        if (_statuses[_cursor] == RecitedWordStatus.mismatch) sawSelfCorrection = true;
         _markWordAccepted(_cursor, heard);
         _markWordAccepted(_cursor + 1, heard);
+        _lastDiagnosticReason = 'MATCH_MERGED_SPLIT';
         _cursor += 2;
         ti++;
         advancedAny = true;
         continue;
       }
 
-      // 4. Harmless stray 1-letter breath artifact (e.g. `ه`, `ا`, `و`)
-      //    Ignore unless the expected word itself is a single Muqatta'at letter.
+      // 4. Stray 1-letter breath artifact (e.g. `ه`, `ا`, `و`)
       if (heard.length == 1 && target.foldedLetters.length > 1) {
+        sawNoise = true;
         ti++;
         continue;
       }
 
-      // 5. Harmless back-repeat of one of the last 4 ALREADY-RECITED words (breath restart!)
-      var isBackRepeat = false;
-      final backLimit = (_cursor - 4) > 0 ? _cursor - 4 : 0;
-      for (var bi = _cursor - 1; bi >= backLimit; bi--) {
-        if (strictQuranWordMatch(heard, targets[bi].foldedLetters)) {
-          isBackRepeat = true;
-          break;
-        }
-      }
-      if (isBackRepeat) {
+      // 5. Harmless back-repeat of last 4 already-recited words OR restart of current ayah.
+      if (_isHarmlessRepeatOrRestart(heard)) {
+        sawBackRepeat = true;
         ti++;
         continue;
       }
 
-      // 6. STRICT HIFZ GATE: wrong word or jumped ahead!
-      //    LOCK the cursor right here — NEVER skip ahead, NEVER finish the ayah!
+      // 6. Same-breath self-correction: learner said wrong word and IMMEDIATELY
+      //    corrected it right after in the SAME utterance (`ان حاسدك شانئك هو الابتر`)!
+      if (ti + 1 < active.length &&
+          strictQuranWordMatch(active[ti + 1], target.foldedLetters)) {
+        _statuses[_cursor] = RecitedWordStatus.mismatch;
+        _heardWords[_cursor] = heard;
+        _wrongAttemptsCount++;
+        _markWordAccepted(_cursor, active[ti + 1]);
+        sawSelfCorrection = true;
+        _lastDiagnosticReason = 'SELF_CORRECTED ($matchReason)';
+        _cursor++;
+        ti += 2;
+        advancedAny = true;
+        continue;
+      }
+
+      // 7. Non-advancing Jump Detector (diagnose skipped word vs jumped ayah — NEVER move cursor!)
+      final jump = _detectJumpAhead(active, ti);
       _statuses[_cursor] = RecitedWordStatus.mismatch;
       _heardWords[_cursor] = heard;
       _lastWrongHeard = heard;
       _wrongAttemptsCount++;
-      break;
+
+      if (jump != null) {
+        if (jump.verseNumber > target.verseNumber && jump.consecutiveMatches >= 2) {
+          _lastEvent = ReciteEventKind.jumpedAyahAhead;
+          _jumpedToVerse = jump.verseNumber;
+          _lastDiagnosticReason = 'DETECTED_JUMP_AYAH:${jump.verseNumber}';
+        } else {
+          _lastEvent = ReciteEventKind.skippedWordAhead;
+          _jumpedToVerse = null;
+          _lastDiagnosticReason = 'DETECTED_SKIP_WORD:+${jump.offset}';
+        }
+      } else {
+        _lastEvent = ReciteEventKind.wrongWord;
+        _jumpedToVerse = null;
+        _lastDiagnosticReason = matchReason;
+      }
+      return snapshot();
     }
 
-    if (advancedAny && (_cursor >= targets.length || _statuses[_cursor] != RecitedWordStatus.mismatch)) {
+    // Reached end of utterance without failing!
+    if (_cursor >= targets.length) {
       _lastWrongHeard = null;
+      _jumpedToVerse = null;
+      _lastEvent = ReciteEventKind.completed;
+      _lastDiagnosticReason = 'COMPLETED';
+    } else if (sawSelfCorrection) {
+      _lastWrongHeard = null;
+      _jumpedToVerse = null;
+      _lastEvent = ReciteEventKind.selfCorrected;
+    } else if (advancedAny) {
+      _lastWrongHeard = null;
+      _jumpedToVerse = null;
+      _lastEvent = ReciteEventKind.accepted;
+    } else if (sawBackRepeat) {
+      _lastEvent = ReciteEventKind.repeatIgnored;
+      _lastDiagnosticReason = 'REPEAT_IGNORED';
+    } else if (sawNoise) {
+      _lastEvent = ReciteEventKind.noiseIgnored;
+      _lastDiagnosticReason = 'NOISE_IGNORED';
     }
-
     return snapshot();
+  }
+
+  /// Returns `true` if ALL tokens in [active] match a contiguous slice ending
+  /// at or before `_cursor` (e.g., restarting Al-Ikhlas 112:1 before saying 112:2).
+  bool _isContiguousBackRepeat(List<String> active) {
+    if (_cursor == 0 || active.isEmpty || active.length > _cursor) return false;
+    final startMin = (_cursor - 20) > 0 ? _cursor - 20 : 0;
+    final startMax = _cursor - active.length;
+    for (var s = startMax; s >= startMin; s--) {
+      var allMatch = true;
+      for (var k = 0; k < active.length; k++) {
+        if (!strictQuranWordMatch(active[k], targets[s + k].foldedLetters)) {
+          allMatch = false;
+          break;
+        }
+      }
+      if (allMatch) return true;
+    }
+    return false;
+  }
+
+  bool _isHarmlessRepeatOrRestart(String heard) {
+    final backLimit = (_cursor - 4) > 0 ? _cursor - 4 : 0;
+    for (var bi = _cursor - 1; bi >= backLimit; bi--) {
+      if (strictQuranWordMatch(heard, targets[bi].foldedLetters)) return true;
+    }
+    // Also allow restarting from the first word of the current ayah!
+    if (_cursor < targets.length) {
+      final curVerse = targets[_cursor].verseNumber;
+      for (var bi = _cursor - 1; bi >= 0 && targets[bi].verseNumber == curVerse; bi--) {
+        if (strictQuranWordMatch(heard, targets[bi].foldedLetters)) return true;
+      }
+    }
+    return false;
+  }
+
+  ({int offset, int verseNumber, int consecutiveMatches})? _detectJumpAhead(
+    List<String> active,
+    int ti,
+  ) {
+    final heard = active[ti];
+    final maxAhead = (_cursor + 40) < targets.length ? _cursor + 40 : targets.length;
+    ({int offset, int verseNumber, int consecutiveMatches})? best;
+    for (var ai = _cursor + 1; ai < maxAhead; ai++) {
+      if (!strictQuranWordMatch(heard, targets[ai].foldedLetters)) continue;
+      var consec = 1;
+      while (ti + consec < active.length &&
+          ai + consec < targets.length &&
+          strictQuranWordMatch(active[ti + consec], targets[ai + consec].foldedLetters)) {
+        consec++;
+      }
+      final offset = ai - _cursor;
+      final verse = targets[ai].verseNumber;
+      if (best == null || consec > best.consecutiveMatches) {
+        best = (offset: offset, verseNumber: verse, consecutiveMatches: consec);
+      }
+      if (consec >= 2 && verse > targets[_cursor].verseNumber) return best;
+    }
+    // Only report single-word skip if it's close (1..3 words ahead) to avoid
+    // confusing unrelated common words like `و` or `في` far away.
+    if (best != null && (best.consecutiveMatches >= 2 || best.offset <= 3)) {
+      return best;
+    }
+    return null;
   }
 
   void _markWordAccepted(int idx, String heard) {
     if (_statuses[idx] == RecitedWordStatus.mismatch) {
-      // Learner stumbled first, then fixed it! Keep mismatch status so honest
-      // first-try accuracy reflects the slip, and flag fixedAfterRetry for green check!
       _fixedAfterRetry[idx] = true;
     } else if (_statuses[idx] == RecitedWordStatus.pending) {
       _statuses[idx] = RecitedWordStatus.correct;
@@ -432,15 +612,13 @@ class RecitationAligner {
     _heardWords[idx] = heard;
   }
 
-  /// Non-destructive live preview for rolling mid-utterance highlighting.
-  /// Strictly advances ONLY across consecutive exact matches starting at `_cursor`,
-  /// NEVER records mismatches, and NEVER sets `isComplete: true`!
+  /// Non-destructive preview (used only if user explicitly opts into previews).
+  /// NEVER sets `isComplete: true` and stops immediately at the first error.
   RecitationEvaluation previewTranscript(String rawText) {
     final tokens = _tokenizeTranscript(rawText);
     if (tokens.isEmpty || _cursor >= targets.length) {
       return snapshot(isPreview: true);
     }
-
     var startIdx = 0;
     if (_cursor == 0) {
       startIdx = _stripOptionalOpenings(tokens);
@@ -468,20 +646,7 @@ class RecitationAligner {
       } else if (heard.length == 1 && target.foldedLetters.length > 1) {
         ti++;
       } else {
-        // Check harmless back-repeat of already recited words
-        var back = false;
-        final lim = (pCursor - 4) > 0 ? pCursor - 4 : 0;
-        for (var bi = pCursor - 1; bi >= lim; bi--) {
-          if (strictQuranWordMatch(heard, targets[bi].foldedLetters)) {
-            back = true;
-            break;
-          }
-        }
-        if (back) {
-          ti++;
-        } else {
-          break; // Stop preview immediately at first unverified word!
-        }
+        break;
       }
     }
 
@@ -504,8 +669,11 @@ class RecitationAligner {
       mismatchCount: base.mismatchCount,
       accuracyPercent: base.accuracyPercent,
       isComplete: false, // Previews NEVER trigger session completion!
+      lastEvent: base.lastEvent,
       lastHeardText: rawText.trim(),
       lastWrongHeard: base.lastWrongHeard,
+      lastDiagnosticReason: base.lastDiagnosticReason,
+      jumpedToVerse: base.jumpedToVerse,
       wrongAttemptsCount: base.wrongAttemptsCount,
       isPreview: true,
     );
@@ -538,8 +706,11 @@ class RecitationAligner {
       mismatchCount: mismatch,
       accuracyPercent: pct,
       isComplete: _cursor >= targets.length,
+      lastEvent: _lastEvent,
       lastHeardText: _lastHeardText,
       lastWrongHeard: _lastWrongHeard,
+      lastDiagnosticReason: _lastDiagnosticReason,
+      jumpedToVerse: _jumpedToVerse,
       wrongAttemptsCount: _wrongAttemptsCount,
       isPreview: isPreview,
     );
