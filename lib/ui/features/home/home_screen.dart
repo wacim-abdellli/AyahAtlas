@@ -15,6 +15,7 @@ import '../app_shell/view_models/app_view_model.dart';
 import '../memorization/surah_mastery_exam_screen.dart';
 import '../quizzes/quiz_center_screen.dart';
 import '../quizzes/thematic_atlas_screen.dart';
+import '../recite/recite_sheet.dart';
 
 /// Upgraded V3 Kairouan Editorial Home Screen with 6 balanced sections:
 /// Masthead, Hero Resume Folio, 2×2 Quick Hub (Quizzes, Player, Review, Nida' Atlas),
@@ -563,14 +564,43 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        _hubWideCard(
-          icon: Icons.campaign_outlined,
-          title: 'أطلس النداءات والمواضيع',
-          subtitle: 'استكشف نداءات بني آدم والمؤمنين ومواضيع السور في مكان واحد',
-          colorKey: ThematicColorKey.deepGold,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => ThematicAtlasScreen(vm: vm, p: p)),
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: _hubCard(
+                icon: Icons.mic_rounded,
+                title: 'التسميع الذكي',
+                subtitle: '${lastSu.nameAr} • غيبًا بلا إنترنت',
+                colorKey: ThematicColorKey.deepGold,
+                onTap: () async {
+                  final targetVerses = (vm.activeSurah.surahNumber == lastSu.surahNumber &&
+                          vm.verses.isNotEmpty)
+                      ? vm.verses
+                      : await vm.loadCanonicalSurahReadOnly(lastSu.surahNumber);
+                  if (!context.mounted || targetVerses.isEmpty) return;
+                  showReciteSheet(
+                    context: context,
+                    vm: vm,
+                    palette: p,
+                    spec: lastSu,
+                    verses: targetVerses,
+                  );
+                },
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _hubCard(
+                icon: Icons.campaign_outlined,
+                title: 'أطلس النداءات',
+                subtitle: 'النداءات ومواضيع السور',
+                colorKey: ThematicColorKey.terracotta,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => ThematicAtlasScreen(vm: vm, p: p)),
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 18),
 
@@ -807,49 +837,6 @@ class HomeScreen extends StatelessWidget {
             ),
           ],
         ],
-      ),
-    );
-  }
-
-  Widget _hubWideCard({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required ThematicColorKey colorKey,
-    required VoidCallback onTap,
-  }) {
-    final sw = p.swatch(colorKey);
-    return InkWell(
-      borderRadius: AtlasRadii.lgBorder,
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(
-          gradient: sw.softGradient,
-          borderRadius: AtlasRadii.lgBorder,
-          border: Border.all(color: sw.stroke.withValues(alpha: 0.42)),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: sw.stroke, size: 22),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: AtlasTypography.cardTitle(sw.text).copyWith(fontSize: 13.5)),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AtlasTypography.caption(p.textSecondary, weight: FontWeight.w500).copyWith(fontSize: 10.5),
-                  ),
-                ],
-              ),
-            ),
-            Icon(Icons.chevron_right_rounded, color: sw.stroke),
-          ],
-        ),
       ),
     );
   }

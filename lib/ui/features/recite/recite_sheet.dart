@@ -23,6 +23,8 @@ Future<void> showReciteSheet({
   required AppViewModel vm,
   required AtlasPalette palette,
   int? initialBranchIndex,
+  SurahTreeSpec? spec,
+  List<CanonicalVerse>? verses,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -36,6 +38,8 @@ Future<void> showReciteSheet({
       vm: vm,
       palette: palette,
       initialBranchIndex: initialBranchIndex,
+      specOverride: spec,
+      versesOverride: verses,
     ),
   );
 }
@@ -47,11 +51,15 @@ class _ReciteSheetBody extends StatefulWidget {
     required this.vm,
     required this.palette,
     this.initialBranchIndex,
+    this.specOverride,
+    this.versesOverride,
   });
 
   final AppViewModel vm;
   final AtlasPalette palette;
   final int? initialBranchIndex;
+  final SurahTreeSpec? specOverride;
+  final List<CanonicalVerse>? versesOverride;
 
   @override
   State<_ReciteSheetBody> createState() => _ReciteSheetBodyState();
@@ -88,16 +96,18 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
 
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.palette;
+  SurahTreeSpec get _spec => widget.specOverride ?? vm.activeSurah;
+  List<CanonicalVerse> get _allVerses => widget.versesOverride ?? vm.verses;
 
   @override
   void initState() {
     super.initState();
-    final branches = vm.activeSurah.branches;
+    final branches = _spec.branches;
     if (widget.initialBranchIndex != null &&
         widget.initialBranchIndex! >= 0 &&
         widget.initialBranchIndex! < branches.length) {
       _selectedBranchIdx = widget.initialBranchIndex;
-    } else if (vm.verses.length > 15 && branches.isNotEmpty) {
+    } else if (_allVerses.length > 15 && branches.isNotEmpty) {
       _selectedBranchIdx = 0;
     } else {
       _selectedBranchIdx = null;
@@ -113,14 +123,14 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   }
 
   List<CanonicalVerse> _activeVerses() {
-    final all = vm.verses;
+    final all = _allVerses;
     if (_retryVerseFilter != null && _retryVerseFilter!.isNotEmpty) {
       final allowed = _retryVerseFilter!.toSet();
       return all.where((v) => allowed.contains(v.verseNumber)).toList();
     }
     final idx = _selectedBranchIdx;
-    if (idx == null || idx < 0 || idx >= vm.activeSurah.branches.length) return all;
-    final br = vm.activeSurah.branches[idx];
+    if (idx == null || idx < 0 || idx >= _spec.branches.length) return all;
+    final br = _spec.branches[idx];
     final range = vm.isWarsh ? br.warshRange : br.hafsRange;
     return all
         .where((v) => v.verseNumber >= range.$1 && v.verseNumber <= range.$2)
@@ -164,11 +174,11 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
     if (_sessionSaved || _retryVerseFilter != null || completed.evaluatedCount == 0) return;
     _sessionSaved = true;
     final brIdx = _selectedBranchIdx;
-    final brId = (brIdx != null && brIdx >= 0 && brIdx < vm.activeSurah.branches.length)
-        ? vm.activeSurah.branches[brIdx].branchId
+    final brId = (brIdx != null && brIdx >= 0 && brIdx < _spec.branches.length)
+        ? _spec.branches[brIdx].branchId
         : null;
     final days = await vm.recordReciteSession(
-      spec: vm.activeSurah,
+      spec: _spec,
       branchId: brId,
       verseScores: completed.scoresByVerse,
       hintCount: _hintCount,
@@ -422,7 +432,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'التسميع الذكي • ${vm.activeSurah.nameAr}',
+                  'التسميع الذكي • ${_spec.nameAr}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AtlasTypography.cardTitle(p.textPrimary).copyWith(fontSize: 16),
@@ -613,7 +623,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   }
 
   Widget _buildReciteStage() {
-    final branches = vm.activeSurah.branches;
+    final branches = _spec.branches;
     final wordsByVerse = <int, List<EvaluatedReciteWord>>{};
     for (final w in _eval.words) {
       wordsByVerse.putIfAbsent(w.target.verseNumber, () => []).add(w);
