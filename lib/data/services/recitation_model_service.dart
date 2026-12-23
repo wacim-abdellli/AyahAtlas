@@ -4,17 +4,23 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-/// Verified local file paths for the downloaded `Abdou/quran-asr-small` model.
+/// Verified local file paths for the downloaded `Abdou/quran-asr-small` model
+/// and optional neural `silero_vad.onnx` voice-activity detector.
 class RecitationModelPaths {
   const RecitationModelPaths({
     required this.modelPath,
     required this.tokensPath,
     required this.modelBytes,
+    this.vadPath,
   });
 
   final String modelPath;
   final String tokensPath;
   final int modelBytes;
+
+  /// Optional path to `silero_vad.onnx` (`643 KB`). When `null`, the engine
+  /// seamlessly uses its built-in adaptive energy VAD.
+  final String? vadPath;
 }
 
 /// Manages one-time opt-in download, verification, and deletion of the
@@ -27,13 +33,17 @@ class RecitationModelService {
   static const String modelRepo = 'Abdou/quran-asr-small';
   static const String modelFileName = 'model.int8.onnx';
   static const String tokensFileName = 'tokens.txt';
+  static const String vadFileName = 'silero_vad.onnx';
   static const int expectedModelBytes = 36081762; // 34.4 MB exact verified size
   static const int expectedTokensBytes = 180;
+  static const int expectedVadBytes = 643854; // 628.8 KB official k2-fsa Silero VAD
 
   static const String _modelUrl =
       'https://huggingface.co/Abdou/quran-asr-small/resolve/main/model.int8.onnx';
   static const String _tokensUrl =
       'https://huggingface.co/Abdou/quran-asr-small/resolve/main/tokens.txt';
+  static const String _vadUrl =
+      'https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx';
 
   bool _cancelRequested = false;
 
@@ -48,14 +58,20 @@ class RecitationModelService {
       final dir = await _modelDir();
       final modelFile = File(p.join(dir.path, modelFileName));
       final tokensFile = File(p.join(dir.path, tokensFileName));
+      final vadFile = File(p.join(dir.path, vadFileName));
       if (!await modelFile.exists() || !await tokensFile.exists()) return null;
       final mLen = await modelFile.length();
       final tLen = await tokensFile.length();
       if (mLen != expectedModelBytes || tLen < 50) return null;
+      String? validVad;
+      if (await vadFile.exists() && await vadFile.length() == expectedVadBytes) {
+        validVad = vadFile.path;
+      }
       return RecitationModelPaths(
         modelPath: modelFile.path,
         tokensPath: tokensFile.path,
         modelBytes: mLen,
+        vadPath: validVad,
       );
     } catch (_) {
       return null;
@@ -77,16 +93,20 @@ class RecitationModelService {
     _cancelRequested = false;
     final existing = await getReadyModel();
     if (existing != null) {
-      onProgress(1.0, existing.modelBytes, existing.modelBytes);
-      return existing;
+      // Backfill optional Silero VAD (629 KB) for users upgrading from Phase 1.
+      final upgraded = existing.vadPath != null ? existing : await _tryEnsureVad(existing);
+      onProgress(1.0, upgraded.modelBytes, upgraded.modelBytes);
+      return upgraded;
     }
 
     final dir = await _modelDir();
     await dir.create(recursive: true);
     final tokensFile = File(p.join(dir.path, tokensFileName));
     final modelFile = File(p.join(dir.path, modelFileName));
+    final vadFile = File(p.join(dir.path, vadFileName));
     final tokensPart = File('${tokensFile.path}.part');
     final modelPart = File('${modelFile.path}.part');
+    final vadPart = File('${vadFile.path}.part');
 
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
     try {
@@ -104,7 +124,28 @@ class RecitationModelService {
       if (await tokensFile.exists()) await tokensFile.delete();
       await tokensPart.rename(tokensFile.path);
 
-      // 2. Download model.int8.onnx (34.4 MB) with exact byte verification
+      // 2. Download optional Silero VAD (629 KB) — best effort, never blocks ASR.
+      String? validVad;
+      try {
+        final vGot = await _downloadFile(
+          client: client,
+          url: _vadUrl,
+          dest: vadPart,
+          onChunk: (_, _) {},
+        );
+        if (!_cancelRequested && vGot == expectedVadBytes) {
+          if (await vadFile.exists()) await vadFile.delete();
+          await vadPart.rename(vadFile.path);
+          validVad = vadFile.path;
+        } else {
+          await _safeDelete(vadPart);
+        }
+      } catch (_) {
+        await _safeDelete(vadPart);
+      }
+      if (_cancelRequested) return null;
+
+      // 3. Download model.int8.onnx (34.4 MB) with exact byte verification
       final received = await _downloadFile(
         client: client,
         url: _modelUrl,
@@ -130,14 +171,47 @@ class RecitationModelService {
         modelPath: modelFile.path,
         tokensPath: tokensFile.path,
         modelBytes: received,
+        vadPath: validVad,
       );
     } catch (_) {
       await _safeDelete(tokensPart);
+      await _safeDelete(vadPart);
       await _safeDelete(modelPart);
       rethrow;
     } finally {
       client.close(force: true);
     }
+  }
+
+  Future<RecitationModelPaths> _tryEnsureVad(RecitationModelPaths base) async {
+    final dir = await _modelDir();
+    final vadFile = File(p.join(dir.path, vadFileName));
+    final vadPart = File('${vadFile.path}.part');
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+    try {
+      final got = await _downloadFile(
+        client: client,
+        url: _vadUrl,
+        dest: vadPart,
+        onChunk: (_, _) {},
+      );
+      if (got == expectedVadBytes) {
+        if (await vadFile.exists()) await vadFile.delete();
+        await vadPart.rename(vadFile.path);
+        return RecitationModelPaths(
+          modelPath: base.modelPath,
+          tokensPath: base.tokensPath,
+          modelBytes: base.modelBytes,
+          vadPath: vadFile.path,
+        );
+      }
+      await _safeDelete(vadPart);
+    } catch (_) {
+      await _safeDelete(vadPart);
+    } finally {
+      client.close(force: true);
+    }
+    return base;
   }
 
   Future<int> _downloadFile({
