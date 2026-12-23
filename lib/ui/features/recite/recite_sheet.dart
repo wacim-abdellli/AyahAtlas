@@ -194,6 +194,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   // Live neutral word-by-word tracking inside active ayah (0-based display indices)
   int _liveFollowedDisplayCount = 0;
   int _liveCursorDisplayIdx = 0;
+  int _activeRetryStartPhIdx = 0; // >0 when learner retries from closest word before mistake
   PlaceTrackResult? _lastPlace;
   List<TajweedToken> _lastTokens = const [];
 
@@ -477,6 +478,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     _openingActive = false;
     _lastPlace = null;
     _lastTokens = const [];
+    _activeRetryStartPhIdx = 0;
 
     await _chunkSub?.cancel();
     await _eventSub?.cancel();
@@ -584,71 +586,120 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     var nextCalmHint = _calmHintAr;
     var openingActive = _openingActive;
     PlaceTrackResult? place;
+    RetrySpanMatch? retrySpan;
 
     if (verse != null && _placeFollower != null) {
-      place = _placeFollower!.trackTokens(
-        activeAyahIdx: _activeIdx,
-        tokens: decoded.tokens,
-      );
-      _lastPlace = place;
-
       final dispWords = _displayWordsFor(verse);
       final phCount = _placeFollower!
           .ayahs[_activeIdx.clamp(0, _placeFollower!.ayahs.length - 1)]
           .wordCount;
+      final activeRes = _resultsByVerse[verse.verseNumber];
+      final isRetryingFlagged = activeRes != null &&
+          activeRes.state == _AyahState.flagged &&
+          activeRes.flags.isNotEmpty;
 
-      if (place.openingEndTokenIdx != null &&
-          place.openingEndTokenIdx! < decoded.tokens.length) {
-        _openingEndMs = decoded.tokens[place.openingEndTokenIdx!].firstMs;
+      // If the active ayah has flagged word(s), detect whether the learner
+      // restarted from the closest word/phrase before the mistake instead of
+      // repeating the entire ayah!
+      if (isRetryingFlagged) {
+        final earliestFlagPh = activeRes.flags
+            .map((f) => f.phoneticWordIndex)
+            .reduce((a, b) => a < b ? a : b);
+        retrySpan = _placeFollower!.detectRetrySpanStart(
+          activeAyahIdx: _activeIdx,
+          tokens: decoded.tokens,
+          maxStartWordIdx: earliestFlagPh,
+        );
       }
 
-      switch (place.status) {
-        case PlaceStatus.opening:
-          openingActive = true;
-          nextCalmHint =
-              'أستمع إلى الاستعاذة/البسملة — واصل إلى الآية ${formatNum(verse.verseNumber)}';
-          nextFollowed = 0;
-          nextCursor = 0;
-          break;
-        case PlaceStatus.inAyah:
-          openingActive = false;
-          nextCalmHint = null;
-          // Monotone live tracking highlight (neutral warm gold — never red/green live!)
-          final mappedFollowed = place.followedWordCount == 0
-              ? 0
-              : (place.reachedEnd
-                  ? dispWords.length
-                  : TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
-                        place.followedWordCount - 1,
-                        phCount,
-                        dispWords.length,
-                      ) +
-                      1);
-          if (mappedFollowed > nextFollowed) {
-            nextFollowed = mappedFollowed;
-          }
-          nextCursor = TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
-            place.currentWordIdx,
-            phCount,
-            dispWords.length,
-          );
-          break;
-        case PlaceStatus.noise:
-          nextCalmHint = 'لم ألتقط تلاوة واضحة — تكلّم بوضوح بالقرب من الميكروفون';
-          break;
-        case PlaceStatus.readyForNextAyah:
-          openingActive = false;
-          nextFollowed = dispWords.length;
-          nextCursor = dispWords.isEmpty ? 0 : dispWords.length - 1;
-          break;
-        case PlaceStatus.jumpedAhead:
-          openingActive = false;
-          break;
-        case PlaceStatus.earlierAyah:
-          nextCalmHint = 'يبدو أنك تقرأ آية سابقة — أكمل الآية ${formatNum(verse.verseNumber)}';
-          break;
-        case PlaceStatus.waiting:
-          break;
+      if (retrySpan != null && retrySpan.startWordIdx > 0) {
+        _activeRetryStartPhIdx = retrySpan.startWordIdx;
+        place = PlaceTrackResult(
+          status: PlaceStatus.inAyah,
+          followedWordCount: retrySpan.followedWordCount,
+          currentWordIdx: (retrySpan.followedWordCount - 1).clamp(0, phCount > 0 ? phCount - 1 : 0),
+          reachedEnd: retrySpan.reachedEnd,
+          wordBreakTokenIndices: retrySpan.wordBreakTokenIndices,
+        );
+        _lastPlace = place;
+        openingActive = false;
+        nextCalmHint =
+            'أتابع تصحيحك من الكلمة ${formatNum(TajweedPhonemeFormatter.mapPhoneticWordToDisplay(retrySpan.startWordIdx, phCount, dispWords.length) + 1)}...';
+        final mappedFollowed = retrySpan.reachedEnd
+            ? dispWords.length
+            : TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+                  (retrySpan.followedWordCount - 1).clamp(0, phCount > 0 ? phCount - 1 : 0),
+                  phCount,
+                  dispWords.length,
+                ) +
+                1;
+        if (mappedFollowed > nextFollowed) nextFollowed = mappedFollowed;
+        nextCursor = TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+          (retrySpan.followedWordCount - 1).clamp(0, phCount > 0 ? phCount - 1 : 0),
+          phCount,
+          dispWords.length,
+        );
+      } else {
+        _activeRetryStartPhIdx = 0;
+        place = _placeFollower!.trackTokens(
+          activeAyahIdx: _activeIdx,
+          tokens: decoded.tokens,
+        );
+        _lastPlace = place;
+
+        if (place.openingEndTokenIdx != null &&
+            place.openingEndTokenIdx! < decoded.tokens.length) {
+          _openingEndMs = decoded.tokens[place.openingEndTokenIdx!].firstMs;
+        }
+
+        switch (place.status) {
+          case PlaceStatus.opening:
+            openingActive = true;
+            nextCalmHint =
+                'أستمع إلى الاستعاذة/البسملة — واصل إلى الآية ${formatNum(verse.verseNumber)}';
+            nextFollowed = 0;
+            nextCursor = 0;
+            break;
+          case PlaceStatus.inAyah:
+            openingActive = false;
+            nextCalmHint = null;
+            // Monotone live tracking highlight (neutral warm gold — never red/green live!)
+            final mappedFollowed = place.followedWordCount == 0
+                ? 0
+                : (place.reachedEnd
+                    ? dispWords.length
+                    : TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+                          place.followedWordCount - 1,
+                          phCount,
+                          dispWords.length,
+                        ) +
+                        1);
+            if (mappedFollowed > nextFollowed) {
+              nextFollowed = mappedFollowed;
+            }
+            nextCursor = TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+              place.currentWordIdx,
+              phCount,
+              dispWords.length,
+            );
+            break;
+          case PlaceStatus.noise:
+            nextCalmHint = 'لم ألتقط تلاوة واضحة — تكلّم بوضوح بالقرب من الميكروفون';
+            break;
+          case PlaceStatus.readyForNextAyah:
+            openingActive = false;
+            nextFollowed = dispWords.length;
+            nextCursor = dispWords.isEmpty ? 0 : dispWords.length - 1;
+            break;
+          case PlaceStatus.jumpedAhead:
+            openingActive = false;
+            break;
+          case PlaceStatus.earlierAyah:
+            nextCalmHint = 'يبدو أنك تقرأ آية سابقة — أكمل الآية ${formatNum(verse.verseNumber)}';
+            break;
+          case PlaceStatus.waiting:
+            break;
+        }
       }
     }
 
@@ -892,6 +943,33 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         return;
       }
 
+      // Partial take stopped early (e.g. only 1–3 words of a 12-word ayah):
+      // Do NOT run full-ayah CTC and dump 30 `حذف حرف` red pills!
+      if (!_isUsingSampleClip &&
+          isManualStop &&
+          !wasWasl &&
+          prevPlace != null &&
+          prevPlace.status == PlaceStatus.inAyah &&
+          !prevPlace.reachedEnd &&
+          _displayWordsFor(verse).length >= 3) {
+        await activeSession?.cancel().catchError((Object _) {});
+        final dispLen = _displayWordsFor(verse).length;
+        final phLen = _placeFollower != null && _activeIdx < _placeFollower!.ayahs.length
+            ? _placeFollower!.ayahs[_activeIdx].wordCount
+            : dispLen;
+        final stoppedWord = TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+              prevPlace.currentWordIdx,
+              phLen,
+              dispLen,
+            ) +
+            1;
+        _finishTransitionStopped(
+          calmHint:
+              'توقّفت عند الكلمة ${formatNum(stoppedWord)} من ${formatNum(dispLen)} — اضغط «ابدأ التسميع» لإكمال الآية.',
+        );
+        return;
+      }
+
       TajweedHeads? heads;
       TajweedSession? reportSession = activeSession;
       if (evalSlicePcm != null && evalSlicePcm.length >= TajweedFormerService.pcmSampleRate ~/ 5) {
@@ -940,6 +1018,9 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       final verseIdx = _activeIdx;
       final hasNextAyah = verseIdx + 1 < list.length;
 
+      final retryStartPhIdx = _activeRetryStartPhIdx;
+      _activeRetryStartPhIdx = 0;
+
       // Fast non-blocking hands-free advance!
       // When continuing automatically on a Hafs ayah with no `wasl` cut, advance
       // immediately into the next ayah and keep the mic hot while the calibrated
@@ -987,6 +1068,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           verseIdx: verseIdx,
           heardArabic: heardArabic,
           waslBoundary: wasWasl,
+          startWordIdx: retryStartPhIdx,
           reportSession: reportSession,
           lockBackOnFlag: true,
         ));
@@ -999,6 +1081,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         verse: verse,
         heardArabic: heardArabic,
         waslBoundary: wasWasl,
+        startWordIdx: retryStartPhIdx,
       );
 
       if (reportSession != null && _canJudge) {
@@ -1112,6 +1195,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     required int verseIdx,
     required String heardArabic,
     required bool waslBoundary,
+    int startWordIdx = 0,
     required TajweedSession? reportSession,
     required bool lockBackOnFlag,
   }) async {
@@ -1121,6 +1205,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         verse: verse,
         heardArabic: heardArabic,
         waslBoundary: waslBoundary,
+        startWordIdx: startWordIdx,
       );
       if (reportSession != null) {
         _tf.reportRecitedDeferred(
@@ -1195,6 +1280,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     required CanonicalVerse verse,
     required String heardArabic,
     required bool waslBoundary,
+    int startWordIdx = 0,
   }) async {
     if (!_canJudge) {
       return _AyahTakeResult(state: _AyahState.heardOnly, heardArabic: heardArabic);
@@ -1204,53 +1290,74 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       heads: heads,
       surah: _currentSpec.surahNumber,
       ayah: verse.verseNumber,
+      startWordIdx: startWordIdx,
       preset: 'strict',
+      computeWordReadout: false,
     );
     if (eval == null) {
       return _AyahTakeResult(state: _AyahState.heardOnly, heardArabic: heardArabic);
     }
 
+    // Total phonetic word count of the FULL ayah (for accurate display mapping).
+    final fullRefWords = await _tf.referenceWords(_currentSpec.surahNumber, verse.verseNumber);
     final wordIds = eval.pathWord.toSet();
-    final phoneticCount = wordIds.isEmpty ? 0 : (wordIds.reduce((a, b) => a > b ? a : b) + 1);
+    final spanCount = wordIds.isEmpty ? 0 : (wordIds.reduce((a, b) => a > b ? a : b) + 1);
+    final phoneticCount = fullRefWords != null && fullRefWords.isNotEmpty
+        ? fullRefWords.length
+        : (startWordIdx + spanCount);
     final lastWordIdx = phoneticCount > 0 ? phoneticCount - 1 : -1;
     final dispCount = _displayWordsFor(verse).length;
 
-    final flags = <_AyahFlagInfo>[];
+    // Deduplicate flags to at most 1 primary flag per display word so the card
+    // stays clean and scannable (never a wall of 25–30 red pills!).
+    final flagsByDisplayWord = <int, _AyahFlagInfo>{};
     for (final s in eval.sites) {
+      final globalPhIdx = startWordIdx + s.wordIndex;
       // `ref/engine.md` ("Limits"): when joined in wasl into the next ayah,
       // the final word changes naturally — show no flag inside it.
-      if (waslBoundary && s.wordIndex == lastWordIdx) continue;
+      if (waslBoundary && globalPhIdx == lastWordIdx) continue;
       final topCls = s.flagged['strict']?.siteClass;
       if (topCls != null) {
-        flags.add(_AyahFlagInfo(
-          phoneticWordIndex: s.wordIndex,
-          displayWordIndex: TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
-            s.wordIndex,
-            phoneticCount,
-            dispCount,
+        final dIdx = TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+          globalPhIdx,
+          phoneticCount,
+          dispCount,
+        );
+        flagsByDisplayWord.putIfAbsent(
+          dIdx,
+          () => _AyahFlagInfo(
+            phoneticWordIndex: globalPhIdx,
+            displayWordIndex: dIdx,
+            siteClass: topCls,
+            labelAr: _siteClassLabelAr(topCls),
           ),
-          siteClass: topCls,
-          labelAr: _siteClassLabelAr(topCls),
-        ));
+        );
       }
     }
     for (final md in eval.maddItems) {
       if (md.flagged['strict'] == true) {
-        final wIdx = md.unitIndex < eval.pathWord.length ? eval.pathWord[md.unitIndex] : 0;
-        if (waslBoundary && wIdx == lastWordIdx) continue;
-        flags.add(_AyahFlagInfo(
-          phoneticWordIndex: wIdx,
-          displayWordIndex: TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
-            wIdx,
-            phoneticCount,
-            dispCount,
+        final localWIdx = md.unitIndex < eval.pathWord.length ? eval.pathWord[md.unitIndex] : 0;
+        final globalPhIdx = startWordIdx + localWIdx;
+        if (waslBoundary && globalPhIdx == lastWordIdx) continue;
+        final dIdx = TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+          globalPhIdx,
+          phoneticCount,
+          dispCount,
+        );
+        flagsByDisplayWord.putIfAbsent(
+          dIdx,
+          () => _AyahFlagInfo(
+            phoneticWordIndex: globalPhIdx,
+            displayWordIndex: dIdx,
+            siteClass: 'madd',
+            labelAr: _siteClassLabelAr('madd'),
+            isMadd: true,
           ),
-          siteClass: 'madd',
-          labelAr: _siteClassLabelAr('madd'),
-          isMadd: true,
-        ));
+        );
       }
     }
+    final sortedKeys = flagsByDisplayWord.keys.toList()..sort();
+    final flags = [for (final k in sortedKeys) flagsByDisplayWord[k]!];
 
     return _AyahTakeResult(
       state: flags.isEmpty ? _AyahState.passed : _AyahState.flagged,
@@ -1364,15 +1471,13 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   }
 
   void _scrollToVerse(int verseNum) {
-    final key = _verseKeys[verseNum];
-    final ctx = key?.currentContext;
-    if (ctx == null) return;
-    Scrollable.ensureVisible(
-      ctx,
-      alignment: 0.32,
-      duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutCubic,
-    );
+    if (_scrollCtrl.hasClients) {
+      _scrollCtrl.animateTo(
+        0,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+      );
+    }
   }
 
   @override
@@ -1910,16 +2015,11 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
             ),
           ),
         const SizedBox(height: 6),
-        // Ayah list
+        // Focused active-ayah viewport (never scrolls past the ayah being recited!)
         Expanded(
           child: _showResults
               ? _buildCompletionView()
-              : ListView.builder(
-                  controller: _scrollCtrl,
-                  padding: const EdgeInsets.fromLTRB(14, 6, 14, 16),
-                  itemCount: verses.length,
-                  itemBuilder: (_, idx) => _buildAyahCard(verses[idx], idx),
-                ),
+              : _buildFocusedAyahStage(verses),
         ),
         // Optional diagnostics box
         if (_showDiagnostics && _diagJson != null && !_showResults)
@@ -2040,6 +2140,128 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           ),
         ),
       ],
+    );
+  }
+
+  /// Focused stage anchored squarely on the active ayah so the screen NEVER
+  /// scrolls past the ayah currently being recited.
+  Widget _buildFocusedAyahStage(List<CanonicalVerse> verses) {
+    if (verses.isEmpty) return const SizedBox.shrink();
+    final safeIdx = _activeIdx.clamp(0, verses.length - 1);
+    final activeVerse = verses[safeIdx];
+    final prevIdx = safeIdx > 0 ? safeIdx - 1 : null;
+    final nextIdx = safeIdx + 1 < verses.length ? safeIdx + 1 : null;
+    final green = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1E6B4B);
+    final red = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFC04A3F);
+
+    Widget compactSummary(int idx, {required bool isPrev}) {
+      final v = verses[idx];
+      final res = _resultsByVerse[v.verseNumber];
+      final isPassed = res?.state == _AyahState.passed;
+      final isChecking = res?.state == _AyahState.checking;
+      final isFlagged = res?.state == _AyahState.flagged;
+      final blocked = _isLockedOnFlag && !isPrev;
+      final words = _displayWordsFor(v);
+      final canTap = !blocked && !_isListening && !_isTransitioning;
+
+      return Opacity(
+        opacity: isPrev ? 0.92 : (blocked ? 0.38 : 0.62),
+        child: InkWell(
+          borderRadius: AtlasRadii.mdBorder,
+          onTap: canTap ? () => setState(() => _activeIdx = idx) : null,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: isPassed
+                  ? green.withValues(alpha: p.isDark ? 0.10 : 0.07)
+                  : isFlagged
+                      ? red.withValues(alpha: p.isDark ? 0.10 : 0.07)
+                      : p.bgElevated.withValues(alpha: p.isDark ? 0.32 : 0.50),
+              borderRadius: AtlasRadii.mdBorder,
+              border: Border.all(
+                color: isPassed
+                    ? green.withValues(alpha: 0.38)
+                    : isFlagged
+                        ? red.withValues(alpha: 0.45)
+                        : p.borderSubtle,
+              ),
+            ),
+            child: Row(
+              children: [
+                AyahRosette(
+                  label: formatNum(v.verseNumber),
+                  strokeColor: isPassed ? green : (isFlagged ? red : p.textMuted),
+                  fillColor: p.bgSurface,
+                  textColor: isPassed ? green : (isFlagged ? red : p.textMuted),
+                  size: 21,
+                ),
+                const SizedBox(width: 8),
+                if (isChecking) ...[
+                  SizedBox(
+                    width: 11,
+                    height: 11,
+                    child: CircularProgressIndicator(strokeWidth: 1.7, color: p.brandAccent),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    'جارٍ التحقّق...',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.brandAccent),
+                  ),
+                ] else if (isPassed) ...[
+                  Icon(Icons.check_circle_rounded, size: 13.5, color: green),
+                  const SizedBox(width: 5),
+                  Text(
+                    res?.waslBoundary == true ? 'مقبولة (وصل)' : 'مقبولة',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: green),
+                  ),
+                ] else ...[
+                  Text(
+                    isPrev ? 'الآية السابقة' : 'الآية التالية',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: p.textMuted),
+                  ),
+                ],
+                const Spacer(),
+                Text(
+                  '${formatNum(words.length)} كلمات',
+                  style: TextStyle(fontSize: 10.5, color: p.textMuted),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (prevIdx != null) ...[
+            compactSummary(prevIdx, isPrev: true),
+            const SizedBox(height: 8),
+          ],
+          Expanded(
+            child: SingleChildScrollView(
+              controller: _scrollCtrl,
+              padding: EdgeInsets.zero,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                child: KeyedSubtree(
+                  key: ValueKey('focus-${activeVerse.verseNumber}'),
+                  child: _buildAyahCard(activeVerse, safeIdx),
+                ),
+              ),
+            ),
+          ),
+          if (nextIdx != null) ...[
+            const SizedBox(height: 6),
+            compactSummary(nextIdx, isPrev: false),
+          ],
+        ],
+      ),
     );
   }
 
@@ -2177,7 +2399,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  for (final f in res.flags)
+                  for (final f in res.flags.take(6))
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
@@ -2187,6 +2409,19 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                       ),
                       child: Text(
                         '${f.labelAr} • كلمة ${formatNum(f.displayWordIndex + 1)}',
+                        style: TextStyle(fontSize: 10.6, fontWeight: FontWeight.w700, color: red),
+                      ),
+                    ),
+                  if (res.flags.length > 6)
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: red.withValues(alpha: p.isDark ? 0.18 : 0.12),
+                        borderRadius: AtlasRadii.pillBorder,
+                        border: Border.all(color: red.withValues(alpha: 0.50)),
+                      ),
+                      child: Text(
+                        '+${formatNum(res.flags.length - 6)}',
                         style: TextStyle(fontSize: 10.6, fontWeight: FontWeight.w700, color: red),
                       ),
                     ),
