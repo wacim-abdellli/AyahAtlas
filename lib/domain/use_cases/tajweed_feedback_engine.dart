@@ -739,15 +739,105 @@ class _CtcPrefixSuffix {
     return _CtcPrefixSuffix._(logProbs, frames, classes, seq, alpha, beta);
   }
 
-  /// Exact log-likelihood of `seq[0..ws) + altWin + seq[we..n)` by replacing
-  /// only the local window.
+  /// Exact log-likelihood of `seq[0..ws) + altWin + seq[we..n)` in
+  /// `O(frames * (2 * altWin.length + 1))` using the precomputed `alpha`
+  /// (prefix) and `beta` (suffix) tables of the base path `seq`.
+  ///
+  /// States are partitioned disjointly into:
+  /// - prefix strict states `0 .. 2*ws - 1`
+  /// - middle states `0 .. 2*L` (blank `b_L`, `altWin[0]`, ..., blank `b_R`)
+  /// - suffix strict states `2*we + 1 .. 2*n`
   double logLikelihoodReplacingWindow(int ws, int we, List<int> altWin) {
-    final full = <int>[
-      ...seq.sublist(0, ws),
-      ...altWin,
-      ...seq.sublist(we),
-    ];
-    return TajweedFeedbackEngine.ctcForwardLogLikelihood(logProbs, frames, classes, full);
+    final n = seq.length;
+    final L = altWin.length;
+    if (frames <= 0) return (ws + L + (n - we)) == 0 ? 0.0 : TajweedFeedbackEngine._negInf;
+
+    const negInf = TajweedFeedbackEngine._negInf;
+    final hasPrefix = ws > 0;
+    final hasSuffix = we < n;
+    final pLastIdx = 2 * ws - 1;
+    final pLastTok = hasPrefix ? seq[ws - 1] : -1;
+    final sFirstIdx = 2 * we + 1;
+    final sFirstTok = hasSuffix ? seq[we] : -1;
+    final skipEmptyToSuffix = L == 0 && hasPrefix && hasSuffix && pLastTok != sFirstTok;
+    final skipLastAltToSuffix = L > 0 && hasSuffix && altWin[L - 1] != sFirstTok;
+    final skipPrefixToFirstAlt = L > 0 && hasPrefix && altWin[0] != pLastTok;
+
+    final midStates = 2 * L + 1;
+    var prev = Float64List(midStates)..fillRange(0, midStates, negInf);
+    var curr = Float64List(midStates)..fillRange(0, midStates, negInf);
+
+    // Frame 0 initialization for middle states (only reachable at t=0 when !hasPrefix).
+    var total = negInf;
+    if (!hasPrefix) {
+      prev[0] = logProbs[TajweedFeedbackEngine.blankId];
+      if (L > 0) prev[1] = logProbs[altWin[0]];
+      if (L == 0 && hasSuffix) {
+        total = TajweedFeedbackEngine._logAddExp(total, beta[0][sFirstIdx]);
+      }
+    }
+
+    // Account for frame 0 -> frame 1 exit to suffix if frames >= 2.
+    if (hasSuffix && frames >= 2) {
+      total = TajweedFeedbackEngine._logAddExp(total, prev[midStates - 1] + beta[1][sFirstIdx]);
+      if (skipLastAltToSuffix) {
+        total = TajweedFeedbackEngine._logAddExp(total, prev[midStates - 2] + beta[1][sFirstIdx]);
+      }
+      if (skipEmptyToSuffix) {
+        total = TajweedFeedbackEngine._logAddExp(total, alpha[0][pLastIdx] + beta[1][sFirstIdx]);
+      }
+    }
+
+    for (var t = 1; t < frames; t++) {
+      final row = t * classes;
+      final pAlphaPrev = hasPrefix ? alpha[t - 1][pLastIdx] : negInf;
+      final blankEmit = logProbs[row + TajweedFeedbackEngine.blankId];
+
+      for (var m = 0; m < midStates; m++) {
+        final emit = m.isEven ? blankEmit : logProbs[row + altWin[m >> 1]];
+        var acc = prev[m];
+        if (m >= 1) {
+          acc = TajweedFeedbackEngine._logAddExp(acc, prev[m - 1]);
+        } else if (hasPrefix) {
+          // m == 0 (b_L) reachable from pLast
+          acc = TajweedFeedbackEngine._logAddExp(acc, pAlphaPrev);
+        }
+        if (m >= 2 && m.isOdd && altWin[m >> 1] != altWin[(m >> 1) - 1]) {
+          acc = TajweedFeedbackEngine._logAddExp(acc, prev[m - 2]);
+        } else if (m == 1 && skipPrefixToFirstAlt) {
+          // altWin[0] reachable directly from pLast skipping b_L
+          acc = TajweedFeedbackEngine._logAddExp(acc, pAlphaPrev);
+        }
+        curr[m] = acc + emit;
+      }
+
+      if (hasSuffix && t + 1 < frames) {
+        final sBetaNext = beta[t + 1][sFirstIdx];
+        total = TajweedFeedbackEngine._logAddExp(total, curr[midStates - 1] + sBetaNext);
+        if (skipLastAltToSuffix) {
+          total = TajweedFeedbackEngine._logAddExp(total, curr[midStates - 2] + sBetaNext);
+        }
+        if (skipEmptyToSuffix) {
+          total = TajweedFeedbackEngine._logAddExp(total, alpha[t][pLastIdx] + sBetaNext);
+        }
+      }
+
+      final tmp = prev;
+      prev = curr;
+      curr = tmp;
+    }
+
+    // End of sequence at frame `frames - 1` when no suffix remains.
+    if (!hasSuffix) {
+      total = TajweedFeedbackEngine._logAddExp(total, prev[midStates - 1]);
+      if (L > 0) {
+        total = TajweedFeedbackEngine._logAddExp(total, prev[midStates - 2]);
+      } else if (hasPrefix) {
+        total = TajweedFeedbackEngine._logAddExp(total, alpha[frames - 1][pLastIdx]);
+      }
+    }
+
+    return total;
   }
 }
 

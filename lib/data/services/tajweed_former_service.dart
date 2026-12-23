@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -438,18 +439,25 @@ class TajweedFormerService {
           ),
     };
 
-    return TajweedFeedbackEngine.evaluate(
-      input: EngineInput(
-        units: ayahUnits.units,
-        words: wordIndices,
-        lengthening: lengthening,
-        geminate: geminate,
+    final input = EngineInput(
+      units: ayahUnits.units,
+      words: wordIndices,
+      lengthening: lengthening,
+      geminate: geminate,
+    );
+    final calJson = cal.json;
+
+    // Run CTC forward-backward + calibrated scoring off the Flutter UI thread
+    // so animations, word chips, and live audio remain silky smooth at 60 FPS.
+    return Isolate.run(
+      () => TajweedFeedbackEngine.evaluate(
+        input: input,
+        heads: headMatrices,
+        calibrationJson: calJson,
+        context: ctx,
+        preset: preset,
+        optIn: optIn,
       ),
-      heads: headMatrices,
-      calibrationJson: cal.json,
-      context: ctx,
-      preset: preset,
-      optIn: optIn,
     );
   }
 
