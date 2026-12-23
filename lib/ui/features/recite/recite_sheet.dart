@@ -75,6 +75,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   StreamSubscription<AsrTranscriptEvent>? _transcriptSub;
   StreamSubscription<double>? _levelSub;
   StreamSubscription<bool>? _speakingSub;
+  StreamSubscription<bool>? _decodingSub;
   StreamSubscription<String>? _errorSub;
 
   _ReciteStage _stage = _ReciteStage.checking;
@@ -85,10 +86,13 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   int _dlTotal = RecitationModelService.expectedModelBytes;
   double _micLevel = 0.0;
   bool _isSpeaking = false;
+  bool _isDecoding = false;
   int _lastLatencyMs = 0;
   int _lastChunkMs = 0;
   String _lastVadSource = 'energy';
   String _lastRawText = '';
+  String _livePreviewText = '';
+  String _sessionTranscriptLog = '';
   bool _showDiagnostics = false;
   bool _hideText = true;
   int? _selectedBranchIdx; // null == full Surah
@@ -137,6 +141,9 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     _speakingSub = _asr.speakingStream.listen((sp) {
       if (mounted) setState(() => _isSpeaking = sp);
     });
+    _decodingSub = _asr.decodingStream.listen((dec) {
+      if (mounted) setState(() => _isDecoding = dec);
+    });
     _errorSub = _asr.errorStream.listen((err) {
       if (mounted) setState(() => _liveEngineError = err);
     });
@@ -180,19 +187,19 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     _sessionSaved = false;
     _showResults = false;
     _savedNextReviewDays = null;
+    _livePreviewText = '';
+    _sessionTranscriptLog = '';
+    _lastRawText = '';
+    _liveEngineError = null;
     _verseKeys.clear();
   }
 
   void _scheduleCompletionReveal(RecitationEvaluation completed) {
     unawaited(_persistCompletionIfNeeded(completed));
-    if (_asr.isRecording) {
-      HapticFeedback.mediumImpact();
-      unawaited(_asr.stopListening(flushFinal: false).then((_) {
-        if (mounted) setState(() {});
-      }));
-    }
-    // Never abruptly hide the final ayah! Keep the completed ayah visible with
-    // a bold «عرض النتيجة» button so the learner reviews it and taps when ready.
+    HapticFeedback.mediumImpact();
+    // Do NOT kill the mic mid-breath here — let any trailing spoken word arrive
+    // and be audited against the end of the ayah. Mic stops cleanly when user
+    // taps «عرض النتيجة» or «إيقاف».
   }
 
   Future<void> _persistCompletionIfNeeded(RecitationEvaluation completed) async {
@@ -286,20 +293,40 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
 
   void _onTranscript(AsrTranscriptEvent ev) {
     if (!mounted || _showResults) return;
+    if (!ev.isFinal) {
+      // Strictly keep rolling live speech inside the bottom «ما أسمعه الآن» box!
+      // NEVER reveal or flash unverified words inside the mushaf grid above.
+      if (ev.text.isNotEmpty) {
+        setState(() {
+          _livePreviewText = ev.text;
+          _lastLatencyMs = ev.latencyMs;
+          _lastChunkMs = ev.chunkMs;
+          _lastVadSource = ev.vadSource;
+          _lastRawText = ev.text;
+        });
+      }
+      return;
+    }
+
     final prevCorrect = _eval.correctCount;
     final prevWrong = _eval.wrongAttemptsCount;
-    final next = ev.isFinal
-        ? _aligner.commitTranscript(ev.text)
-        : _aligner.previewTranscript(ev.text);
-    if (ev.isFinal) {
-      if (next.wrongAttemptsCount > prevWrong) {
-        HapticFeedback.heavyImpact();
-      } else if (next.correctCount > prevCorrect || next.cursor > _eval.cursor) {
-        HapticFeedback.selectionClick();
-      }
+    final next = _aligner.commitTranscript(ev.text);
+    if (next.wrongAttemptsCount > prevWrong || next.trailingWrongWords.isNotEmpty) {
+      HapticFeedback.heavyImpact();
+    } else if (next.correctCount > prevCorrect || next.cursor > _eval.cursor) {
+      HapticFeedback.selectionClick();
+    }
+    if (ev.text.isNotEmpty) {
+      final combined = _sessionTranscriptLog.isEmpty
+          ? ev.text
+          : '$_sessionTranscriptLog • ${ev.text}';
+      _sessionTranscriptLog = combined.length > 220
+          ? '…${combined.substring(combined.length - 220)}'
+          : combined;
     }
     setState(() {
       _eval = next;
+      _livePreviewText = '';
       _lastLatencyMs = ev.latencyMs;
       _lastChunkMs = ev.chunkMs;
       _lastVadSource = ev.vadSource;
@@ -310,7 +337,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       _lastScrolledVerse = activeVerse;
       _scrollToVerse(activeVerse);
     }
-    if (ev.isFinal && next.isComplete) {
+    if (next.isComplete) {
       _scheduleCompletionReveal(next);
     }
   }
@@ -401,6 +428,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     _transcriptSub?.cancel();
     _levelSub?.cancel();
     _speakingSub?.cancel();
+    _decodingSub?.cancel();
     _errorSub?.cancel();
     _scrollCtrl.dispose();
     unawaited(_asr.dispose());
@@ -1016,69 +1044,10 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                   },
                 ),
         ),
-        // Always-visible compact live mic status bar while listening
-        if (_asr.isRecording && !_showResults)
-          Container(
-            margin: const EdgeInsets.fromLTRB(14, 2, 14, 4),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: p.bgElevated.withValues(alpha: p.isDark ? 0.65 : 0.85),
-              borderRadius: AtlasRadii.mdBorder,
-              border: Border.all(
-                color: _isSpeaking
-                    ? p.brandAccent.withValues(alpha: 0.65)
-                    : p.borderSubtle,
-              ),
-            ),
-            child: Row(
-              children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 140),
-                  width: 9,
-                  height: 9,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _isSpeaking
-                        ? const Color(0xFF2E7D5B)
-                        : p.brandAccent.withValues(alpha: 0.7),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  _isSpeaking ? 'أسمع صوتك الآن...' : 'بانتظار صوتك...',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: _isSpeaking ? const Color(0xFF2E7D5B) : p.textSecondary,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: AtlasRadii.pillBorder,
-                    child: LinearProgressIndicator(
-                      value: _micLevel.clamp(0.04, 1.0),
-                      minHeight: 5,
-                      backgroundColor: p.borderSubtle.withValues(alpha: 0.4),
-                      valueColor: AlwaysStoppedAnimation(
-                        _isSpeaking ? const Color(0xFF2E7D5B) : p.brandAccent,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  '${formatNum(_eval.cursor)}/${formatNum(_eval.words.length)}',
-                  textDirection: TextDirection.ltr,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: p.brandAccent,
-                  ),
-                ),
-              ],
-            ),
-          ),
+        // Always-visible docked «ما أسمعه الآن» live transcript & mic panel.
+        // Shows EXACTLY what the system is listening to and what it thinks was
+        // said through the very last breath (never hidden on retry/repeat/complete!).
+        if (!_showResults) _buildLiveListeningPanel(),
         // Real error banner if microphone or native ASR engine throws
         if (_liveEngineError != null && !_showResults)
           Container(
@@ -1150,11 +1119,15 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                 : isSkip
                     ? Icons.skip_next_rounded
                     : Icons.error_outline_rounded;
-            final msg = isJump
-                ? 'انتقلت إلى الآية ${formatNum(_eval.jumpedToVerse ?? 0)} — ارجع إلى الآية ${formatNum(_eval.activeVerseNumber ?? 0)}'
-                : isSkip
-                    ? 'تجاوزت كلمة — ارجع للمربع المحدّد (سمعت: «${_eval.lastWrongHeard}»)'
-                    : 'أعد الكلمة الصحيحة • سمعت: «${_eval.lastWrongHeard}»';
+            final sim = _eval.lastWrongSimilarity;
+            final simNote = sim != null ? ' • تطابق ${formatNum(sim)}%' : '';
+            final msg = _eval.trailingWrongWords.isNotEmpty
+                ? 'كلمة زائدة بعد آخر الآية: «${_eval.lastWrongHeard}»'
+                : isJump
+                    ? 'انتقلت إلى الآية ${formatNum(_eval.jumpedToVerse ?? 0)} — ارجع إلى الآية ${formatNum(_eval.activeVerseNumber ?? 0)}'
+                    : isSkip
+                        ? 'تجاوزت كلمة — ارجع للمربع المحدّد (سمعت: «${_eval.lastWrongHeard}»)'
+                        : 'أعد الكلمة الصحيحة • سمعت: «${_eval.lastWrongHeard}»$simNote';
             return Container(
               margin: const EdgeInsets.fromLTRB(14, 0, 14, 6),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -1227,37 +1200,6 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                 ),
               ],
             ),
-          )
-        else if (_eval.lastHeardText.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-            child: Row(
-              children: [
-                Icon(Icons.hearing_rounded, size: 13.5, color: p.textMuted),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    _eval.lastHeardText,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AtlasTypography.caption(p.textMuted),
-                  ),
-                ),
-                Text(
-                  '${formatNum(_eval.cursor)}/${formatNum(_eval.words.length)}',
-                  textDirection: TextDirection.ltr,
-                  style: AtlasTypography.caption(p.brandAccent),
-                ),
-                if (_lastLatencyMs > 0) ...[
-                  const SizedBox(width: 6),
-                  Text(
-                    '${_lastLatencyMs}ms',
-                    textDirection: TextDirection.ltr,
-                    style: AtlasTypography.caption(p.textMuted.withValues(alpha: 0.7)),
-                  ),
-                ],
-              ],
-            ),
           ),
         // Bottom tactile mic controls
         Container(
@@ -1315,7 +1257,12 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                           minimumSize: const Size.fromHeight(48),
                           shape: RoundedRectangleBorder(borderRadius: AtlasRadii.pillBorder),
                         ),
-                        onPressed: () => setState(() => _showResults = true),
+                        onPressed: () async {
+                          if (_asr.isRecording) {
+                            await _asr.stopListening(flushFinal: false);
+                          }
+                          if (mounted) setState(() => _showResults = true);
+                        },
                         icon: const Icon(Icons.emoji_events_rounded, size: 20),
                         label: const Text(
                           'عرض النتيجة',
@@ -1369,6 +1316,157 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildLiveListeningPanel() {
+    final red = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFC04A3F);
+    final green = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1E6B4B);
+    final hasPreview = _livePreviewText.isNotEmpty;
+    final hasHistory = _sessionTranscriptLog.isNotEmpty;
+    final statusColor = _eval.needsRetry
+        ? red
+        : _isSpeaking
+            ? green
+            : _isDecoding
+                ? p.brandAccent
+                : _asr.isRecording
+                    ? p.brandAccent
+                    : p.textMuted;
+    final statusLabel = _eval.isComplete
+        ? 'اكتملت التلاوة — راجع ما سمعته'
+        : _isSpeaking
+            ? 'أسمع صوتك الآن...'
+            : _isDecoding
+                ? 'جارٍ التحليل...'
+                : _asr.isRecording
+                    ? 'بانتظار صوتك...'
+                    : 'ما سمعه المحرّك';
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 2, 12, 6),
+      padding: const EdgeInsets.fromLTRB(10, 7, 10, 8),
+      decoration: BoxDecoration(
+        color: p.bgElevated.withValues(alpha: p.isDark ? 0.68 : 0.88),
+        borderRadius: AtlasRadii.mdBorder,
+        border: Border.all(
+          color: _eval.needsRetry
+              ? red.withValues(alpha: 0.55)
+              : (_isSpeaking ? green.withValues(alpha: 0.55) : p.borderSubtle),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 140),
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: statusColor),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                statusLabel,
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: statusColor),
+              ),
+              if (_asr.isRecording) ...[
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: AtlasRadii.pillBorder,
+                    child: LinearProgressIndicator(
+                      value: _micLevel.clamp(0.04, 1.0),
+                      minHeight: 4,
+                      backgroundColor: p.borderSubtle.withValues(alpha: 0.35),
+                      valueColor: AlwaysStoppedAnimation(statusColor),
+                    ),
+                  ),
+                ),
+              ] else
+                const Spacer(),
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                decoration: BoxDecoration(
+                  color: p.bgSurface,
+                  borderRadius: AtlasRadii.pillBorder,
+                  border: Border.all(color: p.borderSubtle),
+                ),
+                child: Text(
+                  _asr.activeVadLabel,
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(fontSize: 9.2, fontWeight: FontWeight.w700, color: p.textMuted),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                '${formatNum(_eval.cursor)}/${formatNum(_eval.words.length)}',
+                textDirection: TextDirection.ltr,
+                style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: p.brandAccent),
+              ),
+              if (_lastLatencyMs > 0) ...[
+                const SizedBox(width: 5),
+                Text(
+                  '${_lastLatencyMs}ms',
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(fontSize: 9.5, color: p.textMuted),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 5),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+            decoration: BoxDecoration(
+              color: p.bgSurface.withValues(alpha: p.isDark ? 0.55 : 0.78),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: p.borderSubtle.withValues(alpha: 0.65)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (hasPreview)
+                  Text(
+                    'الآن: $_livePreviewText',
+                    textDirection: TextDirection.rtl,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.2,
+                      fontWeight: FontWeight.w700,
+                      color: p.brandAccent,
+                    ),
+                  ),
+                if (hasHistory)
+                  Text(
+                    _sessionTranscriptLog,
+                    textDirection: TextDirection.rtl,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11.8,
+                      height: 1.45,
+                      color: _eval.needsRetry ? red : p.textPrimary,
+                    ),
+                  )
+                else if (!hasPreview)
+                  Text(
+                    _asr.isRecording
+                        ? 'تكلّم الآن — سيظهر هنا حرفيًا ما يسمعه المحرّك...'
+                        : 'اضغط «ابدأ التسميع» ليظهر هنا ما يسمعه المحرّك لحظة بلحظة',
+                    textDirection: TextDirection.rtl,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11.2, color: p.textMuted),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
