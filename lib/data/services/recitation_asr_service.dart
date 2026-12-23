@@ -14,11 +14,19 @@ class AsrTranscriptEvent {
     required this.text,
     required this.isFinal,
     required this.latencyMs,
+    this.chunkMs = 0,
+    this.vadSource = 'energy',
   });
 
   final String text;
   final bool isFinal;
   final int latencyMs;
+
+  /// Actual spoken audio duration decoded (in milliseconds).
+  final int chunkMs;
+
+  /// `'silero'` or `'energy'` — useful for live hardware diagnostics.
+  final String vadSource;
 }
 
 class _WorkerInitArgs {
@@ -38,6 +46,7 @@ class _WorkerInitArgs {
 }
 
 const int _kVadWindowSamples = 512; // 32 ms @ 16 kHz (required by Silero VAD)
+const int _kMinVadSegmentSamples = 2560; // 160 ms (keeps short words like قُلْ، فِي، مِنْ!)
 const int _kWorkerPadSamples = 2400; // 150 ms zero-pad before/after helps edge phonemes
 
 Float32List _workerPadForCtc(Float32List raw) {
@@ -67,7 +76,11 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     );
     recognizer = sherpa_onnx.OfflineRecognizer(config);
 
-    // Best-effort neural Silero VAD inside the same worker Isolate (zero UI FFI).
+    // Neural Silero VAD inside the worker Isolate (zero UI-thread FFI).
+    // Tuned for slow tartil, Madd elongations, and softer phone mics:
+    // - threshold: 0.40 (better recall on soft consonants/vowels)
+    // - minSilenceDuration: 1.20 s (protects Madd Lazim & calm breaths!)
+    // - minSpeechDuration: 0.16 s (keeps short words like قُلْ / لَمْ)
     final vp = args.vadPath;
     if (vp != null && vp.isNotEmpty) {
       try {
@@ -75,11 +88,11 @@ void _asrWorkerMain(_WorkerInitArgs args) {
           config: sherpa_onnx.VadModelConfig(
             sileroVad: sherpa_onnx.SileroVadModelConfig(
               model: vp,
-              threshold: 0.45,
-              minSilenceDuration: 0.72, // protects Madd elongations
-              minSpeechDuration: 0.25,
+              threshold: 0.40,
+              minSilenceDuration: 1.20,
+              minSpeechDuration: 0.16,
               windowSize: _kVadWindowSamples,
-              maxSpeechDuration: 22.0,
+              maxSpeechDuration: 24.0,
             ),
             sampleRate: 16000,
             numThreads: 1,
@@ -103,7 +116,13 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     return;
   }
 
-  void decodeAndReply(Float32List samples, {required int id, required bool isFinal}) {
+  void decodeAndReply(
+    Float32List samples, {
+    required int id,
+    required bool isFinal,
+    required int chunkMs,
+    required String vadSource,
+  }) {
     final rec = recognizer;
     if (rec == null) return;
     final sw = Stopwatch()..start();
@@ -120,6 +139,8 @@ void _asrWorkerMain(_WorkerInitArgs args) {
         'text': rawText,
         'isFinal': isFinal,
         'latencyMs': sw.elapsedMilliseconds,
+        'chunkMs': chunkMs,
+        'vadSource': vadSource,
       });
     } catch (e) {
       sw.stop();
@@ -129,6 +150,8 @@ void _asrWorkerMain(_WorkerInitArgs args) {
         'text': '',
         'isFinal': isFinal,
         'latencyMs': sw.elapsedMilliseconds,
+        'chunkMs': chunkMs,
+        'vadSource': vadSource,
         'error': e.toString(),
       });
     } finally {
@@ -142,12 +165,15 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     while (!v.isEmpty()) {
       final seg = v.front();
       v.pop();
-      if (seg.samples.length >= 4800) { // >= 300 ms
+      if (seg.samples.length >= _kMinVadSegmentSamples) {
         vadFinalSeq++;
+        final chunkMs = (seg.samples.length * 1000) ~/ 16000;
         decodeAndReply(
           _workerPadForCtc(seg.samples),
           id: 1000000 + vadFinalSeq,
           isFinal: true,
+          chunkMs: chunkMs,
+          vadSource: 'silero',
         );
       }
     }
@@ -207,28 +233,37 @@ void _asrWorkerMain(_WorkerInitArgs args) {
       return;
     }
     if (cmd == 'decode') {
+      final samples = msg['samples'] as Float32List;
+      final rawMs = ((msg['chunkMs'] as num?)?.toInt()) ?? ((samples.length * 1000) ~/ 16000);
       decodeAndReply(
-        msg['samples'] as Float32List,
+        samples,
         id: msg['id'] as int,
         isFinal: msg['isFinal'] as bool,
+        chunkMs: rawMs,
+        vadSource: (msg['vadSource'] as String?) ?? 'energy',
       );
     }
   });
 }
 
-/// On-device streaming microphone + adaptive-VAD + `sherpa_onnx` Zipformer CTC
-/// engine powered by `Abdou/quran-asr-small` (MIT, 34.4 MB int8 ONNX).
+/// On-device streaming microphone + neural Silero VAD + `sherpa_onnx` Zipformer
+/// CTC engine powered by `Abdou/quran-asr-small` (MIT, 34.4 MB int8 ONNX).
 ///
-/// Runs all neural inference inside a dedicated background Dart `Isolate` so
-/// Flutter stays locked at 60/120 fps. Zero audio ever leaves the device.
+/// Key accuracy improvements:
+/// - **Raw PCM16 capture** (`autoGain: false, echoCancel: false, noiseSuppress: false`)
+///   so Android/MediaTek VoIP DSP never strips sustained Madd or Ghunnah vowels!
+/// - **Strict Hifz mode**: disables speculative rolling reveals by default so
+///   words unlock ONLY on clean, finalized speech segments.
+/// - **160 ms min segment / 1.20 s pause commit**: keeps short words (`قُلْ`, `فِي`)
+///   while protecting calm *tartil* breaths and Madd holds.
 class RecitationAsrService {
   static const int sampleRate = 16000;
   static const int _preRollSamples = 4800; // 300 ms pre-roll so first letter never clips
-  static const int _minUtteranceSamples = 5600; // 350 ms minimum speech for responsive tracking
-  static const int _pauseSamplesToCommit = 11520; // 720 ms silence commits phrase cleanly (protects Madd)
-  static const int _maxUtteranceSamples = 352000; // 22 s safety split
-  static const int _previewIntervalMs = 520; // Snappy live word-by-word preview
-  static const int _ctcSilencePadSamples = 2400; // 150 ms zero-pad before/after helps edge phonemes
+  static const int _minUtteranceSamples = 2560; // 160 ms keeps short Quranic words
+  static const int _pauseSamplesToCommit = 19200; // 1.20 s silence protects Madd & breaths
+  static const int _maxUtteranceSamples = 384000; // 24 s safety split
+  static const int _previewIntervalMs = 900;
+  static const int _ctcSilencePadSamples = 2400; // 150 ms zero-pad before/after
 
   final AudioRecorder _recorder = AudioRecorder();
   Isolate? _isolate;
@@ -240,29 +275,43 @@ class RecitationAsrService {
   bool _usesSileroVad = false;
   bool _isRecording = false;
   bool _sileroSpeaking = false;
+  bool _enableRollingPreviews = false;
+  bool _useHardwareDsp = false;
   int _activeDecodes = 0;
   int _seq = 0;
   int _lastFinalDispatchedId = 0;
   int _finalGeneration = 0;
   final Map<int, int> _previewGenById = {};
 
-  // Adaptive energy VAD buffers (also doubles as live preview buffer when Silero VAD runs!)
+  // Fallback energy VAD buffers
   final List<double> _preRoll = [];
   final List<double> _utterance = [];
   bool _inSpeech = false;
   int _silentSamples = 0;
-  double _noiseFloor = 0.008;
+  double _noiseFloor = 0.006;
+  double _lastRmsDb = -90.0;
   int _lastPreviewWallMs = 0;
-  int _pendingByte = -1; // Handles odd-length PCM16 chunk boundaries cleanly
+  int _pendingByte = -1;
 
   final _transcriptCtrl = StreamController<AsrTranscriptEvent>.broadcast();
   final _levelCtrl = StreamController<double>.broadcast();
+  final _speakingCtrl = StreamController<bool>.broadcast();
 
   Stream<AsrTranscriptEvent> get transcriptStream => _transcriptCtrl.stream;
   Stream<double> get micLevelStream => _levelCtrl.stream;
+  Stream<bool> get speakingStream => _speakingCtrl.stream;
   bool get isModelLoaded => _isModelLoaded;
   bool get usesSileroVad => _usesSileroVad;
   bool get isRecording => _isRecording;
+  bool get isSpeechDetected => _usesSileroVad ? _sileroSpeaking : _inSpeech;
+  double get lastRmsDb => _lastRmsDb;
+  bool get enableRollingPreviews => _enableRollingPreviews;
+  bool get useHardwareDsp => _useHardwareDsp;
+
+  void setStrictOptions({bool enableRollingPreviews = false, bool useHardwareDsp = false}) {
+    _enableRollingPreviews = enableRollingPreviews;
+    _useHardwareDsp = useHardwareDsp;
+  }
 
   /// Loads `Abdou/quran-asr-small` (and optional `silero_vad.onnx`) inside a background Isolate.
   Future<void> loadModel(RecitationModelPaths paths, {int numThreads = 2}) async {
@@ -287,12 +336,14 @@ class RecitationAsrService {
         }
       } else if (type == 'vadState') {
         final nowSpeaking = msg['detected'] == true;
-        if (_sileroSpeaking && !nowSpeaking) {
-          // Silero ended the utterance -> clear preview buffer so next phrase starts clean.
-          _utterance.clear();
-          _inSpeech = false;
+        if (_sileroSpeaking != nowSpeaking) {
+          _sileroSpeaking = nowSpeaking;
+          if (!_speakingCtrl.isClosed) _speakingCtrl.add(nowSpeaking);
+          if (!nowSpeaking) {
+            _utterance.clear();
+            _inSpeech = false;
+          }
         }
-        _sileroSpeaking = nowSpeaking;
       } else if (type == 'result') {
         final isFinal = msg['isFinal'] == true;
         final id = (msg['id'] as num?)?.toInt() ?? 0;
@@ -306,18 +357,21 @@ class RecitationAsrService {
           _finalGeneration++;
         }
         if (isFinal && _usesSileroVad) {
-          // Clear rolling preview buffer on authoritative Silero commit.
           _utterance.clear();
           _preRoll.clear();
           _inSpeech = false;
         }
         final text = (msg['text'] as String?) ?? '';
         final latencyMs = (msg['latencyMs'] as num?)?.toInt() ?? 0;
+        final chunkMs = (msg['chunkMs'] as num?)?.toInt() ?? 0;
+        final vadSource = (msg['vadSource'] as String?) ?? 'energy';
         if (!_transcriptCtrl.isClosed && (text.isNotEmpty || isFinal)) {
           _transcriptCtrl.add(AsrTranscriptEvent(
             text: text,
             isFinal: isFinal,
             latencyMs: latencyMs,
+            chunkMs: chunkMs,
+            vadSource: vadSource,
           ));
         }
       }
@@ -337,8 +391,7 @@ class RecitationAsrService {
     await ready.future.timeout(const Duration(seconds: 25));
   }
 
-  /// Requests microphone permission and begins live 16 kHz PCM16 streaming.
-  /// Returns `false` if microphone permission was denied.
+  /// Requests microphone permission and begins live **raw 16 kHz PCM16** streaming.
   Future<bool> startListening() async {
     if (!_isModelLoaded) {
       throw StateError('ASR model must be loaded before listening.');
@@ -353,21 +406,24 @@ class RecitationAsrService {
     _inSpeech = false;
     _sileroSpeaking = false;
     _silentSamples = 0;
-    _noiseFloor = 0.008;
+    _noiseFloor = 0.006;
+    _lastRmsDb = -90.0;
     _lastPreviewWallMs = 0;
     _pendingByte = -1;
     if (_usesSileroVad) {
       _workerPort?.send({'cmd': 'vadReset'});
     }
 
+    // Raw mic capture (`autoGain/echoCancel/noiseSuppress = false` by default):
+    // preserves sustained Madd, Ghunnah, Qalqalah, and soft consonants intact!
     final stream = await _recorder.startStream(
-      const RecordConfig(
+      RecordConfig(
         encoder: AudioEncoder.pcm16bits,
         sampleRate: sampleRate,
         numChannels: 1,
-        autoGain: true,
-        echoCancel: true,
-        noiseSuppress: true,
+        autoGain: _useHardwareDsp,
+        echoCancel: _useHardwareDsp,
+        noiseSuppress: _useHardwareDsp,
       ),
     );
 
@@ -380,8 +436,29 @@ class RecitationAsrService {
     return true;
   }
 
-  /// Stops microphone streaming and flushes any trailing voiced phrase so the
-  /// learner's final words are always evaluated.
+  /// Manually flushes any currently buffered speech segment immediately without
+  /// stopping the microphone (great when user wants instant check after pausing).
+  void commitNow() {
+    if (!_isRecording) return;
+    if (_usesSileroVad) {
+      _workerPort?.send({'cmd': 'vadFlush'});
+    } else if (_inSpeech && _utterance.length >= _minUtteranceSamples) {
+      final chunkMs = (_utterance.length * 1000) ~/ sampleRate;
+      _dispatchDecode(
+        _padForCtc(_utterance),
+        isFinal: true,
+        chunkMs: chunkMs,
+        vadSource: 'energy',
+      );
+      _utterance.clear();
+      _preRoll.clear();
+      _inSpeech = false;
+      _silentSamples = 0;
+      if (!_speakingCtrl.isClosed) _speakingCtrl.add(false);
+    }
+  }
+
+  /// Stops microphone streaming and flushes any trailing voiced phrase.
   Future<void> stopListening({bool flushFinal = true}) async {
     if (!_isRecording) return;
     _isRecording = false;
@@ -395,7 +472,13 @@ class RecitationAsrService {
       if (_usesSileroVad) {
         _workerPort?.send({'cmd': 'vadFlush'});
       } else if (_inSpeech && _utterance.length >= _minUtteranceSamples) {
-        _dispatchDecode(_padForCtc(_utterance), isFinal: true);
+        final chunkMs = (_utterance.length * 1000) ~/ sampleRate;
+        _dispatchDecode(
+          _padForCtc(_utterance),
+          isFinal: true,
+          chunkMs: chunkMs,
+          vadSource: 'energy',
+        );
       }
     }
     _preRoll.clear();
@@ -403,13 +486,13 @@ class RecitationAsrService {
     _inSpeech = false;
     _sileroSpeaking = false;
     _silentSamples = 0;
+    if (!_speakingCtrl.isClosed) _speakingCtrl.add(false);
     if (!_levelCtrl.isClosed) _levelCtrl.add(0.0);
   }
 
   void _onPcmBytes(Uint8List rawBytes) {
     if (!_isRecording || rawBytes.isEmpty) return;
 
-    // Handle odd trailing byte across chunk boundaries.
     Uint8List aligned;
     if (_pendingByte >= 0) {
       aligned = Uint8List(rawBytes.length + 1);
@@ -436,49 +519,59 @@ class RecitationAsrService {
     }
 
     final rms = math.sqrt(sumSq / nSamples);
-    final normalizedLevel = ((rms - 0.004) / 0.14).clamp(0.0, 1.0);
+    _lastRmsDb = rms > 1e-5 ? (20.0 * (math.log(rms) / math.ln10)) : -90.0;
+    final normalizedLevel = ((rms - 0.003) / 0.14).clamp(0.0, 1.0);
     if (!_levelCtrl.isClosed) _levelCtrl.add(normalizedLevel);
 
-    // Primary path: feed every frame directly into neural Silero VAD inside the worker
-    // while maintaining a lightweight rolling preview buffer for snappy live word glow!
+    // Primary path: feed every frame cleanly into neural Silero VAD inside the worker.
+    // In Strict Hifz mode, rolling previews stay OFF so words only unlock on
+    // verified finalized commits (zero premature reveal or preview/final races!).
     if (_usesSileroVad) {
       _workerPort?.send({'cmd': 'vadChunk', 'samples': chunk});
-      if (!_inSpeech) {
-        _preRoll.addAll(chunk);
-        if (_preRoll.length > _preRollSamples) {
-          _preRoll.removeRange(0, _preRoll.length - _preRollSamples);
-        }
-        if (_sileroSpeaking || rms > math.max(0.018, _noiseFloor * 3.0)) {
-          _inSpeech = true;
-          _utterance
-            ..clear()
-            ..addAll(_preRoll);
-          _lastPreviewWallMs = DateTime.now().millisecondsSinceEpoch;
-        }
-      } else {
-        _utterance.addAll(chunk);
-        if (_utterance.length > _maxUtteranceSamples) {
-          _utterance.removeRange(0, _utterance.length - _maxUtteranceSamples);
-        }
-        final now = DateTime.now().millisecondsSinceEpoch;
-        if (_sileroSpeaking &&
-            _activeDecodes == 0 &&
-            _utterance.length >= _minUtteranceSamples &&
-            (now - _lastPreviewWallMs) >= _previewIntervalMs) {
-          _lastPreviewWallMs = now;
-          _dispatchDecode(_padForCtc(_utterance), isFinal: false);
+      if (_enableRollingPreviews) {
+        if (!_inSpeech) {
+          _preRoll.addAll(chunk);
+          if (_preRoll.length > _preRollSamples) {
+            _preRoll.removeRange(0, _preRoll.length - _preRollSamples);
+          }
+          if (_sileroSpeaking) {
+            _inSpeech = true;
+            _utterance
+              ..clear()
+              ..addAll(_preRoll);
+            _lastPreviewWallMs = DateTime.now().millisecondsSinceEpoch;
+          }
+        } else {
+          _utterance.addAll(chunk);
+          if (_utterance.length > _maxUtteranceSamples) {
+            _utterance.removeRange(0, _utterance.length - _maxUtteranceSamples);
+          }
+          final now = DateTime.now().millisecondsSinceEpoch;
+          if (_sileroSpeaking &&
+              _activeDecodes == 0 &&
+              _utterance.length >= _minUtteranceSamples &&
+              (now - _lastPreviewWallMs) >= _previewIntervalMs) {
+            _lastPreviewWallMs = now;
+            final chunkMs = (_utterance.length * 1000) ~/ sampleRate;
+            _dispatchDecode(
+              _padForCtc(_utterance),
+              isFinal: false,
+              chunkMs: chunkMs,
+              vadSource: 'silero',
+            );
+          }
         }
       }
       return;
     }
 
-    // Fallback path: adaptive energy VAD when Silero VAD isn't downloaded yet.
-    final speechThresh = math.max(0.015, _noiseFloor * 3.0);
+    // Fallback path: adaptive energy VAD when Silero VAD isn't available.
+    final speechThresh = math.max(0.012, _noiseFloor * 2.8);
     final isVoiced = rms > speechThresh;
     if (!isVoiced) {
       _noiseFloor = (_noiseFloor * 0.94) + (rms * 0.06);
-      if (_noiseFloor < 0.004) _noiseFloor = 0.004;
-      if (_noiseFloor > 0.025) _noiseFloor = 0.025;
+      if (_noiseFloor < 0.003) _noiseFloor = 0.003;
+      if (_noiseFloor > 0.020) _noiseFloor = 0.020;
     }
 
     if (!_inSpeech) {
@@ -489,6 +582,7 @@ class RecitationAsrService {
       if (isVoiced) {
         _inSpeech = true;
         _silentSamples = 0;
+        if (!_speakingCtrl.isClosed) _speakingCtrl.add(true);
         _utterance
           ..clear()
           ..addAll(_preRoll);
@@ -497,7 +591,6 @@ class RecitationAsrService {
       return;
     }
 
-    // Active speech chunk accumulation
     _utterance.addAll(chunk);
     if (isVoiced) {
       _silentSamples = 0;
@@ -505,27 +598,41 @@ class RecitationAsrService {
       _silentSamples += nSamples;
     }
 
-    final now = DateTime.now().millisecondsSinceEpoch;
     final shouldCommitPause = _silentSamples >= _pauseSamplesToCommit;
     final shouldCommitMax = _utterance.length >= _maxUtteranceSamples;
 
     if (shouldCommitPause || shouldCommitMax) {
       if (_utterance.length >= _minUtteranceSamples) {
-        _dispatchDecode(_padForCtc(_utterance), isFinal: true);
+        final chunkMs = (_utterance.length * 1000) ~/ sampleRate;
+        _dispatchDecode(
+          _padForCtc(_utterance),
+          isFinal: true,
+          chunkMs: chunkMs,
+          vadSource: 'energy',
+        );
       }
       _utterance.clear();
       _preRoll.clear();
       _inSpeech = false;
       _silentSamples = 0;
+      if (!_speakingCtrl.isClosed) _speakingCtrl.add(false);
       return;
     }
 
-    // Rolling preview while speaking (never queues behind an active decode!)
-    if (_activeDecodes == 0 &&
-        _utterance.length >= _minUtteranceSamples &&
-        (now - _lastPreviewWallMs) >= _previewIntervalMs) {
-      _lastPreviewWallMs = now;
-      _dispatchDecode(_padForCtc(_utterance), isFinal: false);
+    if (_enableRollingPreviews) {
+      final now = DateTime.now().millisecondsSinceEpoch;
+      if (_activeDecodes == 0 &&
+          _utterance.length >= _minUtteranceSamples &&
+          (now - _lastPreviewWallMs) >= _previewIntervalMs) {
+        _lastPreviewWallMs = now;
+        final chunkMs = (_utterance.length * 1000) ~/ sampleRate;
+        _dispatchDecode(
+          _padForCtc(_utterance),
+          isFinal: false,
+          chunkMs: chunkMs,
+          vadSource: 'energy',
+        );
+      }
     }
   }
 
@@ -537,7 +644,12 @@ class RecitationAsrService {
     return out;
   }
 
-  void _dispatchDecode(Float32List samples, {required bool isFinal}) {
+  void _dispatchDecode(
+    Float32List samples, {
+    required bool isFinal,
+    required int chunkMs,
+    required String vadSource,
+  }) {
     final port = _workerPort;
     if (port == null) return;
     final nextId = ++_seq;
@@ -552,6 +664,8 @@ class RecitationAsrService {
       'id': nextId,
       'samples': samples,
       'isFinal': isFinal,
+      'chunkMs': chunkMs,
+      'vadSource': vadSource,
     });
   }
 
@@ -576,5 +690,6 @@ class RecitationAsrService {
     await _recorder.dispose();
     await _transcriptCtrl.close();
     await _levelCtrl.close();
+    await _speakingCtrl.close();
   }
 }
