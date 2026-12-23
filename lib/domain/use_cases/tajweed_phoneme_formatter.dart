@@ -339,6 +339,24 @@ enum PlaceStatus {
   earlierAyah,
 }
 
+class RetrySpanMatch {
+  const RetrySpanMatch({
+    required this.startWordIdx,
+    required this.similarity,
+    required this.distance,
+    required this.reachedEnd,
+    required this.followedWordCount,
+    required this.wordBreakTokenIndices,
+  });
+
+  final int startWordIdx;
+  final double similarity;
+  final int distance;
+  final bool reachedEnd;
+  final int followedWordCount;
+  final Set<int> wordBreakTokenIndices;
+}
+
 class PlaceTrackResult {
   const PlaceTrackResult({
     required this.status,
@@ -636,6 +654,69 @@ class TajweedPlaceFollower {
       wordBreakOrigIndices: breaks,
       wordStartOrigIndex: wordStartsOrig,
     );
+  }
+
+  /// Finds the best canonical starting word index inside [ayah] when a learner
+  /// retries from the closest phrase/word before a mistake instead of repeating
+  /// the entire ayah.
+  ///
+  /// Strictly for **position tracking** (never marks right/wrong). Returns
+  /// `null` when the audio does not coherently match any suffix of the ayah.
+  RetrySpanMatch? detectRetrySpanStart({
+    required int activeAyahIdx,
+    required List<TajweedToken> tokens,
+    int? maxStartWordIdx,
+  }) {
+    if (ayahs.isEmpty || tokens.isEmpty) return null;
+    final safeIdx = activeAyahIdx.clamp(0, ayahs.length - 1);
+    final active = ayahs[safeIdx];
+    final words = _ayahWordLists(active);
+    if (words.isEmpty) return null;
+
+    final flat = <_FlatToken>[];
+    for (var i = 0; i < tokens.length; i++) {
+      final id = tokens[i].id;
+      if (_isMeaningfulToken(id)) {
+        flat.add(_FlatToken(i, id));
+      }
+    }
+    if (flat.length < 2) return null;
+
+    final upper = maxStartWordIdx == null
+        ? words.length - 1
+        : maxStartWordIdx.clamp(0, words.length - 1);
+
+    RetrySpanMatch? best;
+    for (var s = 0; s <= upper; s++) {
+      final subWords = words.sublist(s);
+      final ref = _buildRefStream(subWords);
+      if (ref.units.isEmpty) continue;
+      final al = _alignPrefix(flat, ref);
+      final sim = al.normalizedSim;
+      if (sim < 0.50) continue;
+
+      final reachedEnd = al.targetEnd >= ref.units.length - 1 ||
+          (ref.wordCount > 0 && al.targetEnd > ref.wordStarts.last);
+      // Convert local word breaks back to global token indices.
+      final candidate = RetrySpanMatch(
+        startWordIdx: s,
+        similarity: sim,
+        distance: al.distance,
+        reachedEnd: reachedEnd,
+        followedWordCount: s +
+            ref.wordStarts.where((st) => st < al.targetEnd).length,
+        wordBreakTokenIndices: al.wordBreakOrigIndices,
+      );
+
+      if (best == null ||
+          candidate.similarity > best.similarity + 0.04 ||
+          ((candidate.similarity - best.similarity).abs() <= 0.04 &&
+              candidate.startWordIdx > best.startWordIdx &&
+              s <= upper)) {
+        best = candidate;
+      }
+    }
+    return best;
   }
 
   /// Tracks the learner's live position directly from the flat `tokens[]`

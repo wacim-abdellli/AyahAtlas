@@ -263,5 +263,29 @@ void main() {
       expect(res.followedWordCount, 2);
       expect(res.reachedEnd, isFalse);
     });
+
+    test('detectRetrySpanStart locates closest restart word before a mistake in long ayah', () {
+      // Simulate Al-Baqarah 2:4 tail retry starting at word 2 (مَا أُنزِلَ مِن قَبْلِكَ)
+      final w0 = [28, 31, 24, 31, 10, 35, 26, 31];
+      final w1 = [29, 33, 2, 25, 32, 26, 36, 26, 31];
+      final w2 = [25, 34, 2, 33, 30, 12, 32, 24, 31];
+      final w3 = [25, 32, 30, 22, 31, 3, 24, 32, 23, 31];
+      final ayah4 = mkAyah(4, [w0, w1, w2, w3]);
+      final f = TajweedPlaceFollower(surahNumber: 2, ayahs: [ayah4]);
+
+      final retryIds = [...w2, ...w3];
+      final retryTokens = [
+        for (var i = 0; i < retryIds.length; i++) _tok(retryIds[i], '', i * 40),
+      ];
+      final match = f.detectRetrySpanStart(
+        activeAyahIdx: 0,
+        tokens: retryTokens,
+        maxStartWordIdx: 2,
+      );
+      expect(match, isNotNull);
+      expect(match!.startWordIdx, 2);
+      expect(match.reachedEnd, isTrue);
+      expect(match.similarity, greaterThan(0.85));
+    });
   });
 }
