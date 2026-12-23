@@ -80,6 +80,14 @@ class RecitationModelService {
 
   Future<bool> isDownloaded() async => (await getReadyModel()) != null;
 
+  /// Best-effort background backfill of `silero_vad.onnx` (`629 KB`) for users
+  /// who downloaded the Phase 1 model before neural VAD was added.
+  /// Never throws or blocks offline use.
+  Future<RecitationModelPaths> ensureVadIfMissing(RecitationModelPaths base) async {
+    if (base.vadPath != null) return base;
+    return _tryEnsureVad(base);
+  }
+
   void cancelDownload() {
     _cancelRequested = true;
   }

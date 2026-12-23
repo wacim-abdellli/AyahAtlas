@@ -16,6 +16,7 @@ class AsrTranscriptEvent {
     required this.latencyMs,
     this.chunkMs = 0,
     this.vadSource = 'energy',
+    this.error,
   });
 
   final String text;
@@ -27,6 +28,9 @@ class AsrTranscriptEvent {
 
   /// `'silero'` or `'energy'` — useful for live hardware diagnostics.
   final String vadSource;
+
+  /// Non-null if the native decoder threw an error on this chunk.
+  final String? error;
 }
 
 class _WorkerInitArgs {
@@ -77,10 +81,10 @@ void _asrWorkerMain(_WorkerInitArgs args) {
     recognizer = sherpa_onnx.OfflineRecognizer(config);
 
     // Neural Silero VAD inside the worker Isolate (zero UI-thread FFI).
-    // Tuned for slow tartil, Madd elongations, and softer phone mics:
+    // Tuned to match Abdou/quran-asr-small's own recite.py cadence:
     // - threshold: 0.40 (better recall on soft consonants/vowels)
-    // - minSilenceDuration: 1.20 s (protects Madd Lazim & calm breaths!)
-    // - minSpeechDuration: 0.16 s (keeps short words like قُلْ / لَمْ)
+    // - minSilenceDuration: 0.60 s (snappy word commit after natural pause)
+    // - minSpeechDuration: 0.16 s (keeps short words like قُلْ / لَمْ / الم)
     final vp = args.vadPath;
     if (vp != null && vp.isNotEmpty) {
       try {
@@ -89,7 +93,7 @@ void _asrWorkerMain(_WorkerInitArgs args) {
             sileroVad: sherpa_onnx.SileroVadModelConfig(
               model: vp,
               threshold: 0.40,
-              minSilenceDuration: 1.20,
+              minSilenceDuration: 0.60,
               minSpeechDuration: 0.16,
               windowSize: _kVadWindowSamples,
               maxSpeechDuration: 24.0,
@@ -260,10 +264,11 @@ class RecitationAsrService {
   static const int sampleRate = 16000;
   static const int _preRollSamples = 4800; // 300 ms pre-roll so first letter never clips
   static const int _minUtteranceSamples = 2560; // 160 ms keeps short Quranic words
-  static const int _pauseSamplesToCommit = 19200; // 1.20 s silence protects Madd & breaths
+  static const int _pauseSamplesToCommit = 9600; // 0.60 s silence (matches recite.py PAUSE_S)
   static const int _maxUtteranceSamples = 384000; // 24 s safety split
-  static const int _previewIntervalMs = 900;
+  static const int _previewIntervalMs = 550;
   static const int _ctcSilencePadSamples = 2400; // 150 ms zero-pad before/after
+  static const int _energyHistoryMaxFrames = 500; // ~15 s of 30 ms frames
 
   final AudioRecorder _recorder = AudioRecorder();
   Isolate? _isolate;
@@ -275,20 +280,22 @@ class RecitationAsrService {
   bool _usesSileroVad = false;
   bool _isRecording = false;
   bool _sileroSpeaking = false;
-  bool _enableRollingPreviews = false;
+  bool _enableRollingPreviews = true;
   bool _useHardwareDsp = false;
   int _activeDecodes = 0;
   int _seq = 0;
   int _lastFinalDispatchedId = 0;
   int _finalGeneration = 0;
+  int _pcmChunksReceived = 0;
+  int _segmentsDecoded = 0;
   final Map<int, int> _previewGenById = {};
 
-  // Fallback energy VAD buffers
+  // Fallback energy VAD buffers (p10/p70 rolling percentile modeled on recite.py)
   final List<double> _preRoll = [];
   final List<double> _utterance = [];
+  final List<double> _energyHistory = [];
   bool _inSpeech = false;
   int _silentSamples = 0;
-  double _noiseFloor = 0.006;
   double _lastRmsDb = -90.0;
   int _lastPreviewWallMs = 0;
   int _pendingByte = -1;
@@ -296,19 +303,24 @@ class RecitationAsrService {
   final _transcriptCtrl = StreamController<AsrTranscriptEvent>.broadcast();
   final _levelCtrl = StreamController<double>.broadcast();
   final _speakingCtrl = StreamController<bool>.broadcast();
+  final _errorCtrl = StreamController<String>.broadcast();
 
   Stream<AsrTranscriptEvent> get transcriptStream => _transcriptCtrl.stream;
   Stream<double> get micLevelStream => _levelCtrl.stream;
   Stream<bool> get speakingStream => _speakingCtrl.stream;
+  Stream<String> get errorStream => _errorCtrl.stream;
   bool get isModelLoaded => _isModelLoaded;
   bool get usesSileroVad => _usesSileroVad;
+  String get activeVadLabel => _usesSileroVad ? 'silero' : 'energy';
   bool get isRecording => _isRecording;
   bool get isSpeechDetected => _usesSileroVad ? _sileroSpeaking : _inSpeech;
   double get lastRmsDb => _lastRmsDb;
+  int get pcmChunksReceived => _pcmChunksReceived;
+  int get segmentsDecoded => _segmentsDecoded;
   bool get enableRollingPreviews => _enableRollingPreviews;
   bool get useHardwareDsp => _useHardwareDsp;
 
-  void setStrictOptions({bool enableRollingPreviews = false, bool useHardwareDsp = false}) {
+  void setStrictOptions({bool enableRollingPreviews = true, bool useHardwareDsp = false}) {
     _enableRollingPreviews = enableRollingPreviews;
     _useHardwareDsp = useHardwareDsp;
   }
@@ -365,13 +377,19 @@ class RecitationAsrService {
         final latencyMs = (msg['latencyMs'] as num?)?.toInt() ?? 0;
         final chunkMs = (msg['chunkMs'] as num?)?.toInt() ?? 0;
         final vadSource = (msg['vadSource'] as String?) ?? 'energy';
-        if (!_transcriptCtrl.isClosed && (text.isNotEmpty || isFinal)) {
+        final err = msg['error'] as String?;
+        if (err != null && err.isNotEmpty && !_errorCtrl.isClosed) {
+          _errorCtrl.add('خطأ في محرّك التسميع: $err');
+        }
+        _segmentsDecoded++;
+        if (!_transcriptCtrl.isClosed && (text.isNotEmpty || isFinal || err != null)) {
           _transcriptCtrl.add(AsrTranscriptEvent(
             text: text,
             isFinal: isFinal,
             latencyMs: latencyMs,
             chunkMs: chunkMs,
             vadSource: vadSource,
+            error: err,
           ));
         }
       }
@@ -403,13 +421,15 @@ class RecitationAsrService {
 
     _preRoll.clear();
     _utterance.clear();
+    _energyHistory.clear();
     _inSpeech = false;
     _sileroSpeaking = false;
     _silentSamples = 0;
-    _noiseFloor = 0.006;
     _lastRmsDb = -90.0;
     _lastPreviewWallMs = 0;
     _pendingByte = -1;
+    _pcmChunksReceived = 0;
+    _segmentsDecoded = 0;
     if (_usesSileroVad) {
       _workerPort?.send({'cmd': 'vadReset'});
     }
@@ -430,7 +450,11 @@ class RecitationAsrService {
     _isRecording = true;
     _micSub = stream.listen(
       _onPcmBytes,
-      onError: (_) {},
+      onError: (Object e) {
+        if (!_errorCtrl.isClosed) {
+          _errorCtrl.add('خطأ في الميكروفون: $e');
+        }
+      },
       cancelOnError: false,
     );
     return true;
@@ -518,6 +542,7 @@ class RecitationAsrService {
       sumSq += s * s;
     }
 
+    _pcmChunksReceived++;
     final rms = math.sqrt(sumSq / nSamples);
     _lastRmsDb = rms > 1e-5 ? (20.0 * (math.log(rms) / math.ln10)) : -90.0;
     final normalizedLevel = ((rms - 0.003) / 0.14).clamp(0.0, 1.0);
@@ -565,14 +590,19 @@ class RecitationAsrService {
       return;
     }
 
-    // Fallback path: adaptive energy VAD when Silero VAD isn't available.
-    final speechThresh = math.max(0.012, _noiseFloor * 2.8);
-    final isVoiced = rms > speechThresh;
-    if (!isVoiced) {
-      _noiseFloor = (_noiseFloor * 0.94) + (rms * 0.06);
-      if (_noiseFloor < 0.003) _noiseFloor = 0.003;
-      if (_noiseFloor > 0.020) _noiseFloor = 0.020;
+    // Fallback path: rolling p10/p70 percentile energy VAD (modeled on recite.py).
+    _energyHistory.add(rms);
+    if (_energyHistory.length > _energyHistoryMaxFrames) {
+      _energyHistory.removeAt(0);
     }
+    double speechThresh = 0.010;
+    if (_energyHistory.length >= 12) {
+      final sorted = List<double>.from(_energyHistory)..sort();
+      final quiet = sorted[(sorted.length * 0.10).floor()];
+      final loud = sorted[(sorted.length * 0.70).floor().clamp(0, sorted.length - 1)];
+      speechThresh = math.max(0.008, quiet + 0.18 * (loud - quiet));
+    }
+    final isVoiced = rms > speechThresh;
 
     if (!_inSpeech) {
       _preRoll.addAll(chunk);
@@ -691,5 +721,6 @@ class RecitationAsrService {
     await _transcriptCtrl.close();
     await _levelCtrl.close();
     await _speakingCtrl.close();
+    await _errorCtrl.close();
   }
 }
