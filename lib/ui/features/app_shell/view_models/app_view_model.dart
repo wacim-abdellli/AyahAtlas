@@ -537,6 +537,12 @@ class AppViewModel extends ChangeNotifier {
   Future<List<CanonicalVerse>> loadCanonicalSurahReadOnly(int surahNumber) =>
       _canonicalService.loadSurahVerses(activeEditionId, surahNumber);
 
+  Future<SurahTreeSpec?> loadSurahTreeReadOnly(int surahNumber) async {
+    final cached = treeForSurah(surahNumber);
+    if (cached != null) return cached;
+    return _treePackService?.loadSurahTree(surahNumber);
+  }
+
   List<SurahCatalogEntry> get filteredCatalogSurahs {
     final q = normalizeArabicForSearch(searchQuery);
     final base = surahCatalog.isNotEmpty
