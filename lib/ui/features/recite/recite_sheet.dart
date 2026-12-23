@@ -89,6 +89,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   bool _isDecoding = false;
   int _lastLatencyMs = 0;
   int _lastChunkMs = 0;
+  double _lastSegmentRmsDb = -90.0;
+  bool _lastHallucinationFiltered = false;
   String _lastVadSource = 'energy';
   String _lastRawText = '';
   String _livePreviewText = '';
@@ -190,6 +192,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     _livePreviewText = '';
     _sessionTranscriptLog = '';
     _lastRawText = '';
+    _lastSegmentRmsDb = -90.0;
+    _lastHallucinationFiltered = false;
     _liveEngineError = null;
     _verseKeys.clear();
   }
@@ -293,14 +297,25 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
 
   void _onTranscript(AsrTranscriptEvent ev) {
     if (!mounted || _showResults) return;
+    if (ev.hallucinationFiltered) {
+      setState(() {
+        _livePreviewText = '';
+        _lastHallucinationFiltered = true;
+        _lastChunkMs = ev.chunkMs;
+        _lastSegmentRmsDb = ev.rmsDb;
+        _lastLatencyMs = ev.latencyMs;
+        _lastVadSource = ev.vadSource;
+      });
+      return;
+    }
     if (!ev.isFinal) {
-      // Strictly keep rolling live speech inside the bottom «ما أسمعه الآن» box!
-      // NEVER reveal or flash unverified words inside the mushaf grid above.
       if (ev.text.isNotEmpty) {
         setState(() {
           _livePreviewText = ev.text;
+          _lastHallucinationFiltered = false;
           _lastLatencyMs = ev.latencyMs;
           _lastChunkMs = ev.chunkMs;
+          _lastSegmentRmsDb = ev.rmsDb;
           _lastVadSource = ev.vadSource;
           _lastRawText = ev.text;
         });
@@ -316,19 +331,17 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     } else if (next.correctCount > prevCorrect || next.cursor > _eval.cursor) {
       HapticFeedback.selectionClick();
     }
+    // Show ONLY the latest clean spoken utterance (never pile up noisy history).
     if (ev.text.isNotEmpty) {
-      final combined = _sessionTranscriptLog.isEmpty
-          ? ev.text
-          : '$_sessionTranscriptLog • ${ev.text}';
-      _sessionTranscriptLog = combined.length > 220
-          ? '…${combined.substring(combined.length - 220)}'
-          : combined;
+      _sessionTranscriptLog = ev.text;
     }
     setState(() {
       _eval = next;
       _livePreviewText = '';
+      _lastHallucinationFiltered = false;
       _lastLatencyMs = ev.latencyMs;
       _lastChunkMs = ev.chunkMs;
+      _lastSegmentRmsDb = ev.rmsDb;
       _lastVadSource = ev.vadSource;
       _lastRawText = ev.text;
     });
@@ -1482,7 +1495,15 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (hasPreview)
+                if (_lastHallucinationFiltered)
+                  Text(
+                    'تجاهلت نتيجة غير متوافقة مع طول الصوت — أعد النطق بهدوء',
+                    textDirection: TextDirection.rtl,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11.4, fontWeight: FontWeight.w600, color: p.textSecondary),
+                  )
+                else if (hasPreview)
                   Text(
                     'الآن: $_livePreviewText',
                     textDirection: TextDirection.rtl,
@@ -1493,20 +1514,20 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                       fontWeight: FontWeight.w700,
                       color: p.brandAccent,
                     ),
-                  ),
-                if (hasHistory)
+                  )
+                else if (hasHistory)
                   Text(
                     _sessionTranscriptLog,
                     textDirection: TextDirection.rtl,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 11.8,
+                      fontSize: 12.0,
                       height: 1.45,
                       color: _eval.needsRetry ? red : p.textPrimary,
                     ),
                   )
-                else if (!hasPreview)
+                else
                   Text(
                     _asr.isRecording
                         ? 'تكلّم الآن — سيظهر هنا حرفيًا ما يسمعه المحرّك...'
@@ -1516,6 +1537,14 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 11.2, color: p.textMuted),
                   ),
+                if (_lastChunkMs > 0) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    '${(_lastChunkMs / 1000).toStringAsFixed(1)}s  •  ${_lastSegmentRmsDb > -89 ? "${_lastSegmentRmsDb.toStringAsFixed(0)} dB" : "-- dB"}',
+                    textDirection: TextDirection.ltr,
+                    style: TextStyle(fontSize: 9.2, color: p.textMuted.withValues(alpha: 0.78)),
+                  ),
+                ],
               ],
             ),
           ),
@@ -1774,10 +1803,13 @@ class _AnimatedReciteWordChip extends StatelessWidget {
       borderColor = p.borderSubtle;
       deco = TextDecoration.underline;
     } else if (st == RecitedWordStatus.mismatch && ew.isFixedAfterRetry) {
-      // Wrong attempt fixed on retry: strictly RED per user rule (neither orange nor green)
-      fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
-      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.10);
-      borderColor = fg.withValues(alpha: 0.42);
+      // Fixed after repeating correctly! Show green canonical text so user
+      // immediately knows it was accepted, with a subtle red underline noting
+      // the honest 1st-try slip in the score.
+      fg = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1E6B4B);
+      bg = fg.withValues(alpha: p.isDark ? 0.14 : 0.10);
+      borderColor = const Color(0xFFC04A3F).withValues(alpha: 0.55);
+      deco = TextDecoration.underline;
     } else if (stillNeedsFix) {
       fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
       bg = fg.withValues(alpha: p.isDark ? 0.20 : 0.14);
@@ -1825,7 +1857,9 @@ class _AnimatedReciteWordChip extends StatelessWidget {
                       : FontWeight.w400,
                   color: fg,
                   decoration: deco,
-                  decorationColor: fg,
+                  decorationColor: (st == RecitedWordStatus.mismatch && ew.isFixedAfterRetry)
+                      ? const Color(0xFFC04A3F)
+                      : fg,
                 ),
               ),
             ),
