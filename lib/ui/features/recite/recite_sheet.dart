@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../../../data/services/tajweed_former_service.dart';
 import '../../../domain/models/quran_models.dart';
 import '../../../domain/use_cases/fsrs_and_recall.dart';
 import '../../../domain/use_cases/tajweed_feedback_engine.dart';
+import '../../../domain/use_cases/tajweed_phoneme_formatter.dart';
 import '../../core/design_system/atlas_tokens.dart';
 import '../../core/design_system/atlas_typography.dart';
 import '../../core/theme.dart';
@@ -19,14 +21,24 @@ import '../app_shell/view_models/app_view_model.dart';
 /// Opens the on-device `تسميع` (recitation check) sheet powered by Quran Lab's
 /// **TajweedFormer V4** SDK (`quranlab_tajweedformer`).
 ///
-/// - **During a take:** streams what the model heard (`chunk.decoded.text`:
-///   settled tokens vs changing tail) with **zero live flags**.
-/// - **After the take:** evaluates the whole take with [TajweedFeedbackEngine]
-///   using `model.calibration` (`strict` preset, validated checks only).
-/// - **Strict Ayah-Lock:** when any calibrated flag triggers on an ayah, it
-///   locks in **red** until the learner recites it cleanly.
-/// - For non-Hafs riwayat (or when `model.calibration`/`model.reference` is
-///   unavailable), shows what was heard without making uncalibrated judgements.
+/// Key guarantees:
+/// - **Continuous hands-free recitation:** tap **ابدأ التسميع** once; each
+///   ayah is cleanly sliced on natural pause or `wasl` boundary and evaluated
+///   independently as a single-ayah take.
+/// - **Zero-shift word-by-word live tracking:** canonical Arabic word chips
+///   reserve exact width at all times (`0.0 px` layout shift). While reciting,
+///   words light neutrally in warm antique gold (zero live right/wrong flags!).
+/// - **Calibrated post-take judgement (`ref/engine.md`):** after each ayah
+///   ends, runs [TajweedFeedbackEngine] using `model.calibration` (`strict`
+///   preset, `validated` checks only).
+/// - **Strict red ayah-lock, zero spoilers:** flagged words lock in red and
+///   stay hidden behind red pills in `مخفي` mode until fixed or peeked via
+///   `تلميح`. Wrong/skipped ayahs lock cleanly with a clear message instead of
+///   exploding bogus error pills.
+/// - **Pure RTL Arabic live listening box:** displays TajweedFormer's phoneme
+///   stream in Arabic script with harakat — zero Latin letters, zero BiDi mix.
+/// - **CD-02 honesty:** for non-Hafs riwayat (or when calibration/reference is
+///   missing), shows heard Arabic phonetics only with zero judgement.
 Future<void> showReciteSheet({
   required BuildContext context,
   required AppViewModel vm,
@@ -59,13 +71,15 @@ enum _AyahState { passed, flagged, heardOnly }
 
 class _AyahFlagInfo {
   const _AyahFlagInfo({
-    required this.wordIndex,
+    required this.phoneticWordIndex,
+    required this.displayWordIndex,
     required this.siteClass,
     required this.labelAr,
     this.isMadd = false,
   });
 
-  final int wordIndex;
+  final int phoneticWordIndex;
+  final int displayWordIndex;
   final String siteClass;
   final String labelAr;
   final bool isMadd;
@@ -74,17 +88,25 @@ class _AyahFlagInfo {
 class _AyahTakeResult {
   const _AyahTakeResult({
     required this.state,
-    required this.heardText,
+    required this.heardArabic,
     this.flags = const [],
     this.checkedSites = 0,
     this.wordCount = 0,
+    this.lockNoticeAr,
+    this.waslBoundary = false,
   });
 
   final _AyahState state;
-  final String heardText;
+  final String heardArabic;
   final List<_AyahFlagInfo> flags;
   final int checkedSites;
   final int wordCount;
+  final String? lockNoticeAr;
+  final bool waslBoundary;
+
+  Set<int> get flaggedDisplayWordIndices => {
+        for (final f in flags) f.displayWordIndex,
+      };
 }
 
 String _siteClassLabelAr(String siteClass) => switch (siteClass) {
@@ -100,6 +122,12 @@ String _siteClassLabelAr(String siteClass) => switch (siteClass) {
       'gemination' => 'شدّة',
       _ => siteClass,
     };
+
+String _sanitizeRuleId(String cls) {
+  final ok = RegExp(r'^[a-z][a-z0-9_]{0,23}$');
+  if (ok.hasMatch(cls)) return cls;
+  return 'other';
+}
 
 class _ReciteSheetBody extends StatefulWidget {
   const _ReciteSheetBody({
@@ -122,29 +150,52 @@ class _ReciteSheetBody extends StatefulWidget {
 
 class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingObserver {
   final TajweedFormerService _tf = TajweedFormerService.instance;
+  final ContinuousPcmMic _mic = ContinuousPcmMic();
+  final PcmTakeBuffer _takeBuf = PcmTakeBuffer();
   final ScrollController _scrollCtrl = ScrollController();
   final Map<int, GlobalKey> _verseKeys = {};
+  final List<Int16List> _handoffQueue = [];
 
   StreamSubscription<TajweedChunk>? _chunkSub;
   StreamSubscription<TajweedEvent>? _eventSub;
+  TajweedSession? _currentSession;
+  TajweedPlaceFollower? _placeFollower;
 
   _ReciteStage _stage = _ReciteStage.loadingModel;
   String? _errorMsg;
   int _dlDone = 0;
   int _dlTotal = 0;
+
   bool _isListening = false;
-  bool _isFinishing = false;
+  bool _isUsingSampleClip = false;
+  bool _isTransitioning = false; // finishing/slicing current ayah take
   bool _isSpeaking = false;
   bool _hideText = true;
   bool _showDiagnostics = false;
   String? _diagJson;
 
-  // Live decoded output during the current take (zero live flags!)
-  String _settledText = '';
-  String _tailText = '';
-  String _lastHeardFinal = '';
+  // Monotonically bumped on every session start/cancel so stale callbacks drop safely.
+  int _takeEpoch = 0;
+
+  // Timing tracking for natural pause detection (from model's own `chunk.speech`)
+  bool _sawSpeechInTake = false;
+  int _lastSpeechEndMs = 0;
+  int? _openingEndMs;
+  bool _openingActive = false;
+
+  // Live pure-RTL Arabic listening output (zero Latin letters, zero live flags!)
+  String _settledArabic = '';
+  String _tailArabic = '';
+  String _lastHeardArabic = '';
+  String? _calmHintAr;
   int _lastChunkMs = 0;
   String _backendName = 'cpu';
+
+  // Live neutral word-by-word tracking inside active ayah (0-based display indices)
+  int _liveFollowedDisplayCount = 0;
+  int _liveCursorDisplayIdx = 0;
+  PlaceTrackResult? _lastPlace;
+  List<TajweedWord> _lastDecodedWords = const [];
 
   // Active Surah / branch / ayah cursor
   late SurahTreeSpec _currentSpec;
@@ -155,8 +206,14 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   bool _showResults = false;
   bool _sessionSaved = false;
   int? _savedNextReviewDays;
+
   final Map<int, _AyahTakeResult> _resultsByVerse = {};
-  final Set<int> _peekedVerses = {};
+  final Map<int, int> _hintRevealedCountByVerse = {};
+  final Map<int, Set<int>> _peekedFlagWordsByVerse = {};
+  final Map<int, List<String>> _displayWordsCache = {};
+
+  static const int _kPostAyahPauseMs = 900; // smooth natural pause after finishing an ayah
+  static const int _kMidAyahPauseMs = 3800; // generous breath/Madd tolerance mid-ayah
 
   AppViewModel get vm => widget.vm;
   AtlasPalette get p => widget.palette;
@@ -179,8 +236,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   CanonicalVerse? get _activeVerse {
     final list = _activeVerses;
     if (list.isEmpty) return null;
-    final i = _activeIdx.clamp(0, list.length - 1);
-    return list[i];
+    return list[_activeIdx.clamp(0, list.length - 1)];
   }
 
   bool get _isLockedOnFlag {
@@ -197,6 +253,13 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       if (st != _AyahState.passed && st != _AyahState.heardOnly) return false;
     }
     return true;
+  }
+
+  List<String> _displayWordsFor(CanonicalVerse verse) {
+    return _displayWordsCache.putIfAbsent(
+      verse.verseNumber,
+      () => TajweedPhonemeFormatter.splitDisplayWords(verse.textUthmani),
+    );
   }
 
   @override
@@ -219,8 +282,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if ((state == AppLifecycleState.paused || state == AppLifecycleState.detached) &&
-        _isListening) {
-      unawaited(_cancelTake());
+        (_isListening || _isTransitioning)) {
+      unawaited(_stopAllListening());
     }
   }
 
@@ -239,6 +302,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           _dlTotal = total;
         });
       });
+      await _rebuildPlaceFollower();
       if (!mounted) return;
       setState(() => _stage = _ReciteStage.ready);
       if (_showDiagnostics) {
@@ -257,6 +321,22 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         _errorMsg = 'تعذّر تجهيز محرّك التسميع.\n$e';
       });
     }
+  }
+
+  Future<void> _rebuildPlaceFollower() async {
+    if (!_isHafs || _tf.model?.reference == null) {
+      _placeFollower = null;
+      return;
+    }
+    final list = _activeVerses;
+    final built = await _tf.buildPlaceFollower(
+      surahNumber: _currentSpec.surahNumber,
+      verses: [
+        for (final v in list)
+          (verseNumber: v.verseNumber, displayWordCount: _displayWordsFor(v).length),
+      ],
+    );
+    if (mounted) _placeFollower = built;
   }
 
   String _friendlyError(TajweedError e) => switch (e.code) {
@@ -281,14 +361,19 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   }
 
   void _resetSession() {
-    unawaited(_cancelTake());
+    unawaited(_stopAllListening());
     setState(() {
       _activeIdx = 0;
       _resultsByVerse.clear();
-      _peekedVerses.clear();
-      _settledText = '';
-      _tailText = '';
-      _lastHeardFinal = '';
+      _hintRevealedCountByVerse.clear();
+      _peekedFlagWordsByVerse.clear();
+      _settledArabic = '';
+      _tailArabic = '';
+      _lastHeardArabic = '';
+      _calmHintAr = null;
+      _liveFollowedDisplayCount = 0;
+      _liveCursorDisplayIdx = 0;
+      _lastPlace = null;
       _showResults = false;
       _sessionSaved = false;
       _savedNextReviewDays = null;
@@ -297,9 +382,9 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   }
 
   Future<void> _toggleListen() async {
-    if (_isFinishing) return;
+    if (_isTransitioning) return;
     if (_isListening) {
-      await _finishCurrentTake();
+      await _finalizeManualStop();
       return;
     }
     if (vm.playingVerse != null) {
@@ -307,49 +392,144 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     }
     final verse = _activeVerse;
     if (verse == null) return;
+
+    final hasPerm = await _mic.hasPermission();
+    if (!hasPerm) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'يرجى السماح بصلاحية الميكروفون من إعدادات الهاتف لاستخدام التسميع.',
+            textDirection: TextDirection.rtl,
+          ),
+        ),
+      );
+      return;
+    }
+
     HapticFeedback.mediumImpact();
+    _handoffQueue.clear();
+    _takeBuf.clear();
     setState(() {
       _isListening = true;
+      _isUsingSampleClip = false;
       _isSpeaking = false;
-      _settledText = '';
-      _tailText = '';
-      _errorMsg = null;
+      _settledArabic = '';
+      _tailArabic = '';
+      _calmHintAr = null;
+      _liveFollowedDisplayCount = 0;
+      _liveCursorDisplayIdx = 0;
+      _lastPlace = null;
     });
+
     try {
-      final session = await _tf.startListen(endOnSilenceMs: 2200);
-      _attachSessionStreams(session);
+      await _openFreshPushSession();
+      await _mic.start(
+        onSamples: _onMicSamples,
+        onError: (err) {
+          if (!mounted) return;
+          debugPrint('Recite mic error: $err');
+          unawaited(_stopAllListening());
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('توقّف الميكروفون بشكل مفاجئ. أعد المحاولة.', textDirection: TextDirection.rtl),
+            ),
+          );
+        },
+      );
     } on TajweedError catch (e) {
+      await _stopAllListening();
       if (!mounted) return;
-      setState(() => _isListening = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(_friendlyError(e), textDirection: TextDirection.rtl)),
       );
     } catch (e) {
+      await _stopAllListening();
       if (!mounted) return;
-      setState(() => _isListening = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذّر تشغيل الميكروفون: $e', textDirection: TextDirection.rtl)),
       );
     }
   }
 
+  void _onMicSamples(Int16List samples) {
+    if (!_isListening || _isUsingSampleClip) return;
+    if (_isTransitioning) {
+      // Queue incoming mic PCM harmlessly while finishing/re-opening the next ayah session.
+      _handoffQueue.add(samples);
+      // Cap safety queue to ~8 seconds.
+      while (_handoffQueue.length > 160) {
+        _handoffQueue.removeAt(0);
+      }
+      return;
+    }
+    _takeBuf.add(samples);
+    final s = _currentSession;
+    if (s != null) {
+      unawaited(s.pushInt16(samples).catchError((Object _) {}));
+    }
+  }
+
+  Future<void> _openFreshPushSession({List<Int16List>? seedSamples}) async {
+    final epoch = ++_takeEpoch;
+    _sawSpeechInTake = false;
+    _lastSpeechEndMs = 0;
+    _openingEndMs = null;
+    _openingActive = false;
+    _lastPlace = null;
+    _lastDecodedWords = const [];
+
+    await _chunkSub?.cancel();
+    await _eventSub?.cancel();
+    _chunkSub = null;
+    _eventSub = null;
+
+    final session = await _tf.startPushSession();
+    if (!mounted || epoch != _takeEpoch) {
+      unawaited(session.cancel().catchError((Object _) {}));
+      return;
+    }
+    _currentSession = session;
+    _attachSessionStreams(session, epoch);
+
+    if (seedSamples != null && seedSamples.isNotEmpty) {
+      for (final chunk in seedSamples) {
+        if (chunk.isEmpty) continue;
+        _takeBuf.add(chunk);
+        unawaited(session.pushInt16(chunk).catchError((Object _) {}));
+      }
+    }
+  }
+
   Future<void> _runSampleClip() async {
     final m = _tf.model;
-    if (m == null || m.sampleClips.isEmpty || _isListening || _isFinishing) return;
+    if (m == null || m.sampleClips.isEmpty || _isListening || _isTransitioning) return;
     final clip = m.sampleClips.first;
+    final epoch = ++_takeEpoch;
     setState(() {
       _isListening = true;
+      _isUsingSampleClip = true;
       _isSpeaking = true;
-      _settledText = '';
-      _tailText = '';
+      _settledArabic = '';
+      _tailArabic = '';
+      _calmHintAr = null;
+      _liveFollowedDisplayCount = 0;
+      _liveCursorDisplayIdx = 0;
+      _lastPlace = null;
     });
     try {
       final session = await _tf.startSampleClip(clip);
-      _attachSessionStreams(session);
+      if (!mounted || epoch != _takeEpoch) {
+        unawaited(session.cancel().catchError((Object _) {}));
+        return;
+      }
+      _currentSession = session;
+      _attachSessionStreams(session, epoch);
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _isListening = false;
+        _isUsingSampleClip = false;
         _isSpeaking = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(
@@ -358,184 +538,648 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     }
   }
 
-  void _attachSessionStreams(TajweedSession session) {
+  void _attachSessionStreams(TajweedSession session, int epoch) {
     unawaited(_chunkSub?.cancel());
     unawaited(_eventSub?.cancel());
 
     _chunkSub = session.chunks.listen((chunk) {
-      if (!mounted) return;
-      final d = chunk.decoded;
-      final settled = d.tokens.take(d.settled).map((t) => t.name).join(' ');
-      final tail = d.tokens.skip(d.settled).map((t) => t.name).join(' ');
-      setState(() {
-        _settledText = settled;
-        _tailText = tail;
-        _isSpeaking = chunk.speech;
-        _lastChunkMs = chunk.endMs - chunk.startMs;
-        _backendName = chunk.backend.name;
-      });
+      if (!mounted || epoch != _takeEpoch || _isTransitioning) return;
+      _handleChunk(chunk, epoch);
     });
 
     _eventSub = session.events.listen((ev) {
-      if (!mounted) return;
+      if (!mounted || epoch != _takeEpoch) return;
       if (ev is TajweedSpeechStarted) {
-        setState(() => _isSpeaking = true);
+        _sawSpeechInTake = true;
+        if (mounted) setState(() => _isSpeaking = true);
       } else if (ev is TajweedSpeechEnded) {
-        setState(() => _isSpeaking = false);
+        if (mounted) setState(() => _isSpeaking = false);
       } else if (ev is TajweedEnded) {
         if (ev.reason == TajweedEndReason.error && ev.error != null) {
-          setState(() {
-            _isListening = false;
-            _isSpeaking = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(_friendlyError(ev.error!), textDirection: TextDirection.rtl)),
-          );
-        } else {
-          unawaited(_finishCurrentTake());
+          unawaited(_stopAllListening());
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(_friendlyError(ev.error!), textDirection: TextDirection.rtl)),
+            );
+          }
+        } else if (!_isTransitioning) {
+          unawaited(_finalizeManualStop());
         }
       }
     });
   }
 
-  Future<void> _finishCurrentTake() async {
-    if (_isFinishing) return;
+  void _handleChunk(TajweedChunk chunk, int epoch) {
+    final decoded = chunk.decoded;
+    final formatted = TajweedPhonemeFormatter.formatTokens(
+      decoded.tokens,
+      settledCount: decoded.settled,
+      wordBarTokenId: _tf.model?.tokens.wordBar ?? TajweedPhonemeFormatter.wordBarId,
+    );
+
+    if (chunk.speech) {
+      _sawSpeechInTake = true;
+      _lastSpeechEndMs = chunk.endMs;
+    }
+
+    _lastDecodedWords = decoded.words;
+
+    final verse = _activeVerse;
+    var nextFollowed = _liveFollowedDisplayCount;
+    var nextCursor = _liveCursorDisplayIdx;
+    var nextCalmHint = _calmHintAr;
+    var openingActive = _openingActive;
+    PlaceTrackResult? place;
+
+    if (verse != null && _placeFollower != null) {
+      final heardIds = [
+        for (final w in decoded.words) [for (final t in w.tokens) t.id],
+      ];
+      final foreignCount = decoded.tokens
+          .where((t) => t.id == TajweedPhonemeFormatter.foreignId)
+          .length;
+
+      place = _placeFollower!.track(
+        activeAyahIdx: _activeIdx,
+        heardWords: heardIds,
+        foreignTokenCount: foreignCount,
+        totalTokenCount: decoded.tokens.length,
+      );
+      _lastPlace = place;
+
+      final dispWords = _displayWordsFor(verse);
+      final phCount = _placeFollower!.ayahs[_activeIdx.clamp(0, _placeFollower!.ayahs.length - 1)].wordCount;
+
+      if (place.openingEndHeardWordIdx != null &&
+          place.openingEndHeardWordIdx! < decoded.words.length) {
+        _openingEndMs = decoded.words[place.openingEndHeardWordIdx!].firstMs;
+      }
+
+      switch (place.status) {
+        case PlaceStatus.opening:
+          openingActive = true;
+          nextCalmHint = 'أستمع إلى الاستعاذة/البسملة — واصل إلى الآية ${formatNum(verse.verseNumber)}';
+          nextFollowed = 0;
+          nextCursor = 0;
+          break;
+        case PlaceStatus.inAyah:
+          openingActive = false;
+          nextCalmHint = null;
+          // Monotone live tracking highlight (neutral warm gold — never red/green live!)
+          final mappedFollowed = place.followedWordCount == 0
+              ? 0
+              : (place.reachedEnd
+                  ? dispWords.length
+                  : TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+                      place.followedWordCount - 1,
+                      phCount,
+                      dispWords.length,
+                    ) +
+                      1);
+          if (mappedFollowed > nextFollowed) {
+            nextFollowed = mappedFollowed;
+          }
+          nextCursor = TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+            place.currentWordIdx,
+            phCount,
+            dispWords.length,
+          );
+          break;
+        case PlaceStatus.noise:
+          nextCalmHint = 'لم ألتقط تلاوة واضحة — تكلّم بوضوح بالقرب من الميكروفون';
+          break;
+        case PlaceStatus.readyForNextAyah:
+          openingActive = false;
+          nextFollowed = dispWords.length;
+          nextCursor = (dispWords.length - 1).clamp(0, dispWords.length);
+          break;
+        case PlaceStatus.jumpedAhead:
+          openingActive = false;
+          break;
+        case PlaceStatus.earlierAyah:
+          nextCalmHint = 'يبدو أنك تقرأ آية سابقة — أكمل الآية ${formatNum(verse.verseNumber)}';
+          break;
+        case PlaceStatus.waiting:
+          break;
+      }
+    }
+
+    _openingActive = openingActive;
+
+    setState(() {
+      _settledArabic = formatted.settled;
+      _tailArabic = formatted.tail;
+      _isSpeaking = chunk.speech;
+      _lastChunkMs = chunk.endMs - chunk.startMs;
+      _backendName = chunk.backend.name;
+      _liveFollowedDisplayCount = nextFollowed;
+      _liveCursorDisplayIdx = nextCursor;
+      _calmHintAr = nextCalmHint;
+    });
+
+    if (_isUsingSampleClip || place == null) return;
+
+    // 1. Wrong / skipped ayah (Screenshot 2 fix!): lock cleanly with zero bogus flags!
+    if (place.status == PlaceStatus.jumpedAhead && place.nextAyahIdx != null) {
+      final jumpedVerse = _activeVerses[place.nextAyahIdx!].verseNumber;
+      unawaited(_handleWrongAyahJump(jumpedVerse, epoch));
+      return;
+    }
+
+    // 2. Continuous `wasl` into next ayah (Screenshot 1 fix!): slice cleanly & keep mic hot!
+    if (place.status == PlaceStatus.readyForNextAyah &&
+        place.splitHeardWordIdx != null &&
+        place.splitHeardWordIdx! < decoded.words.length) {
+      final splitMs = decoded.words[place.splitHeardWordIdx!].firstMs;
+      unawaited(_commitAyahTake(
+        epoch: epoch,
+        waslSplitMs: splitMs,
+        continueHandsFree: true,
+        isManualStop: false,
+      ));
+      return;
+    }
+
+    // 3. Natural clean pause after finishing the ayah (or long timeout mid-ayah).
+    if (_sawSpeechInTake && !chunk.speech) {
+      final silenceMs = chunk.endMs - _lastSpeechEndMs;
+      if (place.reachedEnd && silenceMs >= _kPostAyahPauseMs) {
+        unawaited(_commitAyahTake(
+          epoch: epoch,
+          waslSplitMs: null,
+          continueHandsFree: true,
+          isManualStop: false,
+        ));
+        return;
+      }
+      if (!place.reachedEnd &&
+          place.status == PlaceStatus.inAyah &&
+          silenceMs >= _kMidAyahPauseMs) {
+        // Long pause mid-ayah: evaluate cleanly and stop if locked/incomplete
+        unawaited(_commitAyahTake(
+          epoch: epoch,
+          waslSplitMs: null,
+          continueHandsFree: false,
+          isManualStop: false,
+        ));
+      }
+    }
+  }
+
+  Future<void> _handleWrongAyahJump(int jumpedVerseNum, int epoch) async {
+    if (_isTransitioning || epoch != _takeEpoch) return;
     final verse = _activeVerse;
     if (verse == null) return;
+
+    _isTransitioning = true;
+    await _stopMicAndSessionKeepTransition();
+
+    HapticFeedback.heavyImpact();
+    if (!mounted) return;
     setState(() {
-      _isFinishing = true;
+      _isTransitioning = false;
       _isListening = false;
       _isSpeaking = false;
+      _settledArabic = '';
+      _tailArabic = '';
+      _liveFollowedDisplayCount = 0;
+      _liveCursorDisplayIdx = 0;
+      _resultsByVerse[verse.verseNumber] = _AyahTakeResult(
+        state: _AyahState.flagged,
+        heardArabic: _lastHeardArabic,
+        lockNoticeAr:
+            'بدأت بالآية ${formatNum(jumpedVerseNum)} — ارجع لقراءة الآية ${formatNum(verse.verseNumber)} أولًا',
+      );
+      _calmHintAr = null;
     });
+  }
+
+  Future<void> _finalizeManualStop() async {
+    if (_isTransitioning) return;
+    final place = _lastPlace;
+    int? waslSplitMs;
+    if (place != null &&
+        place.status == PlaceStatus.readyForNextAyah &&
+        place.splitHeardWordIdx != null &&
+        place.splitHeardWordIdx! < _lastDecodedWords.length) {
+      waslSplitMs = _lastDecodedWords[place.splitHeardWordIdx!].firstMs;
+    }
+    await _commitAyahTake(
+      epoch: _takeEpoch,
+      waslSplitMs: waslSplitMs,
+      continueHandsFree: false,
+      isManualStop: true,
+    );
+  }
+
+  Future<void> _commitAyahTake({
+    required int epoch,
+    required int? waslSplitMs,
+    required bool continueHandsFree,
+    required bool isManualStop,
+  }) async {
+    if (_isTransitioning || epoch != _takeEpoch) return;
+    final verse = _activeVerse;
+    if (verse == null) return;
+
+    _isTransitioning = true;
+    _takeEpoch++; // freeze callbacks from the old session
+    final activeSession = _currentSession;
+    _currentSession = null;
+    final prevPlace = _lastPlace;
+    final openingStartMs = (_openingEndMs != null && _openingEndMs! > 200)
+        ? (_openingEndMs! - 80).clamp(0, _takeBuf.totalMs)
+        : 0;
+    final wasWasl = waslSplitMs != null;
+
+    // Capture exact PCM slices BEFORE clearing `_takeBuf`.
+    Int16List? evalSlicePcm;
+    Int16List? nextCarryPcm;
+    if (!_isUsingSampleClip) {
+      if (wasWasl) {
+        final endMs = (waslSplitMs + 20).clamp(openingStartMs, _takeBuf.totalMs);
+        evalSlicePcm = _takeBuf.sliceMs(startMs: openingStartMs, endMs: endMs);
+        final carryStartMs = (waslSplitMs - 80).clamp(0, _takeBuf.totalMs);
+        nextCarryPcm = _takeBuf.sliceMs(startMs: carryStartMs);
+      } else if (openingStartMs > 0) {
+        evalSlicePcm = _takeBuf.sliceMs(startMs: openingStartMs);
+      }
+    }
+
     await _chunkSub?.cancel();
     await _eventSub?.cancel();
     _chunkSub = null;
     _eventSub = null;
 
+    if (!continueHandsFree || _isUsingSampleClip) {
+      await _mic.stop();
+    }
+
+    if (mounted) {
+      setState(() {
+        _isSpeaking = false;
+        if (!continueHandsFree || _isUsingSampleClip) {
+          _isListening = false;
+        }
+      });
+    }
+
     try {
-      final heads = await _tf.finishActiveSession(
-        surah: _currentSpec.surahNumber,
-        ayahFrom: verse.verseNumber,
-        ayahTo: verse.verseNumber,
-      );
-      if (!mounted) return;
-      if (heads == null) {
-        setState(() => _isFinishing = false);
+      // Ignore pure silence / opening-only / dominant-noise takes gracefully.
+      final heardSoFar = _settledArabic.isNotEmpty || _tailArabic.isNotEmpty;
+      if (!_isUsingSampleClip &&
+          !_sawSpeechInTake &&
+          !heardSoFar &&
+          (prevPlace == null || prevPlace.status == PlaceStatus.waiting)) {
+        await activeSession?.cancel().catchError((Object _) {});
+        _finishTransitionStopped(calmHint: 'لم ألتقط صوتًا — اضغط «ابدأ التسميع» وتكلّم بوضوح.');
+        return;
+      }
+      if (!_isUsingSampleClip &&
+          prevPlace != null &&
+          (prevPlace.status == PlaceStatus.noise || prevPlace.status == PlaceStatus.opening)) {
+        await activeSession?.cancel().catchError((Object _) {});
+        _finishTransitionStopped(
+          calmHint: prevPlace.status == PlaceStatus.opening
+              ? 'انتهت الاستعاذة/البسملة — اضغط «ابدأ التسميع» لبدء الآية ${formatNum(verse.verseNumber)}.'
+              : 'لم ألتقط تلاوة واضحة — أعد المحاولة بالقرب من الميكروفون.',
+        );
         return;
       }
 
-      final decoded = heads.decoded();
-      final heard = decoded.text.trim();
-      _lastHeardFinal = heard;
-
-      // Empty silence take — don't penalize or advance.
-      if (heard.isEmpty) {
+      // Guard wrong ayah on manual stop too!
+      if (!_isUsingSampleClip &&
+          prevPlace != null &&
+          prevPlace.status == PlaceStatus.jumpedAhead &&
+          prevPlace.nextAyahIdx != null) {
+        await activeSession?.cancel().catchError((Object _) {});
+        final jumpedNum = _activeVerses[prevPlace.nextAyahIdx!].verseNumber;
+        if (!mounted) return;
+        HapticFeedback.heavyImpact();
         setState(() {
-          _isFinishing = false;
-          _settledText = '';
-          _tailText = '';
+          _isTransitioning = false;
+          _isListening = false;
+          _isUsingSampleClip = false;
+          _settledArabic = '';
+          _tailArabic = '';
+          _liveFollowedDisplayCount = 0;
+          _liveCursorDisplayIdx = 0;
+          _resultsByVerse[verse.verseNumber] = _AyahTakeResult(
+            state: _AyahState.flagged,
+            heardArabic: _lastHeardArabic,
+            lockNoticeAr:
+                'بدأت بالآية ${formatNum(jumpedNum)} — ارجع لقراءة الآية ${formatNum(verse.verseNumber)} أولًا',
+          );
         });
         return;
       }
 
-      _AyahTakeResult takeResult;
-      if (_canJudge) {
-        final eval = await _tf.evaluateAyahTake(
-          heads: heads,
+      TajweedHeads? heads;
+      TajweedSession? reportSession = activeSession;
+      if (evalSlicePcm != null && evalSlicePcm.length >= TajweedFormerService.pcmSampleRate ~/ 5) {
+        // Cancel the multi-ayah/opening live session and evaluate ONLY the pure single-ayah slice.
+        await activeSession?.cancel().catchError((Object _) {});
+        final sliced = await _tf.evaluateSlicedPcm(pcm16: evalSlicePcm);
+        heads = sliced?.heads;
+        reportSession = sliced?.session;
+      } else if (activeSession != null) {
+        heads = await activeSession.finish();
+      }
+
+      if (!mounted || heads == null) {
+        _finishTransitionStopped();
+        return;
+      }
+
+      final decoded = heads.decoded();
+      final heardArabic = TajweedPhonemeFormatter.formatTokens(
+        decoded.tokens,
+        wordBarTokenId: _tf.model?.tokens.wordBar ?? TajweedPhonemeFormatter.wordBarId,
+      ).full;
+      if (heardArabic.isNotEmpty) _lastHeardArabic = heardArabic;
+
+      if (heardArabic.isEmpty && decoded.tokens.isEmpty) {
+        _finishTransitionStopped(calmHint: 'لم ألتقط صوتًا — حاول مرة أخرى.');
+        return;
+      }
+
+      final takeResult = await _buildCalibratedResult(
+        heads: heads,
+        verse: verse,
+        heardArabic: heardArabic,
+        waslBoundary: wasWasl,
+      );
+
+      // Report known single-ayah range + outcome to Quran Lab SDK (`reportRecited`).
+      if (reportSession != null) {
+        _tf.reportRecitedDeferred(
+          reportSession,
           surah: _currentSpec.surahNumber,
-          ayah: verse.verseNumber,
-          preset: 'strict',
+          ayahFrom: verse.verseNumber,
+          ayahTo: verse.verseNumber,
+          outcome: _outcomeFor(takeResult),
         );
-        if (eval == null) {
-          takeResult = _AyahTakeResult(state: _AyahState.heardOnly, heardText: heard);
-        } else {
-          final flags = <_AyahFlagInfo>[];
-          for (final s in eval.sites) {
-            final topCls = s.flagged['strict']?.siteClass;
-            if (topCls != null) {
-              flags.add(_AyahFlagInfo(
-                wordIndex: s.wordIndex,
-                siteClass: topCls,
-                labelAr: _siteClassLabelAr(topCls),
-              ));
-            }
-          }
-          for (final md in eval.maddItems) {
-            if (md.flagged['strict'] == true) {
-              final wIdx = md.unitIndex < eval.pathWord.length ? eval.pathWord[md.unitIndex] : 0;
-              flags.add(_AyahFlagInfo(
-                wordIndex: wIdx,
-                siteClass: 'madd',
-                labelAr: _siteClassLabelAr('madd'),
-                isMadd: true,
-              ));
-            }
-          }
-          final wordSet = eval.pathWord.toSet();
-          takeResult = _AyahTakeResult(
-            state: flags.isEmpty ? _AyahState.passed : _AyahState.flagged,
-            heardText: heard,
-            flags: flags,
-            checkedSites: eval.sites.length,
-            wordCount: wordSet.length,
-          );
-        }
-      } else {
-        takeResult = _AyahTakeResult(state: _AyahState.heardOnly, heardText: heard);
       }
 
       if (!mounted) return;
       final list = _activeVerses;
+      final passed = takeResult.state == _AyahState.passed ||
+          takeResult.state == _AyahState.heardOnly;
+      final hasNextAyah = _activeIdx + 1 < list.length;
+
       setState(() {
-        _isFinishing = false;
-        _settledText = '';
-        _tailText = '';
+        _settledArabic = '';
+        _tailArabic = '';
+        _liveFollowedDisplayCount = 0;
+        _liveCursorDisplayIdx = 0;
+        _calmHintAr = null;
         _resultsByVerse[verse.verseNumber] = takeResult;
-        if (takeResult.state == _AyahState.passed || takeResult.state == _AyahState.heardOnly) {
+        if (passed) {
           HapticFeedback.selectionClick();
-          if (_activeIdx + 1 < list.length) {
-            _activeIdx++;
-          }
+          _peekedFlagWordsByVerse.remove(verse.verseNumber);
+          if (hasNextAyah) _activeIdx++;
         } else {
           HapticFeedback.heavyImpact();
+          _peekedFlagWordsByVerse.remove(verse.verseNumber);
         }
       });
 
       final nextV = _activeVerse;
       if (nextV != null) _scrollToVerse(nextV.verseNumber);
+
       if (_isAllComplete) {
+        await _mic.stop();
+        _handoffQueue.clear();
+        _takeBuf.clear();
+        if (mounted) {
+          setState(() {
+            _isTransitioning = false;
+            _isListening = false;
+            _isUsingSampleClip = false;
+          });
+        }
         unawaited(_persistCompletionIfNeeded());
+        return;
+      }
+
+      // Hands-free continuation: keep mic hot ONLY if the ayah passed AND user wasn't stopping manually!
+      if (continueHandsFree && passed && hasNextAyah && !_isUsingSampleClip) {
+        final queued = List<Int16List>.from(_handoffQueue);
+        _handoffQueue.clear();
+        _takeBuf.clear();
+        final seeds = <Int16List>[
+          if (nextCarryPcm != null && nextCarryPcm.isNotEmpty) nextCarryPcm,
+          ...queued,
+        ];
+        _isTransitioning = false;
+        await _openFreshPushSession(seedSamples: seeds);
+        if (mounted) {
+          setState(() => _isListening = true);
+        }
+      } else {
+        await _mic.stop();
+        _handoffQueue.clear();
+        _takeBuf.clear();
+        if (mounted) {
+          setState(() {
+            _isTransitioning = false;
+            _isListening = false;
+            _isUsingSampleClip = false;
+          });
+        }
       }
     } on TajweedError catch (e) {
+      await _mic.stop();
+      _handoffQueue.clear();
+      _takeBuf.clear();
       if (!mounted) return;
-      setState(() => _isFinishing = false);
+      setState(() {
+        _isTransitioning = false;
+        _isListening = false;
+        _isUsingSampleClip = false;
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(_friendlyError(e), textDirection: TextDirection.rtl)),
       );
     } catch (e) {
+      await _mic.stop();
+      _handoffQueue.clear();
+      _takeBuf.clear();
       if (!mounted) return;
-      setState(() => _isFinishing = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('تعذّر تحليل التلاوة: $e', textDirection: TextDirection.rtl)),
-      );
+      setState(() {
+        _isTransitioning = false;
+        _isListening = false;
+        _isUsingSampleClip = false;
+      });
+      if (!isManualStop || kDebugMode) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('تعذّر تحليل التلاوة: $e', textDirection: TextDirection.rtl)),
+        );
+      }
     }
   }
 
-  Future<void> _cancelTake() async {
+  Future<_AyahTakeResult> _buildCalibratedResult({
+    required TajweedHeads heads,
+    required CanonicalVerse verse,
+    required String heardArabic,
+    required bool waslBoundary,
+  }) async {
+    if (!_canJudge) {
+      return _AyahTakeResult(state: _AyahState.heardOnly, heardArabic: heardArabic);
+    }
+
+    final eval = await _tf.evaluateAyahTake(
+      heads: heads,
+      surah: _currentSpec.surahNumber,
+      ayah: verse.verseNumber,
+      preset: 'strict',
+    );
+    if (eval == null) {
+      return _AyahTakeResult(state: _AyahState.heardOnly, heardArabic: heardArabic);
+    }
+
+    final wordIds = eval.pathWord.toSet();
+    final phoneticCount = wordIds.isEmpty ? 0 : (wordIds.reduce((a, b) => a > b ? a : b) + 1);
+    final lastWordIdx = phoneticCount > 0 ? phoneticCount - 1 : -1;
+    final dispCount = _displayWordsFor(verse).length;
+
+    final flags = <_AyahFlagInfo>[];
+    for (final s in eval.sites) {
+      // `ref/engine.md` ("Limits"): when joined in wasl into the next ayah,
+      // the final word changes naturally — show no flag inside it.
+      if (waslBoundary && s.wordIndex == lastWordIdx) continue;
+      final topCls = s.flagged['strict']?.siteClass;
+      if (topCls != null) {
+        flags.add(_AyahFlagInfo(
+          phoneticWordIndex: s.wordIndex,
+          displayWordIndex: TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+            s.wordIndex,
+            phoneticCount,
+            dispCount,
+          ),
+          siteClass: topCls,
+          labelAr: _siteClassLabelAr(topCls),
+        ));
+      }
+    }
+    for (final md in eval.maddItems) {
+      if (md.flagged['strict'] == true) {
+        final wIdx = md.unitIndex < eval.pathWord.length ? eval.pathWord[md.unitIndex] : 0;
+        if (waslBoundary && wIdx == lastWordIdx) continue;
+        flags.add(_AyahFlagInfo(
+          phoneticWordIndex: wIdx,
+          displayWordIndex: TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
+            wIdx,
+            phoneticCount,
+            dispCount,
+          ),
+          siteClass: 'madd',
+          labelAr: _siteClassLabelAr('madd'),
+          isMadd: true,
+        ));
+      }
+    }
+
+    return _AyahTakeResult(
+      state: flags.isEmpty ? _AyahState.passed : _AyahState.flagged,
+      heardArabic: heardArabic,
+      flags: flags,
+      checkedSites: eval.sites.length,
+      wordCount: phoneticCount,
+      waslBoundary: waslBoundary,
+    );
+  }
+
+  TajweedRecitedOutcome? _outcomeFor(_AyahTakeResult res) {
+    if (res.state == _AyahState.heardOnly) return null;
+    if (res.state == _AyahState.passed) return const TajweedRecitedOutcome.correct();
+    if (res.flags.isEmpty) return null;
+    final rules = <String>{
+      for (final f in res.flags) _sanitizeRuleId(f.siteClass),
+    }.take(TajweedRecitedOutcome.maxRules).toList();
+    return TajweedRecitedOutcome.incorrect(
+      mistakes: res.flags.length.clamp(1, TajweedRecitedOutcome.maxMistakes),
+      rules: rules,
+    );
+  }
+
+  void _finishTransitionStopped({String? calmHint}) {
+    unawaited(_mic.stop());
+    _handoffQueue.clear();
+    _takeBuf.clear();
+    if (!mounted) return;
+    setState(() {
+      _isTransitioning = false;
+      _isListening = false;
+      _isUsingSampleClip = false;
+      _isSpeaking = false;
+      _settledArabic = '';
+      _tailArabic = '';
+      _liveFollowedDisplayCount = 0;
+      _liveCursorDisplayIdx = 0;
+      if (calmHint != null) _calmHintAr = calmHint;
+    });
+  }
+
+  Future<void> _stopMicAndSessionKeepTransition() async {
+    _takeEpoch++;
     await _chunkSub?.cancel();
     await _eventSub?.cancel();
     _chunkSub = null;
     _eventSub = null;
+    final s = _currentSession;
+    _currentSession = null;
+    await _mic.stop();
+    await s?.cancel().catchError((Object _) {});
     await _tf.cancelActiveSession();
+    _handoffQueue.clear();
+    _takeBuf.clear();
+  }
+
+  Future<void> _stopAllListening() async {
+    _takeEpoch++;
+    await _chunkSub?.cancel();
+    await _eventSub?.cancel();
+    _chunkSub = null;
+    _eventSub = null;
+    final s = _currentSession;
+    _currentSession = null;
+    await _mic.stop();
+    await s?.cancel().catchError((Object _) {});
+    await _tf.cancelActiveSession();
+    _handoffQueue.clear();
+    _takeBuf.clear();
     if (mounted) {
       setState(() {
         _isListening = false;
+        _isUsingSampleClip = false;
         _isSpeaking = false;
-        _isFinishing = false;
-        _settledText = '';
-        _tailText = '';
+        _isTransitioning = false;
+        _settledArabic = '';
+        _tailArabic = '';
+        _liveFollowedDisplayCount = 0;
+        _liveCursorDisplayIdx = 0;
       });
     }
+  }
+
+  void _handleHintTap() {
+    final v = _activeVerse;
+    if (v == null) return;
+    HapticFeedback.selectionClick();
+    final res = _resultsByVerse[v.verseNumber];
+    final dispLen = _displayWordsFor(v).length;
+    setState(() {
+      if (res != null && res.state == _AyahState.flagged && res.flags.isNotEmpty) {
+        // Locked on flagged word(s): peek ONLY those flagged words without unlocking!
+        _peekedFlagWordsByVerse[v.verseNumber] = res.flaggedDisplayWordIndices;
+      } else {
+        // Unlocked: reveal 1 more pending word cleanly without spoiling the whole ayah.
+        final prev = _hintRevealedCountByVerse[v.verseNumber] ?? 0;
+        _hintRevealedCountByVerse[v.verseNumber] = (prev + 1).clamp(0, dispLen);
+      }
+    });
   }
 
   Future<void> _persistCompletionIfNeeded() async {
@@ -557,7 +1201,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       spec: _currentSpec,
       branchId: brId,
       verseScores: scores,
-      hintCount: _peekedVerses.length,
+      hintCount: _hintRevealedCountByVerse.values.fold<int>(0, (a, b) => a + b) +
+          _peekedFlagWordsByVerse.length,
     );
     if (mounted) setState(() => _savedNextReviewDays = days);
   }
@@ -568,7 +1213,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     if (ctx == null) return;
     Scrollable.ensureVisible(
       ctx,
-      alignment: 0.35,
+      alignment: 0.32,
       duration: const Duration(milliseconds: 280),
       curve: Curves.easeOutCubic,
     );
@@ -577,8 +1222,10 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _takeEpoch++;
     unawaited(_chunkSub?.cancel());
     unawaited(_eventSub?.cancel());
+    unawaited(_mic.dispose());
     unawaited(_tf.cancelActiveSession());
     _scrollCtrl.dispose();
     super.dispose();
@@ -758,7 +1405,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   }
 
   Future<void> _switchToSurah(SurahCatalogEntry entry) async {
-    await _cancelTake();
+    await _stopAllListening();
     if (!mounted) return;
     setState(() => _switchingSurah = true);
     try {
@@ -793,23 +1440,27 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           ),
         ],
       );
+      _displayWordsCache.clear();
       setState(() {
         _currentSpec = loadedSpec ?? fallbackSpec;
         _allVerses = loadedVerses;
         _selectedBranchIdx =
             (loadedVerses.length > 15 && _currentSpec.branches.isNotEmpty) ? 0 : null;
-        _switchingSurah = false;
         _activeIdx = 0;
         _resultsByVerse.clear();
-        _peekedVerses.clear();
-        _settledText = '';
-        _tailText = '';
-        _lastHeardFinal = '';
+        _hintRevealedCountByVerse.clear();
+        _peekedFlagWordsByVerse.clear();
+        _settledArabic = '';
+        _tailArabic = '';
+        _lastHeardArabic = '';
+        _calmHintAr = null;
         _showResults = false;
         _sessionSaved = false;
         _savedNextReviewDays = null;
         _verseKeys.clear();
       });
+      await _rebuildPlaceFollower();
+      if (mounted) setState(() => _switchingSurah = false);
     } catch (_) {
       if (mounted) setState(() => _switchingSurah = false);
     }
@@ -1005,27 +1656,31 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             children: [
-              _rangeChip('السورة كاملة', _selectedBranchIdx == null, () {
-                _cancelTake();
+              _rangeChip('السورة كاملة', _selectedBranchIdx == null, () async {
+                await _stopAllListening();
                 setState(() {
                   _selectedBranchIdx = null;
                   _activeIdx = 0;
                   _resultsByVerse.clear();
-                  _peekedVerses.clear();
+                  _hintRevealedCountByVerse.clear();
+                  _peekedFlagWordsByVerse.clear();
                   _showResults = false;
                 });
+                await _rebuildPlaceFollower();
               }),
               for (var i = 0; i < branches.length; i++) ...[
                 const SizedBox(width: 6),
-                _rangeChip('مقطع ${formatNum(i + 1)}', _selectedBranchIdx == i, () {
-                  _cancelTake();
+                _rangeChip('مقطع ${formatNum(i + 1)}', _selectedBranchIdx == i, () async {
+                  await _stopAllListening();
                   setState(() {
                     _selectedBranchIdx = i;
                     _activeIdx = 0;
                     _resultsByVerse.clear();
-                    _peekedVerses.clear();
+                    _hintRevealedCountByVerse.clear();
+                    _peekedFlagWordsByVerse.clear();
                     _showResults = false;
                   });
+                  await _rebuildPlaceFollower();
                 }),
               ],
             ],
@@ -1128,7 +1783,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
               style: TextStyle(fontSize: 9.2, color: p.textMuted, fontFamily: 'monospace'),
             ),
           ),
-        // Always-visible live listening strip (zero live flags!)
+        // Pure RTL Arabic live listening panel (zero Latin letters, zero live flags!)
         if (!_showResults) _buildLiveListeningPanel(),
         // Bottom controls
         Container(
@@ -1149,14 +1804,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                   ),
                   const SizedBox(width: 8),
                   OutlinedButton.icon(
-                    onPressed: _activeVerse == null
-                        ? null
-                        : () {
-                            HapticFeedback.selectionClick();
-                            setState(() {
-                              _peekedVerses.add(_activeVerse!.verseNumber);
-                            });
-                          },
+                    onPressed: _activeVerse == null ? null : _handleHintTap,
                     icon: const Icon(Icons.lightbulb_outline_rounded, size: 17),
                     label: const Text('تلميح'),
                   ),
@@ -1178,20 +1826,20 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                             ),
                           )
                         : GestureDetector(
-                            onTap: _isFinishing ? null : _toggleListen,
+                            onTap: _isTransitioning ? null : _toggleListen,
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 140),
                               height: 48,
                               decoration: BoxDecoration(
                                 color: _isListening
                                     ? const Color(0xFFB33A3A)
-                                    : (_isFinishing ? p.bgElevated : p.brandPrimary),
+                                    : (_isTransitioning ? p.bgElevated : p.brandPrimary),
                                 borderRadius: AtlasRadii.pillBorder,
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  if (_isFinishing)
+                                  if (_isTransitioning)
                                     SizedBox(
                                       width: 18,
                                       height: 18,
@@ -1208,7 +1856,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                                     ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    _isFinishing
+                                    _isTransitioning
                                         ? 'جارٍ التحليل...'
                                         : (_isListening ? 'إيقاف والتحقّق' : 'ابدأ التسميع'),
                                     style: TextStyle(
@@ -1216,7 +1864,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                                       fontWeight: FontWeight.w800,
                                       color: _isListening
                                           ? Colors.white
-                                          : (_isFinishing ? p.textPrimary : p.brandPrimaryText),
+                                          : (_isTransitioning ? p.textPrimary : p.brandPrimaryText),
                                     ),
                                   ),
                                 ],
@@ -1245,16 +1893,20 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     final isFlagged = res?.state == _AyahState.flagged;
     final isPassed = res?.state == _AyahState.passed;
     final isBlockedAhead = _isLockedOnFlag && idx > _activeIdx;
-    final isPeeked = _peekedVerses.contains(verse.verseNumber);
+    final words = _displayWordsFor(verse);
+    final flaggedWords = res?.flaggedDisplayWordIndices ?? const <int>{};
+    final peekedFlags = _peekedFlagWordsByVerse[verse.verseNumber] ?? const <int>{};
+    final hintCount = _hintRevealedCountByVerse[verse.verseNumber] ?? 0;
 
     final red = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFC04A3F);
     final green = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1E6B4B);
-    final shouldHide = _hideText && !isPassed && !isPeeked && !isFlagged;
-
     final key = _verseKeys.putIfAbsent(verse.verseNumber, () => GlobalKey());
+
+    final lockMsg = res?.lockNoticeAr ?? 'صحّح هذه الآية قبل الانتقال للتالية';
+
     final card = InkWell(
       borderRadius: AtlasRadii.lgBorder,
-      onTap: isBlockedAhead || _isListening
+      onTap: isBlockedAhead || _isListening || _isTransitioning
           ? null
           : () => setState(() => _activeIdx = idx),
       child: Container(
@@ -1276,7 +1928,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                 : isPassed
                     ? green.withValues(alpha: 0.45)
                     : isCurrent
-                        ? p.brandAccent.withValues(alpha: 0.50)
+                        ? p.brandAccent.withValues(alpha: 0.55)
                         : p.borderSubtle,
             width: isFlagged ? 1.7 : (isCurrent ? 1.4 : 0.9),
           ),
@@ -1300,7 +1952,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
-                      'صحّح هذه الآية قبل الانتقال للتالية',
+                      lockMsg,
                       style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: red),
                     ),
                   ),
@@ -1308,44 +1960,48 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                   Icon(Icons.check_circle_rounded, size: 14, color: green),
                   const SizedBox(width: 4),
                   Text(
-                    'مقبولة',
+                    res?.waslBoundary == true ? 'مقبولة (وصل)' : 'مقبولة',
                     style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: green),
                   ),
                 ] else if (isCurrent) ...[
-                  Text(
-                    _isListening ? 'جارٍ الاستماع...' : 'الآية الحالية — اضغط ابدأ التسميع',
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.brandAccent),
+                  Expanded(
+                    child: Text(
+                      _isListening
+                          ? (_openingActive ? 'الاستعاذة/البسملة...' : 'جارٍ المتابعة كلمة بكلمة...')
+                          : 'الآية الحالية — اضغط «ابدأ التسميع»',
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.brandAccent),
+                    ),
                   ),
                 ],
               ],
             ),
-            const SizedBox(height: 8),
-            if (shouldHide)
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-                decoration: BoxDecoration(
-                  color: p.textMuted.withValues(alpha: p.isDark ? 0.14 : 0.10),
-                  borderRadius: AtlasRadii.mdBorder,
-                ),
-                child: Text(
-                  'اقرأ الآية ${formatNum(verse.verseNumber)} غيبًا (أو اضغط «تلميح» لإظهارها)',
-                  textAlign: TextAlign.center,
-                  style: AtlasTypography.caption(p.textMuted),
-                ),
-              )
-            else
-              Text(
-                verse.textUthmani,
-                textDirection: TextDirection.rtl,
-                style: TextStyle(
-                  fontFamily: vm.riwaya.fontFamily,
-                  fontSize: 22,
-                  height: 1.75,
-                  color: isPassed ? green : p.textPrimary,
-                ),
-              ),
+            const SizedBox(height: 10),
+            // Zero-shift word-by-word chip grid (every word reserves exact final width!)
+            Wrap(
+              textDirection: TextDirection.rtl,
+              spacing: 5,
+              runSpacing: 7,
+              children: [
+                for (var wIdx = 0; wIdx < words.length; wIdx++)
+                  _buildWordChip(
+                    word: words[wIdx],
+                    wIdx: wIdx,
+                    isCurrentAyah: isCurrent,
+                    isPassedAyah: isPassed,
+                    isFlaggedAyah: isFlagged,
+                    isFlaggedWord: flaggedWords.contains(wIdx),
+                    isLockNoticeOnly: isFlagged && res?.lockNoticeAr != null,
+                    isFollowedLive: isCurrent && _isListening && wIdx < _liveFollowedDisplayCount,
+                    isCursorWord: isCurrent && _isListening && wIdx == _liveCursorDisplayIdx,
+                    isHintRevealed: wIdx < hintCount,
+                    isPeekedFlag: peekedFlags.contains(wIdx),
+                    red: red,
+                    green: green,
+                  ),
+              ],
+            ),
             if (isFlagged && res!.flags.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Wrap(
                 spacing: 6,
                 runSpacing: 6,
@@ -1359,8 +2015,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                         border: Border.all(color: red.withValues(alpha: 0.65)),
                       ),
                       child: Text(
-                        '${f.labelAr} • كلمة ${formatNum(f.wordIndex + 1)}',
-                        style: TextStyle(fontSize: 10.8, fontWeight: FontWeight.w700, color: red),
+                        '${f.labelAr} • كلمة ${formatNum(f.displayWordIndex + 1)}',
+                        style: TextStyle(fontSize: 10.6, fontWeight: FontWeight.w700, color: red),
                       ),
                     ),
                 ],
@@ -1373,18 +2029,125 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     return isBlockedAhead ? Opacity(opacity: 0.40, child: card) : card;
   }
 
+  Widget _buildWordChip({
+    required String word,
+    required int wIdx,
+    required bool isCurrentAyah,
+    required bool isPassedAyah,
+    required bool isFlaggedAyah,
+    required bool isFlaggedWord,
+    required bool isLockNoticeOnly,
+    required bool isFollowedLive,
+    required bool isCursorWord,
+    required bool isHintRevealed,
+    required bool isPeekedFlag,
+    required Color red,
+    required Color green,
+  }) {
+    // Visibility rules:
+    // - Passed ayah: show all words in crisp green.
+    // - Flagged ayah (wrong word): unflagged words show green; flagged words stay
+    //   strictly HIDDEN behind a RED pill in `مخفي` mode unless user tapped `تلميح`!
+    // - Lock notice only (e.g. skipped ayah): keep ayah hidden if `مخفي` mode.
+    // - Live reciting: neutral warm-gold reveal as `TajweedPlaceFollower` tracks!
+    final bool isRevealed = !_hideText ||
+        isPassedAyah ||
+        isFollowedLive ||
+        isHintRevealed ||
+        isPeekedFlag ||
+        (isFlaggedAyah && !isLockNoticeOnly && !isFlaggedWord);
+
+    final bool hiddenPending = !isRevealed && !isFlaggedWord;
+    final bool hiddenRedFlag = !isRevealed && isFlaggedWord;
+
+    Color fg = p.textPrimary;
+    Color bg = Colors.transparent;
+    Color borderColor = Colors.transparent;
+    double borderWidth = 1.0;
+    TextDecoration? deco;
+
+    if (isFlaggedWord && isFlaggedAyah) {
+      fg = red;
+      bg = red.withValues(alpha: p.isDark ? 0.24 : 0.16);
+      borderColor = red.withValues(alpha: 0.80);
+      borderWidth = 1.5;
+      deco = isRevealed ? TextDecoration.underline : null;
+    } else if (isPassedAyah || (isFlaggedAyah && !isLockNoticeOnly)) {
+      fg = green;
+      bg = green.withValues(alpha: p.isDark ? 0.12 : 0.08);
+      borderColor = green.withValues(alpha: 0.24);
+    } else if (isFollowedLive) {
+      // Strictly neutral warm gold/parchment reveal while reciting (zero live judgement!).
+      fg = p.isDark ? p.brandAccent : const Color(0xFF5D3A07);
+      bg = p.brandAccent.withValues(alpha: p.isDark ? 0.20 : 0.15);
+      borderColor = p.brandAccent.withValues(alpha: 0.45);
+    } else if (isCursorWord) {
+      bg = p.brandAccent.withValues(alpha: p.isDark ? 0.16 : 0.12);
+      borderColor = p.brandAccent.withValues(alpha: 0.85);
+      borderWidth = 1.3;
+    } else if (hiddenPending) {
+      bg = p.textMuted.withValues(alpha: p.isDark ? 0.16 : 0.11);
+      borderColor = p.borderSubtle.withValues(alpha: 0.55);
+    }
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOutCubic,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: borderColor, width: borderWidth),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // Canonical Arabic text always occupies exact pixel width (0.0 px shift!).
+          AnimatedOpacity(
+            opacity: isRevealed ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            child: Text(
+              word,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontFamily: vm.riwaya.fontFamily,
+                fontSize: 22,
+                height: 1.55,
+                color: fg,
+                decoration: deco,
+                decorationColor: red,
+              ),
+            ),
+          ),
+          if (hiddenRedFlag)
+            Icon(Icons.priority_high_rounded, size: 16, color: red),
+          if (hiddenPending && isCursorWord)
+            Container(
+              width: 14,
+              height: 4,
+              decoration: BoxDecoration(
+                color: p.brandAccent,
+                borderRadius: AtlasRadii.pillBorder,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildLiveListeningPanel() {
     final red = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFC04A3F);
     final green = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1E6B4B);
-    final hasLive = _settledText.isNotEmpty || _tailText.isNotEmpty;
+    final hasLive = _settledArabic.isNotEmpty || _tailArabic.isNotEmpty;
     final statusColor = _isLockedOnFlag
         ? red
         : _isSpeaking
             ? green
-            : (_isListening || _isFinishing)
+            : (_isListening || _isTransitioning)
                 ? p.brandAccent
                 : p.textMuted;
-    final statusLabel = _isFinishing
+    final statusLabel = _isTransitioning
         ? 'جارٍ التحليل المعايَر...'
         : _isSpeaking
             ? 'أسمع صوتك الآن...'
@@ -1447,7 +2210,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           ),
           const SizedBox(height: 5),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
             decoration: BoxDecoration(
               color: p.bgSurface.withValues(alpha: p.isDark ? 0.55 : 0.78),
               borderRadius: BorderRadius.circular(8),
@@ -1457,38 +2220,53 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
                 ? Text.rich(
                     TextSpan(
                       children: [
-                        if (_settledText.isNotEmpty)
+                        if (_settledArabic.isNotEmpty)
                           TextSpan(
-                            text: _settledText,
-                            style: TextStyle(fontSize: 12.2, fontWeight: FontWeight.w700, color: p.textPrimary),
+                            text: _settledArabic,
+                            style: TextStyle(
+                              fontSize: 15,
+                              height: 1.55,
+                              fontWeight: FontWeight.w700,
+                              color: p.textPrimary,
+                            ),
                           ),
-                        if (_settledText.isNotEmpty && _tailText.isNotEmpty)
+                        if (_settledArabic.isNotEmpty && _tailArabic.isNotEmpty)
                           const TextSpan(text: ' '),
-                        if (_tailText.isNotEmpty)
+                        if (_tailArabic.isNotEmpty)
                           TextSpan(
-                            text: _tailText,
-                            style: TextStyle(fontSize: 12.2, color: p.textMuted),
+                            text: _tailArabic,
+                            style: TextStyle(
+                              fontSize: 15,
+                              height: 1.55,
+                              color: p.textMuted,
+                            ),
                           ),
                       ],
                     ),
-                    textDirection: TextDirection.ltr,
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.right,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   )
                 : Text(
-                    _lastHeardFinal.isNotEmpty
-                        ? _lastHeardFinal
-                        : (_isListening
-                            ? 'تكلّم الآن — تظهر الأصوات المسموعة لحظة بلحظة'
-                            : 'اضغط «ابدأ التسميع» لتشغيل TajweedFormer V4'),
-                    textDirection: _lastHeardFinal.isNotEmpty ? TextDirection.ltr : TextDirection.rtl,
+                    _calmHintAr ??
+                        (_lastHeardArabic.isNotEmpty
+                            ? _lastHeardArabic
+                            : (_isListening
+                                ? 'تكلّم الآن — تظهر الأصوات العربية لحظة بلحظة'
+                                : 'اضغط «ابدأ التسميع» لتشغيل التسميع المستمر')),
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.right,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 11.4,
-                      color: _lastHeardFinal.isNotEmpty
-                          ? (_isLockedOnFlag ? red : p.textSecondary)
-                          : p.textMuted,
+                      fontSize: _calmHintAr != null ? 11.6 : 13.8,
+                      height: 1.45,
+                      color: _calmHintAr != null
+                          ? p.textSecondary
+                          : (_lastHeardArabic.isNotEmpty
+                              ? (_isLockedOnFlag ? red : p.textSecondary)
+                              : p.textMuted),
                     ),
                   ),
           ),
