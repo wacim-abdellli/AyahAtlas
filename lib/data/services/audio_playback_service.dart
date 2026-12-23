@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 import '../../domain/models/quran_models.dart';
 import 'audio_cache_service.dart';
 import 'ayat_timing_service.dart';
+import 'qua_word_timing_service.dart';
 import 'word_timing_service.dart';
 
 class AudioPlaybackSnapshot {
@@ -45,9 +46,11 @@ class AudioPlaybackService {
     AudioCacheService? cacheService,
     AyatTimingService? timingService,
     WordTimingService? wordTimingService,
+    QuaWordTimingService? quaWordTimingService,
   })  : _cacheService = cacheService,
         _timingService = timingService ?? AyatTimingService(),
-        _wordTimingService = wordTimingService ?? WordTimingService() {
+        _wordTimingService = wordTimingService ?? WordTimingService(),
+        _quaWordTimingService = quaWordTimingService ?? QuaWordTimingService() {
     // Configure native media audio focus + wake lock so recitation continues
     // cleanly when the user locks the screen or switches apps.
     unawaited(
@@ -77,6 +80,7 @@ class AudioPlaybackService {
   final AudioCacheService? _cacheService;
   final AyatTimingService _timingService;
   final WordTimingService _wordTimingService;
+  final QuaWordTimingService _quaWordTimingService;
   final AudioPlayer _player = AudioPlayer();
   StreamSubscription<void>? _completeSub;
   StreamSubscription<Duration>? _posSub;
@@ -321,18 +325,42 @@ class AudioPlaybackService {
 
     final cachedSurah = await _cacheService?.getCachedSurahFile(reciter.readId, surahNumber);
 
-    // Try verified millisecond word-level segments (Quran.com API v4) when streaming
-    // a supported Hafs reciter so audioUrl and word timestamps match 100% identically!
+    // 1. Primary (Hafs, Warsh & Qalun): QUD Technologies QUA v5.2.0 letter-verified
+    //    word timestamps — exact byte-for-byte mp3quran.net match for 36 reciters
+    //    (works offline too!), plus 13 live-verified Tarteel/QDC/TVQuran streams.
+    // 2. Backup (Hafs online): Quran.com API v4 (covers e.g. Husary Muallim 332).
+    // 3. Fallback: mp3quran.net ayah timing + Tajweed-weighted phonetic model.
     SurahWordTimingTable? wordTable;
-    if (cachedSurah == null &&
-        reciter.riwaya == QuranRiwaya.hafs &&
-        _wordTimingService.supportsReadId(reciter.readId)) {
-      wordTable = await _wordTimingService.loadWordTiming(
-        readId: reciter.readId,
-        surahNumber: surahNumber,
-        expectedVerseCount: expectedVerseCount,
-        verses: verses,
-      );
+    if (cachedSurah != null) {
+      if (_quaWordTimingService.supportsExactOfflineReadId(reciter.readId)) {
+        wordTable = await _quaWordTimingService.loadWordTiming(
+          readId: reciter.readId,
+          riwaya: reciter.riwaya,
+          surahNumber: surahNumber,
+          expectedVerseCount: expectedVerseCount,
+          exactMp3QuranOnly: true,
+        );
+      }
+    } else {
+      if (_quaWordTimingService.supportsStreamReadId(reciter.readId)) {
+        wordTable = await _quaWordTimingService.loadWordTiming(
+          readId: reciter.readId,
+          riwaya: reciter.riwaya,
+          surahNumber: surahNumber,
+          expectedVerseCount: expectedVerseCount,
+          exactMp3QuranOnly: false,
+        );
+      }
+      if (wordTable == null &&
+          reciter.riwaya == QuranRiwaya.hafs &&
+          _wordTimingService.supportsReadId(reciter.readId)) {
+        wordTable = await _wordTimingService.loadWordTiming(
+          readId: reciter.readId,
+          surahNumber: surahNumber,
+          expectedVerseCount: expectedVerseCount,
+          verses: verses,
+        );
+      }
     }
 
     SurahTimingTable? timing;
