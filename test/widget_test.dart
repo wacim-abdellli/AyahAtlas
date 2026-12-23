@@ -80,6 +80,7 @@ class _FakeAudioPlaybackService implements AudioPlaybackService {
     int? endVerse,
     int repeatCount = 1,
     double playbackRate = 1.0,
+    List<CanonicalVerse>? verses,
     required void Function(int? verse) onStateChange,
     void Function(AudioPlaybackSnapshot snapshot)? onSnapshot,
   }) async {

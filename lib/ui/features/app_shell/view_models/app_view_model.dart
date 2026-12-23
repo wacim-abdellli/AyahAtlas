@@ -11,6 +11,7 @@ import '../../../../data/services/local_storage_service.dart';
 import '../../../../data/services/mutashabihat_service.dart';
 import '../../../../data/services/review_notification_service.dart';
 import '../../../../data/services/tree_pack_service.dart';
+import '../../../../data/services/word_timing_service.dart';
 import '../../../../data/surah_trees.dart';
 import '../../../../domain/models/quran_models.dart';
 import '../../../../domain/use_cases/fsrs_and_recall.dart';
@@ -111,6 +112,12 @@ class AppViewModel extends ChangeNotifier {
   /// Dedicated lightweight notifier for high-frequency audio progress ticks so
   /// the Surah mind-map tree never rebuilds 5+ times per second during playback.
   final ValueNotifier<int> audioProgressNotifier = ValueNotifier<int>(0);
+  /// Verified 1-indexed active word number (Quran.com exact millisecond segments,
+  /// Hafs-only). Null when word-level timing is unavailable for the active stream.
+  final ValueNotifier<int?> activeWordNotifier = ValueNotifier<int?>(null);
+  /// High-precision 45ms-interpolated word sync state (number, progress 0..1, durationMs).
+  final ValueNotifier<WordSyncState?> activeWordSyncNotifier = ValueNotifier<WordSyncState?>(null);
+  bool hasWordSync = false;
   bool isAudioPaused = false;
   final Set<int> revealedVerses = {};
   final Map<int, Set<int>> revealedClozeWords = {};
@@ -393,6 +400,7 @@ class AppViewModel extends ChangeNotifier {
     unawaited(_loadCatalog());
     unawaited(_refreshSearchIndex());
     unawaited(refreshAudioPackStatuses());
+    ReviewNotificationService.instance.onMediaAction = _handleMediaNotificationAction;
     if (!_welcomeNotifShown) {
       _welcomeNotifShown = true;
       _persistSetting('welcomeNotificationShown', 'true');
@@ -1052,10 +1060,43 @@ class AppViewModel extends ChangeNotifier {
     return (audioPosition.inMilliseconds / audioDuration.inMilliseconds).clamp(0.0, 1.0);
   }
 
+  void _handleMediaNotificationAction(String actionId) {
+    switch (actionId) {
+      case ReviewNotificationService.mediaActionPrev:
+        unawaited(skipPrevVerse());
+      case ReviewNotificationService.mediaActionToggle:
+        unawaited(togglePlayPause());
+      case ReviewNotificationService.mediaActionNext:
+        unawaited(skipNextVerse());
+      case ReviewNotificationService.mediaActionStop:
+        unawaited(stopAudio());
+    }
+  }
+
+  void _syncMediaNotification() {
+    final v = playingVerse;
+    if (v == null) {
+      unawaited(ReviewNotificationService.instance.cancelMediaNotification());
+      return;
+    }
+    unawaited(
+      ReviewNotificationService.instance.showMediaNotification(
+        surahNameAr: playingSurahNameAr ?? activeSurah.nameAr,
+        verseNumber: v,
+        reciterNameAr: activeReciter.nameAr,
+        isPaused: isAudioPaused,
+        riwayaLabel: riwaya.fullLabelAr,
+        positionMs: audioPosition.inMilliseconds,
+        durationMs: audioDuration.inMilliseconds,
+      ),
+    );
+  }
+
   void _handleAudioSnapshot(AudioPlaybackSnapshot snap) {
     final structuralChanged = playingVerse != snap.playingVerse ||
         isAudioPaused != snap.isPaused ||
-        audioEndVerse != snap.endVerse;
+        audioEndVerse != snap.endVerse ||
+        hasWordSync != snap.hasWordSync;
     final progressChanged =
         (snap.position.inMilliseconds - audioPosition.inMilliseconds).abs() >= 180 ||
             audioDuration != snap.duration;
@@ -1065,10 +1106,18 @@ class AppViewModel extends ChangeNotifier {
     audioPosition = snap.position;
     audioDuration = snap.duration;
     isAudioPaused = snap.isPaused;
+    hasWordSync = snap.hasWordSync;
+    if (activeWordNotifier.value != snap.activeWordNumber) {
+      activeWordNotifier.value = snap.activeWordNumber;
+    }
+    if (activeWordSyncNotifier.value != snap.wordSync) {
+      activeWordSyncNotifier.value = snap.wordSync;
+    }
     if (progressChanged || structuralChanged) {
       audioProgressNotifier.value++;
     }
     if (structuralChanged) {
+      _syncMediaNotification();
       notifyListeners();
     }
   }
@@ -1115,6 +1164,7 @@ class AppViewModel extends ChangeNotifier {
         expectedVerseCount: total,
         repeatCount: repeatCount,
         playbackRate: playbackRate,
+        verses: verses,
         onStateChange: (v) {
           playingVerse = v;
           notifyListeners();
@@ -1201,6 +1251,7 @@ class AppViewModel extends ChangeNotifier {
         expectedVerseCount: total,
         repeatCount: repeatCount,
         playbackRate: playbackRate,
+        verses: entry.surahNumber == activeSurah.surahNumber ? verses : null,
         onStateChange: (v) {
           playingVerse = v;
           notifyListeners();
@@ -1237,6 +1288,7 @@ class AppViewModel extends ChangeNotifier {
         expectedVerseCount: entry.verseCountFor(riwaya),
         repeatCount: repeatCount,
         playbackRate: playbackRate,
+        verses: entry.surahNumber == activeSurah.surahNumber ? verses : null,
         onStateChange: (v) {
           playingVerse = v;
           notifyListeners();
@@ -1270,6 +1322,7 @@ class AppViewModel extends ChangeNotifier {
         expectedVerseCount: total,
         repeatCount: repeatCount,
         playbackRate: playbackRate,
+        verses: verses,
         onStateChange: (v) {
           playingVerse = v;
           notifyListeners();
@@ -1307,7 +1360,11 @@ class AppViewModel extends ChangeNotifier {
     audioPosition = Duration.zero;
     audioDuration = Duration.zero;
     isAudioPaused = false;
+    hasWordSync = false;
+    activeWordNotifier.value = null;
+    activeWordSyncNotifier.value = null;
     audioProgressNotifier.value++;
+    _syncMediaNotification();
     notifyListeners();
   }
 
@@ -1701,6 +1758,8 @@ class AppViewModel extends ChangeNotifier {
     _positionSaveDebounce?.cancel();
     _sleepTimer?.cancel();
     audioProgressNotifier.dispose();
+    activeWordNotifier.dispose();
+    activeWordSyncNotifier.dispose();
     _audioService.dispose();
     super.dispose();
   }

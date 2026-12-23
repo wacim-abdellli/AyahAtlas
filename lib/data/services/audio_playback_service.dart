@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 import '../../domain/models/quran_models.dart';
 import 'audio_cache_service.dart';
 import 'ayat_timing_service.dart';
+import 'word_timing_service.dart';
 
 class AudioPlaybackSnapshot {
   const AudioPlaybackSnapshot({
@@ -15,6 +16,9 @@ class AudioPlaybackSnapshot {
     this.duration = Duration.zero,
     this.isPaused = false,
     this.isContinuousSurah = false,
+    this.activeWordNumber,
+    this.wordSync,
+    this.hasWordSync = false,
   });
 
   final int? playingVerse;
@@ -24,6 +28,9 @@ class AudioPlaybackSnapshot {
   final Duration duration;
   final bool isPaused;
   final bool isContinuousSurah;
+  final int? activeWordNumber;
+  final WordSyncState? wordSync;
+  final bool hasWordSync;
 
   bool get isActive => playingVerse != null;
 
@@ -37,8 +44,28 @@ class AudioPlaybackService {
   AudioPlaybackService({
     AudioCacheService? cacheService,
     AyatTimingService? timingService,
+    WordTimingService? wordTimingService,
   })  : _cacheService = cacheService,
-        _timingService = timingService ?? AyatTimingService() {
+        _timingService = timingService ?? AyatTimingService(),
+        _wordTimingService = wordTimingService ?? WordTimingService() {
+    // Configure native media audio focus + wake lock so recitation continues
+    // cleanly when the user locks the screen or switches apps.
+    unawaited(
+      _player.setAudioContext(
+        AudioContext(
+          android: const AudioContextAndroid(
+            isSpeakerphoneOn: false,
+            stayAwake: true,
+            contentType: AndroidContentType.music,
+            usageType: AndroidUsageType.media,
+            audioFocus: AndroidAudioFocus.gain,
+          ),
+          iOS: AudioContextIOS(
+            category: AVAudioSessionCategory.playback,
+          ),
+        ),
+      ).catchError((_) {}),
+    );
     _posSub = _player.onPositionChanged.listen(_onPosition);
     _durSub = _player.onDurationChanged.listen((dur) {
       if (_playingVerse == null) return;
@@ -49,6 +76,7 @@ class AudioPlaybackService {
 
   final AudioCacheService? _cacheService;
   final AyatTimingService _timingService;
+  final WordTimingService _wordTimingService;
   final AudioPlayer _player = AudioPlayer();
   StreamSubscription<void>? _completeSub;
   StreamSubscription<Duration>? _posSub;
@@ -62,6 +90,15 @@ class AudioPlaybackService {
   bool _isPaused = false;
   bool _isContinuousSurah = false;
   SurahTimingTable? _activeTiming;
+  SurahWordTimingTable? _activeWordTiming;
+  int? _activeWordNumber;
+  WordSyncState? _activeWordSync;
+  Timer? _wordSyncTicker;
+  int _anchorPosMs = 0;
+  int _anchorWallMs = 0;
+  /// True only after a real `onPositionChanged` event arrives following play/seek,
+  /// preventing the word highlight from racing ahead while buffering over WiFi/4G.
+  bool _hasRealPosTick = false;
   void Function(AudioPlaybackSnapshot snapshot)? _onSnapshot;
 
   // For continuous full-Surah range/repeat playback & instant same-Surah seeking
@@ -88,6 +125,57 @@ class AudioPlaybackService {
         expectedVerseCount: expectedVerseCount,
       );
 
+  void _setAnchorPosition(int posMs, {bool realTick = false}) {
+    _anchorPosMs = posMs;
+    _anchorWallMs = DateTime.now().millisecondsSinceEpoch;
+    if (realTick) _hasRealPosTick = true;
+  }
+
+  void _startWordTickerIfNeeded() {
+    _wordSyncTicker?.cancel();
+    _wordSyncTicker = null;
+    if (_activeWordTiming == null || _isPaused || _playingVerse == null) return;
+    // 45ms local interpolation bridges Android's ~220ms onPositionChanged gap
+    // with strict anti-runaway clamping (+300ms max lead) so highlights NEVER
+    // race ahead during buffering, network stalls, or long Tajweed pauses!
+    _wordSyncTicker = Timer.periodic(const Duration(milliseconds: 45), (_) {
+      final wt = _activeWordTiming;
+      final pv = _playingVerse;
+      if (wt == null ||
+          pv == null ||
+          _isPaused ||
+          _pendingSeekStartMs != null ||
+          !_hasRealPosTick) {
+        return;
+      }
+      final elapsedWall = DateTime.now().millisecondsSinceEpoch - _anchorWallMs;
+      final rawLead = (elapsedWall * _activeRate).round();
+      final clampedLead = rawLead.clamp(0, 300);
+      var estPosMs = _anchorPosMs + clampedLead;
+      if (wt.ayahs.isNotEmpty && estPosMs > wt.ayahs.last.endMs) {
+        estPosMs = wt.ayahs.last.endMs;
+      }
+      final matchedAyah = wt.ayahAtPositionMs(estPosMs);
+      if (matchedAyah != null && matchedAyah != _playingVerse) {
+        _previousVerse = _playingVerse;
+        _playingVerse = matchedAyah;
+      }
+      final nextSync = _playingVerse != null
+          ? wt.syncStateAtPositionMs(_playingVerse!, estPosMs)
+          : null;
+      if (nextSync != _activeWordSync || matchedAyah != pv) {
+        _activeWordSync = nextSync;
+        _activeWordNumber = nextSync?.wordNumber;
+        _emitSnapshot();
+      }
+    });
+  }
+
+  void _stopWordTicker() {
+    _wordSyncTicker?.cancel();
+    _wordSyncTicker = null;
+  }
+
   void _onPosition(Duration pos) {
     if (_playingVerse == null) return;
     _position = pos;
@@ -105,10 +193,20 @@ class AudioPlaybackService {
         _seekGuardUntil = null;
       }
 
+      _setAnchorPosition(pos.inMilliseconds, realTick: true);
+
       final matched = _activeTiming!.ayahAtPositionMs(pos.inMilliseconds);
       if (matched != null && matched != _playingVerse) {
         _previousVerse = _playingVerse;
         _playingVerse = matched;
+      }
+
+      if (_activeWordTiming != null && _playingVerse != null) {
+        _activeWordSync = _activeWordTiming!.syncStateAtPositionMs(_playingVerse!, pos.inMilliseconds);
+        _activeWordNumber = _activeWordSync?.wordNumber;
+      } else {
+        _activeWordSync = null;
+        _activeWordNumber = null;
       }
 
       final endBound = _rangeEndMs;
@@ -135,6 +233,9 @@ class AudioPlaybackService {
       duration: _duration,
       isPaused: _isPaused,
       isContinuousSurah: _isContinuousSurah,
+      activeWordNumber: _activeWordNumber,
+      wordSync: _activeWordSync,
+      hasWordSync: _activeWordTiming != null,
     ));
   }
 
@@ -148,6 +249,7 @@ class AudioPlaybackService {
     int? endVerse,
     int repeatCount = 1,
     double playbackRate = 1.0,
+    List<CanonicalVerse>? verses,
     required void Function(int? verse) onStateChange,
     void Function(AudioPlaybackSnapshot snapshot)? onSnapshot,
   }) async {
@@ -171,6 +273,10 @@ class AudioPlaybackService {
         _pendingSeekStartMs = targetStartMs > 0 ? targetStartMs : null;
         _seekGuardUntil = targetStartMs > 0 ? DateTime.now().add(const Duration(seconds: 2)) : null;
         _position = Duration(milliseconds: targetStartMs);
+        _hasRealPosTick = false;
+        _setAnchorPosition(targetStartMs);
+        _activeWordSync = _activeWordTiming?.syncStateAtPositionMs(startVerse, targetStartMs);
+        _activeWordNumber = _activeWordSync?.wordNumber;
         onStateChange(_playingVerse);
         _emitSnapshot();
         await _player.seek(Duration(milliseconds: targetStartMs));
@@ -180,6 +286,7 @@ class AudioPlaybackService {
           await _player.resume();
           _emitSnapshot();
         }
+        _startWordTickerIfNeeded();
         return _activeTiming;
       }
     }
@@ -192,6 +299,11 @@ class AudioPlaybackService {
     _isContinuousSurah = true;
     _activeReadId = reciter.readId;
     _activeSurahNumber = surahNumber;
+    _activeWordTiming = null;
+    _activeWordNumber = null;
+    _activeWordSync = null;
+    _hasRealPosTick = false;
+    _stopWordTicker();
     _previousVerse = _playingVerse;
     _playingVerse = startVerse;
     _endVerse = endVerse ?? expectedVerseCount;
@@ -207,11 +319,51 @@ class AudioPlaybackService {
     onStateChange(_playingVerse);
     _emitSnapshot();
 
-    final timing = await _timingService.loadTiming(
-      readId: reciter.readId,
-      surahNumber: surahNumber,
-      expectedVerseCount: expectedVerseCount,
-    );
+    final cachedSurah = await _cacheService?.getCachedSurahFile(reciter.readId, surahNumber);
+
+    // Try verified millisecond word-level segments (Quran.com API v4) when streaming
+    // a supported Hafs reciter so audioUrl and word timestamps match 100% identically!
+    SurahWordTimingTable? wordTable;
+    if (cachedSurah == null &&
+        reciter.riwaya == QuranRiwaya.hafs &&
+        _wordTimingService.supportsReadId(reciter.readId)) {
+      wordTable = await _wordTimingService.loadWordTiming(
+        readId: reciter.readId,
+        surahNumber: surahNumber,
+        expectedVerseCount: expectedVerseCount,
+      );
+    }
+
+    SurahTimingTable? timing;
+    if (wordTable != null) {
+      _activeWordTiming = wordTable;
+      timing = SurahTimingTable(
+        readId: reciter.readId,
+        surahNumber: surahNumber,
+        hasBasmalahZero: false,
+        verses: [
+          for (final a in wordTable.ayahs)
+            AyahTimingSpan(ayah: a.ayah, startMs: a.startMs, endMs: a.endMs),
+        ],
+      );
+    } else {
+      timing = await _timingService.loadTiming(
+        readId: reciter.readId,
+        surahNumber: surahNumber,
+        expectedVerseCount: expectedVerseCount,
+      );
+      // Tier 2 (ALL other 63 reciters, Warsh, Qalun, & offline cached MP3s):
+      // Build a Tajweed-aware phonetic word timing table anchored strictly to
+      // the ayah's real mp3quran.net [startMs, endMs] timestamps!
+      if (timing != null && verses != null && verses.isNotEmpty) {
+        _activeWordTiming = SurahWordTimingTable.buildTajweedWeightedTable(
+          readId: reciter.readId,
+          surahNumber: surahNumber,
+          ayahTiming: timing,
+          verses: verses,
+        );
+      }
+    }
     _activeTiming = timing;
 
     final startSpan = timing?.spanForAyah(startVerse);
@@ -240,12 +392,19 @@ class AudioPlaybackService {
       _seekGuardUntil = DateTime.now().add(const Duration(seconds: 3));
       _position = Duration(milliseconds: targetStartMs);
     }
+    _setAnchorPosition(targetStartMs);
+    _activeWordSync = _activeWordTiming?.syncStateAtPositionMs(startVerse, targetStartMs);
+    _activeWordNumber = _activeWordSync?.wordNumber;
 
     await _player.setPlaybackRate(playbackRate);
-    final cachedSurah = await _cacheService?.getCachedSurahFile(reciter.readId, surahNumber);
     if (cachedSurah != null) {
       await _player.play(
         DeviceFileSource(cachedSurah.path),
+        position: targetStartMs > 0 ? Duration(milliseconds: targetStartMs) : null,
+      );
+    } else if (wordTable != null) {
+      await _player.play(
+        UrlSource(wordTable.audioUrl),
         position: targetStartMs > 0 ? Duration(milliseconds: targetStartMs) : null,
       );
     } else {
@@ -258,7 +417,10 @@ class AudioPlaybackService {
     if (targetStartMs > 0) {
       await _player.seek(Duration(milliseconds: targetStartMs));
       _position = Duration(milliseconds: targetStartMs);
+      _hasRealPosTick = false;
+      _setAnchorPosition(targetStartMs);
     }
+    _startWordTickerIfNeeded();
     _emitSnapshot();
     return timing;
   }
@@ -281,7 +443,12 @@ class AudioPlaybackService {
     _isContinuousSurah = false;
     _activeReadId = null;
     _activeSurahNumber = null;
+    _stopWordTicker();
+    _hasRealPosTick = false;
     _activeTiming = null;
+    _activeWordTiming = null;
+    _activeWordNumber = null;
+    _activeWordSync = null;
     _rangeStartMs = null;
     _rangeEndMs = null;
     _pendingSeekStartMs = null;
@@ -349,6 +516,7 @@ class AudioPlaybackService {
 
   Future<void> pause() async {
     if (_playingVerse == null || _isPaused) return;
+    _stopWordTicker();
     await _player.pause();
     _isPaused = true;
     _emitSnapshot();
@@ -358,6 +526,8 @@ class AudioPlaybackService {
     if (_playingVerse == null || !_isPaused) return;
     await _player.resume();
     _isPaused = false;
+    _setAnchorPosition(_position.inMilliseconds);
+    _startWordTickerIfNeeded();
     _emitSnapshot();
   }
 
@@ -371,7 +541,12 @@ class AudioPlaybackService {
         _previousVerse = _playingVerse;
         _playingVerse = matched;
       }
+      _activeWordSync = _activeWordTiming != null && _playingVerse != null
+          ? _activeWordTiming!.syncStateAtPositionMs(_playingVerse!, position.inMilliseconds)
+          : null;
+      _activeWordNumber = _activeWordSync?.wordNumber;
     }
+    _setAnchorPosition(position.inMilliseconds);
     _emitSnapshot();
   }
 
@@ -388,7 +563,12 @@ class AudioPlaybackService {
     _isContinuousSurah = false;
     _activeReadId = null;
     _activeSurahNumber = null;
+    _stopWordTicker();
+    _hasRealPosTick = false;
     _activeTiming = null;
+    _activeWordTiming = null;
+    _activeWordNumber = null;
+    _activeWordSync = null;
     _rangeStartMs = null;
     _rangeEndMs = null;
     _pendingSeekStartMs = null;
@@ -398,6 +578,7 @@ class AudioPlaybackService {
   }
 
   void dispose() {
+    _stopWordTicker();
     _completeSub?.cancel();
     _posSub?.cancel();
     _durSub?.cancel();
