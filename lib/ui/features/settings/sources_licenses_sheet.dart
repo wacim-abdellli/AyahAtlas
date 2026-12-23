@@ -197,6 +197,20 @@ class _SourcesAndLicensesSheet extends StatelessWidget {
                       url: 'https://qud.dev',
                       copyLabel: 'QUA',
                     ),
+                    const SizedBox(height: 10),
+                    _sourceCard(
+                      ctx,
+                      icon: Icons.mic_rounded,
+                      title: 'التسميع الذكي بدون إنترنت — quran-asr-small & sherpa-onnx',
+                      badge: 'MIT • Apache-2.0',
+                      description:
+                          'ميزة التسميع الذكي تعمل بالكامل على جهازك دون إرسال صوتك لأي خادم، '
+                          'باستخدام النموذج المفتوح المصدر Abdou/quran-asr-small (34.4 MB، ترخيص MIT) '
+                          'ومحرّك sherpa-onnx (ترخيص Apache-2.0). '
+                          'للإعانة على الحفظ فقط وليس بديلًا عن معلّم مُجاز.',
+                      url: 'https://huggingface.co/Abdou/quran-asr-small',
+                      copyLabel: 'quran-asr-small',
+                    ),
                     const SizedBox(height: 18),
 
                     _sectionHeader('التفاسير المعتمدة (8 مصادر)'),
