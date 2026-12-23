@@ -66,7 +66,7 @@ class _ReciteSheetBody extends StatefulWidget {
   State<_ReciteSheetBody> createState() => _ReciteSheetBodyState();
 }
 
-class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
+class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingObserver {
   final RecitationModelService _modelService = RecitationModelService();
   final RecitationAsrService _asr = RecitationAsrService();
   final ScrollController _scrollCtrl = ScrollController();
@@ -74,13 +74,17 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
 
   StreamSubscription<AsrTranscriptEvent>? _transcriptSub;
   StreamSubscription<double>? _levelSub;
+  StreamSubscription<bool>? _speakingSub;
+  StreamSubscription<String>? _errorSub;
 
   _ReciteStage _stage = _ReciteStage.checking;
   String? _errorMsg;
+  String? _liveEngineError;
   double _dlProgress = 0.0;
   int _dlReceived = 0;
   int _dlTotal = RecitationModelService.expectedModelBytes;
   double _micLevel = 0.0;
+  bool _isSpeaking = false;
   int _lastLatencyMs = 0;
   int _lastChunkMs = 0;
   String _lastVadSource = 'energy';
@@ -125,12 +129,29 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
     }
     _rebuildAligner();
 
+    WidgetsBinding.instance.addObserver(this);
     _transcriptSub = _asr.transcriptStream.listen(_onTranscript);
     _levelSub = _asr.micLevelStream.listen((lvl) {
       if (mounted) setState(() => _micLevel = lvl);
     });
+    _speakingSub = _asr.speakingStream.listen((sp) {
+      if (mounted) setState(() => _isSpeaking = sp);
+    });
+    _errorSub = _asr.errorStream.listen((err) {
+      if (mounted) setState(() => _liveEngineError = err);
+    });
 
     unawaited(_initModel());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if ((state == AppLifecycleState.paused || state == AppLifecycleState.detached) &&
+        _asr.isRecording) {
+      unawaited(_asr.stopListening(flushFinal: false).then((_) {
+        if (mounted) setState(() => _isSpeaking = false);
+      }));
+    }
   }
 
   List<CanonicalVerse> _activeVerses() {
@@ -203,6 +224,11 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
     if (ready == null) {
       setState(() => _stage = _ReciteStage.needsDownload);
       return;
+    }
+    // Backfill optional Silero VAD (629 KB) silently for older installs
+    // without blocking offline startup.
+    if (ready.vadPath == null) {
+      unawaited(_modelService.ensureVadIfMissing(ready));
     }
     await _loadModelIntoEngine(ready);
   }
@@ -369,10 +395,13 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _completeTimer?.cancel();
     _modelService.cancelDownload();
     _transcriptSub?.cancel();
     _levelSub?.cancel();
+    _speakingSub?.cancel();
+    _errorSub?.cancel();
     _scrollCtrl.dispose();
     unawaited(_asr.dispose());
     super.dispose();
@@ -899,7 +928,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
               const SizedBox(width: 10),
               _statBadge('صحيح', formatNum(_eval.correctCount), const Color(0xFF2E7D5B)),
               const SizedBox(width: 8),
-              _statBadge('متجاوَز', formatNum(_eval.skippedCount), const Color(0xFFB7791F)),
+              _statBadge('متجاوَز', formatNum(_eval.skippedCount), p.textSecondary),
               const SizedBox(width: 8),
               _statBadge('مختلف', formatNum(_eval.mismatchCount), const Color(0xFFC04A3F)),
               const Spacer(),
@@ -987,6 +1016,98 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
                   },
                 ),
         ),
+        // Always-visible compact live mic status bar while listening
+        if (_asr.isRecording && !_showResults)
+          Container(
+            margin: const EdgeInsets.fromLTRB(14, 2, 14, 4),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: p.bgElevated.withValues(alpha: p.isDark ? 0.65 : 0.85),
+              borderRadius: AtlasRadii.mdBorder,
+              border: Border.all(
+                color: _isSpeaking
+                    ? p.brandAccent.withValues(alpha: 0.65)
+                    : p.borderSubtle,
+              ),
+            ),
+            child: Row(
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 140),
+                  width: 9,
+                  height: 9,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _isSpeaking
+                        ? const Color(0xFF2E7D5B)
+                        : p.brandAccent.withValues(alpha: 0.7),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  _isSpeaking ? 'أسمع صوتك الآن...' : 'بانتظار صوتك...',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: _isSpeaking ? const Color(0xFF2E7D5B) : p.textSecondary,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: AtlasRadii.pillBorder,
+                    child: LinearProgressIndicator(
+                      value: _micLevel.clamp(0.04, 1.0),
+                      minHeight: 5,
+                      backgroundColor: p.borderSubtle.withValues(alpha: 0.4),
+                      valueColor: AlwaysStoppedAnimation(
+                        _isSpeaking ? const Color(0xFF2E7D5B) : p.brandAccent,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  '${formatNum(_eval.cursor)}/${formatNum(_eval.words.length)}',
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: p.brandAccent,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        // Real error banner if microphone or native ASR engine throws
+        if (_liveEngineError != null && !_showResults)
+          Container(
+            margin: const EdgeInsets.fromLTRB(14, 0, 14, 4),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: const Color(0xFFC04A3F).withValues(alpha: p.isDark ? 0.18 : 0.12),
+              borderRadius: AtlasRadii.mdBorder,
+              border: Border.all(color: const Color(0xFFC04A3F).withValues(alpha: 0.55)),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.error_outline_rounded, size: 15, color: Color(0xFFC04A3F)),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    _liveEngineError!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         // Optional live hardware/ASR diagnostics strip (zero clutter when hidden)
         if (_showDiagnostics && !_showResults)
           Container(
@@ -1001,7 +1122,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'VAD: $_lastVadSource  •  RMS: ${_asr.lastRmsDb.toStringAsFixed(1)} dB  •  chunk: ${_lastChunkMs}ms  •  decode: ${_lastLatencyMs}ms  •  ${_eval.lastDiagnosticReason.isEmpty ? "IDLE" : _eval.lastDiagnosticReason}',
+                  'VAD: ${_asr.activeVadLabel} ($_lastVadSource)  •  pcm: ${_asr.pcmChunksReceived}  •  dec: ${_asr.segmentsDecoded}  •  RMS: ${_asr.lastRmsDb.toStringAsFixed(1)} dB  •  chunk: ${_lastChunkMs}ms  •  decode: ${_lastLatencyMs}ms  •  ${_eval.lastDiagnosticReason.isEmpty ? "IDLE" : _eval.lastDiagnosticReason}',
                   textDirection: TextDirection.ltr,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -1018,14 +1139,12 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
               ],
             ),
           ),
-        // Contextual Strict Hifz banner (zero spoilers in hidden mode!)
+        // Contextual Strict Hifz banner (mistakes ALWAYS shown in strict RED!)
         if (_eval.needsRetry && !_showResults)
           Builder(builder: (_) {
             final isJump = _eval.lastEvent == ReciteEventKind.jumpedAyahAhead;
             final isSkip = _eval.lastEvent == ReciteEventKind.skippedWordAhead;
-            final accent = (isJump || isSkip)
-                ? const Color(0xFFB7791F)
-                : const Color(0xFFC04A3F);
+            final accent = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFC04A3F);
             final icon = isJump
                 ? Icons.directions_run_rounded
                 : isSkip
@@ -1474,9 +1593,11 @@ class _AnimatedReciteWordChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final st = ew.status;
     final stillNeedsFix = st == RecitedWordStatus.mismatch && !ew.isFixedAfterRetry;
-    // In Strict Hifz mode (`hidePending == true`), keep unfixed mismatches HIDDEN
-    // so stumbling never leaks the answer — learner must fix it or tap `تلميح`!
-    final hidden = hidePending && (st == RecitedWordStatus.pending || stillNeedsFix);
+    final hasWrongHeard = stillNeedsFix && (ew.heardWord?.trim().isNotEmpty ?? false);
+    // Keep pending words hidden behind a clean pill. On a wrong word, show the
+    // learner's ACTUAL WRONG WORD in strict RED (never orange/green, and never
+    // spoiling the canonical target word before they fix it or tap hint!).
+    final hidden = hidePending && st == RecitedWordStatus.pending;
     final isPreview = ew.isPreview && st != RecitedWordStatus.pending;
 
     Color fg = p.textPrimary;
@@ -1486,7 +1607,7 @@ class _AnimatedReciteWordChip extends StatelessWidget {
     TextDecoration? deco;
 
     if (isPreview) {
-      // Soft warm antique-gold glow while rolling preview is still listening
+      // Soft warm antique-gold glow while rolling preview is verifying
       fg = p.isDark ? p.brandAccent : const Color(0xFF5D3A07);
       bg = p.brandAccent.withValues(alpha: p.isDark ? 0.22 : 0.18);
       borderColor = p.brandAccent.withValues(alpha: 0.45);
@@ -1495,15 +1616,16 @@ class _AnimatedReciteWordChip extends StatelessWidget {
       bg = fg.withValues(alpha: p.isDark ? 0.14 : 0.10);
       borderColor = fg.withValues(alpha: 0.24);
     } else if (st == RecitedWordStatus.skipped) {
-      fg = p.isDark ? const Color(0xFFF0C26C) : const Color(0xFF8C5B0B);
-      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
-      borderColor = fg.withValues(alpha: 0.30);
+      // Revealed via explicit hint (neutral muted style — never orange!)
+      fg = p.textSecondary;
+      bg = p.textMuted.withValues(alpha: p.isDark ? 0.16 : 0.12);
+      borderColor = p.borderSubtle;
       deco = TextDecoration.underline;
     } else if (st == RecitedWordStatus.mismatch && ew.isFixedAfterRetry) {
-      // Learner stumbled then corrected it — show word in warm amber so it's clear
-      fg = p.isDark ? const Color(0xFFF0C26C) : const Color(0xFF8C5B0B);
-      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
-      borderColor = fg.withValues(alpha: 0.35);
+      // Wrong attempt fixed on retry: strictly RED per user rule (neither orange nor green)
+      fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
+      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.10);
+      borderColor = fg.withValues(alpha: 0.42);
     } else if (stillNeedsFix) {
       fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
       bg = fg.withValues(alpha: p.isDark ? 0.20 : 0.14);
@@ -1515,6 +1637,8 @@ class _AnimatedReciteWordChip extends StatelessWidget {
       borderColor = p.brandAccent.withValues(alpha: isRecording ? 0.90 : 0.55);
       borderWidth = isRecording ? 1.4 : 1.1;
     }
+
+    final displayWord = (hidePending && hasWrongHeard) ? ew.heardWord! : ew.target.displayText;
 
     final pill = AnimatedContainer(
       duration: const Duration(milliseconds: 220),
@@ -1538,7 +1662,7 @@ class _AnimatedReciteWordChip extends StatelessWidget {
               duration: const Duration(milliseconds: 240),
               curve: Curves.easeOutCubic,
               child: Text(
-                ew.target.displayText,
+                displayWord,
                 textDirection: TextDirection.rtl,
                 style: TextStyle(
                   fontFamily: fontFamily,
