@@ -195,7 +195,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
   int _liveFollowedDisplayCount = 0;
   int _liveCursorDisplayIdx = 0;
   PlaceTrackResult? _lastPlace;
-  List<TajweedWord> _lastDecodedWords = const [];
+  List<TajweedToken> _lastTokens = const [];
 
   // Active Surah / branch / ayah cursor
   late SurahTreeSpec _currentSpec;
@@ -477,7 +477,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     _openingEndMs = null;
     _openingActive = false;
     _lastPlace = null;
-    _lastDecodedWords = const [];
+    _lastTokens = const [];
 
     await _chunkSub?.cancel();
     await _eventSub?.cancel();
@@ -571,18 +571,13 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
 
   void _handleChunk(TajweedChunk chunk, int epoch) {
     final decoded = chunk.decoded;
-    final formatted = TajweedPhonemeFormatter.formatTokens(
-      decoded.tokens,
-      settledCount: decoded.settled,
-      wordBarTokenId: _tf.model?.tokens.wordBar ?? TajweedPhonemeFormatter.wordBarId,
-    );
 
     if (chunk.speech) {
       _sawSpeechInTake = true;
       _lastSpeechEndMs = chunk.endMs;
     }
 
-    _lastDecodedWords = decoded.words;
+    _lastTokens = decoded.tokens;
 
     final verse = _activeVerse;
     var nextFollowed = _liveFollowedDisplayCount;
@@ -592,33 +587,27 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     PlaceTrackResult? place;
 
     if (verse != null && _placeFollower != null) {
-      final heardIds = [
-        for (final w in decoded.words) [for (final t in w.tokens) t.id],
-      ];
-      final foreignCount = decoded.tokens
-          .where((t) => t.id == TajweedPhonemeFormatter.foreignId)
-          .length;
-
-      place = _placeFollower!.track(
+      place = _placeFollower!.trackTokens(
         activeAyahIdx: _activeIdx,
-        heardWords: heardIds,
-        foreignTokenCount: foreignCount,
-        totalTokenCount: decoded.tokens.length,
+        tokens: decoded.tokens,
       );
       _lastPlace = place;
 
       final dispWords = _displayWordsFor(verse);
-      final phCount = _placeFollower!.ayahs[_activeIdx.clamp(0, _placeFollower!.ayahs.length - 1)].wordCount;
+      final phCount = _placeFollower!
+          .ayahs[_activeIdx.clamp(0, _placeFollower!.ayahs.length - 1)]
+          .wordCount;
 
-      if (place.openingEndHeardWordIdx != null &&
-          place.openingEndHeardWordIdx! < decoded.words.length) {
-        _openingEndMs = decoded.words[place.openingEndHeardWordIdx!].firstMs;
+      if (place.openingEndTokenIdx != null &&
+          place.openingEndTokenIdx! < decoded.tokens.length) {
+        _openingEndMs = decoded.tokens[place.openingEndTokenIdx!].firstMs;
       }
 
       switch (place.status) {
         case PlaceStatus.opening:
           openingActive = true;
-          nextCalmHint = 'أستمع إلى الاستعاذة/البسملة — واصل إلى الآية ${formatNum(verse.verseNumber)}';
+          nextCalmHint =
+              'أستمع إلى الاستعاذة/البسملة — واصل إلى الآية ${formatNum(verse.verseNumber)}';
           nextFollowed = 0;
           nextCursor = 0;
           break;
@@ -631,10 +620,10 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
               : (place.reachedEnd
                   ? dispWords.length
                   : TajweedPhonemeFormatter.mapPhoneticWordToDisplay(
-                      place.followedWordCount - 1,
-                      phCount,
-                      dispWords.length,
-                    ) +
+                        place.followedWordCount - 1,
+                        phCount,
+                        dispWords.length,
+                      ) +
                       1);
           if (mappedFollowed > nextFollowed) {
             nextFollowed = mappedFollowed;
@@ -651,7 +640,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         case PlaceStatus.readyForNextAyah:
           openingActive = false;
           nextFollowed = dispWords.length;
-          nextCursor = (dispWords.length - 1).clamp(0, dispWords.length);
+          nextCursor = dispWords.isEmpty ? 0 : dispWords.length - 1;
           break;
         case PlaceStatus.jumpedAhead:
           openingActive = false;
@@ -663,6 +652,15 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
           break;
       }
     }
+
+    // Format AFTER `trackTokens` so `wordBreakTokenIndices` insert clean spaces
+    // between every Arabic word even when TajweedFormer V4 omits `|` bars!
+    final formatted = TajweedPhonemeFormatter.formatTokens(
+      decoded.tokens,
+      settledCount: decoded.settled,
+      wordBarTokenId: _tf.model?.tokens.wordBar ?? TajweedPhonemeFormatter.wordBarId,
+      wordBreakTokenIndices: place?.wordBreakTokenIndices ?? const {},
+    );
 
     _openingActive = openingActive;
 
@@ -686,11 +684,11 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       return;
     }
 
-    // 2. Continuous `wasl` into next ayah (Screenshot 1 fix!): slice cleanly & keep mic hot!
+    // 2. Continuous `wasl` into next ayah: slice cleanly & keep mic hot!
     if (place.status == PlaceStatus.readyForNextAyah &&
-        place.splitHeardWordIdx != null &&
-        place.splitHeardWordIdx! < decoded.words.length) {
-      final splitMs = decoded.words[place.splitHeardWordIdx!].firstMs;
+        place.splitTokenIdx != null &&
+        place.splitTokenIdx! < decoded.tokens.length) {
+      final splitMs = decoded.tokens[place.splitTokenIdx!].firstMs;
       unawaited(_commitAyahTake(
         epoch: epoch,
         waslSplitMs: splitMs,
@@ -760,9 +758,9 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     int? waslSplitMs;
     if (place != null &&
         place.status == PlaceStatus.readyForNextAyah &&
-        place.splitHeardWordIdx != null &&
-        place.splitHeardWordIdx! < _lastDecodedWords.length) {
-      waslSplitMs = _lastDecodedWords[place.splitHeardWordIdx!].firstMs;
+        place.splitTokenIdx != null &&
+        place.splitTokenIdx! < _lastTokens.length) {
+      waslSplitMs = _lastTokens[place.splitTokenIdx!].firstMs;
     }
     await _commitAyahTake(
       epoch: _takeEpoch,
@@ -892,9 +890,14 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
       }
 
       final decoded = heads.decoded();
+      final finalBreaks = _placeFollower
+              ?.trackTokens(activeAyahIdx: _activeIdx, tokens: decoded.tokens)
+              .wordBreakTokenIndices ??
+          const <int>{};
       final heardArabic = TajweedPhonemeFormatter.formatTokens(
         decoded.tokens,
         wordBarTokenId: _tf.model?.tokens.wordBar ?? TajweedPhonemeFormatter.wordBarId,
+        wordBreakTokenIndices: finalBreaks,
       ).full;
       if (heardArabic.isNotEmpty) _lastHeardArabic = heardArabic;
 
@@ -2140,7 +2143,8 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
     final red = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFC04A3F);
     final green = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1E6B4B);
     final hasLive = _settledArabic.isNotEmpty || _tailArabic.isNotEmpty;
-    final statusColor = _isLockedOnFlag
+    final showLockedState = _isLockedOnFlag && !_isListening && !_isTransitioning;
+    final statusColor = showLockedState
         ? red
         : _isSpeaking
             ? green
@@ -2153,7 +2157,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
             ? 'أسمع صوتك الآن...'
             : _isListening
                 ? 'بانتظار صوتك...'
-                : (_isLockedOnFlag ? 'الآية مقفلة للتصحيح' : 'ما سمعه المحرّك');
+                : (showLockedState ? 'الآية مقفلة للتصحيح' : 'ما سمعه المحرّك');
 
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 2, 12, 6),
@@ -2162,7 +2166,7 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> with WidgetsBindingO
         color: p.bgElevated.withValues(alpha: p.isDark ? 0.68 : 0.88),
         borderRadius: AtlasRadii.mdBorder,
         border: Border.all(
-          color: _isLockedOnFlag
+          color: showLockedState
               ? red.withValues(alpha: 0.55)
               : (_isSpeaking ? green.withValues(alpha: 0.55) : p.borderSubtle),
         ),
