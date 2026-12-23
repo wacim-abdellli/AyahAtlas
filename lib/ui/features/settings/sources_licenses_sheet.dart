@@ -183,6 +183,20 @@ class _SourcesAndLicensesSheet extends StatelessWidget {
                       url: 'https://mp3quran.net/api/v3/ayat_timing',
                       copyLabel: 'واجهة التوقيت',
                     ),
+                    const SizedBox(height: 10),
+                    _sourceCard(
+                      ctx,
+                      icon: Icons.graphic_eq_rounded,
+                      title: 'QUD Technologies — Qur\'anic Universal Audio (QUA)',
+                      badge: 'v5.2.0 • مجاني',
+                      description:
+                          'بيانات توقيت الكلمات الدقيقة بالميلي ثانية لحفص وورش وقالون (بما في ذلك إعادة الكلمات والآيات). '
+                          'تُحمّل مباشرة من إصدارات QUA الرسمية إلى جهازك ولا يُعاد توزيعها أو تقييدها، '
+                          'بموجب ترخيص qua-dataset-1.0:\n'
+                          '• github.com/QUD-Technologies/quranic-universal-audio/blob/main/LICENSE',
+                      url: 'https://qud.dev',
+                      copyLabel: 'QUA',
+                    ),
                     const SizedBox(height: 18),
 
                     _sectionHeader('التفاسير المعتمدة (8 مصادر)'),
