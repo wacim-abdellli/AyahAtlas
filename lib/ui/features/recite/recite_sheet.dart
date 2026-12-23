@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -221,9 +222,18 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
 
   void _onTranscript(AsrTranscriptEvent ev) {
     if (!mounted) return;
+    final prevCorrect = _eval.correctCount;
+    final prevMismatch = _eval.mismatchCount;
     final next = ev.isFinal
         ? _aligner.commitTranscript(ev.text)
         : _aligner.previewTranscript(ev.text);
+    if (ev.isFinal) {
+      if (next.mismatchCount > prevMismatch) {
+        HapticFeedback.lightImpact();
+      } else if (next.correctCount > prevCorrect) {
+        HapticFeedback.selectionClick();
+      }
+    }
     setState(() {
       _eval = next;
       _lastLatencyMs = ev.latencyMs;
@@ -845,69 +855,15 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
   }
 
   Widget _buildWordChip(EvaluatedReciteWord ew) {
-    final isCursor = ew.target.index == _eval.cursor;
-    final st = ew.status;
-    final hidden = _hideText && st == RecitedWordStatus.pending;
-
-    Color fg = p.textPrimary;
-    Color bg = Colors.transparent;
-    Color? border;
-    TextDecoration? deco;
-
-    if (st == RecitedWordStatus.correct) {
-      fg = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1F6A4A);
-      bg = fg.withValues(alpha: p.isDark ? 0.14 : 0.10);
-    } else if (st == RecitedWordStatus.skipped) {
-      fg = p.isDark ? const Color(0xFFF0C26C) : const Color(0xFF8C5B0B);
-      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
-      deco = TextDecoration.underline;
-    } else if (st == RecitedWordStatus.mismatch) {
-      fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
-      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
-      deco = TextDecoration.underline;
-    } else if (isCursor) {
-      bg = p.brandAccent.withValues(alpha: p.isDark ? 0.22 : 0.18);
-      border = p.brandAccent;
-    }
-
-    final widgetChild = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(8),
-        border: border != null ? Border.all(color: border, width: 1.3) : null,
-      ),
-      child: hidden
-          ? Text(
-              isCursor ? '  ؟  ' : '•••',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-                color: isCursor ? p.brandAccent : p.textMuted.withValues(alpha: 0.45),
-              ),
-            )
-          : Text(
-              ew.target.displayText,
-              textDirection: TextDirection.rtl,
-              style: TextStyle(
-                fontFamily: vm.riwaya.fontFamily,
-                fontSize: 21,
-                height: 1.65,
-                color: fg,
-                decoration: deco,
-                decorationColor: fg,
-              ),
-            ),
+    return _AnimatedReciteWordChip(
+      key: ValueKey('rw-${ew.target.index}'),
+      ew: ew,
+      isCursor: ew.target.index == _eval.cursor,
+      isRecording: _asr.isRecording,
+      hidePending: _hideText,
+      fontFamily: vm.riwaya.fontFamily,
+      p: p,
     );
-
-    if (st == RecitedWordStatus.mismatch && ew.heardWord != null) {
-      return Tooltip(
-        message: 'المسموع: ${ew.heardWord}',
-        triggerMode: TooltipTriggerMode.tap,
-        child: widgetChild,
-      );
-    }
-    return widgetChild;
   }
 
   Widget _buildCompletionView() {
@@ -1089,5 +1045,153 @@ class _ReciteSheetBodyState extends State<_ReciteSheetBody> {
         ],
       ),
     );
+  }
+}
+
+/// Zero-shift animated word-reveal chip for `تسميع`.
+///
+/// The canonical KFGQPC word is ALWAYS laid out at its exact final pixel width
+/// (hidden behind a soft rounded cover while `pending`), so revealing words one
+/// by one **never shifts the line horizontally or causes text reflow**.
+class _AnimatedReciteWordChip extends StatelessWidget {
+  const _AnimatedReciteWordChip({
+    super.key,
+    required this.ew,
+    required this.isCursor,
+    required this.isRecording,
+    required this.hidePending,
+    required this.fontFamily,
+    required this.p,
+  });
+
+  final EvaluatedReciteWord ew;
+  final bool isCursor;
+  final bool isRecording;
+  final bool hidePending;
+  final String fontFamily;
+  final AtlasPalette p;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = ew.status;
+    final hidden = hidePending && st == RecitedWordStatus.pending;
+    final isPreview = ew.isPreview && st != RecitedWordStatus.pending;
+
+    Color fg = p.textPrimary;
+    Color bg = Colors.transparent;
+    Color borderColor = Colors.transparent;
+    double borderWidth = 1.0;
+    TextDecoration? deco;
+
+    if (isPreview) {
+      // Soft warm antique-gold glow while rolling preview is still listening
+      fg = p.isDark ? p.brandAccent : const Color(0xFF5D3A07);
+      bg = p.brandAccent.withValues(alpha: p.isDark ? 0.22 : 0.18);
+      borderColor = p.brandAccent.withValues(alpha: 0.45);
+    } else if (st == RecitedWordStatus.correct) {
+      fg = p.isDark ? const Color(0xFF7FD1AE) : const Color(0xFF1E6B4B);
+      bg = fg.withValues(alpha: p.isDark ? 0.14 : 0.10);
+      borderColor = fg.withValues(alpha: 0.24);
+    } else if (st == RecitedWordStatus.skipped) {
+      fg = p.isDark ? const Color(0xFFF0C26C) : const Color(0xFF8C5B0B);
+      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
+      borderColor = fg.withValues(alpha: 0.30);
+      deco = TextDecoration.underline;
+    } else if (st == RecitedWordStatus.mismatch) {
+      fg = p.isDark ? const Color(0xFFF08A7E) : const Color(0xFFA63228);
+      bg = fg.withValues(alpha: p.isDark ? 0.16 : 0.12);
+      borderColor = fg.withValues(alpha: 0.38);
+      deco = TextDecoration.underline;
+    } else if (isCursor) {
+      bg = p.brandAccent.withValues(alpha: p.isDark ? (isRecording ? 0.22 : 0.15) : (isRecording ? 0.18 : 0.12));
+      borderColor = p.brandAccent.withValues(alpha: isRecording ? 0.90 : 0.55);
+      borderWidth = isRecording ? 1.4 : 1.1;
+    }
+
+    final pill = AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: borderColor, width: borderWidth),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // Canonical Arabic word reserves EXACT pixel width at all times (0.0px shift!)
+          AnimatedOpacity(
+            opacity: hidden ? 0.0 : 1.0,
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            child: AnimatedSlide(
+              offset: hidden ? const Offset(0, 0.14) : Offset.zero,
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutCubic,
+              child: Text(
+                ew.target.displayText,
+                textDirection: TextDirection.rtl,
+                style: TextStyle(
+                  fontFamily: fontFamily,
+                  fontSize: 21,
+                  height: 1.65,
+                  fontWeight: (!isPreview && st == RecitedWordStatus.correct)
+                      ? FontWeight.w600
+                      : FontWeight.w400,
+                  color: fg,
+                  decoration: deco,
+                  decorationColor: fg,
+                ),
+              ),
+            ),
+          ),
+          // Soft frosted cover pill matching the word's EXACT width while hidden
+          Positioned(
+            left: 3,
+            right: 3,
+            child: IgnorePointer(
+              child: AnimatedOpacity(
+                opacity: hidden ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOut,
+                child: Container(
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: isCursor
+                        ? p.brandAccent.withValues(alpha: p.isDark ? 0.58 : 0.48)
+                        : p.textMuted.withValues(alpha: p.isDark ? 0.24 : 0.19),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    // Subtle damped horizontal nudge when a word locks in as a mismatch
+    final animatedPill = (!isPreview && st == RecitedWordStatus.mismatch)
+        ? TweenAnimationBuilder<double>(
+            key: ValueKey('shake-${ew.target.index}-${ew.heardWord ?? ''}'),
+            tween: Tween(begin: 0.0, end: 1.0),
+            duration: const Duration(milliseconds: 340),
+            builder: (_, t, child) {
+              final dx = math.sin(t * math.pi * 4) * (1.0 - t) * 3.5;
+              return Transform.translate(offset: Offset(dx, 0), child: child);
+            },
+            child: pill,
+          )
+        : pill;
+
+    if (!isPreview && st == RecitedWordStatus.mismatch && ew.heardWord != null) {
+      return Tooltip(
+        message: 'المسموع: ${ew.heardWord}',
+        triggerMode: TooltipTriggerMode.tap,
+        child: animatedPill,
+      );
+    }
+    return animatedPill;
   }
 }
